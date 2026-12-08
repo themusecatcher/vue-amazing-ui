@@ -1431,7 +1431,7 @@ function onPaginationChange(page: number, pageSize: number): void {
         </div>
         <div v-else class="table-content-container">
           <div class="table-head" :class="{ 'table-head-sticky': sticky }">
-            <table :style="[tableStyle, tableHeadStyle]" @wheel="xScrollable ? onWheel($event) : () => false">
+            <table :style="[tableStyle, tableHeadStyle]" v-on="xScrollable ? { wheel: onWheel } : {}">
               <colgroup>
                 <col ref="colExpandRef" v-if="showExpandColumn" :style="tableExpandCellStyle" />
                 <col ref="colSelectionRef" v-if="showSelectionColumn" :style="tableSelectionCellStyle" />

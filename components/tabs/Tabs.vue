@@ -611,7 +611,7 @@ function getContentStyle(pane: TabsPane): CSSProperties {
           :class="{ 'nav-transition': transition }"
           @transitionend="transition = false"
           :style="[navStyle, justifyStyle]"
-          @wheel="showWheel ? onWheel($event) : () => false"
+          v-on="showWheel ? { wheel: onWheel } : {}"
         >
           <div
             ref="tabsRef"

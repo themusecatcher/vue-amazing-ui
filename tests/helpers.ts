@@ -34,3 +34,31 @@ export async function flushTransition(): Promise<void> {
   await new Promise<void>((resolve) => setTimeout(resolve, 10))
   await nextTick()
 }
+
+/**
+ * 取当前测试环境实际使用的 EventTarget 原型。
+ *
+ * happy-dom 的元素继承自其内部类，与全局 `EventTarget` 未必同源，
+ * 直接 `vi.spyOn(EventTarget.prototype, 'addEventListener')` 会捕不到任何调用。
+ */
+export function getEventTargetPrototype(): object {
+  let proto: object | null = Object.getPrototypeOf(document.createElement('div'))
+  while (proto && !Object.prototype.hasOwnProperty.call(proto, 'addEventListener')) {
+    proto = Object.getPrototypeOf(proto)
+  }
+  if (!proto) throw new Error('EventTarget prototype not found')
+  return proto
+}
+
+/**
+ * 统计目标元素实际收到的 wheel 监听数。
+ *
+ * 按元素过滤是必须的：Vue `@vue/test-utils` 会为记录原生事件在组件根元素上挂一份同名监听，
+ * 只按事件名计数会把它算进来。
+ */
+export function wheelListenerCount(
+  spy: { mock: { calls: unknown[][]; contexts: unknown[] } },
+  element: Element
+): number {
+  return spy.mock.calls.filter((call, index) => call[0] === 'wheel' && spy.mock.contexts[index] === element).length
+}

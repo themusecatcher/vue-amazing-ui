@@ -5,6 +5,7 @@ import Tabs from 'components/tabs/Tabs.vue'
 import TabPane from 'components/tabs/tab-pane'
 import Dropdown from 'components/dropdown'
 import { getCenterScroll } from 'components/tabs/scroll'
+import { getEventTargetPrototype, wheelListenerCount } from './helpers'
 
 const makeTab = (key: string | number | undefined, tab: string, content: string, disabled = false) => {
   const props: Record<string, unknown> = { tab, disabled }
@@ -308,6 +309,38 @@ describe('Tabs 增强能力', () => {
     expect(panels[0].attributes('style')).toBeUndefined()
     expect(panels[1].attributes('style')).toContain('display: none')
     expect(wrapper.find('.tabs-content-animated').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('导航无横向溢出时不挂 wheel 监听', async () => {
+    const addSpy = vi.spyOn(getEventTargetPrototype() as EventTarget, 'addEventListener')
+    const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100)
+    const wrapper = mount(Tabs, {
+      props: { activeKey: '1' },
+      slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
+    })
+    await nextTick()
+    expect(wheelListenerCount(addSpy, wrapper.find('.tabs-nav-list').element)).toBe(0)
+    widthSpy.mockRestore()
+    addSpy.mockRestore()
+    wrapper.unmount()
+  })
+
+  it('导航横向溢出时挂上 wheel 监听', async () => {
+    const addSpy = vi.spyOn(getEventTargetPrototype() as EventTarget, 'addEventListener')
+    const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
+      this: HTMLElement
+    ) {
+      return this.classList.contains('tabs-nav-list') ? 200 : 100
+    })
+    const wrapper = mount(Tabs, {
+      props: { activeKey: '1' },
+      slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
+    })
+    await nextTick()
+    expect(wheelListenerCount(addSpy, wrapper.find('.tabs-nav-list').element)).toBe(1)
+    widthSpy.mockRestore()
+    addSpy.mockRestore()
     wrapper.unmount()
   })
 })
