@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import Table from 'components/table/Table.vue'
@@ -10,6 +10,11 @@ import { getEventTargetPrototype, wheelListenerCount } from './helpers'
  * 表头只在「设置了纵向滚动或粘性表头」的分支被拆出来，用 wheel 代理 body 的横向滚动；
  * 未开启水平滚动时该代理没有任何用途，监听应整体不挂，避免滚轮事件无谓地等待主线程。
  */
+
+// 断言失败时也要归还被打桩的原型属性，否则泄漏到同文件的后续用例
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 const columns = [
   { title: '姓名', dataIndex: 'name' },

@@ -828,7 +828,8 @@ describe('Popup · 外点上报（closeOnOutsideClick）', () => {
 
     const optionsOf = (type: string): boolean | AddEventListenerOptions | undefined =>
       addSpy.mock.calls.find((call) => call[0] === type)?.[2]
-    expect(optionsOf('mousedown')).toMatchObject({ capture: true })
-    expect(optionsOf('touchstart')).toMatchObject({ capture: true, passive: true })
+    // 用 toEqual 而非 toMatchObject：断言名称要求「只保留 capture」，若 mousedown 被重新带上 passive 必须失败
+    expect(optionsOf('mousedown')).toEqual({ capture: true })
+    expect(optionsOf('touchstart')).toEqual({ capture: true, passive: true })
   })
 })
