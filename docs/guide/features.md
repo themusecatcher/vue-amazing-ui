@@ -72,7 +72,7 @@ _种子 → 派生 → `CSS` 变量 → 组件消费，`JS` 只算一次，换�
 
 改整套用 `ConfigProvider` 的 `theme.seed.primary`，切浅色 / 暗色用 `theme.mode`，单组件主色用 `theme.components.<组件>.primaryColor`，改某个作用域用 `--va-*`，只改单个视觉面用 `--va-<组件>-*` 令牌。
 
-详见[定制主题](/guide/customize-theme.html)（主题概念、派生模型、四层配置面、变量 / 令牌清单、排查与迁移），组件令牌明细见[文末清单](/guide/customize-theme.html#组件级令牌与整组覆盖)。
+详见[定制主题](/guide/customize-theme.html)（主题概念、派生模型、四层配置面、变量 / 令牌清单、排查与迁移），组件令牌明细见[同页清单](/guide/customize-theme.html#组件级令牌与整组覆盖)。
 
 ## 使用方式
 

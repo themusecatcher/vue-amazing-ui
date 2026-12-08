@@ -130,18 +130,11 @@
   }
 
   summary {
+    // flex 同时承担两件事：让 chevron 与标题垂直居中，以及不再生成原生三角 ——
+    // marker box 只为 display: list-item 生成，故无需再写 list-style / ::-webkit-details-marker 兜底
     display: flex;
     align-items: center;
-    list-style: none;
     transition: color 0.18s ease-out;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    &::marker {
-      content: '';
-    }
 
     // 用 mask 而非背景图：图形只定义一次，颜色交给 background-color，明暗主题共用一份 SVG
     &::before {
