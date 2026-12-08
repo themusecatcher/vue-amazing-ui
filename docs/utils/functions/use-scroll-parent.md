@@ -31,7 +31,7 @@ function resolveScrollEventTarget(target: ScrollTarget | null): ScrollTarget | n
 }
 /** `useScrollParent` 的选项 */
 export interface ScrollParentOptions {
-  /** 是否以 passive 方式监听 scroll；默认跟随浏览器的支持情况 */
+  /** 仅控制监听器是否带 passive 标记；scroll 不可取消，此项不影响滚动性能 */
   passive?: boolean
   /** 附加清理：组件自身需要在 cleanup 时执行的逻辑（如 Tooltip 取消位置更新帧） */
   onCleanup?: () => void
@@ -218,7 +218,7 @@ const scrollTargetName = computed(() => {
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| passive | 是否使用 `passive` 滚动监听 | boolean | 跟随浏览器支持情况 |
+| passive | 仅控制监听器的 `passive` 标记，`scroll` 不可取消、不影响滚动性能 | boolean | 跟随浏览器支持情况 |
 | onCleanup | 附加清理，组件自身需在 `cleanup` 时执行的逻辑 | () => void | undefined |
 
 ## Return

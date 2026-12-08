@@ -5,7 +5,7 @@
   "type": "module",
   "author": "theMuseCatcher",
   "homepage": "https://themusecatcher.github.io/vue-amazing-ui",
-  "description": "An Amazing Vue 3 UI Component Library with 73 components and 16 utility functions — theme customizable, light and dark themes, written in TypeScript and SFC, tree-shakable, SSR-ready. Kinda Interesting 😎",
+  "description": "An Amazing Vue 3 UI Component Library with 73 components and 16 utility functions — theme customizable, light and dark themes, written in TypeScript and SFC, tree-shakable, SSR-ready. Kinda Interesting 😉",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/themusecatcher/vue-amazing-ui.git"

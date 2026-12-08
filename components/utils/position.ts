@@ -888,7 +888,8 @@ export type FloatingBoundary = 'viewport' | 'scrollParent'
 /*
  * 同步监听的注册选项
  *
- * 滚动 / resize 回调只读不写，passive 可避免阻塞合成线程；add / remove 复用同一对象，
+ * 滚动 / resize 均为不可取消事件，浏览器不为它们等待回调，passive 无性能意义；
+ * 此处保留 passive 仅作「不干预默认行为」的显式声明。add / remove 复用同一对象，
  * 保证在不支持 options 对象的老引擎（把对象当 capture 布尔值）上注册与移除依然配对。
  */
 const SYNC_LISTENER_OPTIONS: AddEventListenerOptions = { passive: true }

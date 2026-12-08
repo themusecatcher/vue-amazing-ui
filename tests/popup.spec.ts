@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, beforeEach } from 'vitest'
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
 import { defineComponent, h, nextTick, onMounted, ref, watchEffect } from 'vue'
 import type { Ref } from 'vue'
 import { mount } from '@vue/test-utils'
@@ -96,6 +96,7 @@ afterEach(() => {
   if (originalOffsetHeight) {
     Object.defineProperty(HTMLElement.prototype, 'offsetHeight', originalOffsetHeight)
   }
+  vi.restoreAllMocks()
 })
 
 interface PopupHostOptions {
@@ -818,5 +819,16 @@ describe('Popup · 外点上报（closeOnOutsideClick）', () => {
     await flush()
 
     expect(calls).toHaveLength(1)
+  })
+
+  it('外部按下监听：touchstart 声明 passive，mousedown 只保留 capture', async () => {
+    const addSpy = vi.spyOn(document, 'addEventListener')
+    mountOutsideHost()
+    await flush()
+
+    const optionsOf = (type: string): boolean | AddEventListenerOptions | undefined =>
+      addSpy.mock.calls.find((call) => call[0] === type)?.[2]
+    expect(optionsOf('mousedown')).toMatchObject({ capture: true })
+    expect(optionsOf('touchstart')).toMatchObject({ capture: true, passive: true })
   })
 })

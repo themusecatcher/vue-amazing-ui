@@ -237,9 +237,15 @@ watch(
 // 拖滚动条都会踩到）；mousedown 的 target 恒为真实按下的元素，从事件模型上消除该退化。
 // 监听挂在 document 的 capture 阶段、按 show 挂卸（面板可按需挂载 / 可整棵卸载），注册幂等
 const { isSupported: captureSupported } = useOptionsSupported('capture')
-// capture 保证不被面板 / 锚点内部的 stopPropagation 截断；passive: false 保留 preventDefault 能力
-const listenerOptions = computed<AddEventListenerOptions | boolean>(() =>
-  captureSupported.value ? { capture: true, passive: false } : false
+// capture 保证不被面板 / 锚点内部的 stopPropagation 截断。
+// 本监听只判定「是否落在面板 / 锚点之外」并上报，从不 preventDefault：
+// touchstart 声明 passive，触摸滚动不必等主线程；mousedown 不属于滚动阻断事件，passive 无意义。
+// 将来若需要阻止默认行为（例如压掉底层元素的点击），必须显式改回非 passive 并补用例。
+const mouseListenerOptions = computed<AddEventListenerOptions | boolean>(() =>
+  captureSupported.value ? { capture: true } : false
+)
+const touchListenerOptions = computed<AddEventListenerOptions | boolean>(() =>
+  captureSupported.value ? { capture: true, passive: true } : false
 )
 let outsideListenerAttached = false
 function handleOutsideDown(e: MouseEvent | TouchEvent): void {
@@ -251,15 +257,15 @@ function handleOutsideDown(e: MouseEvent | TouchEvent): void {
 }
 function attachOutsideListener(): void {
   if (outsideListenerAttached || typeof document === 'undefined') return
-  document.addEventListener('mousedown', handleOutsideDown, listenerOptions.value)
+  document.addEventListener('mousedown', handleOutsideDown, mouseListenerOptions.value)
   // 触屏设备不产生 mousedown，故补一条 touchstart
-  document.addEventListener('touchstart', handleOutsideDown, listenerOptions.value)
+  document.addEventListener('touchstart', handleOutsideDown, touchListenerOptions.value)
   outsideListenerAttached = true
 }
 function detachOutsideListener(): void {
   if (!outsideListenerAttached || typeof document === 'undefined') return
-  document.removeEventListener('mousedown', handleOutsideDown, listenerOptions.value)
-  document.removeEventListener('touchstart', handleOutsideDown, listenerOptions.value)
+  document.removeEventListener('mousedown', handleOutsideDown, mouseListenerOptions.value)
+  document.removeEventListener('touchstart', handleOutsideDown, touchListenerOptions.value)
   outsideListenerAttached = false
 }
 watch(

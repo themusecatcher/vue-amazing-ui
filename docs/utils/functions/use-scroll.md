@@ -196,7 +196,8 @@ export function useScroll(
     eventTarget = resolveScrollEventTarget(elementTarget)
     measureElement = resolveScrollMeasureElement(elementTarget)
     measure()
-    // 不 preventDefault，声明 passive 让浏览器不必等待回调即可继续滚动
+    // scroll 不可取消（cancelable 为 false），浏览器从不为它等待回调，passive 无性能意义；
+    // 此处保留 passive 仅作「不干预默认行为」的显式声明
     eventTarget?.addEventListener('scroll', handleScroll as EventListener, { passive: true })
     eventTarget?.addEventListener('scrollend', finishScroll as EventListener)
   }
