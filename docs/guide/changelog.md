@@ -14,6 +14,13 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 - **直接联系**：通过页面右下角邮箱地址与我直接沟通
 :::
 
+## 3.9.8 <span class="changelog-date">2026-12-08</span>
+
+- 优化 [标签页 Tabs](/guide/components/tabs.html)、[表格 Table](/guide/components/table.html) 与弹层的滚动响应
+- 优化使用者文档与 `README`
+- 优化文档站的折叠块展开 / 收起过渡效果；移除文档站的全屏水印
+- 组件库及文档代码优化
+
 ## 3.9.7 <span class="changelog-date">2026-11-25</span>
 
 - [骨架屏 Skeleton](/guide/components/skeleton.html) 的 `animated` 默认值由 `true` 改为 `false`，需要动画时显式传入（开启后扫光动画恢复正常显示，系统「减少动态效果」下自动停用）；`SkeletonInputProps.size` 改为可选，[卡片 Card](/guide/components/card.html) 的 `loading` 占位同步变静态，可在 `skeletonProps` 中开启
