@@ -9,7 +9,7 @@ _弹出的对话框_
 - 在当前页面正中打开一个浮层，承载相应的操作或者展示内容
 
 ::: warning 提示
-`Dialog` 提供两种用法：声明式 `<Dialog v-model:open>`（**推荐**）与命令式 `useDialog()`（需外层存在 `<DialogProvider>`），前者由 `v-model:open` 驱动显隐。<br/>
+`Dialog` 提供两种用法：声明式 `<va-dialog v-model:open>`（**推荐**）与命令式 `useDialog()`（需外层存在 `<va-dialog-provider>`），前者由 `v-model:open` 驱动显隐。<br/>
 `Dialog` 承担大批量内容展示与表单渲染职责，内容往往就是页面模板的一部分，因此首推声明式用法；命令式用法留给脱离模板的编程式场景（动态批量打开、`setup` 外调用等）。<br/>
 如果你想在 `setup` 外使用（例如路由守卫、`axios` 拦截器、`Pinia action` 等），请参考文档末尾的 [在 setup 外使用](#在-setup-外使用)。
 :::
@@ -18,16 +18,16 @@ _弹出的对话框_
 
 | 调用方式 | `API` | 适用位置 |
 | :-- | :-- | :-- |
-| 声明式用法 <Tag color="success" size="small">推荐</Tag> | `<Dialog v-model:open>` | 模板中，内容 / 表单 / 底部由插槽描述时 |
-| 命令式调用 <Tag color="warning" size="small">脱离模板</Tag> | `useDialog()` | 组件 `setup` 内编程式打开，需外层存在 `<DialogProvider>` |
-| 脱离组件树调用 <Tag color="processing" size="small">无需 DialogProvider</Tag> | `createDiscreteApi()` | 任意位置（`axios` 拦截器、路由守卫、`Pinia action` 等） |
+| 声明式用法 <va-tag color="success" size="small">推荐</va-tag> | `<va-dialog v-model:open>` | 模板中，内容 / 表单 / 底部由插槽描述时 |
+| 命令式调用 <va-tag color="warning" size="small">脱离模板</va-tag> | `useDialog()` | 组件 `setup` 内编程式打开，需外层存在 `<va-dialog-provider>` |
+| 脱离组件树调用 <va-tag color="processing" size="small">无需 DialogProvider</va-tag> | `createDiscreteApi()` | 任意位置（`axios` 拦截器、路由守卫、`Pinia action` 等） |
 
 > **与 `Modal` 的职责边界**：`Modal` 承担通知提醒职责（内容少、带类型图标、按 `info` / `success` / `error` / `warning` / `confirm` / `erase` 区分方法）；<br/>
 > `Dialog` 承担大批量内容展示与表单渲染职责（尺寸更大、不区分类型、不带语义图标）。<br/>
-> **为什么两者推荐顺序相反**：`Modal` 是「一句话提醒」，调用即走，命令式 `useModal().confirm()` 最顺手；`Dialog` 承载的是表单 / 表格 / 长内容，本身就是页面模板的一部分，用 `<Dialog v-model:open>` 把内容直接写进插槽，即可复用模板语法、业务组件与类型提示，而命令式只能把内容塞进 `content: () => h(...)` 渲染函数，越复杂越难维护。<br/>
+> **为什么两者推荐顺序相反**：`Modal` 是「一句话提醒」，调用即走，命令式 `useModal().confirm()` 最顺手；`Dialog` 承载的是表单 / 表格 / 长内容，本身就是页面模板的一部分，用 `<va-dialog v-model:open>` 把内容直接写进插槽，即可复用模板语法、业务组件与类型提示，而命令式只能把内容塞进 `content: () => h(...)` 渲染函数，越复杂越难维护。<br/>
 > 因此 `Dialog` 只提供与类型无关的 `open` / `destroyAll`，需要语义化调用请使用 [`useModal()`](./modal.md)。
 
-### 一、声明式用法：`<Dialog v-model:open>` <Tag color="success" size="small">推荐</Tag>
+### 一、声明式用法：`<va-dialog v-model:open>` <va-tag color="success" size="small">推荐</va-tag>
 
 <br/>
 
@@ -46,11 +46,11 @@ function onOk() {
 }
 </script>
 <template>
-  <Button type="primary" @click="open = true">打开对话框</Button>
-  <Dialog v-model:open="open" title="声明式对话框" @ok="onOk">
+  <va-button type="primary" @click="open = true">打开对话框</va-button>
+  <va-dialog v-model:open="open" title="声明式对话框" @ok="onOk">
     <p>Some descriptions ...</p>
     <p>Some descriptions ...</p>
-  </Dialog>
+  </va-dialog>
 </template>
 ```
 
@@ -60,13 +60,13 @@ function onOk() {
 
 <br/>
 
-_适用于编程式打开：先在应用根节点放置一次 `<DialogProvider>`，之后任意层级组件均可通过 `useDialog()` 取得同一实例_
+_适用于编程式打开：先在应用根节点放置一次 `<va-dialog-provider>`，之后任意层级组件均可通过 `useDialog()` 取得同一实例_
 
 ::: info 关于 `DialogProvider` 与 `Dialog`
 
 - `DialogProvider` 内部渲染一个 `Dialog` 组件，并通过 `provide/inject` 向下提供 `useDialog()` 所需的 `API`，自身不渲染任何可见内容
 - 组件级配置属性（`width` / `height` / `centered` / `top` / `blockScroll` / `to` 等）会透传给内部的 `Dialog`，因此直接参考下方 [Dialog Props](#dialog-props) 设置即可
-- 使用 `useDialog()` 时，组件级配置设置在 `<DialogProvider>` 上（无法直接接触内部 `Dialog`）；每次调用的个性化配置（`title` / `content` / `width` / `onOk` 等）则在调用 `open` 方法时作为参数传入，参考 [DialogOptions Type](#dialogoptions-type)
+- 使用 `useDialog()` 时，组件级配置设置在 `<va-dialog-provider>` 上（无法直接接触内部 `Dialog`）；每次调用的个性化配置（`title` / `content` / `width` / `onOk` 等）则在调用 `open` 方法时作为参数传入，参考 [DialogOptions Type](#dialogoptions-type)
 - 命令式的内容只能用 `string` / `VNode` / 渲染函数三种形态表达（见 [内容三种形态](#内容三种形态)）；内容复杂（表单 / 表格 / 多段排版）时请改用声明式，把内容写进默认插槽
 
 :::
@@ -80,9 +80,9 @@ _适用于编程式打开：先在应用根节点放置一次 `<DialogProvider>`
 import { DialogProvider } from 'vue-amazing-ui'
 </script>
 <template>
-  <DialogProvider>
+  <va-dialog-provider>
     <RouterView />
-  </DialogProvider>
+  </va-dialog-provider>
 </template>
 ```
 
@@ -117,7 +117,7 @@ function openConfirm() {
 }
 </script>
 <template>
-  <Button type="primary" @click="openConfirm">Open Confirm Dialog</Button>
+  <va-button type="primary" @click="openConfirm">Open Confirm Dialog</va-button>
 </template>
 ```
 
@@ -132,7 +132,7 @@ function openConfirm() {
 
 :::
 
-> 本文档网站已在主题层全局包裹 `<DialogProvider>`：声明式演示直接在模板中书写 `<Dialog v-model:open>`（与真实项目用法一致，无需任何额外配置）；命令式演示通过 `useDialog()` 获取实例；需要不同组件级配置的演示，均通过页面内局部嵌套 `<DialogProvider>` 实现。
+> 本文档网站已在主题层全局包裹 `<va-dialog-provider>`：声明式演示直接在模板中书写 `<va-dialog v-model:open>`（与真实项目用法一致，无需任何额外配置）；命令式演示通过 `useDialog()` 获取实例；需要不同组件级配置的演示，均通过页面内局部嵌套 `<va-dialog-provider>` 实现。
 
 <script setup lang="ts">
 import { computed, defineComponent, h, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
@@ -141,7 +141,7 @@ import { CloseCircleFilled } from '@ant-design/icons-vue'
 import { format } from 'date-fns'
 import { Button, Switch, createDiscreteApi, useDialog, useMessage } from 'vue-amazing-ui'
 import type { DialogApi, DialogReactive, DialogUpdate, DiscreteApiInstance } from 'vue-amazing-ui'
-// setup 内调用 useDialog()：需外层存在 <DialogProvider>（docs 站点已在主题层全局包裹）
+// setup 内调用 useDialog()：需外层存在 <va-dialog-provider>（docs 站点已在主题层全局包裹）
 const dialog = useDialog()
 // 用于把各类回调结果反馈到页面上，避免只能看控制台
 const message = useMessage()
@@ -816,7 +816,7 @@ function onDraggableNone(): void {
   })
 }
 // 自定义挂载容器 to
-// to 在命令式下为 Provider 级配置，无法逐条传入，故在页面局部嵌套 Provider 演示；@ready 可取到该 Provider 作用域内的 api（声明式用法下直接写 <Dialog to="...">）
+// to 在命令式下为 Provider 级配置，无法逐条传入，故在页面局部嵌套 Provider 演示；@ready 可取到该 Provider 作用域内的 api（声明式用法下直接写 <va-dialog to="...">）
 const toDialog = ref<DialogApi>()
 const toReady = ref(false)
 // 目标容器与组件位于同一组件树，需等挂载完成（目标已插入文档）后再渲染组件，Teleport 才能定位到目标
@@ -850,13 +850,13 @@ _用 `v-model:open` 控制显隐：点击「取消」/ 遮罩 / `Esc` / 关闭�
 
 <br/>
 
-<Button type="primary" @click="basicOpen = true">open dialog</Button>
+<va-button type="primary" @click="basicOpen = true">open dialog</va-button>
 
-<Dialog v-model:open="basicOpen" title="声明式弹窗" @ok="onDeclarativeOk" @cancel="onDeclarativeCancel">
+<va-dialog v-model:open="basicOpen" title="声明式弹窗" @ok="onDeclarativeOk" @cancel="onDeclarativeCancel">
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
-</Dialog>
+</va-dialog>
 
 ::: details Show Code
 
@@ -876,12 +876,12 @@ function onCancel() {
 }
 </script>
 <template>
-  <Button type="primary" @click="open = true">open dialog</Button>
-  <Dialog v-model:open="open" title="声明式弹窗" @ok="onOk" @cancel="onCancel">
+  <va-button type="primary" @click="open = true">open dialog</va-button>
+  <va-dialog v-model:open="open" title="声明式弹窗" @ok="onOk" @cancel="onCancel">
     <p>Bla bla ...</p>
     <p>Bla bla ...</p>
     <p>Bla bla ...</p>
-  </Dialog>
+  </va-dialog>
 </template>
 ```
 
@@ -893,12 +893,12 @@ _用 `v-model:open` 控制显隐，标题 / 内容 / 底部 / 关闭图标均可
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="slotOpen = true">插槽自定义标题与底部</Button>
-  <Button type="primary" @click="asyncOpen = true">声明式异步提交</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="slotOpen = true">插槽自定义标题与底部</va-button>
+  <va-button type="primary" @click="asyncOpen = true">声明式异步提交</va-button>
+</va-space>
 
-<Dialog v-model:open="slotOpen" :width="460" @change="onChange">
+<va-dialog v-model:open="slotOpen" :width="460" @change="onChange">
   <template #title>
     <span>Vue Amazing UI</span>
   </template>
@@ -908,14 +908,14 @@ _用 `v-model:open` 控制显隐，标题 / 内容 / 底部 / 关闭图标均可
   <p>Some descriptions ...</p>
   <p>Some descriptions ...</p>
   <template #footer>
-    <Space>
-      <Button @click="slotOpen = false">稍后处理</Button>
-      <Button type="primary" @click="onSlotOk">立即处理</Button>
-    </Space>
+    <va-space>
+      <va-button @click="slotOpen = false">稍后处理</va-button>
+      <va-button type="primary" @click="onSlotOk">立即处理</va-button>
+    </va-space>
   </template>
-</Dialog>
+</va-dialog>
 
-<Dialog
+<va-dialog
   v-model:open="asyncOpen"
   title="异步提交（声明式）"
   content="点击确定后等待 1.5s，期间由 confirmLoading 控制按钮 loading，异步结束后自行关闭。"
@@ -953,11 +953,11 @@ function onAsyncSubmit() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="slotOpen = true">插槽自定义标题与底部</Button>
-    <Button type="primary" @click="asyncOpen = true">声明式异步提交</Button>
-  </Space>
-  <Dialog v-model:open="slotOpen" :width="460" @change="onChange">
+  <va-space>
+    <va-button type="primary" @click="slotOpen = true">插槽自定义标题与底部</va-button>
+    <va-button type="primary" @click="asyncOpen = true">声明式异步提交</va-button>
+  </va-space>
+  <va-dialog v-model:open="slotOpen" :width="460" @change="onChange">
     <template #title>
       <span>Vue Amazing UI</span>
     </template>
@@ -967,13 +967,13 @@ function onAsyncSubmit() {
     <p>Some descriptions ...</p>
     <p>Some descriptions ...</p>
     <template #footer>
-      <Space>
-        <Button @click="slotOpen = false">稍后处理</Button>
-        <Button type="primary" @click="onSlotOk">立即处理</Button>
-      </Space>
+      <va-space>
+        <va-button @click="slotOpen = false">稍后处理</va-button>
+        <va-button type="primary" @click="onSlotOk">立即处理</va-button>
+      </va-space>
     </template>
-  </Dialog>
-  <Dialog
+  </va-dialog>
+  <va-dialog
     v-model:open="asyncOpen"
     title="异步提交（声明式）"
     content="点击确定后等待 1.5s，期间由 confirmLoading 控制按钮 loading，异步结束后自行关闭。"
@@ -991,10 +991,10 @@ _`dialog.open(options)` 立即打开一个弹窗并返回该实例的句柄，�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onBasicOpen">命令式打开弹窗</Button>
-  <Button type="primary" @click="onHandleDialog">实例句柄（destroy / update / show）</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onBasicOpen">命令式打开弹窗</va-button>
+  <va-button type="primary" @click="onHandleDialog">实例句柄（destroy / update / show）</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1045,10 +1045,10 @@ function onHandleDialog() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onBasicOpen">命令式打开弹窗</Button>
-    <Button type="primary" @click="onHandleDialog">实例句柄（destroy / update / show）</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onBasicOpen">命令式打开弹窗</va-button>
+    <va-button type="primary" @click="onHandleDialog">实例句柄（destroy / update / show）</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1060,11 +1060,11 @@ _`content` / `title` 均支持 `string` / `VNode` / 渲染函数三种形态，�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onStringContent">字符串内容</Button>
-  <Button type="primary" @click="onVNodeContent">VNode 内容</Button>
-  <Button type="primary" @click="onRenderFnContent">渲染函数内容（响应式）</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onStringContent">字符串内容</va-button>
+  <va-button type="primary" @click="onVNodeContent">VNode 内容</va-button>
+  <va-button type="primary" @click="onRenderFnContent">渲染函数内容（响应式）</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1105,11 +1105,11 @@ function onRenderFnContent() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onStringContent">字符串内容</Button>
-    <Button type="primary" @click="onVNodeContent">VNode 内容</Button>
-    <Button type="primary" @click="onRenderFnContent">渲染函数内容（响应式）</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onStringContent">字符串内容</va-button>
+    <va-button type="primary" @click="onVNodeContent">VNode 内容</va-button>
+    <va-button type="primary" @click="onRenderFnContent">渲染函数内容（响应式）</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1121,105 +1121,105 @@ _声明式实例默认 `destroyOnClose: false`，内容常驻、重新打开复�
 
 <br/>
 
-<Card class="demo-group">
+<va-card class="demo-group">
   <template #title>
-    <Space :gap="8">
-      <Badge :value="1" color="blue" />
+    <va-space :gap="8">
+      <va-badge :value="1" color="blue" />
       <span>destroyOnClose：内容是否保留</span>
-    </Space>
+    </va-space>
   </template>
   <p class="demo-group-desc">
     两个弹窗都含 <code>Switch</code> 开关：打开开关 → 关闭 → 重新打开，对比开关状态是否保留。
   </p>
-  <Flex wrap="wrap" :gap="16">
-    <Card class="demo-variant">
+  <va-flex wrap="wrap" :gap="16">
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="onOpenDraftDialog">草稿弹窗（保留内容）</Button>
+        <va-button type="primary" @click="onOpenDraftDialog">草稿弹窗（保留内容）</va-button>
       </template>
       <template #extra>
-        <Tag>false</Tag>
+        <va-tag>false</va-tag>
       </template>
       <p class="demo-variant-desc">实例保留，重复打开复用同一实例，内部状态持久化</p>
-      <Statistic title="已打开" :value="draftOpenCount" suffix="次" :value-style="statisticValueStyle" />
-    </Card>
-    <Card class="demo-variant">
+      <va-statistic title="已打开" :value="draftOpenCount" suffix="次" :value-style="statisticValueStyle" />
+    </va-card>
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="onOpenOnceDialog">一次性弹窗（关闭销毁）</Button>
+        <va-button type="primary" @click="onOpenOnceDialog">一次性弹窗（关闭销毁）</va-button>
       </template>
       <template #extra>
-        <Tag color="success">true</Tag>
+        <va-tag color="success">true</va-tag>
       </template>
       <p class="demo-variant-desc">实例销毁，每次打开都创建全新实例，状态重置</p>
-      <Statistic title="已打开" :value="onceOpenCount" suffix="次" :value-style="statisticValueStyle" />
-    </Card>
-  </Flex>
-</Card>
+      <va-statistic title="已打开" :value="onceOpenCount" suffix="次" :value-style="statisticValueStyle" />
+    </va-card>
+  </va-flex>
+</va-card>
 
-<Card class="demo-group">
+<va-card class="demo-group">
   <template #title>
-    <Space :gap="8">
-      <Badge :value="2" color="blue" />
+    <va-space :gap="8">
+      <va-badge :value="2" color="blue" />
       <span>renderBeforeOpen：预渲染</span>
-    </Space>
+    </va-space>
   </template>
   <p class="demo-group-desc">
     弹窗内容的渲染时长实时同步到下方：懒渲染<b>首次打开前为「未渲染」</b>，预渲染<b>打开前已在计时</b>。
   </p>
-  <Flex wrap="wrap" :gap="16">
-    <Card class="demo-variant">
+  <va-flex wrap="wrap" :gap="16">
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="lazyOpen = true">懒渲染（默认）</Button>
+        <va-button type="primary" @click="lazyOpen = true">懒渲染（默认）</va-button>
       </template>
       <template #extra>
-        <Tag>false</Tag>
+        <va-tag>false</va-tag>
       </template>
       <p class="demo-variant-desc">首次打开时才渲染内容</p>
-      <Statistic title="渲染状态" :value-style="lazyRender.style">{{ lazyRender.text }}</Statistic>
-    </Card>
-    <Card class="demo-variant">
+      <va-statistic title="渲染状态" :value-style="lazyRender.style">{{ lazyRender.text }}</va-statistic>
+    </va-card>
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="preRenderOpen = true">预渲染</Button>
+        <va-button type="primary" @click="preRenderOpen = true">预渲染</va-button>
       </template>
       <template #extra>
-        <Tag color="success">true</Tag>
+        <va-tag color="success">true</va-tag>
       </template>
       <p class="demo-variant-desc">随页面一起渲染，打开即可见已有计时</p>
-      <Statistic title="渲染状态" :value-style="preRender.style">{{ preRender.text }}</Statistic>
-    </Card>
-  </Flex>
-  <Dialog v-model:open="lazyOpen" title="懒渲染（默认）">
+      <va-statistic title="渲染状态" :value-style="preRender.style">{{ preRender.text }}</va-statistic>
+    </va-card>
+  </va-flex>
+  <va-dialog v-model:open="lazyOpen" title="懒渲染（默认）">
     <ContentTimer @tick="onLazyRenderTick" />
-  </Dialog>
-  <Dialog v-model:open="preRenderOpen" title="预渲染（render-before-open）" render-before-open>
+  </va-dialog>
+  <va-dialog v-model:open="preRenderOpen" title="预渲染（render-before-open）" render-before-open>
     <ContentTimer @tick="onPreRenderTick" />
-  </Dialog>
-</Card>
+  </va-dialog>
+</va-card>
 
-<Card class="demo-group">
+<va-card class="demo-group">
   <template #title>
-    <Space :gap="8">
-      <Badge :value="3" color="blue" />
+    <va-space :gap="8">
+      <va-badge :value="3" color="blue" />
       <span>afterClose：关闭后回调</span>
-    </Space>
+    </va-space>
   </template>
   <p class="demo-group-desc">
     点击「确定」/「取消」/ 遮罩或按 <code>Esc</code> 关闭均可触发，回调在<b>关闭动画播放结束后</b>才执行。
   </p>
-  <Flex wrap="wrap" :gap="16">
-    <Card class="demo-variant">
+  <va-flex wrap="wrap" :gap="16">
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="onAfterCloseDialog">打开弹窗</Button>
+        <va-button type="primary" @click="onAfterCloseDialog">打开弹窗</va-button>
       </template>
       <p class="demo-variant-desc">适合做资源清理或路由跳转</p>
-      <Space :gap="32">
-        <Statistic title="触发次数" :value="afterCloseCount" :value-style="statisticValueStyle" />
-        <Statistic title="最近触发" :value-style="statisticValueStyle">
+      <va-space :gap="32">
+        <va-statistic title="触发次数" :value="afterCloseCount" :value-style="statisticValueStyle" />
+        <va-statistic title="最近触发" :value-style="statisticValueStyle">
           {{ lastAfterCloseTime ?? '—' }}
-        </Statistic>
-      </Space>
-    </Card>
-  </Flex>
-</Card>
+        </va-statistic>
+      </va-space>
+    </va-card>
+  </va-flex>
+</va-card>
 
 <style lang="less" scoped>
 .demo-group + .demo-group {
@@ -1364,101 +1364,101 @@ function onAfterCloseDialog() {
 }
 </script>
 <template>
-  <Card class="demo-group">
+  <va-card class="demo-group">
     <template #title>
-      <Space :gap="8">
-        <Badge :value="1" color="blue" />
+      <va-space :gap="8">
+        <va-badge :value="1" color="blue" />
         <span>destroyOnClose：内容是否保留</span>
-      </Space>
+      </va-space>
     </template>
     <p class="demo-group-desc">两个弹窗都含 <code>Switch</code> 开关：打开开关 → 关闭 → 重新打开，对比开关状态是否保留。</p>
-    <Flex wrap="wrap" :gap="16">
-      <Card class="demo-variant">
+    <va-flex wrap="wrap" :gap="16">
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="onOpenDraftDialog">草稿弹窗（保留内容）</Button>
+          <va-button type="primary" @click="onOpenDraftDialog">草稿弹窗（保留内容）</va-button>
         </template>
         <template #extra>
-          <Tag>false</Tag>
+          <va-tag>false</va-tag>
         </template>
         <p class="demo-variant-desc">实例保留，重复打开复用同一实例，内部状态持久化</p>
-        <Statistic title="已打开" :value="draftOpenCount" suffix="次" :value-style="statisticValueStyle" />
-      </Card>
-      <Card class="demo-variant">
+        <va-statistic title="已打开" :value="draftOpenCount" suffix="次" :value-style="statisticValueStyle" />
+      </va-card>
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="onOpenOnceDialog">一次性弹窗（关闭销毁）</Button>
+          <va-button type="primary" @click="onOpenOnceDialog">一次性弹窗（关闭销毁）</va-button>
         </template>
         <template #extra>
-          <Tag color="success">true</Tag>
+          <va-tag color="success">true</va-tag>
         </template>
         <p class="demo-variant-desc">实例销毁，每次打开都创建全新实例，状态重置</p>
-        <Statistic title="已打开" :value="onceOpenCount" suffix="次" :value-style="statisticValueStyle" />
-      </Card>
-    </Flex>
-  </Card>
+        <va-statistic title="已打开" :value="onceOpenCount" suffix="次" :value-style="statisticValueStyle" />
+      </va-card>
+    </va-flex>
+  </va-card>
 
-  <Card class="demo-group">
+  <va-card class="demo-group">
     <template #title>
-      <Space :gap="8">
-        <Badge :value="2" color="blue" />
+      <va-space :gap="8">
+        <va-badge :value="2" color="blue" />
         <span>renderBeforeOpen：预渲染</span>
-      </Space>
+      </va-space>
     </template>
     <p class="demo-group-desc">
       弹窗内容的渲染时长实时同步到下方：懒渲染<b>首次打开前为「未渲染」</b>，预渲染<b>打开前已在计时</b>。
     </p>
-    <Flex wrap="wrap" :gap="16">
-      <Card class="demo-variant">
+    <va-flex wrap="wrap" :gap="16">
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="lazyOpen = true">懒渲染（默认）</Button>
+          <va-button type="primary" @click="lazyOpen = true">懒渲染（默认）</va-button>
         </template>
         <template #extra>
-          <Tag>false</Tag>
+          <va-tag>false</va-tag>
         </template>
         <p class="demo-variant-desc">首次打开时才渲染内容</p>
-        <Statistic title="渲染状态" :value-style="lazyRender.style">{{ lazyRender.text }}</Statistic>
-      </Card>
-      <Card class="demo-variant">
+        <va-statistic title="渲染状态" :value-style="lazyRender.style">{{ lazyRender.text }}</va-statistic>
+      </va-card>
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="preRenderOpen = true">预渲染</Button>
+          <va-button type="primary" @click="preRenderOpen = true">预渲染</va-button>
         </template>
         <template #extra>
-          <Tag color="success">true</Tag>
+          <va-tag color="success">true</va-tag>
         </template>
         <p class="demo-variant-desc">随页面一起渲染，打开即可见已有计时</p>
-        <Statistic title="渲染状态" :value-style="preRender.style">{{ preRender.text }}</Statistic>
-      </Card>
-    </Flex>
-    <Dialog v-model:open="lazyOpen" title="懒渲染（默认）">
+        <va-statistic title="渲染状态" :value-style="preRender.style">{{ preRender.text }}</va-statistic>
+      </va-card>
+    </va-flex>
+    <va-dialog v-model:open="lazyOpen" title="懒渲染（默认）">
       <ContentTimer @tick="onLazyRenderTick" />
-    </Dialog>
-    <Dialog v-model:open="preRenderOpen" title="预渲染（render-before-open）" render-before-open>
+    </va-dialog>
+    <va-dialog v-model:open="preRenderOpen" title="预渲染（render-before-open）" render-before-open>
       <ContentTimer @tick="onPreRenderTick" />
-    </Dialog>
-  </Card>
+    </va-dialog>
+  </va-card>
 
-  <Card class="demo-group">
+  <va-card class="demo-group">
     <template #title>
-      <Space :gap="8">
-        <Badge :value="3" color="blue" />
+      <va-space :gap="8">
+        <va-badge :value="3" color="blue" />
         <span>afterClose：关闭后回调</span>
-      </Space>
+      </va-space>
     </template>
     <p class="demo-group-desc">
       点击「确定」/「取消」/ 遮罩或按 <code>Esc</code> 关闭均可触发，回调在<b>关闭动画播放结束后</b>才执行。
     </p>
-    <Flex wrap="wrap" :gap="16">
-      <Card class="demo-variant">
+    <va-flex wrap="wrap" :gap="16">
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="onAfterCloseDialog">打开弹窗</Button>
+          <va-button type="primary" @click="onAfterCloseDialog">打开弹窗</va-button>
         </template>
         <p class="demo-variant-desc">适合做资源清理或路由跳转</p>
-        <Space :gap="32">
-          <Statistic title="触发次数" :value="afterCloseCount" :value-style="statisticValueStyle" />
-          <Statistic title="最近触发" :value-style="statisticValueStyle">{{ lastAfterCloseTime ?? '—' }}</Statistic>
-        </Space>
-      </Card>
-    </Flex>
-  </Card>
+        <va-space :gap="32">
+          <va-statistic title="触发次数" :value="afterCloseCount" :value-style="statisticValueStyle" />
+          <va-statistic title="最近触发" :value-style="statisticValueStyle">{{ lastAfterCloseTime ?? '—' }}</va-statistic>
+        </va-space>
+      </va-card>
+    </va-flex>
+  </va-card>
 </template>
 <style lang="less" scoped>
 .demo-group + .demo-group {
@@ -1491,11 +1491,11 @@ _`width` / `height` 支持数值（默认 `px`）与百分比（字符串原样�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onNumberWidth">数值宽度</Button>
-  <Button type="primary" @click="onPercentWidth">百分比宽度</Button>
-  <Button type="primary" @click="onFixedHeight">固定高度</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onNumberWidth">数值宽度</va-button>
+  <va-button type="primary" @click="onPercentWidth">百分比宽度</va-button>
+  <va-button type="primary" @click="onFixedHeight">固定高度</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1518,11 +1518,11 @@ function onFixedHeight() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onNumberWidth">数值宽度</Button>
-    <Button type="primary" @click="onPercentWidth">百分比宽度</Button>
-    <Button type="primary" @click="onFixedHeight">固定高度</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onNumberWidth">数值宽度</va-button>
+    <va-button type="primary" @click="onPercentWidth">百分比宽度</va-button>
+    <va-button type="primary" @click="onFixedHeight">固定高度</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1534,20 +1534,20 @@ _`height` 作用于整个弹窗主体（含标题与底部按钮）：`auto` 时
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onWholeScroll">整体弹框滚动</Button>
-  <Button type="primary" @click="onInnerScroll">内容区内部滚动</Button>
-  <Button type="primary" @click="onCustomScrollbar">自定义滚动条</Button>
-  <Button type="primary" @click="longOpen = true">插槽内 Scrollbar 限高</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onWholeScroll">整体弹框滚动</va-button>
+  <va-button type="primary" @click="onInnerScroll">内容区内部滚动</va-button>
+  <va-button type="primary" @click="onCustomScrollbar">自定义滚动条</va-button>
+  <va-button type="primary" @click="longOpen = true">插槽内 Scrollbar 限高</va-button>
+</va-space>
 
-<Dialog v-model:open="longOpen" title="插槽内 Scrollbar 限高">
-  <Scrollbar style="max-height: 300px" trigger="none" :content-style="{ paddingRight: '12px' }">
+<va-dialog v-model:open="longOpen" title="插槽内 Scrollbar 限高">
+  <va-scrollbar style="max-height: 300px" trigger="none" :content-style="{ paddingRight: '12px' }">
     <p v-for="i in 30" :key="i" style="margin: 0 0 8px"
       >第 {{ i }} 行：这是一段用于演示超高内容滚动行为的示例文本。</p
     >
-  </Scrollbar>
-</Dialog>
+  </va-scrollbar>
+</va-dialog>
 
 ::: details Show Code
 
@@ -1600,19 +1600,19 @@ function onCustomScrollbar() {
 const open = ref(false)
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onWholeScroll">整体弹框滚动</Button>
-    <Button type="primary" @click="onInnerScroll">内容区内部滚动</Button>
-    <Button type="primary" @click="onCustomScrollbar">自定义滚动条</Button>
-    <Button type="primary" @click="open = true">插槽内 Scrollbar 限高</Button>
-  </Space>
-  <Dialog v-model:open="open" title="插槽内 Scrollbar 限高">
-    <Scrollbar style="max-height: 300px" trigger="none" :content-style="{ paddingRight: '12px' }">
+  <va-space>
+    <va-button type="primary" @click="onWholeScroll">整体弹框滚动</va-button>
+    <va-button type="primary" @click="onInnerScroll">内容区内部滚动</va-button>
+    <va-button type="primary" @click="onCustomScrollbar">自定义滚动条</va-button>
+    <va-button type="primary" @click="open = true">插槽内 Scrollbar 限高</va-button>
+  </va-space>
+  <va-dialog v-model:open="open" title="插槽内 Scrollbar 限高">
+    <va-scrollbar style="max-height: 300px" trigger="none" :content-style="{ paddingRight: '12px' }">
       <p v-for="i in 30" :key="i" style="margin: 0 0 8px">
         第 {{ i }} 行：这是一段用于演示超高内容滚动行为的示例文本。
       </p>
-    </Scrollbar>
-  </Dialog>
+    </va-scrollbar>
+  </va-dialog>
 </template>
 ```
 
@@ -1633,13 +1633,13 @@ const open = ref(false)
 
 > 组件上的 `class` / `style` 透传到最外层容器 `.dialog-wrap`（等价于 `wrapClass` / `wrapStyle`）；其余各层请使用上表对应的 `XxxClass` / `XxxStyle`。
 
-<Space>
-  <Button type="primary" @click="onCustomClass">自定义卡片类名</Button>
-  <Button type="primary" @click="onBodyMaskStyle">自定义卡片与遮罩样式</Button>
-  <Button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</Button>
-  <Button type="primary" @click="onContainerClass">自定义定位层类名</Button>
-  <Button type="primary" @click="onContainerStyle">自定义定位层样式</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onCustomClass">自定义卡片类名</va-button>
+  <va-button type="primary" @click="onBodyMaskStyle">自定义卡片与遮罩样式</va-button>
+  <va-button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</va-button>
+  <va-button type="primary" @click="onContainerClass">自定义定位层类名</va-button>
+  <va-button type="primary" @click="onContainerStyle">自定义定位层样式</va-button>
+</va-space>
 
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
@@ -1717,13 +1717,13 @@ function onContainerStyle() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onCustomClass">自定义卡片类名</Button>
-    <Button type="primary" @click="onBodyMaskStyle">自定义卡片与遮罩样式</Button>
-    <Button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</Button>
-    <Button type="primary" @click="onContainerClass">自定义定位层类名</Button>
-    <Button type="primary" @click="onContainerStyle">自定义定位层样式</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onCustomClass">自定义卡片类名</va-button>
+    <va-button type="primary" @click="onBodyMaskStyle">自定义卡片与遮罩样式</va-button>
+    <va-button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</va-button>
+    <va-button type="primary" @click="onContainerClass">自定义定位层类名</va-button>
+    <va-button type="primary" @click="onContainerStyle">自定义定位层样式</va-button>
+  </va-space>
 </template>
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
@@ -1748,10 +1748,10 @@ _`mask: false` 可隐藏遮罩让背景可交互；`autoFocusButton` 控制打�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onNoMask">无遮罩</Button>
-  <Button type="primary" @click="onAutoFocusCancel">自动聚焦「取消」按钮</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onNoMask">无遮罩</va-button>
+  <va-button type="primary" @click="onAutoFocusCancel">自动聚焦「取消」按钮</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1779,10 +1779,10 @@ function onAutoFocusCancel() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onNoMask">无遮罩</Button>
-    <Button type="primary" @click="onAutoFocusCancel">自动聚焦「取消」按钮</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onNoMask">无遮罩</va-button>
+    <va-button type="primary" @click="onAutoFocusCancel">自动聚焦「取消」按钮</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1794,10 +1794,10 @@ _`cancelText` / `cancelProps` 配置取消按钮，`okText` / `okType` / `okProp
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onCustomBtns">按钮文案与类型</Button>
-  <Button type="primary" @click="onDangerOk">危险操作</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onCustomBtns">按钮文案与类型</va-button>
+  <va-button type="primary" @click="onDangerOk">危险操作</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1830,10 +1830,10 @@ function onDangerOk() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onCustomBtns">按钮文案与类型</Button>
-    <Button type="primary" @click="onDangerOk">危险操作</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onCustomBtns">按钮文案与类型</va-button>
+    <va-button type="primary" @click="onDangerOk">危险操作</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1845,10 +1845,10 @@ _`footer` 传渲染函数时底部区域完全由该函数接管，内置按钮�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onFooterRender">自定义底部渲染</Button>
-  <Button type="primary" @click="onFooterless">无底部按钮</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onFooterRender">自定义底部渲染</va-button>
+  <va-button type="primary" @click="onFooterless">无底部按钮</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1890,10 +1890,10 @@ function onFooterless() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onFooterRender">自定义底部渲染</Button>
-    <Button type="primary" @click="onFooterless">无底部按钮</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onFooterRender">自定义底部渲染</va-button>
+    <va-button type="primary" @click="onFooterless">无底部按钮</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1905,20 +1905,20 @@ _`closable: false` 隐藏右上角关闭按钮；`closeIcon` 支持 `VNode` / �
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onNoClosable">隐藏关闭按钮</Button>
-  <Button type="primary" @click="onVNodeCloseIcon">自定义关闭图标（VNode）</Button>
-  <Button type="primary" @click="onRenderFnCloseIcon">自定义关闭图标（渲染函数）</Button>
-  <Button type="primary" @click="closeIconOpen = true">插槽自定义关闭图标</Button>
-  <Button type="primary" @click="onNoCloseFocusable">关闭按钮不参与 Tab 序列</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onNoClosable">隐藏关闭按钮</va-button>
+  <va-button type="primary" @click="onVNodeCloseIcon">自定义关闭图标（VNode）</va-button>
+  <va-button type="primary" @click="onRenderFnCloseIcon">自定义关闭图标（渲染函数）</va-button>
+  <va-button type="primary" @click="closeIconOpen = true">插槽自定义关闭图标</va-button>
+  <va-button type="primary" @click="onNoCloseFocusable">关闭按钮不参与 Tab 序列</va-button>
+</va-space>
 
-<Dialog v-model:open="closeIconOpen" title="插槽自定义关闭图标（#closeIcon）">
+<va-dialog v-model:open="closeIconOpen" title="插槽自定义关闭图标（#closeIcon）">
   <template #closeIcon>
     <CloseCircleFilled style="color: #ff6900" />
   </template>
   <p>声明式用法下可用 <code>#closeIcon</code> 插槽替换右上角图标，插槽优先级高于 <code>closeIcon</code> 属性。</p>
-</Dialog>
+</va-dialog>
 
 ::: details Show Code
 
@@ -1967,19 +1967,19 @@ function onNoCloseFocusable() {
 const open = ref(false)
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onNoClosable">隐藏关闭按钮</Button>
-    <Button type="primary" @click="onVNodeCloseIcon">自定义关闭图标（VNode）</Button>
-    <Button type="primary" @click="onRenderFnCloseIcon">自定义关闭图标（渲染函数）</Button>
-    <Button type="primary" @click="open = true">插槽自定义关闭图标</Button>
-    <Button type="primary" @click="onNoCloseFocusable">关闭按钮不参与 Tab 序列</Button>
-  </Space>
-  <Dialog v-model:open="open" title="插槽自定义关闭图标（#closeIcon）">
+  <va-space>
+    <va-button type="primary" @click="onNoClosable">隐藏关闭按钮</va-button>
+    <va-button type="primary" @click="onVNodeCloseIcon">自定义关闭图标（VNode）</va-button>
+    <va-button type="primary" @click="onRenderFnCloseIcon">自定义关闭图标（渲染函数）</va-button>
+    <va-button type="primary" @click="open = true">插槽自定义关闭图标</va-button>
+    <va-button type="primary" @click="onNoCloseFocusable">关闭按钮不参与 Tab 序列</va-button>
+  </va-space>
+  <va-dialog v-model:open="open" title="插槽自定义关闭图标（#closeIcon）">
     <template #closeIcon>
       <CloseCircleFilled style="color: #ff6900" />
     </template>
     <p>声明式用法下可用 <code>#closeIcon</code> 插槽替换右上角图标，插槽优先级高于 <code>closeIcon</code> 属性。</p>
-  </Dialog>
+  </va-dialog>
 </template>
 ```
 
@@ -1991,16 +1991,16 @@ _`switchFullscreen` 开启后右上角出现全屏切换按钮，切换后弹窗
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="fullscreenOpen = true">声明式切换全屏</Button>
-  <Button type="primary" @click="onImperativeFullscreen">命令式切换全屏</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="fullscreenOpen = true">声明式切换全屏</va-button>
+  <va-button type="primary" @click="onImperativeFullscreen">命令式切换全屏</va-button>
+</va-space>
 
-<Dialog v-model:open="fullscreenOpen" title="全屏切换演示" switch-fullscreen draggable>
+<va-dialog v-model:open="fullscreenOpen" title="全屏切换演示" switch-fullscreen draggable>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
-</Dialog>
+</va-dialog>
 
 ::: details Show Code
 
@@ -2023,15 +2023,15 @@ function onImperativeFullscreen() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="open = true">声明式切换全屏</Button>
-    <Button type="primary" @click="onImperativeFullscreen">命令式切换全屏</Button>
-  </Space>
-  <Dialog v-model:open="open" title="全屏切换演示" switch-fullscreen draggable>
+  <va-space>
+    <va-button type="primary" @click="open = true">声明式切换全屏</va-button>
+    <va-button type="primary" @click="onImperativeFullscreen">命令式切换全屏</va-button>
+  </va-space>
+  <va-dialog v-model:open="open" title="全屏切换演示" switch-fullscreen draggable>
     <p>Bla bla ...</p>
     <p>Bla bla ...</p>
     <p>Bla bla ...</p>
-  </Dialog>
+  </va-dialog>
 </template>
 ```
 
@@ -2043,27 +2043,27 @@ _默认从顶部 `100px` 处开始垂直排列（非居中）；`top` 支持数�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="topNumberOpen = true">数值顶距</Button>
-  <Button type="primary" @click="topPercentOpen = true">百分比顶距</Button>
-  <Button type="primary" @click="centeredOpen = true">垂直居中</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="topNumberOpen = true">数值顶距</va-button>
+  <va-button type="primary" @click="topPercentOpen = true">百分比顶距</va-button>
+  <va-button type="primary" @click="centeredOpen = true">垂直居中</va-button>
+</va-space>
 
-<Dialog v-model:open="topNumberOpen" title="60px 顶距标题" :top="60">
+<va-dialog v-model:open="topNumberOpen" title="60px 顶距标题" :top="60">
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
-</Dialog>
-<Dialog v-model:open="topPercentOpen" title="20% 顶距标题" top="20%">
+</va-dialog>
+<va-dialog v-model:open="topPercentOpen" title="20% 顶距标题" top="20%">
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
-</Dialog>
-<Dialog v-model:open="centeredOpen" title="垂直居中标题" centered>
+</va-dialog>
+<va-dialog v-model:open="centeredOpen" title="垂直居中标题" centered>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
-</Dialog>
+</va-dialog>
 
 ::: details Show Code
 
@@ -2076,20 +2076,20 @@ const topPercentOpen = ref(false)
 const centeredOpen = ref(false)
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="topNumberOpen = true">数值顶距</Button>
-    <Button type="primary" @click="topPercentOpen = true">百分比顶距</Button>
-    <Button type="primary" @click="centeredOpen = true">垂直居中</Button>
-  </Space>
-  <Dialog v-model:open="topNumberOpen" title="60px 顶距标题" :top="60">
+  <va-space>
+    <va-button type="primary" @click="topNumberOpen = true">数值顶距</va-button>
+    <va-button type="primary" @click="topPercentOpen = true">百分比顶距</va-button>
+    <va-button type="primary" @click="centeredOpen = true">垂直居中</va-button>
+  </va-space>
+  <va-dialog v-model:open="topNumberOpen" title="60px 顶距标题" :top="60">
     <p>Bla bla ...</p>
-  </Dialog>
-  <Dialog v-model:open="topPercentOpen" title="20% 顶距标题" top="20%">
+  </va-dialog>
+  <va-dialog v-model:open="topPercentOpen" title="20% 顶距标题" top="20%">
     <p>Bla bla ...</p>
-  </Dialog>
-  <Dialog v-model:open="centeredOpen" title="垂直居中标题" centered>
+  </va-dialog>
+  <va-dialog v-model:open="centeredOpen" title="垂直居中标题" centered>
     <p>Bla bla ...</p>
-  </Dialog>
+  </va-dialog>
 </template>
 ```
 
@@ -2101,21 +2101,21 @@ _`transformOrigin: 'mouse'`（默认）时弹窗从鼠标点击位置展开，`'
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="originMouseOpen = true">从鼠标位置展开（默认）</Button>
-  <Button type="primary" @click="originCenterOpen = true">从中心展开</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="originMouseOpen = true">从鼠标位置展开（默认）</va-button>
+  <va-button type="primary" @click="originCenterOpen = true">从中心展开</va-button>
+</va-space>
 
-<Dialog v-model:open="originMouseOpen" title="从鼠标位置展开" transform-origin="mouse">
+<va-dialog v-model:open="originMouseOpen" title="从鼠标位置展开" transform-origin="mouse">
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
-</Dialog>
-<Dialog v-model:open="originCenterOpen" title="从中心展开" transform-origin="center">
+</va-dialog>
+<va-dialog v-model:open="originCenterOpen" title="从中心展开" transform-origin="center">
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
   <p>Bla bla ...</p>
-</Dialog>
+</va-dialog>
 
 ::: details Show Code
 
@@ -2127,16 +2127,16 @@ const mouseOpen = ref(false)
 const centerOpen = ref(false)
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="mouseOpen = true">从鼠标位置展开（默认）</Button>
-    <Button type="primary" @click="centerOpen = true">从中心展开</Button>
-  </Space>
-  <Dialog v-model:open="mouseOpen" title="从鼠标位置展开" transform-origin="mouse">
+  <va-space>
+    <va-button type="primary" @click="mouseOpen = true">从鼠标位置展开（默认）</va-button>
+    <va-button type="primary" @click="centerOpen = true">从中心展开</va-button>
+  </va-space>
+  <va-dialog v-model:open="mouseOpen" title="从鼠标位置展开" transform-origin="mouse">
     <p>Bla bla ...</p>
-  </Dialog>
-  <Dialog v-model:open="centerOpen" title="从中心展开" transform-origin="center">
+  </va-dialog>
+  <va-dialog v-model:open="centerOpen" title="从中心展开" transform-origin="center">
     <p>Bla bla ...</p>
-  </Dialog>
+  </va-dialog>
 </template>
 ```
 
@@ -2148,12 +2148,12 @@ _命令式下 `onOk` / `onCancel` 返回 `false` 或 `Promise` `reject` 时阻�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onAsyncOk">异步关闭（自动）</Button>
-  <Button type="primary" @click="onRejectOk">阻止关闭（失败）</Button>
-  <Button type="primary" @click="onPreventOk">阻止关闭（同步）</Button>
-  <Button type="primary" @click="onPreventCancel">阻止取消</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onAsyncOk">异步关闭（自动）</va-button>
+  <va-button type="primary" @click="onRejectOk">阻止关闭（失败）</va-button>
+  <va-button type="primary" @click="onPreventOk">阻止关闭（同步）</va-button>
+  <va-button type="primary" @click="onPreventCancel">阻止取消</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2221,12 +2221,12 @@ function onPreventCancel() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onAsyncOk">异步关闭（自动）</Button>
-    <Button type="primary" @click="onRejectOk">阻止关闭（失败）</Button>
-    <Button type="primary" @click="onPreventOk">阻止关闭（同步）</Button>
-    <Button type="primary" @click="onPreventCancel">阻止取消</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onAsyncOk">异步关闭（自动）</va-button>
+    <va-button type="primary" @click="onRejectOk">阻止关闭（失败）</va-button>
+    <va-button type="primary" @click="onPreventOk">阻止关闭（同步）</va-button>
+    <va-button type="primary" @click="onPreventCancel">阻止取消</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2238,7 +2238,7 @@ _`update` 可更新 `DialogOptions` 的全部属性，另支持 `loading`（手�
 
 <br/>
 
-<Button type="primary" @click="onProgressSave">异步保存</Button>
+<va-button type="primary" @click="onProgressSave">异步保存</va-button>
 
 ::: details Show Code
 
@@ -2315,7 +2315,7 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <Button type="primary" @click="onProgressSave">异步保存</Button>
+  <va-button type="primary" @click="onProgressSave">异步保存</va-button>
 </template>
 ```
 
@@ -2327,10 +2327,10 @@ _连续调用依次入栈，各实例按自身 `zIndex` 分层（遮罩取 `zInd
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onStackDialog">开启 3 层弹窗</Button>
-  <Button type="danger" @click="onDestroyAllDialogs">开启 3 层并 2 秒后全部销毁</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onStackDialog">开启 3 层弹窗</va-button>
+  <va-button type="danger" @click="onDestroyAllDialogs">开启 3 层并 2 秒后全部销毁</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2366,10 +2366,10 @@ function onDestroyAllDialogs() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onStackDialog">开启 3 层弹窗</Button>
-    <Button type="danger" @click="onDestroyAllDialogs">开启 3 层并 2 秒后全部销毁</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onStackDialog">开启 3 层弹窗</va-button>
+    <va-button type="danger" @click="onDestroyAllDialogs">开启 3 层并 2 秒后全部销毁</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2381,23 +2381,23 @@ _弹窗内的 `Tooltip` / `Select` 会自动排在遮罩与弹窗之上；也可
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="layerOpen = true">Open Dialog</Button>
-  <Button type="primary" @click="layerZIndexOpen = true">Custom zIndex</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="layerOpen = true">Open Dialog</va-button>
+  <va-button type="primary" @click="layerZIndexOpen = true">Custom zIndex</va-button>
+</va-space>
 
-<Dialog v-model:open="layerOpen" title="弹窗内浮层" :width="520">
-  <Space align="center">
-    <Tooltip tooltip="Vue Amazing UI">
-      <Button>Hover me</Button>
-    </Tooltip>
-    <Select :options="dialogLayerOptions" v-model:value="layerSelect" :width="200" />
-  </Space>
-</Dialog>
+<va-dialog v-model:open="layerOpen" title="弹窗内浮层" :width="520">
+  <va-space align="center">
+    <va-tooltip tooltip="Vue Amazing UI">
+      <va-button>Hover me</va-button>
+    </va-tooltip>
+    <va-select :options="dialogLayerOptions" v-model:value="layerSelect" :width="200" />
+  </va-space>
+</va-dialog>
 
-<Dialog v-model:open="layerZIndexOpen" title="Custom zIndex" :z-index="3000" :width="520">
+<va-dialog v-model:open="layerZIndexOpen" title="Custom zIndex" :z-index="3000" :width="520">
   <p>zIndex 优先级最高，覆盖自动分配结果</p>
-</Dialog>
+</va-dialog>
 
 ::: details Show Code
 
@@ -2415,21 +2415,21 @@ const layerSelect = ref<number>(1)
 const layerZIndexOpen = ref(false)
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="layerOpen = true">Open Dialog</Button>
-    <Button type="primary" @click="layerZIndexOpen = true">Custom zIndex</Button>
-  </Space>
-  <Dialog v-model:open="layerOpen" title="弹窗内浮层" :width="520">
-    <Space align="center">
-      <Tooltip tooltip="Vue Amazing UI">
-        <Button>Hover me</Button>
-      </Tooltip>
-      <Select :options="dialogLayerOptions" v-model:value="layerSelect" :width="200" />
-    </Space>
-  </Dialog>
-  <Dialog v-model:open="layerZIndexOpen" title="Custom zIndex" :z-index="3000" :width="520">
+  <va-space>
+    <va-button type="primary" @click="layerOpen = true">Open Dialog</va-button>
+    <va-button type="primary" @click="layerZIndexOpen = true">Custom zIndex</va-button>
+  </va-space>
+  <va-dialog v-model:open="layerOpen" title="弹窗内浮层" :width="520">
+    <va-space align="center">
+      <va-tooltip tooltip="Vue Amazing UI">
+        <va-button>Hover me</va-button>
+      </va-tooltip>
+      <va-select :options="dialogLayerOptions" v-model:value="layerSelect" :width="200" />
+    </va-space>
+  </va-dialog>
+  <va-dialog v-model:open="layerZIndexOpen" title="Custom zIndex" :z-index="3000" :width="520">
     <p>zIndex 优先级最高，覆盖自动分配结果</p>
-  </Dialog>
+  </va-dialog>
 </template>
 ```
 
@@ -2437,16 +2437,16 @@ const layerZIndexOpen = ref(false)
 
 ## 遮罩、键盘与滚动锁定
 
-_命令式与声明式沿用同一套组件 `props` 默认值：`maskClosable: true`、`keyboard: true`、`blockScroll: true`，两种用法行为一致（声明式下直接在 `<Dialog>` 上写同名属性即可）。`maskClosable: false` 后点击遮罩不会关闭（`onMaskClick` 回调仍会触发）；`keyboard: false` 后 `Esc` 不会关闭（`onEsc` 回调仍会触发）；`blockScroll` 控制是否锁定背景滚动_
+_命令式与声明式沿用同一套组件 `props` 默认值：`maskClosable: true`、`keyboard: true`、`blockScroll: true`，两种用法行为一致（声明式下直接在 `<va-dialog>` 上写同名属性即可）。`maskClosable: false` 后点击遮罩不会关闭（`onMaskClick` 回调仍会触发）；`keyboard: false` 后 `Esc` 不会关闭（`onEsc` 回调仍会触发）；`blockScroll` 控制是否锁定背景滚动_
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onNoMaskClose">禁止遮罩关闭</Button>
-  <Button type="primary" @click="onNoKeyboard">禁用 Esc 关闭</Button>
-  <Button type="primary" @click="onBlockScroll">锁定背景滚动</Button>
-  <Button type="primary" @click="onNoBlockScroll">不锁定滚动</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onNoMaskClose">禁止遮罩关闭</va-button>
+  <va-button type="primary" @click="onNoKeyboard">禁用 Esc 关闭</va-button>
+  <va-button type="primary" @click="onBlockScroll">锁定背景滚动</va-button>
+  <va-button type="primary" @click="onNoBlockScroll">不锁定滚动</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2489,12 +2489,12 @@ function onNoBlockScroll() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onNoMaskClose">禁止遮罩关闭</Button>
-    <Button type="primary" @click="onNoKeyboard">禁用 Esc 关闭</Button>
-    <Button type="primary" @click="onBlockScroll">锁定背景滚动</Button>
-    <Button type="primary" @click="onNoBlockScroll">不锁定滚动</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onNoMaskClose">禁止遮罩关闭</va-button>
+    <va-button type="primary" @click="onNoKeyboard">禁用 Esc 关闭</va-button>
+    <va-button type="primary" @click="onBlockScroll">锁定背景滚动</va-button>
+    <va-button type="primary" @click="onNoBlockScroll">不锁定滚动</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2506,7 +2506,7 @@ _`focusTriggerAfterClose` 控制关闭后是否把焦点归还触发元素；`au
 
 <br/>
 
-<Button type="primary" @click="onNoFocusRestore">关闭不归还焦点</Button>
+<va-button type="primary" @click="onNoFocusRestore">关闭不归还焦点</va-button>
 
 ::: details Show Code
 
@@ -2525,7 +2525,7 @@ function onNoFocusRestore() {
 }
 </script>
 <template>
-  <Button type="primary" @click="onNoFocusRestore">关闭不归还焦点</Button>
+  <va-button type="primary" @click="onNoFocusRestore">关闭不归还焦点</va-button>
 </template>
 ```
 
@@ -2537,15 +2537,15 @@ _`draggable` 开启后标题栏为拖拽句柄，支持 `boolean` 与 `{ bounds:
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onDraggableWindow">限制在视口内（默认）</Button>
-  <Button type="primary" @click="onDraggableNone">不限制边界</Button>
-  <Button type="primary" @click="dragOpen = true">声明式可拖拽</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onDraggableWindow">限制在视口内（默认）</va-button>
+  <va-button type="primary" @click="onDraggableNone">不限制边界</va-button>
+  <va-button type="primary" @click="dragOpen = true">声明式可拖拽</va-button>
+</va-space>
 
-<Dialog v-model:open="dragOpen" title="按住标题栏拖动我（声明式）" :width="640" draggable>
+<va-dialog v-model:open="dragOpen" title="按住标题栏拖动我（声明式）" :width="640" draggable>
   <p>声明式用法下同样只需传 <code>draggable</code>，标题栏即为拖拽句柄。</p>
-</Dialog>
+</va-dialog>
 
 ::: details Show Code
 
@@ -2574,14 +2574,14 @@ function onDraggableNone() {
 const open = ref(false)
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onDraggableWindow">限制在视口内（默认）</Button>
-    <Button type="primary" @click="onDraggableNone">不限制边界</Button>
-    <Button type="primary" @click="open = true">声明式可拖拽</Button>
-  </Space>
-  <Dialog v-model:open="open" title="按住标题栏拖动我（声明式）" :width="640" draggable>
+  <va-space>
+    <va-button type="primary" @click="onDraggableWindow">限制在视口内（默认）</va-button>
+    <va-button type="primary" @click="onDraggableNone">不限制边界</va-button>
+    <va-button type="primary" @click="open = true">声明式可拖拽</va-button>
+  </va-space>
+  <va-dialog v-model:open="open" title="按住标题栏拖动我（声明式）" :width="640" draggable>
     <p>声明式用法同样只需传 <code>draggable</code>，标题栏即为拖拽句柄。</p>
-  </Dialog>
+  </va-dialog>
 </template>
 ```
 
@@ -2589,17 +2589,17 @@ const open = ref(false)
 
 ## 自定义挂载容器
 
-_通过 `to` 指定 `Teleport` 的目标，默认挂载到 `body`。声明式用法下直接写在 `<Dialog>` 上（`<Dialog to="#container">`）；命令式用法下 `to` 属于 `Provider` 级配置，需在 `<DialogProvider>` 上设置，无法在 `open()` 中逐条传入，故在页面内局部嵌套 `<DialogProvider>` 演示。目标容器与组件位于同一组件树时，需等挂载完成后再渲染组件（`v-if` 延迟），`Teleport` 才能定位目标_
+_通过 `to` 指定 `Teleport` 的目标，默认挂载到 `body`。声明式用法下直接写在 `<va-dialog>` 上（`<va-dialog to="#container">`）；命令式用法下 `to` 属于 `Provider` 级配置，需在 `<va-dialog-provider>` 上设置，无法在 `open()` 中逐条传入，故在页面内局部嵌套 `<va-dialog-provider>` 演示。目标容器与组件位于同一组件树时，需等挂载完成后再渲染组件（`v-if` 延迟），`Teleport` 才能定位目标_
 
 <br/>
 
 <div id="dialog-to-container" class="teleport-container"></div>
 
-<DialogProvider v-if="toReady" to="#dialog-to-container" @ready="toDialog = $event" />
+<va-dialog-provider v-if="toReady" to="#dialog-to-container" @ready="toDialog = $event" />
 
 <br/>
 
-<Button type="primary" @click="onToDialog">挂载到指定容器</Button>
+<va-button type="primary" @click="onToDialog">挂载到指定容器</va-button>
 
 <style lang="less" scoped>
 .teleport-container {
@@ -2620,7 +2620,7 @@ _通过 `to` 指定 `Teleport` 的目标，默认挂载到 `body`。声明式用
 import { onMounted, ref } from 'vue'
 import { DialogProvider } from 'vue-amazing-ui'
 import type { DialogApi } from 'vue-amazing-ui'
-// to 在命令式下为 Provider 级配置，无法逐条传入，故在页面局部嵌套 Provider 演示；@ready 可取到该 Provider 作用域内的 api（声明式用法下直接写 <Dialog to="...">）
+// to 在命令式下为 Provider 级配置，无法逐条传入，故在页面局部嵌套 Provider 演示；@ready 可取到该 Provider 作用域内的 api（声明式用法下直接写 <va-dialog to="...">）
 const toDialog = ref<DialogApi>()
 const toReady = ref(false)
 // 目标容器与组件位于同一组件树，需等挂载完成（目标已插入文档）后再渲染组件，Teleport 才能定位到目标
@@ -2636,8 +2636,8 @@ function onToDialog() {
 </script>
 <template>
   <div id="dialog-to-container" class="teleport-container"></div>
-  <DialogProvider v-if="toReady" to="#dialog-to-container" @ready="toDialog = $event" />
-  <Button type="primary" @click="onToDialog">挂载到指定容器</Button>
+  <va-dialog-provider v-if="toReady" to="#dialog-to-container" @ready="toDialog = $event" />
+  <va-button type="primary" @click="onToDialog">挂载到指定容器</va-button>
 </template>
 <style lang="less" scoped>
 .teleport-container {
@@ -2660,7 +2660,7 @@ function onToDialog() {
 
 <br/>
 
-_组件级配置属性：声明式用法下直接设置在 `<Dialog>` 上（推荐）；使用 `useDialog()` 时设置在 `<DialogProvider>` 上（会透传给内部 `Dialog`），两者等价。_
+_组件级配置属性：声明式用法下直接设置在 `<va-dialog>` 上（推荐）；使用 `useDialog()` 时设置在 `<va-dialog-provider>` 上（会透传给内部 `Dialog`），两者等价。_
 
 <br/>
 
@@ -2712,7 +2712,7 @@ _每次调用的个性化配置请参考 [DialogOptions Type](#dialogoptions-typ
 | afterClose | 完全关闭（离场动画结束）后的回调 | () => void | undefined |
 | onEsc | 按下 `Esc` 键的回调，无论是否允许关闭都会触发 | (e: KeyboardEvent) => void | undefined |
 | onMaskClick | 点击遮罩的回调，无论是否允许关闭都会触发 | (e: MouseEvent) => void | undefined |
-| open <Tag color="cyan">v-model</Tag> | 对话框是否可见，声明式用法下生效 | boolean | false |
+| open <va-tag color="cyan">v-model</va-tag> | 对话框是否可见，声明式用法下生效 | boolean | false |
 | to | 容器 `Teleport` 的目标，可选：元素标签名（例如 `'body'`）或者元素本身 | string &#124; HTMLElement | 'body' |
 
 > 多实例同时打开时，各实例按自身 `zIndex` 分层（遮罩取 `zIndex`，弹窗取 `zIndex + 10`）；外层容器的层级取栈中打开实例的最大 `zIndex`，`wrapClass` / `wrapStyle` 以打开中的实例为准。
@@ -2770,7 +2770,7 @@ _`useDialog().open()` 的配置项，字段与 [Dialog Props](#dialog-props) 基
 | onOk? | 点击确定按钮的回调，返回 `false` 或 `Promise` `reject` 时阻止关闭，其余情况（含 `Promise` `resolve`）自动关闭并自动维护 `loading` | () => unknown &#124; Promise&lt;unknown&gt; |
 | onCancel? | 点击遮罩 / `Esc` 键 / 关闭按钮 / 取消按钮的回调，返回 `false` 或 `Promise` `reject` 时阻止关闭 | () => unknown &#124; Promise&lt;unknown&gt; |
 
-> 命令式配置中不含 `open`、`confirmLoading`、`renderBeforeOpen` 与 `to`：前者由 `open()` 自身驱动；`confirmLoading` 无法逐条传入，但组件级 `confirmLoading` 会作为实例的初始 `loading`（随后由实例内部的 `loading` 自动维护，也可通过 `update({ loading })` 覆盖）；`renderBeforeOpen` 仅声明式用法生效；`to` 为 `Provider` 级配置，需通过 `<DialogProvider to="...">` 设置。
+> 命令式配置中不含 `open`、`confirmLoading`、`renderBeforeOpen` 与 `to`：前者由 `open()` 自身驱动；`confirmLoading` 无法逐条传入，但组件级 `confirmLoading` 会作为实例的初始 `loading`（随后由实例内部的 `loading` 自动维护，也可通过 `update({ loading })` 覆盖）；`renderBeforeOpen` 仅声明式用法生效；`to` 为 `Provider` 级配置，需通过 `<va-dialog-provider to="...">` 设置。
 
 ### DialogUpdate Type
 
@@ -2795,20 +2795,20 @@ _`DialogReactive.update()` 的配置项，字段与 [DialogOptions](#dialogoptio
 
 ## Events
 
-_`ok` / `cancel` / `change` / `ready` 为 `<Dialog>` 与 `<DialogProvider>` 组件的事件（需通过组件标签监听）；使用 `useDialog()` 时，请在调用参数中使用 `onOk` / `onCancel` 等回调。_
+_`ok` / `cancel` / `change` / `ready` 为 `<va-dialog>` 与 `<va-dialog-provider>` 组件的事件（需通过组件标签监听）；使用 `useDialog()` 时，请在调用参数中使用 `onOk` / `onCancel` 等回调。_
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
 | cancel | 点击蒙层或 `Esc` 键或右上角关闭按钮或取消按钮的回调 | (e?: Event) => void |
 | ok | 点击确定按钮的回调；声明式下**不自动关闭**，需自行将 `v-model:open` 置为 `false`；命令式下回调结束后自动关闭 | (e?: MouseEvent) => void |
 | change | 弹窗开关状态变化的回调，命令式与声明式实例均会触发，多实例下携带该实例 `key` | (open: boolean, key: string) => void |
-| ready | 内部 `Dialog` 挂载完成后派发，参数为该实例的 `api`，供 `<DialogProvider>` 取用 | (api: { open: (data: [DialogOptions](#dialogoptions-type)) => [DialogReactive](#dialogreactive-type); destroyAll: () => void }) => void |
+| ready | 内部 `Dialog` 挂载完成后派发，参数为该实例的 `api`，供 `<va-dialog-provider>` 取用 | (api: { open: (data: [DialogOptions](#dialogoptions-type)) => [DialogReactive](#dialogreactive-type); destroyAll: () => void }) => void |
 
 > 点击「确定」只派发 `ok`，关闭与否由 `v-model:open` 决定；点击「取消」/ 遮罩 / `Esc` / 关闭按钮则自动回写 `false`。
 
 ## Methods
 
-_仅命令式调用需要（声明式用法通过 `v-model:open` 控制显隐，无需这些方法）：通过 `useDialog()` 调用，需在 `<DialogProvider>` 内部使用：_
+_仅命令式调用需要（声明式用法通过 `v-model:open` 控制显隐，无需这些方法）：通过 `useDialog()` 调用，需在 `<va-dialog-provider>` 内部使用：_
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
@@ -2819,7 +2819,7 @@ _仅命令式调用需要（声明式用法通过 `v-model:open` 控制显隐，
 
 <br/>
 
-_单个弹窗的句柄，由 `useDialog().open()` 或 `<Dialog>` / `<DialogProvider>` 的 `@ready` 事件获取：_
+_单个弹窗的句柄，由 `useDialog().open()` 或 `<va-dialog>` / `<va-dialog-provider>` 的 `@ready` 事件获取：_
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
@@ -2830,7 +2830,7 @@ _单个弹窗的句柄，由 `useDialog().open()` 或 `<Dialog>` / `<DialogProvi
 
 ## 在 setup 外使用
 
-_模板之外的场景（路由守卫、`axios` 拦截器、`Pinia action` 等）无法书写 `<Dialog>`，只能走命令式调用：先拿到 `api`，再在任意位置编程式打开_
+_模板之外的场景（路由守卫、`axios` 拦截器、`Pinia action` 等）无法书写 `<va-dialog>`，只能走命令式调用：先拿到 `api`，再在任意位置编程式打开_
 
 ### 选择 1：`createDiscreteApi()`（脱离组件树）
 
@@ -2869,7 +2869,7 @@ router.beforeEach((to, from, next) => {
 
 <br/>
 
-<Button type="primary" @click="onDiscreteDialog">Discrete Dialog（脱离组件树调用）</Button>
+<va-button type="primary" @click="onDiscreteDialog">Discrete Dialog（脱离组件树调用）</va-button>
 
 ### 选择 2：挂载到 `window`（复用组件树内实例）
 
@@ -2886,15 +2886,15 @@ router.beforeEach((to, from, next) => {
 import { DialogProvider } from 'vue-amazing-ui'
 </script>
 <template>
-  <DialogProvider>
+  <va-dialog-provider>
     <Content />
-  </DialogProvider>
+  </va-dialog-provider>
 </template>
 ```
 
 :::
 
-::: tip content.vue（`<DialogProvider>` 内的顶层组件）
+::: tip content.vue（`<va-dialog-provider>` 内的顶层组件）
 
 ```vue
 <script setup lang="ts">

@@ -91,7 +91,7 @@ const state = reactive<StepsProps>({
 
 ## 基本使用
 
-<Steps :items="stepsItems" :current="basicCurrent" @change="onChange" />
+<va-steps :items="stepsItems" :current="basicCurrent" @change="onChange" />
 
 ::: details Show Code
 
@@ -123,7 +123,7 @@ function onChange(index: number) {
 }
 </script>
 <template>
-  <Steps :items="stepsItems" :current="current" @change="onChange" />
+  <va-steps :items="stepsItems" :current="current" @change="onChange" />
 </template>
 ```
 
@@ -131,10 +131,10 @@ function onChange(index: number) {
 
 ## 标签放置位置
 
-<Flex vertical>
-  <RadioGroup :options="placeOptions" v-model:value="place" button button-style="solid" />
-  <Steps :items="stepsItems" :label-placement="place" :current="placementCurrent" />
-</Flex>
+<va-flex vertical>
+  <va-radio-group :options="placeOptions" v-model:value="place" button button-style="solid" />
+  <va-steps :items="stepsItems" :label-placement="place" :current="placementCurrent" />
+</va-flex>
 
 ::: details Show Code
 
@@ -173,10 +173,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="placeOptions" v-model:value="place" button button-style="solid" />
-    <Steps :items="stepsItems" :label-placement="place" :current="current" />
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="placeOptions" v-model:value="place" button button-style="solid" />
+    <va-steps :items="stepsItems" :label-placement="place" :current="current" />
+  </va-flex>
 </template>
 ```
 
@@ -184,10 +184,10 @@ watchEffect(() => {
 
 ## 迷你版
 
-<Flex vertical>
-  <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-  <Steps :items="minStepsItems" :size="size" :current="miniCurrent" />
-</Flex>
+<va-flex vertical>
+  <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+  <va-steps :items="minStepsItems" :size="size" :current="miniCurrent" />
+</va-flex>
 
 ::: details Show Code
 
@@ -223,10 +223,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-    <Steps :items="minStepsItems" :size="size" :current="current" />
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+    <va-steps :items="minStepsItems" :size="size" :current="current" />
+  </va-flex>
 </template>
 ```
 
@@ -234,10 +234,10 @@ watchEffect(() => {
 
 ## 垂直步骤条
 
-<Space :gap="120">
-  <Steps :items="stepsItems" vertical :current="verticalCurrent" />
-  <Steps :items="stepsItems" vertical size="small" :current="verticalCurrent" />
-</Space>
+<va-space :gap="120">
+  <va-steps :items="stepsItems" vertical :current="verticalCurrent" />
+  <va-steps :items="stepsItems" vertical size="small" :current="verticalCurrent" />
+</va-space>
 
 ::: details Show Code
 
@@ -265,10 +265,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Space :gap="120">
-    <Steps :items="stepsItems" vertical :current="current" />
-    <Steps :items="stepsItems" vertical size="small" :current="current" />
-  </Space>
+  <va-space :gap="120">
+    <va-steps :items="stepsItems" vertical :current="current" />
+    <va-steps :items="stepsItems" vertical size="small" :current="current" />
+  </va-space>
 </template>
 ```
 
@@ -276,10 +276,10 @@ watchEffect(() => {
 
 ## 点状步骤条
 
-<Space vertical>
-  <Steps :items="stepsItems" dotted v-model:current="dotCurrent" />
-  <Steps :items="stepsItems" vertical dotted v-model:current="dotCurrent" />
-</Space>
+<va-space vertical>
+  <va-steps :items="stepsItems" dotted v-model:current="dotCurrent" />
+  <va-steps :items="stepsItems" vertical dotted v-model:current="dotCurrent" />
+</va-space>
 
 ::: details Show Code
 
@@ -307,10 +307,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Space vertical>
-    <Steps :items="stepsItems" dotted v-model:current="current" />
-    <Steps :items="stepsItems" vertical dotted v-model:current="current" />
-  </Space>
+  <va-space vertical>
+    <va-steps :items="stepsItems" dotted v-model:current="current" />
+    <va-steps :items="stepsItems" vertical dotted v-model:current="current" />
+  </va-space>
 </template>
 ```
 
@@ -322,14 +322,14 @@ _设置 `v-model:current` 后即可点击_
 
 <br/>
 
-<Flex vertical>
-  <Space>
-    <Button @click="onPrev">Prev</Button>
-    <Button @click="onNext">Next</Button>
-  </Space>
-  <Steps :items="stepsItems" v-model:current="clickableCurrent" />
-  <Steps :items="stepsItems" vertical v-model:current="clickableCurrent" />
-</Flex>
+<va-flex vertical>
+  <va-space>
+    <va-button @click="onPrev">Prev</va-button>
+    <va-button @click="onNext">Next</va-button>
+  </va-space>
+  <va-steps :items="stepsItems" v-model:current="clickableCurrent" />
+  <va-steps :items="stepsItems" vertical v-model:current="clickableCurrent" />
+</va-flex>
 
 ::: details Show Code
 
@@ -367,14 +367,14 @@ function onNext() {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <Button @click="onPrev">Prev</Button>
-      <Button @click="onNext">Next</Button>
-    </Space>
-    <Steps :items="stepsItems" v-model:current="current" />
-    <Steps :items="stepsItems" vertical v-model:current="current" />
-  </Flex>
+  <va-flex vertical>
+    <va-space>
+      <va-button @click="onPrev">Prev</va-button>
+      <va-button @click="onNext">Next</va-button>
+    </va-space>
+    <va-steps :items="stepsItems" v-model:current="current" />
+    <va-steps :items="stepsItems" vertical v-model:current="current" />
+  </va-flex>
 </template>
 ```
 
@@ -382,34 +382,34 @@ function onNext() {
 
 ## 步骤条配置器
 
-<Row :gutter="24">
-  <Col :span="6">
-    <Space gap="small" vertical>
+<va-row :gutter="24">
+  <va-col :span="6">
+    <va-space gap="small" vertical>
       size:
-      <RadioGroup :options="sizeOptions" v-model:value="state.size" button button-style="solid" />
-    </Space>
-  </Col>
-  <Col :span="6">
-    <Space gap="small" vertical>
+      <va-radio-group :options="sizeOptions" v-model:value="state.size" button button-style="solid" />
+    </va-space>
+  </va-col>
+  <va-col :span="6">
+    <va-space gap="small" vertical>
       vertical:
-      <Switch v-model:value="state.vertical" />
-    </Space>
-  </Col>
-  <Col :span="6">
-    <Space gap="small" vertical>
+      <va-switch v-model:value="state.vertical" />
+    </va-space>
+  </va-col>
+  <va-col :span="6">
+    <va-space gap="small" vertical>
       labelPlacement:
-      <RadioGroup :options="placeOptions" v-model:value="state.labelPlacement" button button-style="solid" />
-    </Space>
-  </Col>
-  <Col :span="6">
-    <Space gap="small" vertical>
+      <va-radio-group :options="placeOptions" v-model:value="state.labelPlacement" button button-style="solid" />
+    </va-space>
+  </va-col>
+  <va-col :span="6">
+    <va-space gap="small" vertical>
       dotted:
-      <Switch v-model:value="state.dotted" />
-    </Space>
-  </Col>
-</Row>
+      <va-switch v-model:value="state.dotted" />
+    </va-space>
+  </va-col>
+</va-row>
 <br/>
-<Steps
+<va-steps
   :items="stepsItems"
   :size="state.size"
   :vertical="state.vertical"
@@ -471,34 +471,34 @@ const state = reactive<StepsProps>({
 })
 </script>
 <template>
-  <Row :gutter="24">
-    <Col :span="6">
-      <Space gap="small" vertical>
+  <va-row :gutter="24">
+    <va-col :span="6">
+      <va-space gap="small" vertical>
         size:
-        <RadioGroup :options="sizeOptions" v-model:value="state.size" button button-style="solid" />
-      </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
+        <va-radio-group :options="sizeOptions" v-model:value="state.size" button button-style="solid" />
+      </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
         vertical:
-        <Switch v-model:value="state.vertical" />
-      </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
+        <va-switch v-model:value="state.vertical" />
+      </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
         labelPlacement:
-        <RadioGroup :options="placeOptions" v-model:value="state.labelPlacement" button button-style="solid" />
-      </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
+        <va-radio-group :options="placeOptions" v-model:value="state.labelPlacement" button button-style="solid" />
+      </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
         dotted:
-        <Switch v-model:value="state.dotted" />
-      </Space>
-    </Col>
-  </Row>
+        <va-switch v-model:value="state.dotted" />
+      </va-space>
+    </va-col>
+  </va-row>
   <br/>
-  <Steps
+  <va-steps
     :items="stepsItems"
     :size="state.size"
     :vertical="state.vertical"
@@ -523,7 +523,7 @@ const state = reactive<StepsProps>({
 | vertical | 是否使用垂直步骤条，当 `vertical: true` 时，`labelPlacement` 自动设为 `right` | boolean | false |
 | labelPlacement | 标签放置位置 | 'right' &#124; 'bottom' | 'right' |
 | dotted | 是否使用点状步骤条，当 `dotted: true` 且 `vertical: false` 时，`labelPlacement` 将自动设为 `bottom` | boolean | false |
-| current <Tag color="cyan">v-model</Tag> | 当前选中的步骤，设置 `v-model` 后，`Steps` 变为可点击状态。从 `1` 开始计数 | number | 1 |
+| current <va-tag color="cyan">v-model</va-tag> | 当前选中的步骤，设置 `v-model` 后，`Steps` 变为可点击状态。从 `1` 开始计数 | number | 1 |
 
 ### StepsItem Type
 

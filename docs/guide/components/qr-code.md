@@ -76,10 +76,10 @@ const downloadQRCode = () => {
 
 ## 基本使用
 
-<Space vertical>
-  <QRCode :value="basicValue" title="扫码查看当前内容" />
-  <Input v-model:value="basicValue" placeholder="-" :maxlength="60" />
-</Space>
+<va-space vertical>
+  <va-qr-code :value="basicValue" title="扫码查看当前内容" />
+  <va-input v-model:value="basicValue" placeholder="-" :maxlength="60" />
+</va-space>
 
 ::: details Show Code
 
@@ -89,10 +89,10 @@ import { ref } from 'vue'
 const value = ref('hello world')
 </script>
 <template>
-  <Space vertical>
-    <QRCode :value="value" title="扫码查看当前内容" />
-    <Input v-model:value="value" placeholder="-" :maxlength="60" />
-  </Space>
+  <va-space vertical>
+    <va-qr-code :value="value" title="扫码查看当前内容" />
+    <va-input v-model:value="value" placeholder="-" :maxlength="60" />
+  </va-space>
 </template>
 ```
 
@@ -100,7 +100,7 @@ const value = ref('hello world')
 
 ## 带 Icon 的例子
 
-<QRCode
+<va-qr-code
   error-level="H"
   value="https://themusecatcher.blog.csdn.net"
   icon="https://themusecatcher.github.io/vue-amazing-ui/amazing-logo.svg"
@@ -110,7 +110,7 @@ const value = ref('hello world')
 
 ```vue
 <template>
-  <QRCode
+  <va-qr-code
     error-level="H"
     value="https://themusecatcher.blog.csdn.net"
     icon="https://themusecatcher.github.io/vue-amazing-ui/amazing-logo.svg"
@@ -126,15 +126,15 @@ _通过 `status` 控制二维码状态，可选 `active`、`expired`、`loading`
 
 <br/>
 
-<Space vertical align="center">
-  <Space>
-    <QRCode value="https://themusecatcher.blog.csdn.net" status="loading" />
-    <QRCode value="https://themusecatcher.blog.csdn.net" :status="status" @refresh="refreshStatus" />
-    <QRCode value="https://themusecatcher.blog.csdn.net" status="scanned" />
-  </Space>
-  <Segmented v-model:value="status" :options="['active', 'expired', 'loading', 'scanned']" />
-  <Button :icon="h(ReloadOutlined)" @click="refreshStatus">重新获取二维码</Button>
-</Space>
+<va-space vertical align="center">
+  <va-space>
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" status="loading" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" :status="status" @refresh="refreshStatus" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" status="scanned" />
+  </va-space>
+  <va-segmented v-model:value="status" :options="['active', 'expired', 'loading', 'scanned']" />
+  <va-button :icon="h(ReloadOutlined)" @click="refreshStatus">重新获取二维码</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -151,15 +151,15 @@ const refreshStatus = () => {
 }
 </script>
 <template>
-  <Space vertical align="center">
-    <Space>
-      <QRCode value="https://themusecatcher.blog.csdn.net" status="loading" />
-      <QRCode value="https://themusecatcher.blog.csdn.net" :status="status" @refresh="refreshStatus" />
-      <QRCode value="https://themusecatcher.blog.csdn.net" status="scanned" />
-    </Space>
-    <Segmented v-model:value="status" :options="['active', 'expired', 'loading', 'scanned']" />
-    <Button :icon="h(ReloadOutlined)" @click="refreshStatus">重新获取二维码</Button>
-  </Space>
+  <va-space vertical align="center">
+    <va-space>
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" status="loading" />
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" :status="status" @refresh="refreshStatus" />
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" status="scanned" />
+    </va-space>
+    <va-segmented v-model:value="status" :options="['active', 'expired', 'loading', 'scanned']" />
+    <va-button :icon="h(ReloadOutlined)" @click="refreshStatus">重新获取二维码</va-button>
+  </va-space>
 </template>
 ```
 
@@ -173,10 +173,10 @@ _状态遮罩的底色、不透明度与文案色由 `--qr-code-mask-bg-color`�
 
 <br/>
 
-<Space>
-  <QRCode value="https://themusecatcher.blog.csdn.net" status="expired" />
-  <QRCode :style="maskStyle" value="https://themusecatcher.blog.csdn.net" status="expired" />
-</Space>
+<va-space>
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" status="expired" />
+  <va-qr-code :style="maskStyle" value="https://themusecatcher.blog.csdn.net" status="expired" />
+</va-space>
 
 ::: details Show Code
 
@@ -188,10 +188,10 @@ const maskStyle = {
 }
 </script>
 <template>
-  <Space>
-    <QRCode value="https://themusecatcher.blog.csdn.net" status="expired" />
-    <QRCode :style="maskStyle" value="https://themusecatcher.blog.csdn.net" status="expired" />
-  </Space>
+  <va-space>
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" status="expired" />
+    <va-qr-code :style="maskStyle" value="https://themusecatcher.blog.csdn.net" status="expired" />
+  </va-space>
 </template>
 ```
 
@@ -203,21 +203,21 @@ _通过设置 `type` 自定义渲染结果，可选 `svg`、`canvas`、`image` �
 
 <br/>
 
-<Space>
-  <QRCode value="https://themusecatcher.blog.csdn.net" type="svg" />
-  <QRCode value="https://themusecatcher.blog.csdn.net" type="canvas" />
-  <QRCode value="https://themusecatcher.blog.csdn.net" type="image" />
-</Space>
+<va-space>
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" type="svg" />
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" type="canvas" />
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" type="image" />
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <QRCode value="https://themusecatcher.blog.csdn.net" type="svg" />
-    <QRCode value="https://themusecatcher.blog.csdn.net" type="canvas" />
-    <QRCode value="https://themusecatcher.blog.csdn.net" type="image" />
-  </Space>
+  <va-space>
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" type="svg" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" type="canvas" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" type="image" />
+  </va-space>
 </template>
 ```
 
@@ -225,13 +225,13 @@ _通过设置 `type` 自定义渲染结果，可选 `svg`、`canvas`、`image` �
 
 ## 自定义尺寸
 
-<Space vertical>
-  <Space>
-    <Button @click="decline" :icon="h(MinusOutlined)"> small </Button>
-    <Button @click="increase" :icon="h(PlusOutlined)"> large </Button>
-  </Space>
-  <QRCode :size="size" value="https://themusecatcher.blog.csdn.net" />
-</Space>
+<va-space vertical>
+  <va-space>
+    <va-button @click="decline" :icon="h(MinusOutlined)"> small </va-button>
+    <va-button @click="increase" :icon="h(PlusOutlined)"> large </va-button>
+  </va-space>
+  <va-qr-code :size="size" value="https://themusecatcher.blog.csdn.net" />
+</va-space>
 
 ::: details Show Code
 
@@ -254,13 +254,13 @@ const increase = () => {
 }
 </script>
 <template>
-  <Space vertical>
-    <Space>
-      <Button @click="decline" :icon="h(MinusOutlined)"> small </Button>
-      <Button @click="increase" :icon="h(PlusOutlined)"> large </Button>
-    </Space>
-    <QRCode :size="size" value="https://themusecatcher.blog.csdn.net" />
-  </Space>
+  <va-space vertical>
+    <va-space>
+      <va-button @click="decline" :icon="h(MinusOutlined)"> small </va-button>
+      <va-button @click="increase" :icon="h(PlusOutlined)"> large </va-button>
+    </va-space>
+    <va-qr-code :size="size" value="https://themusecatcher.blog.csdn.net" />
+  </va-space>
 </template>
 ```
 
@@ -274,15 +274,15 @@ _通过设置 `color` 自定义二维码颜色，通过设置 `bgColor` 自定�
 
 <br/>
 
-<Space>
-  <QRCode value="https://themusecatcher.blog.csdn.net" color="#52c41a" />
-  <QRCode value="https://themusecatcher.blog.csdn.net" color="#1677FF" bg-color="#f5f5f5" />
-  <QRCode value="https://themusecatcher.blog.csdn.net" :color="color" :bg-color="bgColor" />
-  <Space vertical :width="164">
-    <ColorPicker v-model:value="color" :modes="['hex']" />
-    <ColorPicker v-model:value="bgColor" :modes="['hex']" />
-  </Space>
-</Space>
+<va-space>
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" color="#52c41a" />
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" color="#1677FF" bg-color="#f5f5f5" />
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" :color="color" :bg-color="bgColor" />
+  <va-space vertical :width="164">
+    <va-color-picker v-model:value="color" :modes="['hex']" />
+    <va-color-picker v-model:value="bgColor" :modes="['hex']" />
+  </va-space>
+</va-space>
 
 ::: details Show Code
 
@@ -293,15 +293,15 @@ const color = ref('#FF6900')
 const bgColor = ref('#00000030')
 </script>
 <template>
-  <Space>
-    <QRCode value="https://themusecatcher.blog.csdn.net" color="#52c41a" />
-    <QRCode value="https://themusecatcher.blog.csdn.net" color="#1677FF" bg-color="#f5f5f5" />
-    <QRCode value="https://themusecatcher.blog.csdn.net" :color="color" :bg-color="bgColor" />
-    <Space vertical :width="164">
-      <ColorPicker v-model:value="color" :modes="['hex']" />
-      <ColorPicker v-model:value="bgColor" :modes="['hex']" />
-    </Space>
-  </Space>
+  <va-space>
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" color="#52c41a" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" color="#1677FF" bg-color="#f5f5f5" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" :color="color" :bg-color="bgColor" />
+    <va-space vertical :width="164">
+      <va-color-picker v-model:value="color" :modes="['hex']" />
+      <va-color-picker v-model:value="bgColor" :modes="['hex']" />
+    </va-space>
+  </va-space>
 </template>
 ```
 
@@ -309,10 +309,10 @@ const bgColor = ref('#00000030')
 
 ## 下载二维码
 
-<Space vertical>
-  <QRCode ref="qrcodeRef" value="https://themusecatcher.blog.csdn.net" />
-  <Button type="primary" @click="downloadQRCode">Download</Button>
-</Space>
+<va-space vertical>
+  <va-qr-code ref="qrcodeRef" value="https://themusecatcher.blog.csdn.net" />
+  <va-button type="primary" @click="downloadQRCode">Download</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -333,10 +333,10 @@ const downloadQRCode = () => {
 }
 </script>
 <template>
-  <Space vertical>
-    <QRCode ref="qrcodeRef" value="https://themusecatcher.blog.csdn.net" />
-    <Button type="primary" @click="downloadQRCode">Download</Button>
-  </Space>
+  <va-space vertical>
+    <va-qr-code ref="qrcodeRef" value="https://themusecatcher.blog.csdn.net" />
+    <va-button type="primary" @click="downloadQRCode">Download</va-button>
+  </va-space>
 </template>
 ```
 
@@ -363,10 +363,10 @@ _通常情况下二维码分为 `4` 个纠错级别：_
 
 <br/>
 
-<Space vertical>
-  <QRCode value="https://themusecatcher.blog.csdn.net" :error-level="level" />
-  <Segmented v-model:value="level" :options="segmentedOptions" />
-</Space>
+<va-space vertical>
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" :error-level="level" />
+  <va-segmented v-model:value="level" :options="segmentedOptions" />
+</va-space>
 
 ::: details Show Code
 
@@ -377,10 +377,10 @@ const segmentedOptions = ['L', 'M', 'Q', 'H']
 const level = ref('L')
 </script>
 <template>
-  <Space vertical>
-    <QRCode value="https://themusecatcher.blog.csdn.net" :error-level="level" />
-    <Segmented v-model:value="level" :options="segmentedOptions" />
-  </Space>
+  <va-space vertical>
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" :error-level="level" />
+    <va-segmented v-model:value="level" :options="segmentedOptions" />
+  </va-space>
 </template>
 ```
 
@@ -388,23 +388,23 @@ const level = ref('L')
 
 ## 高级用法
 
-<Popover :tooltip-style="{ padding: 0 }">
+<va-popover :tooltip-style="{ padding: 0 }">
   <template #content>
-    <QRCode value="https://themusecatcher.blog.csdn.net" :bordered="false" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" :bordered="false" />
   </template>
   <img width="100" height="100" src="https://themusecatcher.github.io/vue-amazing-ui/amazing-logo.svg" />
-</Popover>
+</va-popover>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Popover :tooltip-style="{ padding: 0 }">
+  <va-popover :tooltip-style="{ padding: 0 }">
     <template #content>
-      <QRCode value="https://themusecatcher.blog.csdn.net" :bordered="false" />
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" :bordered="false" />
     </template>
     <img width="100" height="100" src="https://themusecatcher.github.io/vue-amazing-ui/amazing-logo.svg" />
-  </Popover>
+  </va-popover>
 </template>
 ```
 
@@ -420,10 +420,10 @@ _通过 `spinProps` 配置 `loading` 状态的指示符，参考 [Spin Props](./
 
 <br/>
 
-<Space vertical :gap="12">
-  <Segmented v-model:value="indicator" :options="indicatorOptions" />
-  <QRCode value="https://themusecatcher.blog.csdn.net" status="loading" :spin-props="{ indicator }" />
-</Space>
+<va-space vertical :gap="12">
+  <va-segmented v-model:value="indicator" :options="indicatorOptions" />
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" status="loading" :spin-props="{ indicator }" />
+</va-space>
 
 <br/>
 <br/>
@@ -432,18 +432,18 @@ _通过 `spinProps` 配置 `loading` 状态的指示符，参考 [Spin Props](./
 
 <br/>
 
-<Space>
-  <QRCode
+<va-space>
+  <va-qr-code
     value="https://themusecatcher.blog.csdn.net"
     status="loading"
     :spin-props="{ indicator: 'ring-circle', color: '#52c41a' }"
   />
-  <QRCode
+  <va-qr-code
     value="https://themusecatcher.blog.csdn.net"
     status="loading"
     :spin-props="{ indicator: 'dot-wheel', tip: '加载中' }"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -464,23 +464,23 @@ const indicatorOptions: BuiltinIndicator[] = [
 const indicator = ref<BuiltinIndicator>('dot')
 </script>
 <template>
-  <Space vertical :gap="12">
-    <Segmented v-model:value="indicator" :options="indicatorOptions" />
-    <QRCode value="https://themusecatcher.blog.csdn.net" status="loading" :spin-props="{ indicator }" />
-  </Space>
+  <va-space vertical :gap="12">
+    <va-segmented v-model:value="indicator" :options="indicatorOptions" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" status="loading" :spin-props="{ indicator }" />
+  </va-space>
   <br/>
-  <Space>
-    <QRCode
+  <va-space>
+    <va-qr-code
       value="https://themusecatcher.blog.csdn.net"
       status="loading"
       :spin-props="{ indicator: 'ring-circle', color: '#52c41a' }"
     />
-    <QRCode
+    <va-qr-code
       value="https://themusecatcher.blog.csdn.net"
       status="loading"
       :spin-props="{ indicator: 'dot-wheel', tip: '加载中' }"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -492,13 +492,13 @@ _通过设置 `bordered` 为 `false` 去掉外边框_
 
 <br/>
 
-<QRCode value="https://themusecatcher.blog.csdn.net" :bordered="false" />
+<va-qr-code value="https://themusecatcher.blog.csdn.net" :bordered="false" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <QRCode value="https://themusecatcher.blog.csdn.net" :bordered="false" />
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" :bordered="false" />
 </template>
 ```
 
@@ -510,13 +510,13 @@ _通过设置 `padding` 调整容器内边距，二维码绘制区随内边距�
 
 <br/>
 
-<Space vertical>
-  <Space align="center">
+<va-space vertical>
+  <va-space align="center">
     <span>padding</span>
-    <Slider v-model:value="padding" :min="0" :max="48" :step="4" :width="260" :format-tooltip="formatPadding" />
-  </Space>
-  <QRCode value="https://themusecatcher.blog.csdn.net" :padding="padding" />
-</Space>
+    <va-slider v-model:value="padding" :min="0" :max="48" :step="4" :width="260" :format-tooltip="formatPadding" />
+  </va-space>
+  <va-qr-code value="https://themusecatcher.blog.csdn.net" :padding="padding" />
+</va-space>
 
 ::: details Show Code
 
@@ -527,13 +527,13 @@ const padding = ref(12)
 const formatPadding = (value: number) => `${value}px`
 </script>
 <template>
-  <Space vertical>
-    <Space align="center">
+  <va-space vertical>
+    <va-space align="center">
       <span>padding</span>
-      <Slider v-model:value="padding" :min="0" :max="48" :step="4" :width="260" :format-tooltip="formatPadding" />
-    </Space>
-    <QRCode value="https://themusecatcher.blog.csdn.net" :padding="padding" />
-  </Space>
+      <va-slider v-model:value="padding" :min="0" :max="48" :step="4" :width="260" :format-tooltip="formatPadding" />
+    </va-space>
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" :padding="padding" />
+  </va-space>
 </template>
 ```
 
@@ -541,10 +541,10 @@ const formatPadding = (value: number) => `${value}px`
 
 ## 自定义生成二维码
 
-<Space align="center" gap="large">
-  <QRCode :value="customValue" />
-  <Textarea v-model:value="customValue" :width="200" allowClear />
-</Space>
+<va-space align="center" gap="large">
+  <va-qr-code :value="customValue" />
+  <va-textarea v-model:value="customValue" :width="200" allowClear />
+</va-space>
 
 ::: details Show Code
 
@@ -554,10 +554,10 @@ import { ref } from 'vue'
 const value = ref('hello world')
 </script>
 <template>
-  <Space align="center" gap="large">
-    <QRCode :value="value" />
-    <Textarea v-model:value="value" :width="200" allowClear />
-  </Space>
+  <va-space align="center" gap="large">
+    <va-qr-code :value="value" />
+    <va-textarea v-model:value="value" :width="200" allowClear />
+  </va-space>
 </template>
 ```
 

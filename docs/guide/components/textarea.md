@@ -38,21 +38,21 @@ function onEnter(e: KeyboardEvent) {
 
 ```vue
 <!-- 在 "change" 事件后同步更新而不是 "input" -->
-<Textarea v-model:value.lazy="msg" />
+<va-textarea v-model:value.lazy="msg" />
 ```
 
 :::
 
-<Space vertical :width="360">
-  <Textarea v-model:value="value" placeholder="Basic usage rows 2" :rows="2" @change="onChange" @enter="onEnter" />
-  <Textarea
+<va-space vertical :width="360">
+  <va-textarea v-model:value="value" placeholder="Basic usage rows 2" :rows="2" @change="onChange" @enter="onEnter" />
+  <va-textarea
     v-model:value.lazy="lazyValue"
     placeholder="Lazy usage rows 2"
     :rows="2"
     @change="onChange"
     @enter="onEnter"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -75,16 +75,16 @@ function onEnter(e: KeyboardEvent) {
 }
 </script>
 <template>
-  <Space vertical :width="360">
-    <Textarea v-model:value="value" placeholder="Basic usage rows 2" :rows="2" @change="onChange" @enter="onEnter" />
-    <Textarea
+  <va-space vertical :width="360">
+    <va-textarea v-model:value="value" placeholder="Basic usage rows 2" :rows="2" @change="onChange" @enter="onEnter" />
+    <va-textarea
       v-model:value.lazy="lazyValue"
       placeholder="Lazy usage rows 2"
       :rows="2"
       @change="onChange"
       @enter="onEnter"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -96,13 +96,13 @@ _不传 `v-model:value`，用 `defaultValue` 指定初始值；输入、清除�
 
 <br/>
 
-<Textarea :width="200" default-value="非受控初值" allow-clear show-count placeholder="default value" />
+<va-textarea :width="200" default-value="非受控初值" allow-clear show-count placeholder="default value" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Textarea :width="200" default-value="非受控初值" allow-clear show-count placeholder="default value" />
+  <va-textarea :width="200" default-value="非受控初值" allow-clear show-count placeholder="default value" />
 </template>
 ```
 
@@ -110,7 +110,7 @@ _不传 `v-model:value`，用 `defaultValue` 指定初始值；输入、清除�
 
 ## 适应文本高度的文本域
 
-<Textarea
+<va-textarea
   :width="360"
   v-model:value="autoSizeValue"
   placeholder="Autosize height based on content lines"
@@ -125,7 +125,7 @@ import { ref } from 'vue'
 const autoSizeValue = ref('')
 </script>
 <template>
-  <Textarea :width="360" v-model:value="autoSizeValue" placeholder="Autosize height based on content lines" auto-size />
+  <va-textarea :width="360" v-model:value="autoSizeValue" placeholder="Autosize height based on content lines" auto-size />
 </template>
 ```
 
@@ -133,7 +133,7 @@ const autoSizeValue = ref('')
 
 ## 自定义行数
 
-<Textarea
+<va-textarea
   :width="360"
   v-model:value="minMaxRowsValue"
   placeholder="Autosize height with minimum and maximum number of lines"
@@ -148,7 +148,7 @@ import { ref } from 'vue'
 const minMaxRowsValue = ref('')
 </script>
 <template>
-  <Textarea
+  <va-textarea
     :width="360"
     v-model:value="minMaxRowsValue"
     placeholder="Autosize height with minimum and maximum number of lines"
@@ -161,7 +161,7 @@ const minMaxRowsValue = ref('')
 
 ## 带清除图标
 
-<Textarea :width="360" v-model:value="clearValue" placeholder="textarea with clear icon" allow-clear />
+<va-textarea :width="360" v-model:value="clearValue" placeholder="textarea with clear icon" allow-clear />
 
 ::: details Show Code
 
@@ -171,7 +171,7 @@ import { ref } from 'vue'
 const clearValue = ref('')
 </script>
 <template>
-  <Textarea :width="360" v-model:value="clearValue" placeholder="textarea with clear icon" allow-clear />
+  <va-textarea :width="360" v-model:value="clearValue" placeholder="textarea with clear icon" allow-clear />
 </template>
 ```
 
@@ -179,7 +179,7 @@ const clearValue = ref('')
 
 ## 带数字提示
 
-<Textarea :width="360" v-model:value="countValue" placeholder="textarea with show count" show-count :maxlength="10" />
+<va-textarea :width="360" v-model:value="countValue" placeholder="textarea with show count" show-count :maxlength="10" />
 
 ::: details Show Code
 
@@ -189,7 +189,7 @@ import { ref } from 'vue'
 const countValue = ref('')
 </script>
 <template>
-  <Textarea :width="360" v-model:value="countValue" placeholder="textarea with show count" show-count :maxlength="10" />
+  <va-textarea :width="360" v-model:value="countValue" placeholder="textarea with show count" show-count :maxlength="10" />
 </template>
 ```
 
@@ -197,7 +197,7 @@ const countValue = ref('')
 
 ## 禁用
 
-<Textarea :width="360" v-model:value="disabledValue" placeholder="disabled textarea" disabled />
+<va-textarea :width="360" v-model:value="disabledValue" placeholder="disabled textarea" disabled />
 
 ::: details Show Code
 
@@ -207,7 +207,7 @@ import { ref } from 'vue'
 const disabledValue = ref('')
 </script>
 <template>
-  <Textarea :width="360" v-model:value="disabledValue" placeholder="disabled textarea" disabled />
+  <va-textarea :width="360" v-model:value="disabledValue" placeholder="disabled textarea" disabled />
 </template>
 ```
 
@@ -226,7 +226,7 @@ const disabledValue = ref('')
 | placeholder | 文本域输入的占位符 | string | undefined |
 | maxlength | 文字最大长度 | number | undefined |
 | showCount | 是否展示字数 | boolean | false |
-| value <Tag color="cyan">v-model</Tag> | 文本域内容；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值） | string | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 文本域内容；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值） | string | undefined |
 | defaultValue | 非受控初始值，未绑 `v-model:value` 时生效 | string | undefined |
 
 ## Events

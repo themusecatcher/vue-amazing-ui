@@ -157,114 +157,114 @@ function enterLoading2() {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Dropdown :menus="basicMenus">
+    <va-dropdown :menus="basicMenus">
       <a @click.prevent>
         Hover me
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <h2 class="mt30 mb10">触发方式</h2>
     <p class="mb10">默认是移入触发菜单，可以点击触发。</p>
-    <Dropdown :menus="triggerMenus" trigger="click">
+    <va-dropdown :menus="triggerMenus" trigger="click">
       <a @click.prevent>
         Click me
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <br />
     <br />
     <p class="mb10">触发方式可组合成数组，移入展开、点击收起。</p>
-    <Dropdown :menus="basicMenus" :trigger="['hover', 'click']">
+    <va-dropdown :menus="basicMenus" :trigger="['hover', 'click']">
       <a @click.prevent>
         Hover or Click me
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <h2 class="mt30 mb10">右键菜单</h2>
     <p class="mb10">默认是移入触发菜单，可以点击鼠标右键触发。</p>
-    <Dropdown :menus="basicMenus" trigger="contextmenu">
+    <va-dropdown :menus="basicMenus" trigger="contextmenu">
       <div class="context-area">Right Click on here</div>
-    </Dropdown>
+    </va-dropdown>
     <h2 class="mt30 mb10">触发事件</h2>
     <p class="mb10">点击菜单项后会触发事件，用户可以通过相应的菜单项 <code>key</code> 进行不同的操作。</p>
-    <Dropdown :menus="basicMenus" @menu-click="onMenuClick">
+    <va-dropdown :menus="basicMenus" @menu-click="onMenuClick">
       <a @click.prevent>
         Hover me, Click menu item
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <h2 class="mt30 mb10">弹出位置</h2>
     <p class="mb10">支持 6 个弹出位置。</p>
     <div class="placement-wrap">
-      <Dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p">
-        <Button>{{ p }}</Button>
-      </Dropdown>
+      <va-dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p">
+        <va-button>{{ p }}</va-button>
+      </va-dropdown>
     </div>
     <h2 class="mt30 mb10">箭头</h2>
     <p class="mb10">可以展示一个箭头。</p>
     <div class="placement-wrap">
-      <Dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p" arrow>
-        <Button>{{ p }}</Button>
-      </Dropdown>
+      <va-dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p" arrow>
+        <va-button>{{ p }}</va-button>
+      </va-dropdown>
     </div>
     <h2 class="mt30 mb10">箭头指向</h2>
     <p class="mb10">设置 <code>arrow</code> 为 <code>{ pointAtCenter: true }</code> 后，箭头将指向目标元素的中心。</p>
     <div class="placement-wrap">
-      <Dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p" :arrow="{ pointAtCenter: true }">
-        <Button>{{ p }}</Button>
-      </Dropdown>
+      <va-dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p" :arrow="{ pointAtCenter: true }">
+        <va-button>{{ p }}</va-button>
+      </va-dropdown>
     </div>
     <h2 class="mt30 mb10">其他元素</h2>
     <p class="mb10">分割线和不可用菜单项。</p>
-    <Dropdown :menus="itemMenus">
+    <va-dropdown :menus="itemMenus">
       <a @click.prevent>
         Hover me
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <h2 class="mt30 mb10">菜单分组</h2>
     <p class="mb10">支持把菜单项进行分组，分组子项相对分组标题缩进显示。</p>
-    <Dropdown :menus="groupMenus">
+    <va-dropdown :menus="groupMenus">
       <a @click.prevent>
         Grouped menu
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <h2 class="mt30 mb10">危险项</h2>
     <p class="mb10">设置菜单项的 <code>danger</code> 属性可标记为危险项。</p>
-    <Dropdown :menus="dangerMenus" trigger="click">
-      <Button>Danger Menu</Button>
-    </Dropdown>
+    <va-dropdown :menus="dangerMenus" trigger="click">
+      <va-button>Danger Menu</va-button>
+    </va-dropdown>
     <h2 class="mt30 mb10">菜单项加载中</h2>
     <p class="mb10">添加菜单项的 <code>loading</code> 属性即可让该菜单项进入加载状态。</p>
-    <Dropdown :menus="loadingMenus" trigger="click">
-      <Button>Loading Menu</Button>
-    </Dropdown>
+    <va-dropdown :menus="loadingMenus" trigger="click">
+      <va-button>Loading Menu</va-button>
+    </va-dropdown>
     <h2 class="mt30 mb10">多级菜单</h2>
     <p class="mb10">传入的菜单里有多个层级。</p>
-    <Dropdown :menus="subMenus">
+    <va-dropdown :menus="subMenus">
       <a @click.prevent>
         Cascading menu
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <br />
     <br />
     <p class="mb10">菜单层级支持递归渲染，可嵌套任意层级。</p>
-    <Dropdown :menus="nestedMenus">
+    <va-dropdown :menus="nestedMenus">
       <a @click.prevent>
         Nested menu
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <h2 class="mt30 mb10">禁用</h2>
     <p class="mb10">菜单不可用。</p>
-    <Dropdown :menus="basicMenus" disabled>
-      <Button>Disabled Menu</Button>
-    </Dropdown>
+    <va-dropdown :menus="basicMenus" disabled>
+      <va-button>Disabled Menu</va-button>
+    </va-dropdown>
     <h2 class="mt30 mb10">菜单隐藏方式</h2>
     <p class="mb10">默认是点击关闭菜单，可以关闭此功能。</p>
-    <Dropdown
+    <va-dropdown
       :menus="keepOpenMenus"
       :open="visible"
       @menu-click="onKeepOpenMenuClick"
@@ -274,51 +274,53 @@ function enterLoading2() {
         Hover me
         <DownOutlined />
       </a>
-    </Dropdown>
+    </va-dropdown>
     <h2 class="mt30 mb10">带下拉框的按钮</h2>
     <p class="mb10">左边是按钮，右边是额外的相关功能菜单。可设置 <code>icon</code> 属性来修改右边的图标。</p>
     <div class="demo-dropdown-wrap">
-      <DropdownButton :menus="iconMenus" @click="onButtonClick" @menu-click="onMenuClick"> Dropdown </DropdownButton>
-      <DropdownButton :menus="iconMenus">
+      <va-dropdown-button :menus="iconMenus" @click="onButtonClick" @menu-click="onMenuClick">
+        Dropdown
+      </va-dropdown-button>
+      <va-dropdown-button :menus="iconMenus">
         Dropdown
         <template #icon>
           <UserOutlined />
         </template>
-      </DropdownButton>
-      <DropdownButton :menus="iconMenus" disabled @click="onButtonClick"> Dropdown </DropdownButton>
-      <Dropdown :menus="iconMenus">
-        <Button>
+      </va-dropdown-button>
+      <va-dropdown-button :menus="iconMenus" disabled @click="onButtonClick"> Dropdown </va-dropdown-button>
+      <va-dropdown :menus="iconMenus">
+        <va-button>
           Button
           <DownOutlined class="btn-tail-icon" />
-        </Button>
-      </Dropdown>
+        </va-button>
+      </va-dropdown>
     </div>
     <h2 class="mt30 mb10">加载中状态</h2>
     <p class="mb10">添加 <code>loading</code> 属性即可让按钮处于加载状态，最后两个按钮演示点击后进入加载状态。</p>
-    <Space vertical>
-      <DropdownButton :menus="buttonMenus" type="primary" loading>Submit</DropdownButton>
-      <DropdownButton :menus="buttonMenus" type="primary" size="small" loading>Submit</DropdownButton>
-      <DropdownButton :menus="buttonMenus" type="primary" :loading="loading1" @click="enterLoading1">
+    <va-space vertical>
+      <va-dropdown-button :menus="buttonMenus" type="primary" loading>Submit</va-dropdown-button>
+      <va-dropdown-button :menus="buttonMenus" type="primary" size="small" loading>Submit</va-dropdown-button>
+      <va-dropdown-button :menus="buttonMenus" type="primary" :loading="loading1" @click="enterLoading1">
         Submit
-      </DropdownButton>
-      <DropdownButton :menus="buttonMenus" :loading="loading2" @click="enterLoading2">
+      </va-dropdown-button>
+      <va-dropdown-button :menus="buttonMenus" :loading="loading2" @click="enterLoading2">
         Submit
         <template #icon>
           <DownOutlined />
         </template>
-      </DropdownButton>
-    </Space>
+      </va-dropdown-button>
+    </va-space>
     <h2 class="mt30 mb10">自定义浮层内容</h2>
     <p class="mb10">使用 <code>overlay</code> 插槽自定义下拉内容，与 <code>menus</code> 配置二选一。</p>
-    <Dropdown trigger="click">
-      <Button>Custom Overlay</Button>
+    <va-dropdown trigger="click">
+      <va-button>Custom Overlay</va-button>
       <template #overlay>
         <div class="custom-overlay">
           <SmileOutlined />
           <span>自定义内容</span>
         </div>
       </template>
-    </Dropdown>
+    </va-dropdown>
   </div>
 </template>
 <style lang="less" scoped>

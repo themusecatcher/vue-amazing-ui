@@ -26,7 +26,7 @@ const href = withBase('/guide/changelog')
   >
     <!-- 导航栏形态直接用作组件库的 Tag（processing = 主色系），于是颜色来自 ConfigProvider 的 seed.primary，
          跟着文档站右下角取色器一起变；移动端菜单内仍是纯文本，不套标签 -->
-    <Tag v-if="!screen" color="processing">{{ version }}</Tag>
+    <va-tag v-if="!screen" color="processing">{{ version }}</va-tag>
     <template v-else>当前版本 {{ version }}</template>
   </a>
 </template>

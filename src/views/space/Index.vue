@@ -26,86 +26,86 @@ const customGapSize = ref(16)
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
     <p class="mb10">基础用法，默认为水平排列</p>
-    <Space align="center">
+    <va-space align="center">
       Space
-      <Button type="primary">Button</Button>
-      <Popconfirm title="Are you sure delete this task?" ok-text="Yes" cancel-text="No">
-        <Button>Confirm</Button>
-      </Popconfirm>
-    </Space>
+      <va-button type="primary">Button</va-button>
+      <va-popconfirm title="Are you sure delete this task?" ok-text="Yes" cancel-text="No">
+        <va-button>Confirm</va-button>
+      </va-popconfirm>
+    </va-space>
     <h2 class="mt30 mb10">设置间距</h2>
     <p class="mb10">通过 <code>gap</code> 设置间距，可选档位或自定义数值</p>
-    <Flex vertical>
-      <RadioGroup :options="gapOptions" v-model:value="gapSize" />
-      <Slider v-if="gapSize === 'customize'" v-model:value="customGapSize" />
-      <Space :gap="gapSize !== 'customize' ? gapSize : customGapSize">
-        <Button type="primary">Primary</Button>
-        <Button>Default</Button>
-        <Button type="dashed">Dashed</Button>
-        <Button type="link">Link</Button>
-      </Space>
-    </Flex>
+    <va-flex vertical>
+      <va-radio-group :options="gapOptions" v-model:value="gapSize" />
+      <va-slider v-if="gapSize === 'customize'" v-model:value="customGapSize" />
+      <va-space :gap="gapSize !== 'customize' ? gapSize : customGapSize">
+        <va-button type="primary">Primary</va-button>
+        <va-button>Default</va-button>
+        <va-button type="dashed">Dashed</va-button>
+        <va-button type="link">Link</va-button>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">垂直间距</h2>
     <p class="mb10">开启 <code>vertical</code> 后内容按垂直方向排列</p>
-    <Space vertical>
-      <Card title="Card" style="width: 300px">
+    <va-space vertical>
+      <va-card title="Card" style="width: 300px">
         <p>Card content</p>
         <p>Card content</p>
-      </Card>
-      <Card title="Card" style="width: 300px">
+      </va-card>
+      <va-card title="Card" style="width: 300px">
         <p>Card content</p>
         <p>Card content</p>
-      </Card>
-    </Space>
+      </va-card>
+    </va-space>
     <h2 class="mt30 mb10">对齐</h2>
     <p class="mb10">通过 <code>align</code> 控制交叉轴的对齐方式</p>
     <div class="space-align-container">
       <div class="space-align-block">
-        <Space align="center">
+        <va-space align="center">
           center
-          <Button type="primary">Primary</Button>
+          <va-button type="primary">Primary</va-button>
           <span class="mock-block">Block</span>
-        </Space>
+        </va-space>
       </div>
       <div class="space-align-block">
-        <Space align="start">
+        <va-space align="start">
           start
-          <Button type="primary">Primary</Button>
+          <va-button type="primary">Primary</va-button>
           <span class="mock-block">Block</span>
-        </Space>
+        </va-space>
       </div>
       <div class="space-align-block">
-        <Space align="end">
+        <va-space align="end">
           end
-          <Button type="primary">Primary</Button>
+          <va-button type="primary">Primary</va-button>
           <span class="mock-block">Block</span>
-        </Space>
+        </va-space>
       </div>
       <div class="space-align-block">
-        <Space align="baseline">
+        <va-space align="baseline">
           baseline
-          <Button type="primary">Primary</Button>
+          <va-button type="primary">Primary</va-button>
           <span class="mock-block">Block</span>
-        </Space>
+        </va-space>
       </div>
     </div>
     <h2 class="mt30 mb10">自动换行</h2>
     <p class="mb10"><code>gap</code> 数组分别设置水平与垂直间距，超出容器宽度时自动换行</p>
-    <Space :gap="[8, 16]" style="width: 100%">
+    <va-space :gap="[8, 16]" style="width: 100%">
       <template v-for="n in 16" :key="n">
-        <Button type="primary">Button</Button>
+        <va-button type="primary">Button</va-button>
       </template>
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">分隔符</h2>
     <p class="mb10">通过 <code>split</code> 插槽在相邻内容之间插入间隔元素，分隔符两侧各占一份 <code>gap</code> 间距</p>
-    <Space align="center" :gap="8">
+    <va-space align="center" :gap="8">
       <template #split>
-        <Divider vertical />
+        <va-divider vertical />
       </template>
       <a href="#">Link</a>
       <a href="#">Link</a>
       <a href="#">Link</a>
-    </Space>
+    </va-space>
   </div>
 </template>
 <style lang="less" scoped>

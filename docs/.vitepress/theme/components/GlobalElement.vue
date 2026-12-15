@@ -41,7 +41,7 @@ const themeTooltipProps = computed(() => ({
   <!-- 主题色设置：浮钮作为 ColorPicker 的自定义触发器 ——
        外壳已固定在按钮位置，面板锚点即按钮本身，弹层不会被带到页面左上角；
        外壳自带 role/tabindex（且不绘制焦点环），tabindex 置 -1 只留浮钮一个键盘停留点，开合仍由外壳接管 -->
-  <ColorPicker
+  <va-color-picker
     class="theme-color-picker"
     v-model:value="themePrimary"
     v-model:open="panelOpen"
@@ -55,7 +55,7 @@ const themeTooltipProps = computed(() => ({
   >
     <template #trigger>
       <!-- 气泡与面板同侧（FloatButton 默认朝左）：面板打开期间气泡由 themeTooltipProps 收起，不会与面板同时出现 -->
-      <FloatButton
+      <va-float-button
         type="primary"
         :tooltip-props="themeTooltipProps"
         @mouseenter="triggerHovered = true"
@@ -65,13 +65,13 @@ const themeTooltipProps = computed(() => ({
           <BgColorsOutlined />
         </template>
         <template #tooltip>主题色设置</template>
-      </FloatButton>
+      </va-float-button>
     </template>
     <template #footer>
       <p class="theme-color-tip">选中的颜色作为组件库主色，应用到文档站内所有组件，刷新后保持</p>
     </template>
-  </ColorPicker>
-  <FloatButton
+  </va-color-picker>
+  <va-float-button
     v-if="!hideSponsor"
     :bottom="220"
     type="primary"
@@ -82,8 +82,8 @@ const themeTooltipProps = computed(() => ({
     <template #description>
       <span style="font-size: 14px; font-weight: 600">赞助</span>
     </template>
-  </FloatButton>
-  <FloatButton :bottom="160" type="primary" :tooltip-props="mailTooltipProps">
+  </va-float-button>
+  <va-float-button :bottom="160" type="primary" :tooltip-props="mailTooltipProps">
     <template #icon>
       <MailSVG />
     </template>
@@ -93,8 +93,8 @@ const themeTooltipProps = computed(() => ({
         <span class="mail-address">themusecatcher@163.com</span>
       </span>
     </template>
-  </FloatButton>
-  <BackTop v-if="!hideBackTop" />
+  </va-float-button>
+  <va-back-top v-if="!hideBackTop" />
 </template>
 <style lang="less" scoped>
 /* 取色器外壳：本身固定成 44 × 44 的浮钮占位，既是面板锚点也是浮钮的排布容器 */

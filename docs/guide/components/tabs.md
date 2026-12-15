@@ -258,11 +258,11 @@ const cardTopContentStyle: CSSProperties = {
 
 ## 基本用法
 
-<Tabs v-model:active-key="basicActiveKey" @change="onChange">
-  <TabPane key="1" tab="Tab 1">Content of Tab Pane 1</TabPane>
-  <TabPane key="2" tab="Tab 2">Content of Tab Pane 2</TabPane>
-  <TabPane key="3" tab="Tab 3">Content of Tab Pane 3</TabPane>
-</Tabs>
+<va-tabs v-model:active-key="basicActiveKey" @change="onChange">
+  <va-tab-pane key="1" tab="Tab 1">Content of Tab Pane 1</va-tab-pane>
+  <va-tab-pane key="2" tab="Tab 2">Content of Tab Pane 2</va-tab-pane>
+  <va-tab-pane key="3" tab="Tab 3">Content of Tab Pane 3</va-tab-pane>
+</va-tabs>
 
 ::: details Show Code
 
@@ -276,11 +276,11 @@ function onChange(key: string | number) {
 }
 </script>
 <template>
-  <Tabs v-model:active-key="activeKey" @change="onChange">
-    <TabPane key="1" tab="Tab 1">Content of Tab Pane 1</TabPane>
-    <TabPane key="2" tab="Tab 2">Content of Tab Pane 2</TabPane>
-    <TabPane key="3" tab="Tab 3">Content of Tab Pane 3</TabPane>
-  </Tabs>
+  <va-tabs v-model:active-key="activeKey" @change="onChange">
+    <va-tab-pane key="1" tab="Tab 1">Content of Tab Pane 1</va-tab-pane>
+    <va-tab-pane key="2" tab="Tab 2">Content of Tab Pane 2</va-tab-pane>
+    <va-tab-pane key="3" tab="Tab 3">Content of Tab Pane 3</va-tab-pane>
+  </va-tabs>
 </template>
 ```
 
@@ -288,18 +288,18 @@ function onChange(key: string | number) {
 
 ## 禁用
 
-<Flex vertical>
-  <Tabs v-model:active-key="disabledActiveKey">
-    <TabPane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
+<va-flex vertical>
+  <va-tabs v-model:active-key="disabledActiveKey">
+    <va-tab-pane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
       item.content
-    }}</TabPane>
-  </Tabs>
-  <Tabs v-model:active-key="disabledActiveKey" type="card">
-    <TabPane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
+    }}</va-tab-pane>
+  </va-tabs>
+  <va-tabs v-model:active-key="disabledActiveKey" type="card">
+    <va-tab-pane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
       item.content
-    }}</TabPane>
-  </Tabs>
-</Flex>
+    }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -318,18 +318,18 @@ const tabListDisabled = [
 const activeKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Tabs v-model:active-key="activeKey">
-      <TabPane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
+  <va-flex vertical>
+    <va-tabs v-model:active-key="activeKey">
+      <va-tab-pane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
         item.content
-      }}</TabPane>
-    </Tabs>
-    <Tabs v-model:active-key="activeKey" type="card">
-      <TabPane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
+      }}</va-tab-pane>
+    </va-tabs>
+    <va-tabs v-model:active-key="activeKey" type="card">
+      <va-tab-pane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
         item.content
-      }}</TabPane>
-    </Tabs>
-  </Flex>
+      }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -341,14 +341,14 @@ _通过 `justifyContent` 设为 `center` 让页签居中，`line` 与 `card` 类
 
 <br/>
 
-<Flex vertical>
-  <Tabs v-model:active-key="centeredActiveKey" justify-content="center">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-  <Tabs v-model:active-key="centeredActiveKey" justify-content="center" type="card">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+<va-flex vertical>
+  <va-tabs v-model:active-key="centeredActiveKey" justify-content="center">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+  <va-tabs v-model:active-key="centeredActiveKey" justify-content="center" type="card">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -367,14 +367,14 @@ const tabList = [
 const activeKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Tabs v-model:active-key="activeKey" justify-content="center">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-    <Tabs v-model:active-key="activeKey" justify-content="center" type="card">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+  <va-flex vertical>
+    <va-tabs v-model:active-key="activeKey" justify-content="center">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+    <va-tabs v-model:active-key="activeKey" justify-content="center" type="card">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -386,20 +386,20 @@ _使用 `TabPane` 的 `tab` 插槽自定义页签内容_
 
 <br/>
 
-<Tabs v-model:active-key="iconActiveKey">
-  <TabPane key="1" tab="Tab 1">
+<va-tabs v-model:active-key="iconActiveKey">
+  <va-tab-pane key="1" tab="Tab 1">
     <template #tab><AppleOutlined />Tab 1</template>
     Content of Tab Pane 1
-  </TabPane>
-  <TabPane key="2" tab="Tab 2">
+  </va-tab-pane>
+  <va-tab-pane key="2" tab="Tab 2">
     <template #tab><AndroidOutlined />Tab 2</template>
     Content of Tab Pane 2
-  </TabPane>
-  <TabPane key="3" tab="Tab 3">
+  </va-tab-pane>
+  <va-tab-pane key="3" tab="Tab 3">
     <template #tab>Tab 3<WindowsOutlined /></template>
     Content of Tab Pane 3
-  </TabPane>
-</Tabs>
+  </va-tab-pane>
+</va-tabs>
 
 ::: details Show Code
 
@@ -411,20 +411,20 @@ import type { TabsProps } from 'vue-amazing-ui'
 const iconActiveKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Tabs v-model:active-key="iconActiveKey">
-    <TabPane key="1" tab="Tab 1">
+  <va-tabs v-model:active-key="iconActiveKey">
+    <va-tab-pane key="1" tab="Tab 1">
       <template #tab><AppleOutlined />Tab 1</template>
       Content of Tab Pane 1
-    </TabPane>
-    <TabPane key="2" tab="Tab 2">
+    </va-tab-pane>
+    <va-tab-pane key="2" tab="Tab 2">
       <template #tab><AndroidOutlined />Tab 2</template>
       Content of Tab Pane 2
-    </TabPane>
-    <TabPane key="3" tab="Tab 3">
+    </va-tab-pane>
+    <va-tab-pane key="3" tab="Tab 3">
       <template #tab>Tab 3<WindowsOutlined /></template>
       Content of Tab Pane 3
-    </TabPane>
-  </Tabs>
+    </va-tab-pane>
+  </va-tabs>
 </template>
 ```
 
@@ -436,17 +436,17 @@ _页签超出可视区域时可滚轮滑动，滚出视口的页签收纳进末�
 
 <br/>
 
-<Flex vertical>
-  <Flex gap="small" align="center">
-    tabPosition：<RadioGroup :options="positionOptions" v-model:value="morePosition" button button-style="solid" />
-  </Flex>
-  <Tabs :style="positionStyle" v-model:active-key="moreActiveKey" :tab-position="morePosition">
-    <TabPane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-  <Tabs :style="positionStyle" v-model:active-key="moreActiveKey" :tab-position="morePosition" type="card">
-    <TabPane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+<va-flex vertical>
+  <va-flex gap="small" align="center">
+    tabPosition：<va-radio-group :options="positionOptions" v-model:value="morePosition" button button-style="solid" />
+  </va-flex>
+  <va-tabs :style="positionStyle" v-model:active-key="moreActiveKey" :tab-position="morePosition">
+    <va-tab-pane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+  <va-tabs :style="positionStyle" v-model:active-key="moreActiveKey" :tab-position="morePosition" type="card">
+    <va-tab-pane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -485,17 +485,17 @@ const positionStyle = computed(() => {
 const moreActiveKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center">
-      tabPosition：<RadioGroup :options="positionOptions" v-model:value="morePosition" button button-style="solid" />
-    </Flex>
-    <Tabs :style="positionStyle" v-model:active-key="moreActiveKey" :tab-position="morePosition">
-      <TabPane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-    <Tabs :style="positionStyle" v-model:active-key="moreActiveKey" :tab-position="morePosition" type="card">
-      <TabPane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+  <va-flex vertical>
+    <va-flex gap="small" align="center">
+      tabPosition：<va-radio-group :options="positionOptions" v-model:value="morePosition" button button-style="solid" />
+    </va-flex>
+    <va-tabs :style="positionStyle" v-model:active-key="moreActiveKey" :tab-position="morePosition">
+      <va-tab-pane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+    <va-tabs :style="positionStyle" v-model:active-key="moreActiveKey" :tab-position="morePosition" type="card">
+      <va-tab-pane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -503,20 +503,20 @@ const moreActiveKey = ref<TabsProps['activeKey']>('1')
 
 ## 附加内容
 
-<Flex vertical>
-  <Tabs v-model:active-key="prefixActiveKey" prefix="prefix" suffix="suffix">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-  <Tabs v-model:active-key="prefixActiveKey" type="card">
+<va-flex vertical>
+  <va-tabs v-model:active-key="prefixActiveKey" prefix="prefix" suffix="suffix">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+  <va-tabs v-model:active-key="prefixActiveKey" type="card">
     <template #prefix>
-      <Button type="primary">prefix</Button>
+      <va-button type="primary">prefix</va-button>
     </template>
     <template #suffix>
-      <Button type="primary">suffix</Button>
+      <va-button type="primary">suffix</va-button>
     </template>
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -535,20 +535,20 @@ const tabList = [
 const activeKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Tabs v-model:active-key="activeKey" prefix="prefix" suffix="suffix">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-    <Tabs v-model:active-key="activeKey" type="card">
+  <va-flex vertical>
+    <va-tabs v-model:active-key="activeKey" prefix="prefix" suffix="suffix">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+    <va-tabs v-model:active-key="activeKey" type="card">
       <template #prefix>
-        <Button type="primary">prefix</Button>
+        <va-button type="primary">prefix</va-button>
       </template>
       <template #suffix>
-        <Button type="primary">suffix</Button>
+        <va-button type="primary">suffix</va-button>
       </template>
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -556,17 +556,17 @@ const activeKey = ref<TabsProps['activeKey']>('1')
 
 ## 大小
 
-<Flex vertical>
-  <Flex gap="small" align="center">
-    size：<RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-  </Flex>
-  <Tabs v-model:active-key="sizeActiveKey" :size="size">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-  <Tabs v-model:active-key="sizeActiveKey" :size="size" type="card">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+<va-flex vertical>
+  <va-flex gap="small" align="center">
+    size：<va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+  </va-flex>
+  <va-tabs v-model:active-key="sizeActiveKey" :size="size">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+  <va-tabs v-model:active-key="sizeActiveKey" :size="size" type="card">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -591,17 +591,17 @@ const size = ref<TabsProps['size']>('middle')
 const activeKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center">
-      size：<RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-    </Flex>
-    <Tabs v-model:active-key="activeKey" :size="size">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-    <Tabs v-model:active-key="activeKey" :size="size" type="card">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+  <va-flex vertical>
+    <va-flex gap="small" align="center">
+      size：<va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+    </va-flex>
+    <va-tabs v-model:active-key="activeKey" :size="size">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+    <va-tabs v-model:active-key="activeKey" :size="size" type="card">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -609,17 +609,17 @@ const activeKey = ref<TabsProps['activeKey']>('1')
 
 ## 位置
 
-<Flex vertical>
-  <Flex gap="small" align="center">
-    tabPosition：<RadioGroup :options="positionOptions" v-model:value="position" button button-style="solid" />
-  </Flex>
-  <Tabs v-model:active-key="positionActiveKey" :tab-position="position">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-  <Tabs v-model:active-key="positionActiveKey" :tab-position="position" type="card">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+<va-flex vertical>
+  <va-flex gap="small" align="center">
+    tabPosition：<va-radio-group :options="positionOptions" v-model:value="position" button button-style="solid" />
+  </va-flex>
+  <va-tabs v-model:active-key="positionActiveKey" :tab-position="position">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+  <va-tabs v-model:active-key="positionActiveKey" :tab-position="position" type="card">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -645,17 +645,17 @@ const position = ref<NonNullable<TabsProps['tabPosition']>>('top')
 const activeKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center">
-      tabPosition：<RadioGroup :options="positionOptions" v-model:value="position" button button-style="solid" />
-    </Flex>
-    <Tabs v-model:active-key="activeKey" :tab-position="position">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-    <Tabs v-model:active-key="activeKey" :tab-position="position" type="card">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+  <va-flex vertical>
+    <va-flex gap="small" align="center">
+      tabPosition：<va-radio-group :options="positionOptions" v-model:value="position" button button-style="solid" />
+    </va-flex>
+    <va-tabs v-model:active-key="activeKey" :tab-position="position">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+    <va-tabs v-model:active-key="activeKey" :tab-position="position" type="card">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -672,16 +672,16 @@ _聚焦页签后可用键盘切换，禁用页签自动跳过_
 | `Home` | 跳到第一个可用页签并激活 |
 | `End` | 跳到最后一个可用页签并激活 |
 
-<Flex vertical>
-  <Flex gap="small" align="center">
-    tabPosition：<RadioGroup :options="positionOptions" v-model:value="keyboardPosition" button button-style="solid" />
-  </Flex>
-  <Tabs v-model:active-key="keyboardActiveKey" :tab-position="keyboardPosition">
-    <TabPane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
+<va-flex vertical>
+  <va-flex gap="small" align="center">
+    tabPosition：<va-radio-group :options="positionOptions" v-model:value="keyboardPosition" button button-style="solid" />
+  </va-flex>
+  <va-tabs v-model:active-key="keyboardActiveKey" :tab-position="keyboardPosition">
+    <va-tab-pane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
       item.content
-    }}</TabPane>
-  </Tabs>
-</Flex>
+    }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -707,16 +707,16 @@ const keyboardPosition = ref<NonNullable<TabsProps['tabPosition']>>('top')
 const keyboardActiveKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center">
-      tabPosition：<RadioGroup :options="positionOptions" v-model:value="keyboardPosition" button button-style="solid" />
-    </Flex>
-    <Tabs v-model:active-key="keyboardActiveKey" :tab-position="keyboardPosition">
-      <TabPane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
+  <va-flex vertical>
+    <va-flex gap="small" align="center">
+      tabPosition：<va-radio-group :options="positionOptions" v-model:value="keyboardPosition" button button-style="solid" />
+    </va-flex>
+    <va-tabs v-model:active-key="keyboardActiveKey" :tab-position="keyboardPosition">
+      <va-tab-pane v-for="item in tabListDisabled" :key="item.key" :tab="item.tab" :disabled="item.disabled">{{
         item.content
-      }}</TabPane>
-    </Tabs>
-  </Flex>
+      }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -724,9 +724,9 @@ const keyboardActiveKey = ref<TabsProps['activeKey']>('1')
 
 ## 卡片式页签
 
-<Tabs v-model:active-key="cardActiveKey" type="card" @change="onChange">
-  <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-</Tabs>
+<va-tabs v-model:active-key="cardActiveKey" type="card" @change="onChange">
+  <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+</va-tabs>
 
 ::: details Show Code
 
@@ -748,9 +748,9 @@ function onChange(key: string | number) {
 }
 </script>
 <template>
-  <Tabs v-model:active-key="activeKey" type="card" @change="onChange">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
+  <va-tabs v-model:active-key="activeKey" type="card" @change="onChange">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
 </template>
 ```
 
@@ -762,26 +762,26 @@ _`addable` 展示新增按钮、`closable` 展示关闭按钮，增删由 `add` 
 
 <br/>
 
-<Flex vertical>
-  <Tabs v-model:active-key="editActiveKey" type="card" addable @add="addPane" @close="closePane">
-    <TabPane
+<va-flex vertical>
+  <va-tabs v-model:active-key="editActiveKey" type="card" addable @add="addPane" @close="closePane">
+    <va-tab-pane
       v-for="pane in editPanes"
       :key="pane.key"
       :tab="pane.tab"
       :closable="pane.closable !== false"
-      >{{ pane.content }}</TabPane
+      >{{ pane.content }}</va-tab-pane
     >
-  </Tabs>
-  <Tabs v-model:active-key="editActiveKey" type="line" addable @add="addPane" @close="closePane">
-    <TabPane
+  </va-tabs>
+  <va-tabs v-model:active-key="editActiveKey" type="line" addable @add="addPane" @close="closePane">
+    <va-tab-pane
       v-for="pane in editPanes"
       :key="pane.key"
       :tab="pane.tab"
       :closable="pane.closable !== false"
-      >{{ pane.content }}</TabPane
+      >{{ pane.content }}</va-tab-pane
     >
-  </Tabs>
-</Flex>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -819,26 +819,26 @@ function closePane(key: string | number): void {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Tabs v-model:active-key="editActiveKey" type="card" addable @add="addPane" @close="closePane">
-      <TabPane
+  <va-flex vertical>
+    <va-tabs v-model:active-key="editActiveKey" type="card" addable @add="addPane" @close="closePane">
+      <va-tab-pane
         v-for="pane in editPanes"
         :key="pane.key"
         :tab="pane.tab"
         :closable="pane.closable !== false"
-        >{{ pane.content }}</TabPane
+        >{{ pane.content }}</va-tab-pane
       >
-    </Tabs>
-    <Tabs v-model:active-key="editActiveKey" type="line" addable @add="addPane" @close="closePane">
-      <TabPane
+    </va-tabs>
+    <va-tabs v-model:active-key="editActiveKey" type="line" addable @add="addPane" @close="closePane">
+      <va-tab-pane
         v-for="pane in editPanes"
         :key="pane.key"
         :tab="pane.tab"
         :closable="pane.closable !== false"
-        >{{ pane.content }}</TabPane
+        >{{ pane.content }}</va-tab-pane
       >
-    </Tabs>
-  </Flex>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -850,13 +850,13 @@ _用于容器顶部时，可通过 `contentStyle` 覆盖面板底色与内边距
 
 <br/>
 
-<Tabs v-model:active-key="cardContainerActiveKey" type="card" :content-style="cardTopContentStyle">
-  <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">
+<va-tabs v-model:active-key="cardContainerActiveKey" type="card" :content-style="cardTopContentStyle">
+  <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">
     <p>{{ item.content }}</p>
     <p>{{ item.content }}</p>
     <p>{{ item.content }}</p>
-  </TabPane>
-</Tabs>
+  </va-tab-pane>
+</va-tabs>
 
 ::: details Show Code
 
@@ -884,13 +884,13 @@ const cardTopContentStyle: CSSProperties = {
 }
 </script>
 <template>
-  <Tabs v-model:active-key="activeKey" type="card" :content-style="cardTopContentStyle">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">
+  <va-tabs v-model:active-key="activeKey" type="card" :content-style="cardTopContentStyle">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">
       <p>{{ item.content }}</p>
       <p>{{ item.content }}</p>
       <p>{{ item.content }}</p>
-    </TabPane>
-  </Tabs>
+    </va-tab-pane>
+  </va-tabs>
 </template>
 ```
 
@@ -902,21 +902,21 @@ _关闭内置新增按钮，改用 `suffix` 插槽中的自定义触发器_
 
 <br/>
 
-<Tabs v-model:active-key="triggerActiveKey" type="card" @close="closeTriggerPane">
+<va-tabs v-model:active-key="triggerActiveKey" type="card" @close="closeTriggerPane">
   <template #suffix>
-    <Button type="primary" @click="addTriggerPane">
+    <va-button type="primary" @click="addTriggerPane">
       <template #icon><PlusOutlined /></template>
       新增页签
-    </Button>
+    </va-button>
   </template>
-  <TabPane
+  <va-tab-pane
     v-for="pane in triggerPanes"
     :key="pane.key"
     :tab="pane.tab"
     :closable="pane.closable !== false"
-    >{{ pane.content }}</TabPane
+    >{{ pane.content }}</va-tab-pane
   >
-</Tabs>
+</va-tabs>
 
 ::: details Show Code
 
@@ -955,21 +955,21 @@ function closePane(key: string | number): void {
 }
 </script>
 <template>
-  <Tabs v-model:active-key="editActiveKey" type="card" @close="closePane">
+  <va-tabs v-model:active-key="editActiveKey" type="card" @close="closePane">
     <template #suffix>
-      <Button type="primary" @click="addPane">
+      <va-button type="primary" @click="addPane">
         <template #icon><PlusOutlined /></template>
         新增页签
-      </Button>
+      </va-button>
     </template>
-    <TabPane
+    <va-tab-pane
       v-for="pane in editPanes"
       :key="pane.key"
       :tab="pane.tab"
       :closable="pane.closable !== false"
-      >{{ pane.content }}</TabPane
+      >{{ pane.content }}</va-tab-pane
     >
-  </Tabs>
+  </va-tabs>
 </template>
 ```
 
@@ -981,16 +981,16 @@ _通过 `addIcon` 插槽替换新增按钮的内置图标_
 
 <br/>
 
-<Tabs v-model:active-key="addIconActiveKey" type="card" addable @add="addIconPane" @close="closeAddIconPane">
+<va-tabs v-model:active-key="addIconActiveKey" type="card" addable @add="addIconPane" @close="closeAddIconPane">
   <template #addIcon><PlusCircleOutlined /></template>
-  <TabPane
+  <va-tab-pane
     v-for="pane in addIconPanes"
     :key="pane.key"
     :tab="pane.tab"
     :closable="pane.closable !== false"
-    >{{ pane.content }}</TabPane
+    >{{ pane.content }}</va-tab-pane
   >
-</Tabs>
+</va-tabs>
 
 ::: details Show Code
 
@@ -1029,16 +1029,16 @@ function closePane(key: string | number): void {
 }
 </script>
 <template>
-  <Tabs v-model:active-key="editActiveKey" type="card" addable @add="addPane" @close="closePane">
+  <va-tabs v-model:active-key="editActiveKey" type="card" addable @add="addPane" @close="closePane">
     <template #addIcon><PlusCircleOutlined /></template>
-    <TabPane
+    <va-tab-pane
       v-for="pane in editPanes"
       :key="pane.key"
       :tab="pane.tab"
       :closable="pane.closable !== false"
-      >{{ pane.content }}</TabPane
+      >{{ pane.content }}</va-tab-pane
     >
-  </Tabs>
+  </va-tabs>
 </template>
 ```
 
@@ -1050,24 +1050,24 @@ _`addable` 传对象可把新增按钮渲染为禁用态，无权限时保留入
 
 <br/>
 
-<Flex vertical>
-  <Flex gap="small" align="center"> 禁用新增：<Switch v-model:value="addDisabledDemo" /> </Flex>
-  <Tabs
+<va-flex vertical>
+  <va-flex gap="small" align="center"> 禁用新增：<va-switch v-model:value="addDisabledDemo" /> </va-flex>
+  <va-tabs
     v-model:active-key="disabledAddActiveKey"
     type="card"
     :addable="addableDemo"
     @add="addDisabledPane"
     @close="closeDisabledPane"
   >
-    <TabPane
+    <va-tab-pane
       v-for="pane in disabledAddPanes"
       :key="pane.key"
       :tab="pane.tab"
       :closable="pane.closable !== false"
-      >{{ pane.content }}</TabPane
+      >{{ pane.content }}</va-tab-pane
     >
-  </Tabs>
-</Flex>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -1093,24 +1093,24 @@ function closeDisabledPane(key: string | number): void {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center"> 禁用新增：<Switch v-model:value="addDisabledDemo" /> </Flex>
-    <Tabs
+  <va-flex vertical>
+    <va-flex gap="small" align="center"> 禁用新增：<va-switch v-model:value="addDisabledDemo" /> </va-flex>
+    <va-tabs
       v-model:active-key="disabledAddActiveKey"
       type="card"
       :addable="addableDemo"
       @add="addDisabledPane"
       @close="closeDisabledPane"
     >
-      <TabPane
+      <va-tab-pane
         v-for="pane in disabledAddPanes"
         :key="pane.key"
         :tab="pane.tab"
         :closable="pane.closable !== false"
-        >{{ pane.content }}</TabPane
+        >{{ pane.content }}</va-tab-pane
       >
-    </Tabs>
-  </Flex>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -1122,7 +1122,7 @@ _通过 `tabBar` 插槽替换内置导航，示例为卡片式页签头，选中
 
 <br/>
 
-<Tabs v-model:active-key="barActiveKey">
+<va-tabs v-model:active-key="barActiveKey">
   <template #tabBar="{ tabs, activeKey: currentKey, change }">
     <div class="custom-tab-bar">
       <button
@@ -1136,8 +1136,8 @@ _通过 `tabBar` 插槽替换内置导航，示例为卡片式页签头，选中
       >
     </div>
   </template>
-  <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-</Tabs>
+  <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+</va-tabs>
 
 ::: details Show Code
 
@@ -1153,7 +1153,7 @@ const tabList = [
 const barActiveKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Tabs v-model:active-key="barActiveKey">
+  <va-tabs v-model:active-key="barActiveKey">
     <template #tabBar="{ tabs, activeKey: currentKey, change }">
       <div class="custom-tab-bar">
         <button
@@ -1167,8 +1167,8 @@ const barActiveKey = ref<TabsProps['activeKey']>('1')
         >
       </div>
     </template>
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
 </template>
 <style lang="less" scoped>
 .custom-tab-bar {
@@ -1247,16 +1247,16 @@ const barActiveKey = ref<TabsProps['activeKey']>('1')
 
 ## 自定义 Tab & Content 样式
 
-<Flex vertical>
-  <Tabs
+<va-flex vertical>
+  <va-tabs
     v-model:active-key="customStyleActiveKey"
     :tab-gutter="24"
     :tab-style="customTabStyle"
     :content-style="customContentStyle"
   >
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-  <Tabs
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+  <va-tabs
     v-model:active-key="customStyleActiveKey"
     type="card"
     size="large"
@@ -1264,9 +1264,9 @@ const barActiveKey = ref<TabsProps['activeKey']>('1')
     :tab-style="customCardTabStyle"
     :content-style="customContentStyle"
   >
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -1303,16 +1303,16 @@ const customContentStyle: CSSProperties = {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Tabs
+  <va-flex vertical>
+    <va-tabs
       v-model:active-key="activeKey"
       :tab-gutter="24"
       :tab-style="customTabStyle"
       :content-style="customContentStyle"
     >
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-    <Tabs
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+    <va-tabs
       v-model:active-key="activeKey"
       type="card"
       size="large"
@@ -1320,9 +1320,9 @@ const customContentStyle: CSSProperties = {
       :tab-style="customCardTabStyle"
       :content-style="customContentStyle"
     >
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -1334,20 +1334,20 @@ _使用 `TabPane` 的默认插槽自定义该页签的内容，可放任意组�
 
 <br/>
 
-<Tabs v-model:active-key="contentActiveKey">
-  <TabPane key="1" tab="Tab 1">
+<va-tabs v-model:active-key="contentActiveKey">
+  <va-tab-pane key="1" tab="Tab 1">
     <p>key: 1 的插槽内容（可放任意组件）</p>
-    <Button type="primary" size="small">操作按钮</Button>
-  </TabPane>
-  <TabPane key="2" tab="Tab 2">
+    <va-button type="primary" size="small">操作按钮</va-button>
+  </va-tab-pane>
+  <va-tab-pane key="2" tab="Tab 2">
     <p>key: 2 的插槽内容（可放任意组件）</p>
-    <Button type="primary" size="small">操作按钮</Button>
-  </TabPane>
-  <TabPane key="3" tab="Tab 3">
+    <va-button type="primary" size="small">操作按钮</va-button>
+  </va-tab-pane>
+  <va-tab-pane key="3" tab="Tab 3">
     <p>key: 3 的插槽内容（可放任意组件）</p>
-    <Button type="primary" size="small">操作按钮</Button>
-  </TabPane>
-</Tabs>
+    <va-button type="primary" size="small">操作按钮</va-button>
+  </va-tab-pane>
+</va-tabs>
 
 ::: details Show Code
 
@@ -1358,20 +1358,20 @@ import type { TabsProps } from 'vue-amazing-ui'
 const contentActiveKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Tabs v-model:active-key="contentActiveKey">
-    <TabPane key="1" tab="Tab 1">
+  <va-tabs v-model:active-key="contentActiveKey">
+    <va-tab-pane key="1" tab="Tab 1">
       <p>key: 1 的插槽内容（可放任意组件）</p>
-      <Button type="primary" size="small">操作按钮</Button>
-    </TabPane>
-    <TabPane key="2" tab="Tab 2">
+      <va-button type="primary" size="small">操作按钮</va-button>
+    </va-tab-pane>
+    <va-tab-pane key="2" tab="Tab 2">
       <p>key: 2 的插槽内容（可放任意组件）</p>
-      <Button type="primary" size="small">操作按钮</Button>
-    </TabPane>
-    <TabPane key="3" tab="Tab 3">
+      <va-button type="primary" size="small">操作按钮</va-button>
+    </va-tab-pane>
+    <va-tab-pane key="3" tab="Tab 3">
       <p>key: 3 的插槽内容（可放任意组件）</p>
-      <Button type="primary" size="small">操作按钮</Button>
-    </TabPane>
-  </Tabs>
+      <va-button type="primary" size="small">操作按钮</va-button>
+    </va-tab-pane>
+  </va-tabs>
 </template>
 ```
 
@@ -1383,14 +1383,14 @@ _开启 `animated` 后面板随页签横向滑动切换，仅在 `tabPosition` �
 
 <br/>
 
-<Flex vertical>
-  <Flex gap="small" align="center">
-    animated：<Switch v-model:value="animEnabled" />
-  </Flex>
-  <Tabs v-model:active-key="animActiveKey" :animated="animEnabled">
-    <TabPane v-for="item in tabList.slice(0, 4)" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+<va-flex vertical>
+  <va-flex gap="small" align="center">
+    animated：<va-switch v-model:value="animEnabled" />
+  </va-flex>
+  <va-tabs v-model:active-key="animActiveKey" :animated="animEnabled">
+    <va-tab-pane v-for="item in tabList.slice(0, 4)" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -1408,14 +1408,14 @@ const animActiveKey = ref<TabsProps['activeKey']>('1')
 const animEnabled = ref(true)
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center">
-      animated：<Switch v-model:value="animEnabled" />
-    </Flex>
-    <Tabs v-model:active-key="animActiveKey" :animated="animEnabled">
-      <TabPane v-for="item in tabList.slice(0, 4)" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+  <va-flex vertical>
+    <va-flex gap="small" align="center">
+      animated：<va-switch v-model:value="animEnabled" />
+    </va-flex>
+    <va-tabs v-model:active-key="animActiveKey" :animated="animEnabled">
+      <va-tab-pane v-for="item in tabList.slice(0, 4)" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -1427,17 +1427,17 @@ _开启 `destroyInactiveTabPane` 后非激活面板的内容会被卸载，切�
 
 <br/>
 
-<Flex vertical>
-  <Flex gap="small" align="center">
-    destroyInactiveTabPane：<Switch v-model:value="destroyEnabled" />
-  </Flex>
-  <Tabs v-model:active-key="destroyActiveKey" :destroy-inactive-tab-pane="destroyEnabled">
-    <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">
+<va-flex vertical>
+  <va-flex gap="small" align="center">
+    destroyInactiveTabPane：<va-switch v-model:value="destroyEnabled" />
+  </va-flex>
+  <va-tabs v-model:active-key="destroyActiveKey" :destroy-inactive-tab-pane="destroyEnabled">
+    <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">
       <p>当前面板 {{ item.key }}</p>
-      <Input placeholder="输入后切换页签，观察内容是否保留" />
-    </TabPane>
-  </Tabs>
-</Flex>
+      <va-input placeholder="输入后切换页签，观察内容是否保留" />
+    </va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -1454,17 +1454,17 @@ const destroyActiveKey = ref<TabsProps['activeKey']>('1')
 const destroyEnabled = ref(true)
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center">
-      destroyInactiveTabPane：<Switch v-model:value="destroyEnabled" />
-    </Flex>
-    <Tabs v-model:active-key="destroyActiveKey" :destroy-inactive-tab-pane="destroyEnabled">
-      <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">
+  <va-flex vertical>
+    <va-flex gap="small" align="center">
+      destroyInactiveTabPane：<va-switch v-model:value="destroyEnabled" />
+    </va-flex>
+    <va-tabs v-model:active-key="destroyActiveKey" :destroy-inactive-tab-pane="destroyEnabled">
+      <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">
         <p>当前面板 {{ item.key }}</p>
-        <Input placeholder="输入后切换页签，观察内容是否保留" />
-      </TabPane>
-    </Tabs>
-  </Flex>
+        <va-input placeholder="输入后切换页签，观察内容是否保留" />
+      </va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -1476,26 +1476,26 @@ _`TabPane` 的 `displayDirective` 控制非激活面板：`if` 立即卸载、`s
 
 <br/>
 
-<Flex vertical>
-  <Tabs v-model:active-key="renderIfActiveKey">
-    <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab" display-directive="if">
+<va-flex vertical>
+  <va-tabs v-model:active-key="renderIfActiveKey">
+    <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab" display-directive="if">
       <p>面板 {{ item.key }}｜if：切走后内容卸载，输入不保留</p>
-      <Input placeholder="输入后切换页签，观察内容" />
-    </TabPane>
-  </Tabs>
-  <Tabs v-model:active-key="renderShowActiveKey">
-    <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab" display-directive="show">
+      <va-input placeholder="输入后切换页签，观察内容" />
+    </va-tab-pane>
+  </va-tabs>
+  <va-tabs v-model:active-key="renderShowActiveKey">
+    <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab" display-directive="show">
       <p>面板 {{ item.key }}｜show：内容常驻，输入保留</p>
-      <Input placeholder="输入后切换页签，观察内容" />
-    </TabPane>
-  </Tabs>
-  <Tabs v-model:active-key="renderShowLazyActiveKey">
-    <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab" display-directive="show:lazy">
+      <va-input placeholder="输入后切换页签，观察内容" />
+    </va-tab-pane>
+  </va-tabs>
+  <va-tabs v-model:active-key="renderShowLazyActiveKey">
+    <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab" display-directive="show:lazy">
       <p>面板 {{ item.key }}｜show:lazy：首次激活后才渲染，之后保留</p>
-      <Input placeholder="输入后切换页签，观察内容" />
-    </TabPane>
-  </Tabs>
-</Flex>
+      <va-input placeholder="输入后切换页签，观察内容" />
+    </va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -1513,26 +1513,26 @@ const renderShowActiveKey = ref<TabsProps['activeKey']>('1')
 const renderShowLazyActiveKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Tabs v-model:active-key="renderIfActiveKey">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab" display-directive="if">
+  <va-flex vertical>
+    <va-tabs v-model:active-key="renderIfActiveKey">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab" display-directive="if">
         <p>面板 {{ item.key }}｜if：切走后内容卸载，输入不保留</p>
-        <Input placeholder="输入后切换页签，观察内容" />
-      </TabPane>
-    </Tabs>
-    <Tabs v-model:active-key="renderShowActiveKey">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab" display-directive="show">
+        <va-input placeholder="输入后切换页签，观察内容" />
+      </va-tab-pane>
+    </va-tabs>
+    <va-tabs v-model:active-key="renderShowActiveKey">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab" display-directive="show">
         <p>面板 {{ item.key }}｜show：内容常驻，输入保留</p>
-        <Input placeholder="输入后切换页签，观察内容" />
-      </TabPane>
-    </Tabs>
-    <Tabs v-model:active-key="renderShowLazyActiveKey">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab" display-directive="show:lazy">
+        <va-input placeholder="输入后切换页签，观察内容" />
+      </va-tab-pane>
+    </va-tabs>
+    <va-tabs v-model:active-key="renderShowLazyActiveKey">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab" display-directive="show:lazy">
         <p>面板 {{ item.key }}｜show:lazy：首次激活后才渲染，之后保留</p>
-        <Input placeholder="输入后切换页签，观察内容" />
-      </TabPane>
-    </Tabs>
-  </Flex>
+        <va-input placeholder="输入后切换页签，观察内容" />
+      </va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -1544,15 +1544,15 @@ _`change` / `tabClick` 在切换页签时触发，`tabScroll` 在页签滚动时
 
 <br/>
 
-<Tabs
+<va-tabs
   v-model:active-key="eventActiveKey"
   style="width: 360px"
   @change="onEventChange"
   @tab-click="onEventTabClick"
   @tab-scroll="onEventTabScroll"
 >
-  <TabPane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-</Tabs>
+  <va-tab-pane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+</va-tabs>
 
 <p class="mt10">最近事件：{{ eventLog || '暂无' }}</p>
 
@@ -1585,15 +1585,15 @@ function onEventTabScroll(info: { direction: 'left' | 'right' | 'top' | 'bottom'
 }
 </script>
 <template>
-  <Tabs
+  <va-tabs
     v-model:active-key="eventActiveKey"
     style="width: 360px"
     @change="onEventChange"
     @tab-click="onEventTabClick"
     @tab-scroll="onEventTabScroll"
   >
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
   <p class="mt10">最近事件：{{ eventLog || '暂无' }}</p>
 </template>
 ```
@@ -1606,14 +1606,14 @@ _通过 `justifyContent` 控制页签在导航区的分布，仅在 `type` 为 `
 
 <br/>
 
-<Flex vertical>
-  <Flex gap="small" align="center">
-    justifyContent：<RadioGroup :options="justifyOptions" v-model:value="justifyValue" button button-style="solid" />
-  </Flex>
-  <Tabs v-model:active-key="justifyActiveKey" :justify-content="justifyValue">
-    <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+<va-flex vertical>
+  <va-flex gap="small" align="center">
+    justifyContent：<va-radio-group :options="justifyOptions" v-model:value="justifyValue" button button-style="solid" />
+  </va-flex>
+  <va-tabs v-model:active-key="justifyActiveKey" :justify-content="justifyValue">
+    <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -1638,14 +1638,14 @@ const justifyOptions = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center">
-      justifyContent：<RadioGroup :options="justifyOptions" v-model:value="justifyValue" button button-style="solid" />
-    </Flex>
-    <Tabs v-model:active-key="activeKey" :justify-content="justifyValue">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+  <va-flex vertical>
+    <va-flex gap="small" align="center">
+      justifyContent：<va-radio-group :options="justifyOptions" v-model:value="justifyValue" button button-style="solid" />
+    </va-flex>
+    <va-tabs v-model:active-key="activeKey" :justify-content="justifyValue">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -1657,12 +1657,12 @@ _通过 `beforeLeave` 拦截切换：返回 `false` 或 `Promise.reject` 时取�
 
 <br/>
 
-<Tabs v-model:active-key="guardActiveKey" :before-leave="onBeforeLeave">
-  <TabPane key="1" tab="Tab 1">切换到下方页签，观察放行与拦截结果</TabPane>
-  <TabPane key="2" tab="Tab 2">beforeLeave 返回 true，切换成功</TabPane>
-  <TabPane key="3" tab="Tab 3">beforeLeave 返回 false，取消切换</TabPane>
-  <TabPane key="4" tab="Tab 4">beforeLeave 返回 Promise.reject，取消切换</TabPane>
-</Tabs>
+<va-tabs v-model:active-key="guardActiveKey" :before-leave="onBeforeLeave">
+  <va-tab-pane key="1" tab="Tab 1">切换到下方页签，观察放行与拦截结果</va-tab-pane>
+  <va-tab-pane key="2" tab="Tab 2">beforeLeave 返回 true，切换成功</va-tab-pane>
+  <va-tab-pane key="3" tab="Tab 3">beforeLeave 返回 false，取消切换</va-tab-pane>
+  <va-tab-pane key="4" tab="Tab 4">beforeLeave 返回 Promise.reject，取消切换</va-tab-pane>
+</va-tabs>
 
 <p class="mt10">最近操作：{{ guardTip || '暂无' }}</p>
 
@@ -1688,12 +1688,12 @@ function onBeforeLeave(key: string | number): boolean | Promise<never> {
 }
 </script>
 <template>
-  <Tabs v-model:active-key="activeKey" :before-leave="onBeforeLeave">
-    <TabPane key="1" tab="Tab 1">切换到下方页签，观察放行与拦截结果</TabPane>
-    <TabPane key="2" tab="Tab 2">beforeLeave 返回 true，切换成功</TabPane>
-    <TabPane key="3" tab="Tab 3">beforeLeave 返回 false，取消切换</TabPane>
-    <TabPane key="4" tab="Tab 4">beforeLeave 返回 Promise.reject，取消切换</TabPane>
-  </Tabs>
+  <va-tabs v-model:active-key="activeKey" :before-leave="onBeforeLeave">
+    <va-tab-pane key="1" tab="Tab 1">切换到下方页签，观察放行与拦截结果</va-tab-pane>
+    <va-tab-pane key="2" tab="Tab 2">beforeLeave 返回 true，切换成功</va-tab-pane>
+    <va-tab-pane key="3" tab="Tab 3">beforeLeave 返回 false，取消切换</va-tab-pane>
+    <va-tab-pane key="4" tab="Tab 4">beforeLeave 返回 Promise.reject，取消切换</va-tab-pane>
+  </va-tabs>
   <p class="mt10">最近操作：{{ tip || '暂无' }}</p>
 </template>
 ```
@@ -1706,9 +1706,9 @@ _通过 `tabClass` / `contentClass` 给页签与面板挂类名，便于用外�
 
 <br/>
 
-<Tabs v-model:active-key="classActiveKey" tab-class="demo-tab" content-class="demo-content">
-  <TabPane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-</Tabs>
+<va-tabs v-model:active-key="classActiveKey" tab-class="demo-tab" content-class="demo-content">
+  <va-tab-pane v-for="item in tabList.slice(0, 3)" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+</va-tabs>
 
 ::: details Show Code
 
@@ -1724,9 +1724,9 @@ const tabList = [
 const activeKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Tabs v-model:active-key="activeKey" tab-class="demo-tab" content-class="demo-content">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
+  <va-tabs v-model:active-key="activeKey" tab-class="demo-tab" content-class="demo-content">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
 </template>
 <style lang="less" scoped>
 :deep(.demo-tab) {
@@ -1748,12 +1748,12 @@ _开启 `centerActiveTab` 后切换页签会把激活项滚到导航区中间，
 
 <br/>
 
-<Flex vertical>
-  <Flex gap="small" align="center"> 居中：<Switch v-model:value="centerEnabled" /> </Flex>
-  <Tabs v-model:active-key="centerActiveKey" style="width: 360px" :center-active-tab="centerEnabled">
-    <TabPane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+<va-flex vertical>
+  <va-flex gap="small" align="center"> 居中：<va-switch v-model:value="centerEnabled" /> </va-flex>
+  <va-tabs v-model:active-key="centerActiveKey" style="width: 360px" :center-active-tab="centerEnabled">
+    <va-tab-pane v-for="item in moreTabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -1775,12 +1775,12 @@ const centerEnabled = ref(true)
 const centerActiveKey = ref<TabsProps['activeKey']>('1')
 </script>
 <template>
-  <Flex vertical>
-    <Flex gap="small" align="center"> 居中：<Switch v-model:value="centerEnabled" /> </Flex>
-    <Tabs v-model:active-key="centerActiveKey" style="width: 360px" :center-active-tab="centerEnabled">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+  <va-flex vertical>
+    <va-flex gap="small" align="center"> 居中：<va-switch v-model:value="centerEnabled" /> </va-flex>
+    <va-tabs v-model:active-key="centerActiveKey" style="width: 360px" :center-active-tab="centerEnabled">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -1792,62 +1792,62 @@ _组合调整下方配置项可实时预览属性效果，`justifyContent` 的 `
 
 <br/>
 
-<Flex gap="large" vertical>
-  <Row :gutter="[24, 12]">
-    <Col :span="6">
-      <Space gap="small" vertical> prefix：<Input v-model:value="state.prefix" placeholder="prefix" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> suffix：<Input v-model:value="state.suffix" placeholder="suffix" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> animated：<Switch v-model:value="state.animated" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
-        type：<RadioGroup :options="typeOptions" v-model:value="state.type" button button-style="solid" />
-      </Space>
-    </Col>
-    <Col :span="12">
-      <Space gap="small" vertical>
-        size：<RadioGroup :options="sizeOptions" v-model:value="state.size" button button-style="solid" />
-      </Space>
-    </Col>
-    <Col :span="12">
-      <Flex gap="small" vertical>
-        tabGutter：<Slider v-model:value="state.tabGutter" :min="0" :step="1" :max="100" />
-      </Flex>
-    </Col>
-    <Col :span="24">
-      <Space gap="small" vertical>
-        justifyContent：<RadioGroup
+<va-flex gap="large" vertical>
+  <va-row :gutter="[24, 12]">
+    <va-col :span="6">
+      <va-space gap="small" vertical> prefix：<va-input v-model:value="state.prefix" placeholder="prefix" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> suffix：<va-input v-model:value="state.suffix" placeholder="suffix" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> animated：<va-switch v-model:value="state.animated" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
+        type：<va-radio-group :options="typeOptions" v-model:value="state.type" button button-style="solid" />
+      </va-space>
+    </va-col>
+    <va-col :span="12">
+      <va-space gap="small" vertical>
+        size：<va-radio-group :options="sizeOptions" v-model:value="state.size" button button-style="solid" />
+      </va-space>
+    </va-col>
+    <va-col :span="12">
+      <va-flex gap="small" vertical>
+        tabGutter：<va-slider v-model:value="state.tabGutter" :min="0" :step="1" :max="100" />
+      </va-flex>
+    </va-col>
+    <va-col :span="24">
+      <va-space gap="small" vertical>
+        justifyContent：<va-radio-group
           :options="justifyOptions"
           v-model:value="state.justifyContent"
           button
           button-style="solid"
         />
-      </Space>
-    </Col>
-    <Col :span="12">
-      <Space gap="small" vertical>
-        tabPosition：<RadioGroup
+      </va-space>
+    </va-col>
+    <va-col :span="12">
+      <va-space gap="small" vertical>
+        tabPosition：<va-radio-group
           :options="positionOptions"
           v-model:value="state.tabPosition"
           button
           button-style="solid"
         />
-      </Space>
-    </Col>
-    <Col :span="12">
-      <Space gap="small" vertical>
-        destroyInactiveTabPane：<Switch v-model:value="state.destroyInactiveTabPane" />
-      </Space>
-    </Col>
-  </Row>
-  <Tabs v-model:active-key="configActiveKey" v-bind="state">
-    <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-  </Tabs>
-</Flex>
+      </va-space>
+    </va-col>
+    <va-col :span="12">
+      <va-space gap="small" vertical>
+        destroyInactiveTabPane：<va-switch v-model:value="state.destroyInactiveTabPane" />
+      </va-space>
+    </va-col>
+  </va-row>
+  <va-tabs v-model:active-key="configActiveKey" v-bind="state">
+    <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+  </va-tabs>
+</va-flex>
 
 ::: details Show Code
 
@@ -1900,62 +1900,62 @@ const state = reactive<TabsProps>({
 })
 </script>
 <template>
-  <Flex gap="large" vertical>
-    <Row :gutter="[24, 12]">
-      <Col :span="6">
-        <Space gap="small" vertical> prefix：<Input v-model:value="state.prefix" placeholder="prefix" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> suffix：<Input v-model:value="state.suffix" placeholder="suffix" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> animated：<Switch v-model:value="state.animated" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
-          type：<RadioGroup :options="typeOptions" v-model:value="state.type" button button-style="solid" />
-        </Space>
-      </Col>
-      <Col :span="12">
-        <Space gap="small" vertical>
-          size：<RadioGroup :options="sizeOptions" v-model:value="state.size" button button-style="solid" />
-        </Space>
-      </Col>
-      <Col :span="12">
-        <Flex gap="small" vertical>
-          tabGutter：<Slider v-model:value="state.tabGutter" :min="0" :step="1" :max="100" />
-        </Flex>
-      </Col>
-      <Col :span="24">
-        <Space gap="small" vertical>
-          justifyContent：<RadioGroup
+  <va-flex gap="large" vertical>
+    <va-row :gutter="[24, 12]">
+      <va-col :span="6">
+        <va-space gap="small" vertical> prefix：<va-input v-model:value="state.prefix" placeholder="prefix" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> suffix：<va-input v-model:value="state.suffix" placeholder="suffix" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> animated：<va-switch v-model:value="state.animated" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
+          type：<va-radio-group :options="typeOptions" v-model:value="state.type" button button-style="solid" />
+        </va-space>
+      </va-col>
+      <va-col :span="12">
+        <va-space gap="small" vertical>
+          size：<va-radio-group :options="sizeOptions" v-model:value="state.size" button button-style="solid" />
+        </va-space>
+      </va-col>
+      <va-col :span="12">
+        <va-flex gap="small" vertical>
+          tabGutter：<va-slider v-model:value="state.tabGutter" :min="0" :step="1" :max="100" />
+        </va-flex>
+      </va-col>
+      <va-col :span="24">
+        <va-space gap="small" vertical>
+          justifyContent：<va-radio-group
             :options="justifyOptions"
             v-model:value="state.justifyContent"
             button
             button-style="solid"
           />
-        </Space>
-      </Col>
-      <Col :span="12">
-        <Space gap="small" vertical>
-          tabPosition：<RadioGroup
+        </va-space>
+      </va-col>
+      <va-col :span="12">
+        <va-space gap="small" vertical>
+          tabPosition：<va-radio-group
             :options="positionOptions"
             v-model:value="state.tabPosition"
             button
             button-style="solid"
           />
-        </Space>
-      </Col>
-      <Col :span="12">
-        <Space gap="small" vertical>
-          destroyInactiveTabPane：<Switch v-model:value="state.destroyInactiveTabPane" />
-        </Space>
-      </Col>
-    </Row>
-    <Tabs v-model:active-key="activeKey" v-bind="state">
-      <TabPane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</TabPane>
-    </Tabs>
-  </Flex>
+        </va-space>
+      </va-col>
+      <va-col :span="12">
+        <va-space gap="small" vertical>
+          destroyInactiveTabPane：<va-switch v-model:value="state.destroyInactiveTabPane" />
+        </va-space>
+      </va-col>
+    </va-row>
+    <va-tabs v-model:active-key="activeKey" v-bind="state">
+      <va-tab-pane v-for="item in tabList" :key="item.key" :tab="item.tab">{{ item.content }}</va-tab-pane>
+    </va-tabs>
+  </va-flex>
 </template>
 ```
 
@@ -1969,7 +1969,7 @@ const state = reactive<TabsProps>({
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| activeKey <Tag color="cyan">v-model</Tag> | 当前激活 `tab` 面板的 `key` | string &#124; number | undefined |
+| activeKey <va-tag color="cyan">v-model</va-tag> | 当前激活 `tab` 面板的 `key` | string &#124; number | undefined |
 | defaultActiveKey | 非受控时的初始激活 `key`，仅在未传 `activeKey` 时生效 | string &#124; number | undefined |
 | prefix | 标签页前缀 | string | undefined |
 | suffix | 标签页后缀 | string | undefined |

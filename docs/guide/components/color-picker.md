@@ -123,7 +123,7 @@ function handleOpenChange(value: boolean) {
 
 ## 基本使用
 
-<ColorPicker :width="240" v-model:value="colorValue" />
+<va-color-picker :width="240" v-model:value="colorValue" />
 
 ::: details Show Code
 
@@ -136,7 +136,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <ColorPicker :width="240" v-model:value="colorValue" />
+  <va-color-picker :width="240" v-model:value="colorValue" />
 </template>
 ```
 
@@ -148,10 +148,10 @@ _`showAlpha` 控制是否可调节 `alpha` 通道_
 
 <br/>
 
-<Space vertical>
-  <Space align="center"> showAlpha: <Switch v-model:value="showAlpha"></Switch> </Space>
-  <ColorPicker :width="240" default-value="#ff6900" :show-alpha="showAlpha" />
-</Space>
+<va-space vertical>
+  <va-space align="center"> showAlpha: <va-switch v-model:value="showAlpha"></va-switch> </va-space>
+  <va-color-picker :width="240" default-value="#ff6900" :show-alpha="showAlpha" />
+</va-space>
 
 ::: details Show Code
 
@@ -161,10 +161,10 @@ import { ref } from 'vue'
 const showAlpha = ref(false)
 </script>
 <template>
-  <Space vertical>
-    <Space align="center"> showAlpha: <Switch v-model:value="showAlpha"></Switch> </Space>
-    <ColorPicker :width="240" default-value="#ff6900" :show-alpha="showAlpha" />
-  </Space>
+  <va-space vertical>
+    <va-space align="center"> showAlpha: <va-switch v-model:value="showAlpha"></va-switch> </va-space>
+    <va-color-picker :width="240" default-value="#ff6900" :show-alpha="showAlpha" />
+  </va-space>
 </template>
 ```
 
@@ -172,21 +172,21 @@ const showAlpha = ref(false)
 
 ## 尺寸
 
-<Space vertical>
-  <ColorPicker :width="240" size="small" />
-  <ColorPicker :width="240" />
-  <ColorPicker :width="240" size="large" />
-</Space>
+<va-space vertical>
+  <va-color-picker :width="240" size="small" />
+  <va-color-picker :width="240" />
+  <va-color-picker :width="240" size="large" />
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space vertical>
-    <ColorPicker :width="240" size="small" />
-    <ColorPicker :width="240" />
-    <ColorPicker :width="240" size="large" />
-  </Space>
+  <va-space vertical>
+    <va-color-picker :width="240" size="small" />
+    <va-color-picker :width="240" />
+    <va-color-picker :width="240" size="large" />
+  </va-space>
 </template>
 ```
 
@@ -194,13 +194,13 @@ const showAlpha = ref(false)
 
 ## 禁用
 
-<ColorPicker :width="240" default-value="#ff6900" disabled />
+<va-color-picker :width="240" default-value="#ff6900" disabled />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <ColorPicker :width="240" default-value="#ff6900" disabled />
+  <va-color-picker :width="240" default-value="#ff6900" disabled />
 </template>
 ```
 
@@ -212,10 +212,10 @@ _使用 `modes` 设定可选的颜色格式_
 
 <br/>
 
-<Space vertical>
-  <Space align="center"> modes: <CheckboxGroup :options="modeOptions" v-model:value="modes" /> </Space>
-  <ColorPicker :width="240" default-value="#ff6900" :modes="modes" />
-</Space>
+<va-space vertical>
+  <va-space align="center"> modes: <va-checkbox-group :options="modeOptions" v-model:value="modes" /> </va-space>
+  <va-color-picker :width="240" default-value="#ff6900" :modes="modes" />
+</va-space>
 
 ::: details Show Code
 
@@ -244,10 +244,10 @@ const modeOptions: CheckboxGroupOption[] = [
 const modes = ref(['rgb', 'hex'])
 </script>
 <template>
-  <Space vertical>
-    <Space align="center"> modes: <CheckboxGroup :options="modeOptions" v-model:value="modes" /> </Space>
-    <ColorPicker :width="240" default-value="#ff6900" :modes="modes" />
-  </Space>
+  <va-space vertical>
+    <va-space align="center"> modes: <va-checkbox-group :options="modeOptions" v-model:value="modes" /> </va-space>
+    <va-color-picker :width="240" default-value="#ff6900" :modes="modes" />
+  </va-space>
 </template>
 ```
 
@@ -259,9 +259,9 @@ _在 `actions` 属性中添加 `confirm` / `clear`，即可显示对应的确认
 
 <br/>
 
-<Space vertical>
-  <Space align="center"> actions: <CheckboxGroup :options="actionOptions" v-model:value="actions" /> </Space>
-  <ColorPicker
+<va-space vertical>
+  <va-space align="center"> actions: <va-checkbox-group :options="actionOptions" v-model:value="actions" /> </va-space>
+  <va-color-picker
     :width="240"
     default-value="#ff6900"
     :actions="actions"
@@ -269,7 +269,7 @@ _在 `actions` 属性中添加 `confirm` / `clear`，即可显示对应的确认
     @confirm="handleConfirm"
     @clear="handleClear"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -299,9 +299,9 @@ function handleClear() {
 }
 </script>
 <template>
-  <Space vertical>
-    <Space align="center"> actions: <CheckboxGroup :options="actionOptions" v-model:value="actions" /> </Space>
-    <ColorPicker
+  <va-space vertical>
+    <va-space align="center"> actions: <va-checkbox-group :options="actionOptions" v-model:value="actions" /> </va-space>
+    <va-color-picker
       :width="240"
       default-value="#ff6900"
       :actions="actions"
@@ -309,7 +309,7 @@ function handleClear() {
       @confirm="handleConfirm"
       @clear="handleClear"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -321,7 +321,7 @@ _使用 `swatches` 设置预设色板，色板支持鼠标点击与键盘 `Enter
 
 <br/>
 
-<ColorPicker :width="240" default-value="#ff6900" :swatches="swatches" @update:value="handleUpdateValue" />
+<va-color-picker :width="240" default-value="#ff6900" :swatches="swatches" @update:value="handleUpdateValue" />
 
 ::: details Show Code
 
@@ -342,7 +342,7 @@ function handleUpdateValue(color: string) {
 }
 </script>
 <template>
-  <ColorPicker :width="240" default-value="#ff6900" :swatches="swatches" @update:value="handleUpdateValue" />
+  <va-color-picker :width="240" default-value="#ff6900" :swatches="swatches" @update:value="handleUpdateValue" />
 </template>
 ```
 
@@ -354,27 +354,27 @@ _使用 `trigger` 插槽自定义触发器（点击开合、面板定位与外�
 
 <br/>
 
-<Space align="center">
-  <ColorPicker v-model:value="triggerColor1" @complete="handleComplete">
+<va-space align="center">
+  <va-color-picker v-model:value="triggerColor1" @complete="handleComplete">
     <template #trigger="{ value }">
-      <Button shape="circle" type="text">
+      <va-button shape="circle" type="text">
         <template #icon>
           <BgColorsOutlined :style="{ color: value }" />
         </template>
-      </Button>
+      </va-button>
     </template>
-  </ColorPicker>
-  <ColorPicker v-model:value="triggerColor2" @complete="handleComplete">
+  </va-color-picker>
+  <va-color-picker v-model:value="triggerColor2" @complete="handleComplete">
     <template #trigger="{ value }">
       <span class="trigger-dot" :style="`background-color: ${value || '#000000'}`"></span>
     </template>
-  </ColorPicker>
-  <ColorPicker v-model:value="triggerColor3" @complete="handleComplete">
+  </va-color-picker>
+  <va-color-picker v-model:value="triggerColor3" @complete="handleComplete">
     <template #trigger="{ value }">
       <span class="trigger-text" :style="`color: ${value}`">{{ value }}</span>
     </template>
-  </ColorPicker>
-</Space>
+  </va-color-picker>
+</va-space>
 
 ::: details Show Code
 
@@ -390,30 +390,30 @@ function handleComplete(color: string) {
 }
 </script>
 <template>
-  <Space align="center">
-    <ColorPicker v-model:value="triggerColor1" @complete="handleComplete">
+  <va-space align="center">
+    <va-color-picker v-model:value="triggerColor1" @complete="handleComplete">
       <template #trigger="{ value }">
-        <Button shape="circle" type="text">
+        <va-button shape="circle" type="text">
           <template #icon>
             <BgColorsOutlined :style="{ color: value }" />
           </template>
-        </Button>
+        </va-button>
       </template>
-    </ColorPicker>
-    <ColorPicker v-model:value="triggerColor2" @complete="handleComplete">
+    </va-color-picker>
+    <va-color-picker v-model:value="triggerColor2" @complete="handleComplete">
       <template #trigger="{ value }">
         <span
           class="trigger-dot"
           :style="`background-color: ${value || '#000000'}`"
         ></span>
       </template>
-    </ColorPicker>
-    <ColorPicker v-model:value="triggerColor3" @complete="handleComplete">
+    </va-color-picker>
+    <va-color-picker v-model:value="triggerColor3" @complete="handleComplete">
       <template #trigger="{ value }">
         <span class="trigger-text" :style="`color: ${value}`">{{ value }}</span>
       </template>
-    </ColorPicker>
-  </Space>
+    </va-color-picker>
+  </va-space>
 </template>
 ```
 
@@ -425,10 +425,10 @@ _使用 `showPreview` 控制预览块显隐；点击预览块可唤起浏览器�
 
 <br/>
 
-<Space vertical>
-  <Space align="center"> showPreview: <Switch v-model:value="showPreview"></Switch> </Space>
-  <ColorPicker :width="240" default-value="#ff6900" :show-preview="showPreview" @update:value="handleUpdateValue" />
-</Space>
+<va-space vertical>
+  <va-space align="center"> showPreview: <va-switch v-model:value="showPreview"></va-switch> </va-space>
+  <va-color-picker :width="240" default-value="#ff6900" :show-preview="showPreview" @update:value="handleUpdateValue" />
+</va-space>
 
 ::: details Show Code
 
@@ -441,10 +441,10 @@ function handleUpdateValue(color: string) {
 }
 </script>
 <template>
-  <Space vertical>
-    <Space align="center"> showPreview: <Switch v-model:value="showPreview"></Switch> </Space>
-    <ColorPicker :width="240" default-value="#ff6900" :show-preview="showPreview" @update:value="handleUpdateValue" />
-  </Space>
+  <va-space vertical>
+    <va-space align="center"> showPreview: <va-switch v-model:value="showPreview"></va-switch> </va-space>
+    <va-color-picker :width="240" default-value="#ff6900" :show-preview="showPreview" @update:value="handleUpdateValue" />
+  </va-space>
 </template>
 ```
 
@@ -456,11 +456,11 @@ _使用 `placement` 设置面板的弹出位置（默认 `bottomLeft`）；`offs
 
 <br/>
 
-<Space vertical>
-  <Space align="center"> placement: <Segmented v-model:value="placement" :options="placementOptions" /> </Space>
-  <Space align="center"> offset: <InputNumber v-model:value="offset" :min="0" :max="40" /> </Space>
-  <ColorPicker :width="240" default-value="#ff6900" :placement="placement" :offset="offset" />
-</Space>
+<va-space vertical>
+  <va-space align="center"> placement: <va-segmented v-model:value="placement" :options="placementOptions" /> </va-space>
+  <va-space align="center"> offset: <va-input-number v-model:value="offset" :min="0" :max="40" /> </va-space>
+  <va-color-picker :width="240" default-value="#ff6900" :placement="placement" :offset="offset" />
+</va-space>
 
 ::: details Show Code
 
@@ -484,11 +484,11 @@ const placementOptions: { label: string; value: Placement }[] = [
 ]
 </script>
 <template>
-  <Space vertical>
-    <Space align="center"> placement: <Segmented v-model:value="placement" :options="placementOptions" /> </Space>
-    <Space align="center"> offset: <InputNumber v-model:value="offset" :min="0" :max="40" /> </Space>
-    <ColorPicker :width="240" default-value="#ff6900" :placement="placement" :offset="offset" />
-  </Space>
+  <va-space vertical>
+    <va-space align="center"> placement: <va-segmented v-model:value="placement" :options="placementOptions" /> </va-space>
+    <va-space align="center"> offset: <va-input-number v-model:value="offset" :min="0" :max="40" /> </va-space>
+    <va-color-picker :width="240" default-value="#ff6900" :placement="placement" :offset="offset" />
+  </va-space>
 </template>
 ```
 
@@ -500,15 +500,15 @@ _通过 `label` 属性（可返回字符串或 `VNode`）或 `label` 插槽自�
 
 <br/>
 
-<Space vertical>
-  <ColorPicker :width="240" v-model:value="labelValue" :label="labelFormat" />
-  <ColorPicker :width="240" v-model:value="labelValue" :label="labelRender" />
-  <ColorPicker :width="240" v-model:value="labelValue">
+<va-space vertical>
+  <va-color-picker :width="240" v-model:value="labelValue" :label="labelFormat" />
+  <va-color-picker :width="240" v-model:value="labelValue" :label="labelRender" />
+  <va-color-picker :width="240" v-model:value="labelValue">
     <template #label="{ color }">
       I'm {{ color }}
     </template>
-  </ColorPicker>
-</Space>
+  </va-color-picker>
+</va-space>
 
 ::: details Show Code
 
@@ -524,15 +524,15 @@ function labelRender(color: string) {
 }
 </script>
 <template>
-  <Space vertical>
-    <ColorPicker :width="240" v-model:value="labelValue" :label="labelFormat" />
-    <ColorPicker :width="240" v-model:value="labelValue" :label="labelRender" />
-    <ColorPicker :width="240" v-model:value="labelValue">
+  <va-space vertical>
+    <va-color-picker :width="240" v-model:value="labelValue" :label="labelFormat" />
+    <va-color-picker :width="240" v-model:value="labelValue" :label="labelRender" />
+    <va-color-picker :width="240" v-model:value="labelValue">
       <template #label="{ color }">
         I'm {{ color }}
       </template>
-    </ColorPicker>
-  </Space>
+    </va-color-picker>
+  </va-space>
 </template>
 ```
 
@@ -544,8 +544,8 @@ _通过 `panelStyle` 设置面板样式、`panelClass` 自定义面板类名，�
 
 <br/>
 
-<Space align="center">
-  <ColorPicker
+<va-space align="center">
+  <va-color-picker
     :width="240"
     :panel-style="{
       width: '280px',
@@ -553,16 +553,16 @@ _通过 `panelStyle` 设置面板样式、`panelClass` 自定义面板类名，�
       borderRadius: '8px'
     }"
   />
-  <ColorPicker :width="240" default-value="#ff6900" panel-class="custom-color-picker-panel" />
-  <ColorPicker :width="240" default-value="#ff6900" :z-index="1100" />
-</Space>
+  <va-color-picker :width="240" default-value="#ff6900" panel-class="custom-color-picker-panel" />
+  <va-color-picker :width="240" default-value="#ff6900" :z-index="1100" />
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space align="center">
-    <ColorPicker
+  <va-space align="center">
+    <va-color-picker
       :width="240"
       :panel-style="{
         width: '280px',
@@ -570,9 +570,9 @@ _通过 `panelStyle` 设置面板样式、`panelClass` 自定义面板类名，�
         borderRadius: '8px'
       }"
     />
-    <ColorPicker :width="240" default-value="#ff6900" panel-class="custom-color-picker-panel" />
-    <ColorPicker :width="240" default-value="#ff6900" :z-index="1100" />
-  </Space>
+    <va-color-picker :width="240" default-value="#ff6900" panel-class="custom-color-picker-panel" />
+    <va-color-picker :width="240" default-value="#ff6900" :z-index="1100" />
+  </va-space>
 </template>
 
 <style lang="less">
@@ -590,17 +590,17 @@ _通过 `panelStyle` 设置面板样式、`panelClass` 自定义面板类名，�
 
 ## 额外页脚
 
-<ColorPicker :width="240">
+<va-color-picker :width="240">
   <template #footer> extra footer </template>
-</ColorPicker>
+</va-color-picker>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <ColorPicker :width="240">
+  <va-color-picker :width="240">
     <template #footer> extra footer </template>
-  </ColorPicker>
+  </va-color-picker>
 </template>
 ```
 
@@ -612,11 +612,11 @@ _使用 `v-model:open` 控制面板显隐；点击触发器、点击外部与 `E
 
 <br/>
 
-<Space align="center">
-  <ColorPicker :width="240" default-value="#ff6900" v-model:open="open" @open-change="handleOpenChange" />
-  <Button type="primary" :disabled="open" @click="open = true">显示</Button>
-  <Button :disabled="!open" @click="open = false">隐藏</Button>
-</Space>
+<va-space align="center">
+  <va-color-picker :width="240" default-value="#ff6900" v-model:open="open" @open-change="handleOpenChange" />
+  <va-button type="primary" :disabled="open" @click="open = true">显示</va-button>
+  <va-button :disabled="!open" @click="open = false">隐藏</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -629,11 +629,11 @@ function handleOpenChange(value: boolean) {
 }
 </script>
 <template>
-  <Space align="center">
-    <ColorPicker :width="240" default-value="#ff6900" v-model:open="open" @open-change="handleOpenChange" />
-    <Button type="primary" :disabled="open" @click="open = true">显示</Button>
-    <Button :disabled="!open" @click="open = false">隐藏</Button>
-  </Space>
+  <va-space align="center">
+    <va-color-picker :width="240" default-value="#ff6900" v-model:open="open" @open-change="handleOpenChange" />
+    <va-button type="primary" :disabled="open" @click="open = true">显示</va-button>
+    <va-button :disabled="!open" @click="open = false">隐藏</va-button>
+  </va-space>
 </template>
 ```
 
@@ -647,13 +647,13 @@ _设置 `destroyOnHide` 后，面板在离开动画结束时卸载 `DOM`，再�
 
 <br/>
 
-<Space vertical>
-  <Space align="center"> to: <Segmented v-model:value="toMode" :options="toOptions" /> </Space>
-  <Space align="center"> destroyOnHide: <Switch v-model:value="destroyMode" /> </Space>
+<va-space vertical>
+  <va-space align="center"> to: <va-segmented v-model:value="toMode" :options="toOptions" /> </va-space>
+  <va-space align="center"> destroyOnHide: <va-switch v-model:value="destroyMode" /> </va-space>
   <div ref="containerRef" style="display: inline-block; padding: 48px 24px; border-radius: 8px; border: 1px dashed #d9d9d9">
-    <ColorPicker :width="240" default-value="#ff6900" :to="panelTo" :destroy-on-hide="destroyMode" />
+    <va-color-picker :width="240" default-value="#ff6900" :to="panelTo" :destroy-on-hide="destroyMode" />
   </div>
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -678,16 +678,16 @@ const panelTo = computed(() => {
 })
 </script>
 <template>
-  <Space vertical>
-    <Space align="center"> to: <Segmented v-model:value="toMode" :options="toOptions" /> </Space>
-    <Space align="center"> destroyOnHide: <Switch v-model:value="destroyMode" /> </Space>
+  <va-space vertical>
+    <va-space align="center"> to: <va-segmented v-model:value="toMode" :options="toOptions" /> </va-space>
+    <va-space align="center"> destroyOnHide: <va-switch v-model:value="destroyMode" /> </va-space>
     <div
       ref="containerRef"
       style="display: inline-block; padding: 48px 24px; border-radius: 8px; border: 1px dashed #d9d9d9"
     >
-      <ColorPicker :width="240" default-value="#ff6900" :to="panelTo" :destroy-on-hide="destroyMode" />
+      <va-color-picker :width="240" default-value="#ff6900" :to="panelTo" :destroy-on-hide="destroyMode" />
     </div>
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -701,9 +701,9 @@ const panelTo = computed(() => {
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| value <Tag color="cyan">v-model</Tag> | 颜色选择器的值；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值） | string | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 颜色选择器的值；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值） | string | undefined |
 | defaultValue | 非受控时的初始颜色值 | string | undefined |
-| open <Tag color="cyan">v-model</Tag> | 面板是否展开；传入即受控，不传时由组件内部维护 | boolean | undefined |
+| open <va-tag color="cyan">v-model</va-tag> | 面板是否展开；传入即受控，不传时由组件内部维护 | boolean | undefined |
 | defaultOpen | 非受控时面板的初始显隐 | boolean | false |
 | label | 展示的内容，返回值同时支持字符串与 `VNode` | (color: string) => VNodeChild | undefined |
 | swatches | 色板的值 | string[] | [] |

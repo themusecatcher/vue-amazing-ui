@@ -15,9 +15,9 @@ function toggleMode(): void {
 </script>
 <template>
   <!-- 与主题色浮钮同列（后者 bottom: 100），位于其上方；right 与滚动条宽度补偿沿用 FloatButton 默认值 -->
-  <FloatButton :type="buttonType" :bottom="160" :tooltip="tooltip" @click="toggleMode">
+  <va-float-button :type="buttonType" :bottom="160" :tooltip="tooltip" @click="toggleMode">
     <template #icon>
       <ThemeModeIcon :dark="!isDark" />
     </template>
-  </FloatButton>
+  </va-float-button>
 </template>

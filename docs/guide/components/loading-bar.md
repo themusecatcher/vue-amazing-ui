@@ -11,7 +11,7 @@ _加载进度条_
 - 显示上传图片或文件的上传进度
 
 ::: warning 提示
-`LoadingBar` 推荐在组件 `setup` 内通过 `useLoadingBar()` 调用，使用前需在应用根节点放置一次 `<LoadingBarProvider>`。<br/>
+`LoadingBar` 推荐在组件 `setup` 内通过 `useLoadingBar()` 调用，使用前需在应用根节点放置一次 `<va-loading-bar-provider>`。<br/>
 如果你想在 `setup` 外使用（例如 `axios` 拦截器、路由守卫、`Pinia action` 等），请参考文档末尾的 [在 setup 外使用](#在-setup-外使用)。
 :::
 
@@ -19,20 +19,20 @@ _加载进度条_
 
 | 调用方式 | `API` | 适用位置 |
 | :-- | :-- | :-- |
-| 组件树内调用 <Tag color="success" size="small">推荐</Tag> | `useLoadingBar()` | 组件 `setup` 内，需外层存在 `<LoadingBarProvider>` |
-| 脱离组件树调用 <Tag color="processing" size="small">无需 LoadingBarProvider</Tag> | `createDiscreteApi()` | 任意位置（`axios` 拦截器、路由守卫、`Pinia action` 等） |
+| 组件树内调用 <va-tag color="success" size="small">推荐</va-tag> | `useLoadingBar()` | 组件 `setup` 内，需外层存在 `<va-loading-bar-provider>` |
+| 脱离组件树调用 <va-tag color="processing" size="small">无需 LoadingBarProvider</va-tag> | `createDiscreteApi()` | 任意位置（`axios` 拦截器、路由守卫、`Pinia action` 等） |
 
-### 组件树内使用：`useLoadingBar()` <Tag color="success" size="small">推荐</Tag>
+### 组件树内使用：`useLoadingBar()` <va-tag color="success" size="small">推荐</va-tag>
 
 <br/>
 
-_适用于组件内部调用：先在应用根节点放置一次 `<LoadingBarProvider>`，之后任意层级组件均可通过 `useLoadingBar()` 取得同一实例_
+_适用于组件内部调用：先在应用根节点放置一次 `<va-loading-bar-provider>`，之后任意层级组件均可通过 `useLoadingBar()` 取得同一实例_
 
 ::: info 关于 `LoadingBarProvider` 与 `LoadingBar`
 
 - `LoadingBarProvider` 内部渲染一个 `LoadingBar` 组件，并通过 `provide/inject` 向下提供 `useLoadingBar()` 所需的 `API`，自身不渲染任何可见内容
 - 加载条的配置属性（`loadingBarSize` / `colorLoading` / `colorFinish` / `colorError` / `loadingBarStyle` / `to` 等）会透传给内部的 `LoadingBar`，因此直接参考下方 [LoadingBar Props](#loadingbar-props) 设置即可
-- 使用 `useLoadingBar()` 时，组件级配置设置在 `<LoadingBarProvider>` 上（无法直接接触内部 `LoadingBar`）；逐次调用的参数差异通过 `start(from, to, status)` 传入
+- 使用 `useLoadingBar()` 时，组件级配置设置在 `<va-loading-bar-provider>` 上（无法直接接触内部 `LoadingBar`）；逐次调用的参数差异通过 `start(from, to, status)` 传入
 
 :::
 
@@ -45,9 +45,9 @@ _适用于组件内部调用：先在应用根节点放置一次 `<LoadingBarPro
 import { LoadingBarProvider } from 'vue-amazing-ui'
 </script>
 <template>
-  <LoadingBarProvider>
+  <va-loading-bar-provider>
     <RouterView />
-  </LoadingBarProvider>
+  </va-loading-bar-provider>
 </template>
 ```
 
@@ -66,7 +66,7 @@ function onClick() {
 }
 </script>
 <template>
-  <Button @click="onClick">开始加载</Button>
+  <va-button @click="onClick">开始加载</va-button>
 </template>
 ```
 
@@ -76,7 +76,7 @@ function onClick() {
 import { computed, ref } from 'vue'
 import { LoadingBarProvider, createDiscreteApi, useLoadingBar } from 'vue-amazing-ui'
 import type { ConfigProviderTheme, DiscreteApiInstance, LoadingBarApi } from 'vue-amazing-ui'
-// 组件树内获取 api：docs 站点已在主题层全局包裹 <LoadingBarProvider>（本项目 App.vue 同样在入口全局包裹）
+// 组件树内获取 api：docs 站点已在主题层全局包裹 <va-loading-bar-provider>（本项目 App.vue 同样在入口全局包裹）
 const loadingBar = useLoadingBar()
 // 基本使用
 const finishDisabled = ref<boolean>(true)
@@ -200,7 +200,7 @@ function onDiscreteError() {
 
 ---
 
-> 本文档网站已在主题层全局包裹 `<LoadingBarProvider>`，以下演示均通过 `useLoadingBar()` 获取实例（与真实项目用法一致）；需要不同配置的演示，均通过页面内局部嵌套 `<LoadingBarProvider>` 实现。
+> 本文档网站已在主题层全局包裹 `<va-loading-bar-provider>`，以下演示均通过 `useLoadingBar()` 获取实例（与真实项目用法一致）；需要不同配置的演示，均通过页面内局部嵌套 `<va-loading-bar-provider>` 实现。
 
 ## 基本使用
 
@@ -208,11 +208,11 @@ _点击「开始」后加载条出现在页面顶部_
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onStart">开始</Button>
-  <Button :disabled="finishDisabled" @click="onFinish">结束</Button>
-  <Button type="danger" @click="onError">报个错</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onStart">开始</va-button>
+  <va-button :disabled="finishDisabled" @click="onFinish">结束</va-button>
+  <va-button type="danger" @click="onError">报个错</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -236,11 +236,11 @@ function onError() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onStart">开始</Button>
-    <Button :disabled="finishDisabled" @click="onFinish">结束</Button>
-    <Button type="danger" @click="onError">报个错</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onStart">开始</va-button>
+    <va-button :disabled="finishDisabled" @click="onFinish">结束</va-button>
+    <va-button type="danger" @click="onError">报个错</va-button>
+  </va-space>
 </template>
 ```
 
@@ -248,23 +248,23 @@ function onError() {
 
 ## 局部加载条
 
-_通过 `to` 指定加载条的挂载位置，配合 `container-style` 让它落在局部容器内；`to` 属组件级配置，只能声明在 `<LoadingBarProvider>` 上，所以局部加载条需要自己的 Provider（入口的全局实例挂在 `body`，只做页面顶部）_
+_通过 `to` 指定加载条的挂载位置，配合 `container-style` 让它落在局部容器内；`to` 属组件级配置，只能声明在 `<va-loading-bar-provider>` 上，所以局部加载条需要自己的 Provider（入口的全局实例挂在 `body`，只做页面顶部）_
 
 <br/>
 
 <div class="card-container">
   <div ref="localCardRef" class="card-target"></div>
-  <LoadingBarProvider
+  <va-loading-bar-provider
     :to="localCardRef"
     :container-style="{ position: 'absolute' }"
     @ready="localLoadingBar = $event"
   >
-    <Space>
-      <Button type="primary" @click="onLocalStart">开始</Button>
-      <Button :disabled="localFinishDisabled" @click="onLocalFinish">结束</Button>
-      <Button type="danger" @click="onLocalError">报个错</Button>
-    </Space>
-  </LoadingBarProvider>
+    <va-space>
+      <va-button type="primary" @click="onLocalStart">开始</va-button>
+      <va-button :disabled="localFinishDisabled" @click="onLocalFinish">结束</va-button>
+      <va-button type="danger" @click="onLocalError">报个错</va-button>
+    </va-space>
+  </va-loading-bar-provider>
 </div>
 
 ::: tip
@@ -314,17 +314,17 @@ function onLocalError() {
 <template>
   <div class="card-container">
     <div ref="localCardRef" class="card-target"></div>
-    <LoadingBarProvider
+    <va-loading-bar-provider
       :to="localCardRef"
       :container-style="{ position: 'absolute' }"
       @ready="localLoadingBar = $event"
     >
-      <Space>
-        <Button type="primary" @click="onLocalStart">开始</Button>
-        <Button :disabled="localFinishDisabled" @click="onLocalFinish">结束</Button>
-        <Button type="danger" @click="onLocalError">报个错</Button>
-      </Space>
-    </LoadingBarProvider>
+      <va-space>
+        <va-button type="primary" @click="onLocalStart">开始</va-button>
+        <va-button :disabled="localFinishDisabled" @click="onLocalFinish">结束</va-button>
+        <va-button type="danger" @click="onLocalError">报个错</va-button>
+      </va-space>
+    </va-loading-bar-provider>
   </div>
 </template>
 <style lang="less" scoped>
@@ -355,7 +355,7 @@ _通过 `loading-bar-size` / `color-loading` / `color-finish` / `color-error` �
 
 <div class="card-container">
   <div ref="customCardRef" class="card-target"></div>
-  <LoadingBarProvider
+  <va-loading-bar-provider
     :to="customCardRef"
     :container-style="{ position: 'absolute' }"
     :loading-bar-size="5"
@@ -364,12 +364,12 @@ _通过 `loading-bar-size` / `color-loading` / `color-finish` / `color-error` �
     color-error="magenta"
     @ready="customLoadingBar = $event"
   >
-    <Space>
-      <Button type="primary" @click="onCustomStart">开始</Button>
-      <Button :disabled="customFinishDisabled" @click="onCustomFinish">结束</Button>
-      <Button type="danger" @click="onCustomError">报个错</Button>
-    </Space>
-  </LoadingBarProvider>
+    <va-space>
+      <va-button type="primary" @click="onCustomStart">开始</va-button>
+      <va-button :disabled="customFinishDisabled" @click="onCustomFinish">结束</va-button>
+      <va-button type="danger" @click="onCustomError">报个错</va-button>
+    </va-space>
+  </va-loading-bar-provider>
 </div>
 
 ::: details Show Code
@@ -398,7 +398,7 @@ function onCustomError() {
 <template>
   <div class="card-container">
     <div ref="customCardRef" class="card-target"></div>
-    <LoadingBarProvider
+    <va-loading-bar-provider
       :to="customCardRef"
       :container-style="{ position: 'absolute' }"
       :loading-bar-size="5"
@@ -407,12 +407,12 @@ function onCustomError() {
       color-error="magenta"
       @ready="customLoadingBar = $event"
     >
-      <Space>
-        <Button type="primary" @click="onCustomStart">开始</Button>
-        <Button :disabled="customFinishDisabled" @click="onCustomFinish">结束</Button>
-        <Button type="danger" @click="onCustomError">报个错</Button>
-      </Space>
-    </LoadingBarProvider>
+      <va-space>
+        <va-button type="primary" @click="onCustomStart">开始</va-button>
+        <va-button :disabled="customFinishDisabled" @click="onCustomFinish">结束</va-button>
+        <va-button type="danger" @click="onCustomError">报个错</va-button>
+      </va-space>
+    </va-loading-bar-provider>
   </div>
 </template>
 <style lang="less" scoped>
@@ -443,18 +443,18 @@ _`loading-bar-style` 按状态（`loading` / `finish` / `error`）给进度条�
 
 <div class="card-container">
   <div ref="stateCardRef" class="card-target"></div>
-  <LoadingBarProvider
+  <va-loading-bar-provider
     :to="stateCardRef"
     :container-style="{ position: 'absolute' }"
     :loading-bar-style="stateLoadingBarStyle"
     @ready="stateLoadingBar = $event"
   >
-    <Space>
-      <Button type="primary" @click="onStateStart">开始</Button>
-      <Button :disabled="stateFinishDisabled" @click="onStateFinish">结束</Button>
-      <Button type="danger" @click="onStateError">报个错</Button>
-    </Space>
-  </LoadingBarProvider>
+    <va-space>
+      <va-button type="primary" @click="onStateStart">开始</va-button>
+      <va-button :disabled="stateFinishDisabled" @click="onStateFinish">结束</va-button>
+      <va-button type="danger" @click="onStateError">报个错</va-button>
+    </va-space>
+  </va-loading-bar-provider>
 </div>
 
 ::: details Show Code
@@ -496,18 +496,18 @@ function onStateError() {
 <template>
   <div class="card-container">
     <div ref="stateCardRef" class="card-target"></div>
-    <LoadingBarProvider
+    <va-loading-bar-provider
       :to="stateCardRef"
       :container-style="{ position: 'absolute' }"
       :loading-bar-style="stateLoadingBarStyle"
       @ready="stateLoadingBar = $event"
     >
-      <Space>
-        <Button type="primary" @click="onStateStart">开始</Button>
-        <Button :disabled="stateFinishDisabled" @click="onStateFinish">结束</Button>
-        <Button type="danger" @click="onStateError">报个错</Button>
-      </Space>
-    </LoadingBarProvider>
+      <va-space>
+        <va-button type="primary" @click="onStateStart">开始</va-button>
+        <va-button :disabled="stateFinishDisabled" @click="onStateFinish">结束</va-button>
+        <va-button type="danger" @click="onStateError">报个错</va-button>
+      </va-space>
+    </va-loading-bar-provider>
   </div>
 </template>
 <style lang="less" scoped>
@@ -536,28 +536,28 @@ _加载条跟随 `ConfigProvider` 的主题色：`theme.seed.primary` 改整片�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     primaryColor:
-    <ColorPicker :width="200" v-model:value="themeColor" />
-  </Space>
-  <ConfigProvider :theme="loadingBarTheme">
+    <va-color-picker :width="200" v-model:value="themeColor" />
+  </va-space>
+  <va-config-provider :theme="loadingBarTheme">
     <div class="card-container">
       <div ref="themeCardRef" class="card-target"></div>
-      <LoadingBarProvider
+      <va-loading-bar-provider
         :to="themeCardRef"
         :container-style="{ position: 'absolute' }"
         @ready="themeLoadingBar = $event"
       >
-        <Space>
-          <Button type="primary" @click="onThemeStart">开始</Button>
-          <Button :disabled="themeFinishDisabled" @click="onThemeFinish">结束</Button>
-          <Button type="danger" @click="onThemeError">报个错</Button>
-        </Space>
-      </LoadingBarProvider>
+        <va-space>
+          <va-button type="primary" @click="onThemeStart">开始</va-button>
+          <va-button :disabled="themeFinishDisabled" @click="onThemeFinish">结束</va-button>
+          <va-button type="danger" @click="onThemeError">报个错</va-button>
+        </va-space>
+      </va-loading-bar-provider>
     </div>
-  </ConfigProvider>
-</Flex>
+  </va-config-provider>
+</va-flex>
 
 ::: details Show Code
 
@@ -589,28 +589,28 @@ function onThemeError() {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       primaryColor:
-      <ColorPicker :width="200" v-model:value="themeColor" />
-    </Space>
-    <ConfigProvider :theme="loadingBarTheme">
+      <va-color-picker :width="200" v-model:value="themeColor" />
+    </va-space>
+    <va-config-provider :theme="loadingBarTheme">
       <div class="card-container">
         <div ref="themeCardRef" class="card-target"></div>
-        <LoadingBarProvider
+        <va-loading-bar-provider
           :to="themeCardRef"
           :container-style="{ position: 'absolute' }"
           @ready="themeLoadingBar = $event"
         >
-          <Space>
-            <Button type="primary" @click="onThemeStart">开始</Button>
-            <Button :disabled="themeFinishDisabled" @click="onThemeFinish">结束</Button>
-            <Button type="danger" @click="onThemeError">报个错</Button>
-          </Space>
-        </LoadingBarProvider>
+          <va-space>
+            <va-button type="primary" @click="onThemeStart">开始</va-button>
+            <va-button :disabled="themeFinishDisabled" @click="onThemeFinish">结束</va-button>
+            <va-button type="danger" @click="onThemeError">报个错</va-button>
+          </va-space>
+        </va-loading-bar-provider>
       </div>
-    </ConfigProvider>
-  </Flex>
+    </va-config-provider>
+  </va-flex>
 </template>
 <style lang="less" scoped>
 .card-container {
@@ -638,7 +638,7 @@ function onThemeError() {
 
 <br/>
 
-_组件级配置属性：设置在 `<LoadingBarProvider>` 上，透传给内部 `LoadingBar`；`class` / `style` 作用于其容器 `.loading-bar-wrap`，等价于 `containerClass` / `containerStyle`_
+_组件级配置属性：设置在 `<va-loading-bar-provider>` 上，透传给内部 `LoadingBar`；`class` / `style` 作用于其容器 `.loading-bar-wrap`，等价于 `containerClass` / `containerStyle`_
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
@@ -662,7 +662,7 @@ _组件级配置属性：设置在 `<LoadingBarProvider>` 上，透传给内部 
 
 ## Methods
 
-_`useLoadingBar()` 返回的 `LoadingBarApi`；局部实例用 `<LoadingBarProvider>` 的 `@ready` 获取：_
+_`useLoadingBar()` 返回的 `LoadingBarApi`；局部实例用 `<va-loading-bar-provider>` 的 `@ready` 获取：_
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
@@ -706,11 +706,11 @@ router.afterEach(() => {
 
 :::
 
-<Space>
-  <Button type="primary" @click="onDiscreteStart">开始</Button>
-  <Button :disabled="discreteFinishDisabled" @click="onDiscreteFinish">结束</Button>
-  <Button type="danger" @click="onDiscreteError">报个错</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onDiscreteStart">开始</va-button>
+  <va-button :disabled="discreteFinishDisabled" @click="onDiscreteFinish">结束</va-button>
+  <va-button type="danger" @click="onDiscreteError">报个错</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -742,11 +742,11 @@ function onDiscreteError() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onDiscreteStart">开始</Button>
-    <Button :disabled="discreteFinishDisabled" @click="onDiscreteFinish">结束</Button>
-    <Button type="danger" @click="onDiscreteError">报个错</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onDiscreteStart">开始</va-button>
+    <va-button :disabled="discreteFinishDisabled" @click="onDiscreteFinish">结束</va-button>
+    <va-button type="danger" @click="onDiscreteError">报个错</va-button>
+  </va-space>
 </template>
 ```
 

@@ -133,12 +133,12 @@ _实现弹出面板在可滚动容器内跟随滚动_
 
 <br/>
 
-<Card :body-style="{ fontSize: '16px' }">
+<va-card :body-style="{ fontSize: '16px' }">
   <p>最近可滚动父元素：{{ scrollTargetName }}</p>
   <p>滚动触发次数：{{ scrollCount }}</p>
   <p>视口宽度：{{ viewportWidth }}</p>
   <p>视口高度：{{ viewportHeight }}</p>
-</Card>
+</va-card>
 
 <style lang="less" scoped>
 .scroll-container {
@@ -179,12 +179,12 @@ const scrollTargetName = computed(() => {
   <div class="scroll-container">
     <div ref="contentRef" class="scroll-content">滚动我</div>
   </div>
-  <Card :body-style="{ fontSize: '16px' }">
+  <va-card :body-style="{ fontSize: '16px' }">
     <p>最近可滚动父元素：{{ scrollTargetName }}</p>
     <p>滚动触发次数：{{ scrollCount }}</p>
     <p>视口宽度：{{ viewportWidth }}</p>
     <p>视口高度：{{ viewportHeight }}</p>
-  </Card>
+  </va-card>
 </template>
 <style lang="less" scoped>
 .scroll-container {

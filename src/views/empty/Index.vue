@@ -2,14 +2,14 @@
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">预置风格: filled</h2>
-    <Empty />
+    <va-empty />
     <h2 class="mt30 mb10">预置风格: outlined</h2>
-    <Empty image="outlined" />
+    <va-empty image="outlined" />
     <h2 class="mt30 mb10">无描述</h2>
-    <Empty :description="null" />
+    <va-empty :description="null" />
     <h2 class="mt30 mb10">自定义风格</h2>
     <p class="mb10">自定义图片地址、描述内容和样式</p>
-    <Empty
+    <va-empty
       image="https://gw.alipayobjects.com/mdn/miniapp_social/afts/img/A*pevERLJC9v0AAAAAAAAAAABjAQAAAQ/original"
       :image-style="{
         height: '60px'
@@ -22,11 +22,11 @@
         </span>
       </template>
       <template #footer>
-        <Button type="primary">Create Now</Button>
+        <va-button type="primary">Create Now</va-button>
       </template>
-    </Empty>
+    </va-empty>
     <h2>插槽自定义</h2>
-    <Empty :image-style="{ height: '48px' }" :description-style="{ color: 'rgb(169, 174, 184)' }">
+    <va-empty :image-style="{ height: '48px' }" :description-style="{ color: 'rgb(169, 174, 184)' }">
       <svg
         class="svg-icon"
         viewBox="0 0 48 48"
@@ -41,7 +41,7 @@
           d="M24 5v6m7 1 4-4m-18 4-4-4m28.5 22H28s-1 3-4 3-4-3-4-3H6.5M40 41H8a2 2 0 0 1-2-2v-8.46a2 2 0 0 1 .272-1.007l6.15-10.54A2 2 0 0 1 14.148 18H33.85a2 2 0 0 1 1.728.992l6.149 10.541A2 2 0 0 1 42 30.541V39a2 2 0 0 1-2 2Z"
         ></path>
       </svg>
-    </Empty>
+    </va-empty>
   </div>
 </template>
 <style lang="less" scoped>

@@ -23,6 +23,19 @@
 
 **模板必须保持单一根节点**：根位置多出任何节点（HTML 注释 `<!-- -->`、`<template>` 包裹层、并列元素）都会让组件退化为 `Fragment`，`$attrs`（`class` / `style` / `role` / `tabindex` / 原生事件）不再自动落到根元素 —— 包装型组件（如 `CheckableTag` → `Tag`）会**静默丢掉样式与无障碍属性且不报错**。说明性文字写在 `<script>` 注释里或属性行上方，不要写在根节点之前；确需多根时（浮层 / Provider）必须显式 `inheritAttrs: false` 并手动绑定 `$attrs`。
 
+## 命名空间约定
+
+组件库对外暴露的全局名字统一带库前缀，避免与宿主应用或其它组件库撞名。当前维护两类前缀：全局组件名用大写 `Va`（`components/utils/type.ts` 的 `COMPONENT_PREFIX`），CSS 类名用小写 `va-`（`components/utils/namespace.ts` 的 `PREFIX`），两者分别定义、互不推导。
+
+### 组件注册名
+
+- 全局注册名 = `Va` + 组件 PascalName：`Button` → `VaButton`、`CheckboxGroup` → `VaCheckboxGroup`。`app.use(VueAmazingUI)` 与单组件 `app.use(Button)` 均经 `withInstall` 包装，只注册 `VaXxx`；文档与演示模板统一使用 kebab-case 写法（如 `<va-button>`，与 naive-ui / antdv 演示一致），PascalCase 写法同样可用。
+- 导出名与类型名不变：`import { Button, type ButtonProps } from 'vue-amazing-ui'`；`Button` 是导出名，不是全局注册名。
+- **不保留旧名别名**（D3/D8）：不再注册 `Button`。理由：宿主的同名组件会与库组件发生全局冲突；双名并存还会让迁移状态不可见。只注册 `VaXxx` 时，漏改的模板会立刻得到 `Failed to resolve component: Button` 的响亮失败，而不是静默命中旧别名。`VueAmazingUIResolver` 默认只接受 `Va` 前缀（`prefix` 选项可改为其它 PascalCase 前缀，仅作用于自动按需引入，空串等假值回退 `Va`；命中时返回短导出名供 unplugin 生成 `import { Button }`），未命中返回 `undefined`，不加旧键回退。
+- 局部注册不受影响（D16）：`<script setup>` 中 `import { Button }` 后，模板以局部绑定名 `Button` 使用仍然有效；库不提供的是 `Button` 这个全局名与自动引入键。文档不得表述为「完全禁止 `Button` 模板标签」。
+- 动态与编程式用法：`<component :is="...">` 与 `h(Button, ...)` 直接使用导入的组件值，不受全局注册名影响；通过 `resolveComponent` 读取全局注册组件时必须传 `Va` 前缀（如 `resolveComponent('VaButton')`）。
+- 守护：`tests/resolver.spec.ts` 锁定 resolver 的默认/自定义前缀识别、短导出名返回与样式入口映射；`tests/with-install.spec.ts` 锁定 `app.use(Button)` 只注册 `VaButton`、`Button` 解析不命中。
+
 ## Props 定义规范
 
 Props 在 SFC 内以 `interface Props` 定义，配合 `withDefaults` 声明默认值：

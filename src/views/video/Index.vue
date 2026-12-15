@@ -21,14 +21,14 @@ const pause = () => {
   <div style="max-width: 800px">
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Video :src="src" :poster="poster" @play="onPlay" @pause="onPause" />
+    <va-video :src="src" :poster="poster" @play="onPlay" @pause="onPause" />
     <h2 class="mt30 mb10">自定义视频和图标尺寸</h2>
-    <Video :src="src" :poster="poster" :width="400" :height="225" :icon-size="60" />
+    <va-video :src="src" :poster="poster" :width="400" :height="225" :icon-size="60" />
     <h2 class="mt30 mb10">自动截取视频指定帧作为视频封面</h2>
     <p class="mb10">在未设置封面时，自动截取视频第 <code>second</code> 秒指定帧作为封面图</p>
-    <Video :src="src" :second="3" />
+    <va-video :src="src" :second="3" />
     <h2 class="mt30 mb10">自定义视频封面和内容的缩放规则</h2>
-    <Video :src="src" :poster="poster" fit="cover" />
+    <va-video :src="src" :poster="poster" fit="cover" />
     <h2 class="mt30 mb10">自动循环播放</h2>
     <p class="mb10">
       <code>autoplay</code>：由于目前在最新版的 <code>Chrome</code> 浏览器（以及所有以
@@ -40,18 +40,18 @@ const pause = () => {
       解决方法：设置视频 <code>autoplay</code> 时，视频必须设置为静音 <code>muted: true</code>
       即可实现自动播放，然后用户可以使用控制栏开启声音，类似某宝商品自动播放的宣传视频逻辑
     </p>
-    <Video :src="src" :poster="poster" autoplay loop />
+    <va-video :src="src" :poster="poster" autoplay loop />
     <h2 class="mt30 mb10">隐藏播放控件</h2>
-    <Video :src="src" :poster="poster" :controls="false" />
+    <va-video :src="src" :poster="poster" :controls="false" />
     <h2 class="mt30 mb10">隐藏暂停图标</h2>
-    <Video :src="src" :poster="poster" :play-icon="false" />
+    <va-video :src="src" :poster="poster" :play-icon="false" />
     <h2 class="mt30 mb10">使用 Methods</h2>
-    <Flex vertical>
-      <Space>
-        <Button type="primary" @click="play">播放</Button>
-        <Button @click="pause">暂停</Button>
-      </Space>
-      <Video ref="video" :src="src" :poster="poster" />
-    </Flex>
+    <va-flex vertical>
+      <va-space>
+        <va-button type="primary" @click="play">播放</va-button>
+        <va-button @click="pause">暂停</va-button>
+      </va-space>
+      <va-video ref="video" :src="src" :poster="poster" />
+    </va-flex>
   </div>
 </template>

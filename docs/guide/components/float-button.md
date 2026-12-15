@@ -35,13 +35,13 @@ _点击悬浮按钮触发 `click` 事件；不传定位属性时默认停在视�
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton @click="onClick">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button @click="onClick">
     <template #icon>
       <GlobalOutlined />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -53,13 +53,13 @@ function onClick(e: Event) {
 }
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton @click="onClick">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button @click="onClick">
       <template #icon>
         <GlobalOutlined />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -71,28 +71,28 @@ _通过 `top` / `bottom` / `left` / `right` 定位；`top` 与 `left` 分别优�
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton>
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button>
     <template #icon>
       <MessageOutlined />
     </template>
-  </FloatButton>
-  <FloatButton shape="square" :top="40">
+  </va-float-button>
+  <va-float-button shape="square" :top="40">
     <template #icon>
       <CommentOutlined />
     </template>
-  </FloatButton>
-  <FloatButton type="primary" :left="40">
+  </va-float-button>
+  <va-float-button type="primary" :left="40">
     <template #icon>
       <MessageOutlined />
     </template>
-  </FloatButton>
-  <FloatButton type="primary" shape="square" :top="40" :left="40">
+  </va-float-button>
+  <va-float-button type="primary" shape="square" :top="40" :left="40">
     <template #icon>
       <CommentOutlined />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -101,28 +101,28 @@ _通过 `top` / `bottom` / `left` / `right` 定位；`top` 与 `left` 分别优�
 import { MessageOutlined, CommentOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton>
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button>
       <template #icon>
         <MessageOutlined />
       </template>
-    </FloatButton>
-    <FloatButton shape="square" :top="40">
+    </va-float-button>
+    <va-float-button shape="square" :top="40">
       <template #icon>
         <CommentOutlined />
       </template>
-    </FloatButton>
-    <FloatButton type="primary" :left="40">
+    </va-float-button>
+    <va-float-button type="primary" :left="40">
       <template #icon>
         <MessageOutlined />
       </template>
-    </FloatButton>
-    <FloatButton type="primary" shape="square" :top="40" :left="40">
+    </va-float-button>
+    <va-float-button type="primary" shape="square" :top="40" :left="40">
       <template #icon>
         <CommentOutlined />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -134,18 +134,18 @@ _通过 `width` / `height` 自定义按钮尺寸（默认 `44`）；图标字号
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton :width="56" :height="56" :right="120">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button :width="56" :height="56" :right="120">
     <template #icon>
       <MessageOutlined style="font-size: 24px" />
     </template>
-  </FloatButton>
-  <FloatButton type="primary" shape="square" :width="56" :height="56">
+  </va-float-button>
+  <va-float-button type="primary" shape="square" :width="56" :height="56">
     <template #icon>
       <CommentOutlined style="font-size: 24px" />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -154,18 +154,18 @@ _通过 `width` / `height` 自定义按钮尺寸（默认 `44`）；图标字号
 import { MessageOutlined, CommentOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton :width="56" :height="56" :right="120">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button :width="56" :height="56" :right="120">
       <template #icon>
         <MessageOutlined style="font-size: 24px" />
       </template>
-    </FloatButton>
-    <FloatButton type="primary" shape="square" :width="56" :height="56">
+    </va-float-button>
+    <va-float-button type="primary" shape="square" :width="56" :height="56">
       <template #icon>
         <CommentOutlined style="font-size: 24px" />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -177,18 +177,18 @@ _通过 `type` 切换默认与主色两种类型_
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton :right="96">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button :right="96">
     <template #icon>
       <QuestionCircleOutlined />
     </template>
-  </FloatButton>
-  <FloatButton type="primary">
+  </va-float-button>
+  <va-float-button type="primary">
     <template #icon>
       <QuestionCircleOutlined />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -197,18 +197,18 @@ _通过 `type` 切换默认与主色两种类型_
 import { QuestionCircleOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton :right="96">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button :right="96">
       <template #icon>
         <QuestionCircleOutlined />
       </template>
-    </FloatButton>
-    <FloatButton type="primary">
+    </va-float-button>
+    <va-float-button type="primary">
       <template #icon>
         <QuestionCircleOutlined />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -220,18 +220,18 @@ _通过 `shape` 切换圆形与方形_
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton type="primary" :right="96">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button type="primary" :right="96">
     <template #icon>
       <CustomerServiceOutlined />
     </template>
-  </FloatButton>
-  <FloatButton type="primary" shape="square">
+  </va-float-button>
+  <va-float-button type="primary" shape="square">
     <template #icon>
       <CustomerServiceOutlined />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -240,18 +240,18 @@ _通过 `shape` 切换圆形与方形_
 import { CustomerServiceOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton type="primary" :right="96">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button type="primary" :right="96">
       <template #icon>
         <CustomerServiceOutlined />
       </template>
-    </FloatButton>
-    <FloatButton type="primary" shape="square">
+    </va-float-button>
+    <va-float-button type="primary" shape="square">
       <template #icon>
         <CustomerServiceOutlined />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -263,17 +263,17 @@ _图标可用 `icon` 属性（`VNode` 或渲染函数）传入，也可用 `#ico
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton type="primary" :right="96">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button type="primary" :right="96">
     <template #icon>
       <StarFilled spin style="color: gold" />
     </template>
-  </FloatButton>
-  <FloatButton
+  </va-float-button>
+  <va-float-button
     shape="square"
     :icon="() => h(SettingOutlined, { style: 'color: #1677ff' })"
   />
-</Card>
+</va-card>
 
 ::: details Show Code
 
@@ -283,14 +283,14 @@ import { h } from 'vue'
 import { StarFilled, SettingOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton type="primary" :right="96">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button type="primary" :right="96">
       <template #icon>
         <StarFilled spin style="color: gold" />
       </template>
-    </FloatButton>
-    <FloatButton shape="square" :icon="() => h(SettingOutlined, { style: 'color: #1677ff' })" />
-  </Card>
+    </va-float-button>
+    <va-float-button shape="square" :icon="() => h(SettingOutlined, { style: 'color: #1677ff' })" />
+  </va-card>
 </template>
 ```
 
@@ -302,19 +302,19 @@ _通过 `description` 在图标下方展示文字；两者上下排列，空间�
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton shape="square" description="HELP" :right="152">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button shape="square" description="HELP" :right="152">
     <template #icon>
       <GlobalOutlined />
     </template>
-  </FloatButton>
-  <FloatButton shape="square" description="HELP INFO" :right="96" />
-  <FloatButton type="primary" shape="square" description="客服">
+  </va-float-button>
+  <va-float-button shape="square" description="HELP INFO" :right="96" />
+  <va-float-button type="primary" shape="square" description="客服">
     <template #icon>
       <CustomerServiceOutlined />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -323,19 +323,19 @@ _通过 `description` 在图标下方展示文字；两者上下排列，空间�
 import { GlobalOutlined, CustomerServiceOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton shape="square" description="HELP" :right="152">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button shape="square" description="HELP" :right="152">
       <template #icon>
         <GlobalOutlined />
       </template>
-    </FloatButton>
-    <FloatButton shape="square" description="HELP INFO" :right="96" />
-    <FloatButton type="primary" shape="square" description="客服">
+    </va-float-button>
+    <va-float-button shape="square" description="HELP INFO" :right="96" />
+    <va-float-button type="primary" shape="square" description="客服">
       <template #icon>
         <CustomerServiceOutlined />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -347,39 +347,39 @@ _设置 `href` 后按钮渲染为 `a` 标签，跳转行为与原生链接一致
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton href="https://themusecatcher.github.io/vue-amazing-ui/" :right="96">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button href="https://themusecatcher.github.io/vue-amazing-ui/" :right="96">
     <template #icon>
       <img style="width: 1em; height: 1em" src="https://themusecatcher.github.io/vue-amazing-ui/amazing-logo.svg" />
     </template>
-  </FloatButton>
-  <FloatButton
+  </va-float-button>
+  <va-float-button
     type="primary"
     shape="square"
     description="CSDN"
     href="https://themusecatcher.blog.csdn.net"
     target="_blank"
   />
-</Card>
+</va-card>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton href="https://themusecatcher.github.io/vue-amazing-ui/" :right="96">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button href="https://themusecatcher.github.io/vue-amazing-ui/" :right="96">
       <template #icon>
         <img style="width: 1em; height: 1em" src="https://themusecatcher.github.io/vue-amazing-ui/amazing-logo.svg" />
       </template>
-    </FloatButton>
-    <FloatButton
+    </va-float-button>
+    <va-float-button
       type="primary"
       shape="square"
       description="CSDN"
       href="https://themusecatcher.blog.csdn.net"
       target="_blank"
     />
-  </Card>
+  </va-card>
 </template>
 ```
 
@@ -391,42 +391,42 @@ _设置 `menuTrigger` 后，点击或悬停按钮展开 `#menu` 内的多个悬�
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton shape="square" description="HELP" :right="96" menu-trigger="click" @openChange="onOpenChange">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button shape="square" description="HELP" :right="96" menu-trigger="click" @openChange="onOpenChange">
     <template #icon>
       <CustomerServiceOutlined />
     </template>
     <template #menu>
-      <FloatButton shape="square">
+      <va-float-button shape="square">
         <template #icon>
           <MessageOutlined />
         </template>
-      </FloatButton>
-      <FloatButton>
+      </va-float-button>
+      <va-float-button>
         <template #icon>
           <CommentOutlined />
         </template>
-      </FloatButton>
+      </va-float-button>
     </template>
-  </FloatButton>
-  <FloatButton type="primary" menu-trigger="hover" @openChange="onOpenChange">
+  </va-float-button>
+  <va-float-button type="primary" menu-trigger="hover" @openChange="onOpenChange">
     <template #icon>
       <CustomerServiceOutlined />
     </template>
     <template #menu>
-      <FloatButton>
+      <va-float-button>
         <template #icon>
           <MessageOutlined />
         </template>
-      </FloatButton>
-      <FloatButton>
+      </va-float-button>
+      <va-float-button>
         <template #icon>
           <CommentOutlined />
         </template>
-      </FloatButton>
+      </va-float-button>
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -438,42 +438,42 @@ function onOpenChange(open: boolean) {
 }
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton shape="square" description="HELP" :right="96" menu-trigger="click" @openChange="onOpenChange">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button shape="square" description="HELP" :right="96" menu-trigger="click" @openChange="onOpenChange">
       <template #icon>
         <CustomerServiceOutlined />
       </template>
       <template #menu>
-        <FloatButton shape="square">
+        <va-float-button shape="square">
           <template #icon>
             <MessageOutlined />
           </template>
-        </FloatButton>
-        <FloatButton>
+        </va-float-button>
+        <va-float-button>
           <template #icon>
             <CommentOutlined />
           </template>
-        </FloatButton>
+        </va-float-button>
       </template>
-    </FloatButton>
-    <FloatButton type="primary" menu-trigger="hover" @openChange="onOpenChange">
+    </va-float-button>
+    <va-float-button type="primary" menu-trigger="hover" @openChange="onOpenChange">
       <template #icon>
         <CustomerServiceOutlined />
       </template>
       <template #menu>
-        <FloatButton>
+        <va-float-button>
           <template #icon>
             <MessageOutlined />
           </template>
-        </FloatButton>
-        <FloatButton>
+        </va-float-button>
+        <va-float-button>
           <template #icon>
             <CommentOutlined />
           </template>
-        </FloatButton>
+        </va-float-button>
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -485,13 +485,13 @@ _通过 `tooltip` 设置气泡内容，`tooltipProps` 可透传 `Tooltip` 的属
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton tooltip="Diamond" :right="96">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button tooltip="Diamond" :right="96">
     <template #icon>
       <SketchOutlined />
     </template>
-  </FloatButton>
-  <FloatButton
+  </va-float-button>
+  <va-float-button
     type="primary"
     tooltip="Diamond"
     :tooltip-props="{
@@ -506,8 +506,8 @@ _通过 `tooltip` 设置气泡内容，`tooltipProps` 可透传 `Tooltip` 的属
     <template #icon>
       <SketchOutlined />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -516,13 +516,13 @@ _通过 `tooltip` 设置气泡内容，`tooltipProps` 可透传 `Tooltip` 的属
 import { SketchOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton tooltip="Diamond" :right="96">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button tooltip="Diamond" :right="96">
       <template #icon>
         <SketchOutlined />
       </template>
-    </FloatButton>
-    <FloatButton
+    </va-float-button>
+    <va-float-button
       type="primary"
       tooltip="Diamond"
       :tooltip-props="{
@@ -537,8 +537,8 @@ import { SketchOutlined } from '@ant-design/icons-vue'
       <template #icon>
         <SketchOutlined />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -550,18 +550,18 @@ _通过 `zIndex` 调整按钮层级（默认 `99`）；按钮上的气泡是浮�
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton tooltip="Diamond" :right="96">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button tooltip="Diamond" :right="96">
     <template #icon>
       <SketchOutlined />
     </template>
-  </FloatButton>
-  <FloatButton type="primary" tooltip="Diamond" :z-index="3000">
+  </va-float-button>
+  <va-float-button type="primary" tooltip="Diamond" :z-index="3000">
     <template #icon>
       <SketchOutlined />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -570,18 +570,18 @@ _通过 `zIndex` 调整按钮层级（默认 `99`）；按钮上的气泡是浮�
 import { SketchOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton tooltip="Diamond" :right="96">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button tooltip="Diamond" :right="96">
       <template #icon>
         <SketchOutlined />
       </template>
-    </FloatButton>
-    <FloatButton type="primary" tooltip="Diamond" :z-index="3000">
+    </va-float-button>
+    <va-float-button type="primary" tooltip="Diamond" :z-index="3000">
       <template #icon>
         <SketchOutlined />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 
@@ -593,28 +593,28 @@ _通过 `badgeProps` 在按钮右上角叠加徽标，属性与 `Badge` 一致_
 
 <br/>
 
-<Card width="100%" style="height: 300px; transform: translate(0)">
-  <FloatButton :badge-props="{ dot: true }" :right="152">
+<va-card width="100%" style="height: 300px; transform: translate(0)">
+  <va-float-button :badge-props="{ dot: true }" :right="152">
     <template #icon>
       <MessageOutlined />
     </template>
-  </FloatButton>
-  <FloatButton :badge-props="{ value: 5, color: 'blue' }" :bottom="100">
+  </va-float-button>
+  <va-float-button :badge-props="{ value: 5, color: 'blue' }" :bottom="100">
     <template #icon>
       <CommentOutlined />
     </template>
-  </FloatButton>
-  <FloatButton :badge-props="{ value: 5 }">
+  </va-float-button>
+  <va-float-button :badge-props="{ value: 5 }">
     <template #icon>
       <CommentOutlined />
     </template>
-  </FloatButton>
-  <FloatButton :badge-props="{ value: 123 }" :right="96">
+  </va-float-button>
+  <va-float-button :badge-props="{ value: 123 }" :right="96">
     <template #icon>
       <CommentOutlined />
     </template>
-  </FloatButton>
-</Card>
+  </va-float-button>
+</va-card>
 
 ::: details Show Code
 
@@ -623,28 +623,28 @@ _通过 `badgeProps` 在按钮右上角叠加徽标，属性与 `Badge` 一致_
 import { MessageOutlined, CommentOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Card width="100%" style="height: 300px; transform: translate(0)">
-    <FloatButton :badge-props="{ dot: true }" :right="152">
+  <va-card width="100%" style="height: 300px; transform: translate(0)">
+    <va-float-button :badge-props="{ dot: true }" :right="152">
       <template #icon>
         <MessageOutlined />
       </template>
-    </FloatButton>
-    <FloatButton :badge-props="{ value: 5, color: 'blue' }" :bottom="100">
+    </va-float-button>
+    <va-float-button :badge-props="{ value: 5, color: 'blue' }" :bottom="100">
       <template #icon>
         <CommentOutlined />
       </template>
-    </FloatButton>
-    <FloatButton :badge-props="{ value: 5 }">
+    </va-float-button>
+    <va-float-button :badge-props="{ value: 5 }">
       <template #icon>
         <CommentOutlined />
       </template>
-    </FloatButton>
-    <FloatButton :badge-props="{ value: 123 }" :right="96">
+    </va-float-button>
+    <va-float-button :badge-props="{ value: 123 }" :right="96">
       <template #icon>
         <CommentOutlined />
       </template>
-    </FloatButton>
-  </Card>
+    </va-float-button>
+  </va-card>
 </template>
 ```
 

@@ -138,7 +138,7 @@ _独立用法：`v-model:checked` 双向绑定选中态，`change` 事件回传�
 
 <br/>
 
-<Radio v-model:checked="checked" @change="onChange">Radio</Radio>
+<va-radio v-model:checked="checked" @change="onChange">Radio</va-radio>
 
 ::: details Show Code
 
@@ -151,7 +151,7 @@ const onChange = (value: boolean) => {
 }
 </script>
 <template>
-  <Radio v-model:checked="checked" @change="onChange">Radio</Radio>
+  <va-radio v-model:checked="checked" @change="onChange">Radio</va-radio>
 </template>
 ```
 
@@ -163,9 +163,9 @@ _选中值由 `RadioGroup` 统一维护，组内 `Radio` 用 `value` 标识自�
 
 <br/>
 
-<RadioGroup v-model:value="groupValue">
-  <Radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</Radio>
-</RadioGroup>
+<va-radio-group v-model:value="groupValue">
+  <va-radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</va-radio>
+</va-radio-group>
 
 ::: details Show Code
 
@@ -182,9 +182,9 @@ const groupItems = [
 const value = ref<RadioProps['value']>(1)
 </script>
 <template>
-  <RadioGroup v-model:value="value">
-    <Radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</Radio>
-  </RadioGroup>
+  <va-radio-group v-model:value="value">
+    <va-radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</va-radio>
+  </va-radio-group>
 </template>
 ```
 
@@ -196,9 +196,9 @@ _设置 `name` 后，组内各原生 `input` 共享同一字段名，浏览器�
 
 <br/>
 
-<RadioGroup v-model:value="nameValue" name="radioGroup">
-  <Radio v-for="item in nameItems" :key="item.value" :value="item.value">{{ item.label }}</Radio>
-</RadioGroup>
+<va-radio-group v-model:value="nameValue" name="radioGroup">
+  <va-radio v-for="item in nameItems" :key="item.value" :value="item.value">{{ item.label }}</va-radio>
+</va-radio-group>
 
 ::: details Show Code
 
@@ -214,9 +214,9 @@ const nameItems = [
 const value = ref<string>('1')
 </script>
 <template>
-  <RadioGroup v-model:value="value" name="radioGroup">
-    <Radio v-for="item in nameItems" :key="item.value" :value="item.value">{{ item.label }}</Radio>
-  </RadioGroup>
+  <va-radio-group v-model:value="value" name="radioGroup">
+    <va-radio v-for="item in nameItems" :key="item.value" :value="item.value">{{ item.label }}</va-radio>
+  </va-radio-group>
 </template>
 ```
 
@@ -228,7 +228,7 @@ _配置式写法：传入 `options` 数组即可渲染整组选项；自定义�
 
 <br/>
 
-<RadioGroup v-model:value="optionGroupValue" :options="options" />
+<va-radio-group v-model:value="optionGroupValue" :options="options" />
 
 ::: details Show Code
 
@@ -245,7 +245,7 @@ const options = ref<RadioGroupOption[]>([
 const value = ref<RadioProps['value']>(1)
 </script>
 <template>
-  <RadioGroup v-model:value="value" :options="options" />
+  <va-radio-group v-model:value="value" :options="options" />
 </template>
 ```
 
@@ -257,12 +257,12 @@ _选项内需要放输入框等控件时，逐项定高并居中，可避免控�
 
 <br/>
 
-<RadioGroup v-model:value="verticalValue" style="display: inline-block">
-  <Radio v-for="item in verticalItems" :key="item.value" :value="item.value" :style="verticalStyle">
+<va-radio-group v-model:value="verticalValue" style="display: inline-block">
+  <va-radio v-for="item in verticalItems" :key="item.value" :value="item.value" :style="verticalStyle">
     {{ item.label }}
-    <Input v-if="item.value === 4 && verticalValue === 4" style="width: 100px; margin-left: 10px" />
-  </Radio>
-</RadioGroup>
+    <va-input v-if="item.value === 4 && verticalValue === 4" style="width: 100px; margin-left: 10px" />
+  </va-radio>
+</va-radio-group>
 
 ::: details Show Code
 
@@ -285,12 +285,12 @@ const verticalStyle: Record<string, string> = {
 const value = ref<RadioProps['value']>(1)
 </script>
 <template>
-  <RadioGroup v-model:value="value" style="display: inline-block">
-    <Radio v-for="item in items" :key="item.value" :value="item.value" :style="verticalStyle">
+  <va-radio-group v-model:value="value" style="display: inline-block">
+    <va-radio v-for="item in items" :key="item.value" :value="item.value" :style="verticalStyle">
       {{ item.label }}
-      <Input v-if="item.value === 4 && value === 4" style="width: 100px; margin-left: 10px" />
-    </Radio>
-  </RadioGroup>
+      <va-input v-if="item.value === 4 && value === 4" style="width: 100px; margin-left: 10px" />
+    </va-radio>
+  </va-radio-group>
 </template>
 ```
 
@@ -300,9 +300,9 @@ _也可以直接用 `vertical` 让组内选项垂直排列_
 
 <br/>
 
-<RadioGroup v-model:value="verticalAttrValue" vertical>
-  <Radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</Radio>
-</RadioGroup>
+<va-radio-group v-model:value="verticalAttrValue" vertical>
+  <va-radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</va-radio>
+</va-radio-group>
 
 ::: details Show Code
 
@@ -319,9 +319,9 @@ const groupItems = [
 const value = ref<RadioProps['value']>(1)
 </script>
 <template>
-  <RadioGroup v-model:value="value" vertical>
-    <Radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</Radio>
-  </RadioGroup>
+  <va-radio-group v-model:value="value" vertical>
+    <va-radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</va-radio>
+  </va-radio-group>
 </template>
 ```
 
@@ -333,41 +333,41 @@ _按钮形态有两种写法：组内放 `RadioButton`，或给组设置 `button
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">默认</span>
-    <RadioGroup v-model:value="outlineValue">
-      <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    <va-radio-group v-model:value="outlineValue">
+      <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
         {{ button.label }}
-      </RadioButton>
-    </RadioGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      </va-radio-button>
+    </va-radio-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">单项禁用</span>
-    <RadioGroup v-model:value="outlineItemDisabledValue">
-      <RadioButton
+    <va-radio-group v-model:value="outlineItemDisabledValue">
+      <va-radio-button
         v-for="button in buttonItems"
         :key="button.value"
         :value="button.value"
         :disabled="button.value === 'b'"
       >
         {{ button.label }}
-      </RadioButton>
-    </RadioGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      </va-radio-button>
+    </va-radio-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">整组禁用</span>
-    <RadioGroup v-model:value="outlineGroupDisabledValue" disabled>
-      <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    <va-radio-group v-model:value="outlineGroupDisabledValue" disabled>
+      <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
         {{ button.label }}
-      </RadioButton>
-    </RadioGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      </va-radio-button>
+    </va-radio-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">配置式</span>
-    <RadioGroup v-model:value="outlineOptionsValue" :options="options" button />
-  </Flex>
-</Flex>
+    <va-radio-group v-model:value="outlineOptionsValue" :options="options" button />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -392,27 +392,27 @@ const itemDisabledValue = ref<RadioProps['value']>('a')
 const groupDisabledValue = ref<RadioProps['value']>('a')
 </script>
 <template>
-  <RadioGroup v-model:value="value">
-    <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+  <va-radio-group v-model:value="value">
+    <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
       {{ button.label }}
-    </RadioButton>
-  </RadioGroup>
-  <RadioGroup v-model:value="itemDisabledValue">
-    <RadioButton
+    </va-radio-button>
+  </va-radio-group>
+  <va-radio-group v-model:value="itemDisabledValue">
+    <va-radio-button
       v-for="button in buttonItems"
       :key="button.value"
       :value="button.value"
       :disabled="button.value === 'b'"
     >
       {{ button.label }}
-    </RadioButton>
-  </RadioGroup>
-  <RadioGroup v-model:value="groupDisabledValue" disabled>
-    <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    </va-radio-button>
+  </va-radio-group>
+  <va-radio-group v-model:value="groupDisabledValue" disabled>
+    <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
       {{ button.label }}
-    </RadioButton>
-  </RadioGroup>
-  <RadioGroup v-model:value="value" :options="options" button />
+    </va-radio-button>
+  </va-radio-group>
+  <va-radio-group v-model:value="value" :options="options" button />
 </template>
 ```
 
@@ -422,7 +422,7 @@ _单组件同样可用 `button` 切换按钮形态_
 
 <br/>
 
-<Radio v-model:checked="buttonChecked" button @change="onChange">Radio Button</Radio>
+<va-radio v-model:checked="buttonChecked" button @change="onChange">Radio Button</va-radio>
 
 ::: details Show Code
 
@@ -432,7 +432,7 @@ import { ref } from 'vue'
 const checked = ref<boolean>(false)
 </script>
 <template>
-  <Radio v-model:checked="checked" button>Radio Button</Radio>
+  <va-radio v-model:checked="checked" button>Radio Button</va-radio>
 </template>
 ```
 
@@ -444,33 +444,33 @@ _在按钮形态基础上设置 `buttonStyle="solid"`，选中项以主题色填
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">默认</span>
-    <RadioGroup v-model:value="solidValue" button-style="solid">
-      <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    <va-radio-group v-model:value="solidValue" button-style="solid">
+      <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
         {{ button.label }}
-      </RadioButton>
-    </RadioGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      </va-radio-button>
+    </va-radio-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">单项禁用</span>
-    <RadioGroup v-model:value="solidItemDisabledValue" button-style="solid">
-      <RadioButton
+    <va-radio-group v-model:value="solidItemDisabledValue" button-style="solid">
+      <va-radio-button
         v-for="button in buttonItems"
         :key="button.value"
         :value="button.value"
         :disabled="button.value === 'b'"
       >
         {{ button.label }}
-      </RadioButton>
-    </RadioGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      </va-radio-button>
+    </va-radio-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">配置式</span>
-    <RadioGroup v-model:value="solidOptionsGroupValue" :options="options" button button-style="solid" />
-  </Flex>
-</Flex>
+    <va-radio-group v-model:value="solidOptionsGroupValue" :options="options" button button-style="solid" />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -494,17 +494,17 @@ const value = ref<RadioProps['value']>('a')
 const itemDisabledValue = ref<RadioProps['value']>('a')
 </script>
 <template>
-  <RadioGroup v-model:value="value" button-style="solid">
-    <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+  <va-radio-group v-model:value="value" button-style="solid">
+    <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
       {{ button.label }}
-    </RadioButton>
-  </RadioGroup>
-  <RadioGroup v-model:value="itemDisabledValue" button-style="solid">
-    <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value" :disabled="button.value === 'b'">
+    </va-radio-button>
+  </va-radio-group>
+  <va-radio-group v-model:value="itemDisabledValue" button-style="solid">
+    <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value" :disabled="button.value === 'b'">
       {{ button.label }}
-    </RadioButton>
-  </RadioGroup>
-  <RadioGroup v-model:value="value" :options="options" button button-style="solid" />
+    </va-radio-button>
+  </va-radio-group>
+  <va-radio-group v-model:value="value" :options="options" button button-style="solid" />
 </template>
 ```
 
@@ -514,7 +514,7 @@ _单组件的填底按钮形态：`button` 配合 `buttonStyle="solid"`_
 
 <br/>
 
-<Radio v-model:checked="solidChecked" button button-style="solid" @change="onChange">Radio Button Solid</Radio>
+<va-radio v-model:checked="solidChecked" button button-style="solid" @change="onChange">Radio Button Solid</va-radio>
 
 ::: details Show Code
 
@@ -524,7 +524,7 @@ import { ref } from 'vue'
 const checked = ref<boolean>(false)
 </script>
 <template>
-  <Radio v-model:checked="checked" button button-style="solid">Radio Button Solid</Radio>
+  <va-radio v-model:checked="checked" button button-style="solid">Radio Button Solid</va-radio>
 </template>
 ```
 
@@ -536,32 +536,32 @@ _组的 `size` 统一作用于组内所有按钮，未指定时各按钮回落�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">large</span>
-    <RadioGroup v-model:value="largeValue" size="large">
-      <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    <va-radio-group v-model:value="largeValue" size="large">
+      <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
         {{ button.label }}
-      </RadioButton>
-    </RadioGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      </va-radio-button>
+    </va-radio-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">middle</span>
-    <RadioGroup v-model:value="middleValue" size="middle">
-      <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    <va-radio-group v-model:value="middleValue" size="middle">
+      <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
         {{ button.label }}
-      </RadioButton>
-    </RadioGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      </va-radio-button>
+    </va-radio-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">small</span>
-    <RadioGroup v-model:value="smallValue" size="small">
-      <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    <va-radio-group v-model:value="smallValue" size="small">
+      <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
         {{ button.label }}
-      </RadioButton>
-    </RadioGroup>
-  </Flex>
-</Flex>
+      </va-radio-button>
+    </va-radio-group>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -580,21 +580,21 @@ const middleValue = ref<RadioProps['value']>('a')
 const smallValue = ref<RadioProps['value']>('a')
 </script>
 <template>
-  <RadioGroup v-model:value="value" size="large">
-    <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+  <va-radio-group v-model:value="value" size="large">
+    <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
       {{ button.label }}
-    </RadioButton>
-  </RadioGroup>
-  <RadioGroup v-model:value="middleValue" size="middle">
-    <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    </va-radio-button>
+  </va-radio-group>
+  <va-radio-group v-model:value="middleValue" size="middle">
+    <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
       {{ button.label }}
-    </RadioButton>
-  </RadioGroup>
-  <RadioGroup v-model:value="smallValue" size="small">
-    <RadioButton v-for="button in buttonItems" :key="button.value" :value="button.value">
+    </va-radio-button>
+  </va-radio-group>
+  <va-radio-group v-model:value="smallValue" size="small">
+    <va-radio-button v-for="button in buttonItems" :key="button.value" :value="button.value">
       {{ button.label }}
-    </RadioButton>
-  </RadioGroup>
+    </va-radio-button>
+  </va-radio-group>
 </template>
 ```
 
@@ -604,20 +604,20 @@ _单组件按自身 `size` 渲染，可与上方的尺寸选择联动切换_
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">尺寸</span>
-    <RadioGroup :options="sizeOptions" v-model:value="buttonSizeValue" button button-style="solid" />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-radio-group :options="sizeOptions" v-model:value="buttonSizeValue" button button-style="solid" />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">单组件</span>
-    <Radio v-model:checked="sizeChecked" button :size="buttonSizeValue">Radio Button</Radio>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-radio v-model:checked="sizeChecked" button :size="buttonSizeValue">Radio Button</va-radio>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">配置式</span>
-    <RadioGroup :options="options" v-model:value="sizeOptionsValue" button :size="buttonSizeValue" />
-  </Flex>
-</Flex>
+    <va-radio-group :options="options" v-model:value="sizeOptionsValue" button :size="buttonSizeValue" />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -641,9 +641,9 @@ const checked = ref<boolean>(false)
 const value = ref<RadioProps['value']>(2)
 </script>
 <template>
-  <RadioGroup :options="sizeOptions" v-model:value="buttonSizeValue" button button-style="solid" />
-  <Radio v-model:checked="checked" button :size="buttonSizeValue">Radio Button</Radio>
-  <RadioGroup :options="options" v-model:value="value" button :size="buttonSizeValue" />
+  <va-radio-group :options="sizeOptions" v-model:value="buttonSizeValue" button button-style="solid" />
+  <va-radio v-model:checked="checked" button :size="buttonSizeValue">Radio Button</va-radio>
+  <va-radio-group :options="options" v-model:value="value" button :size="buttonSizeValue" />
 </template>
 ```
 
@@ -655,28 +655,28 @@ _开关演示整组禁用：禁用后不可聚焦、不可切换，`disabled` �
 
 <br/>
 
-<Flex vertical align="start">
-  <Button type="primary" @click="toggleDisabled">Toggle disabled</Button>
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-button type="primary" @click="toggleDisabled">Toggle disabled</va-button>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">单选按钮</span>
-    <Flex gap="small" align="center">
-      <Radio v-model:checked="disabledChecked" :disabled="disabled">Disabled</Radio>
-      <Radio v-model:checked="disabledUnchecked" :disabled="disabled">Disabled</Radio>
-    </Flex>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-flex gap="small" align="center">
+      <va-radio v-model:checked="disabledChecked" :disabled="disabled">Disabled</va-radio>
+      <va-radio v-model:checked="disabledUnchecked" :disabled="disabled">Disabled</va-radio>
+    </va-flex>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">配置式</span>
-    <RadioGroup :options="options" v-model:value="disabledOptionsValue" disabled />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-radio-group :options="options" v-model:value="disabledOptionsValue" disabled />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">按钮形态</span>
-    <RadioGroup :options="options" v-model:value="disabledOptionsValue" button disabled />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-radio-group :options="options" v-model:value="disabledOptionsValue" button disabled />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">单选组</span>
-    <RadioGroup v-model:value="disabledGroupValue" :options="options" disabled />
-  </Flex>
-</Flex>
+    <va-radio-group v-model:value="disabledGroupValue" :options="options" disabled />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -701,12 +701,12 @@ const toggleDisabled = () => {
 }
 </script>
 <template>
-  <Button type="primary" @click="toggleDisabled">Toggle disabled</Button>
-  <Radio v-model:checked="checked1" :disabled="disabled">Disabled</Radio>
-  <Radio v-model:checked="checked2" :disabled="disabled">Disabled</Radio>
-  <RadioGroup :options="options" v-model:value="optionsValue" disabled />
-  <RadioGroup :options="options" v-model:value="buttonValue" button disabled />
-  <RadioGroup v-model:value="groupValue" :options="options" disabled />
+  <va-button type="primary" @click="toggleDisabled">Toggle disabled</va-button>
+  <va-radio v-model:checked="checked1" :disabled="disabled">Disabled</va-radio>
+  <va-radio v-model:checked="checked2" :disabled="disabled">Disabled</va-radio>
+  <va-radio-group :options="options" v-model:value="optionsValue" disabled />
+  <va-radio-group :options="options" v-model:value="buttonValue" button disabled />
+  <va-radio-group v-model:value="groupValue" :options="options" disabled />
 </template>
 ```
 
@@ -718,16 +718,16 @@ _在选项数据里给单项设置 `disabled: true`，仅该项不可选，其�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">单选组</span>
-    <RadioGroup v-model:value="optionDisabledGroupValue" :options="optionsDisabled" />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-radio-group v-model:value="optionDisabledGroupValue" :options="optionsDisabled" />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">按钮形态</span>
-    <RadioGroup v-model:value="optionDisabledButtonValue" :options="optionsDisabled" button />
-  </Flex>
-</Flex>
+    <va-radio-group v-model:value="optionDisabledButtonValue" :options="optionsDisabled" button />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -745,8 +745,8 @@ const value = ref<RadioProps['value']>(1)
 const buttonValue = ref<RadioProps['value']>(1)
 </script>
 <template>
-  <RadioGroup v-model:value="value" :options="options" />
-  <RadioGroup v-model:value="buttonValue" :options="options" button />
+  <va-radio-group v-model:value="value" :options="options" />
+  <va-radio-group v-model:value="buttonValue" :options="options" button />
 </template>
 ```
 
@@ -758,27 +758,27 @@ _`options` 模式的默认插槽提供 `option` / `label` / `index`，可自行�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">插槽 · 配置式</span>
-    <RadioGroup :options="options" v-model:value="customSlotValue">
+    <va-radio-group :options="options" v-model:value="customSlotValue">
       <template #default="{ option, label, index }">
         <span v-if="index === 1" style="color: #ff6900">{{ label }}</span>
         <span v-else-if="index === 3" style="color: #1677ff">{{ option?.label }}</span>
         <span v-else>{{ label }}</span>
       </template>
-    </RadioGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    </va-radio-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">插槽 · 组合式</span>
-    <RadioGroup v-model:value="customSlotGroupValue">
-      <Radio :value="1">拜占庭</Radio>
-      <Radio :value="2"><span style="color: #ff6900">君士坦丁堡</span></Radio>
-      <Radio :value="3">伊斯坦布尔</Radio>
-      <Radio :value="4"><span style="color: #1677ff">布宜诺斯艾利斯</span></Radio>
-    </RadioGroup>
-  </Flex>
-</Flex>
+    <va-radio-group v-model:value="customSlotGroupValue">
+      <va-radio :value="1">拜占庭</va-radio>
+      <va-radio :value="2"><span style="color: #ff6900">君士坦丁堡</span></va-radio>
+      <va-radio :value="3">伊斯坦布尔</va-radio>
+      <va-radio :value="4"><span style="color: #1677ff">布宜诺斯艾利斯</span></va-radio>
+    </va-radio-group>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -796,19 +796,19 @@ const value = ref<RadioProps['value']>(2)
 const groupValue = ref<RadioProps['value']>(2)
 </script>
 <template>
-  <RadioGroup :options="options" v-model:value="value">
+  <va-radio-group :options="options" v-model:value="value">
     <template #default="{ option, label, index }">
       <span v-if="index === 1" style="color: #ff6900">{{ label }}</span>
       <span v-else-if="index === 3" style="color: #1677ff">{{ option?.label }}</span>
       <span v-else>{{ label }}</span>
     </template>
-  </RadioGroup>
-  <RadioGroup v-model:value="groupValue">
-    <Radio :value="1">拜占庭</Radio>
-    <Radio :value="2"><span style="color: #ff6900">君士坦丁堡</span></Radio>
-    <Radio :value="3">伊斯坦布尔</Radio>
-    <Radio :value="4"><span style="color: #1677ff">布宜诺斯艾利斯</span></Radio>
-  </RadioGroup>
+  </va-radio-group>
+  <va-radio-group v-model:value="groupValue">
+    <va-radio :value="1">拜占庭</va-radio>
+    <va-radio :value="2"><span style="color: #ff6900">君士坦丁堡</span></va-radio>
+    <va-radio :value="3">伊斯坦布尔</va-radio>
+    <va-radio :value="4"><span style="color: #1677ff">布宜诺斯艾利斯</span></va-radio>
+  </va-radio-group>
 </template>
 ```
 
@@ -818,20 +818,20 @@ _选项名支持富内容：配置式可把 `VNode` 作为 `label` 传入，组�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">VNode · 配置式</span>
-    <RadioGroup :options="vnodeOptions" v-model:value="vnodeValue" />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-radio-group :options="vnodeOptions" v-model:value="vnodeValue" />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">VNode · 组合式</span>
-    <RadioGroup v-model:value="vnodeGroupValue">
-      <Radio :value="1">拜占庭</Radio>
-      <Radio :value="2"><span style="color: #1677ff">君士坦丁堡</span></Radio>
-      <Radio :value="3">伊斯坦布尔</Radio>
-    </RadioGroup>
-  </Flex>
-</Flex>
+    <va-radio-group v-model:value="vnodeGroupValue">
+      <va-radio :value="1">拜占庭</va-radio>
+      <va-radio :value="2"><span style="color: #1677ff">君士坦丁堡</span></va-radio>
+      <va-radio :value="3">伊斯坦布尔</va-radio>
+    </va-radio-group>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -848,12 +848,12 @@ const value = ref<RadioProps['value']>(1)
 const groupValue = ref<RadioProps['value']>(1)
 </script>
 <template>
-  <RadioGroup :options="vnodeOptions" v-model:value="value" />
-  <RadioGroup v-model:value="groupValue">
-    <Radio :value="1">拜占庭</Radio>
-    <Radio :value="2"><span style="color: #1677ff">君士坦丁堡</span></Radio>
-    <Radio :value="3">伊斯坦布尔</Radio>
-  </RadioGroup>
+  <va-radio-group :options="vnodeOptions" v-model:value="value" />
+  <va-radio-group v-model:value="groupValue">
+    <va-radio :value="1">拜占庭</va-radio>
+    <va-radio :value="2"><span style="color: #1677ff">君士坦丁堡</span></va-radio>
+    <va-radio :value="3">伊斯坦布尔</va-radio>
+  </va-radio-group>
 </template>
 ```
 
@@ -865,24 +865,24 @@ _`gap` 传数组时为「水平间距, 垂直间距」；垂直间距仅在选�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex gap="large">
-    <Flex gap="small" vertical>
+<va-flex vertical align="start">
+  <va-flex gap="large">
+    <va-flex gap="small" vertical>
       <span>水平间距 {{ horizontalGap }}px</span>
-      <Slider v-model:value="horizontalGap" :width="200" />
-    </Flex>
-    <Flex gap="small" vertical>
+      <va-slider v-model:value="horizontalGap" :width="200" />
+    </va-flex>
+    <va-flex gap="small" vertical>
       <span>垂直间距 {{ verticalGap }}px</span>
-      <Slider v-model:value="verticalGap" :width="200" />
-    </Flex>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      <va-slider v-model:value="verticalGap" :width="200" />
+    </va-flex>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">窄容器</span>
     <div style="width: 240px">
-      <RadioGroup :gap="[horizontalGap, verticalGap]" :options="options" v-model:value="gapRadioValue" />
+      <va-radio-group :gap="[horizontalGap, verticalGap]" :options="options" v-model:value="gapRadioValue" />
     </div>
-  </Flex>
-</Flex>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -901,17 +901,17 @@ const verticalGap = ref(8)
 const value = ref<RadioProps['value']>(2)
 </script>
 <template>
-  <Flex gap="small" vertical>
+  <va-flex gap="small" vertical>
     <span>水平间距 {{ horizontalGap }}px</span>
-    <Slider v-model:value="horizontalGap" :width="200" />
-  </Flex>
-  <Flex gap="small" vertical>
+    <va-slider v-model:value="horizontalGap" :width="200" />
+  </va-flex>
+  <va-flex gap="small" vertical>
     <span>垂直间距 {{ verticalGap }}px</span>
-    <Slider v-model:value="verticalGap" :width="200" />
-  </Flex>
+    <va-slider v-model:value="verticalGap" :width="200" />
+  </va-flex>
   <!-- 容器宽度不足时选项换行，此时垂直间距生效 -->
   <div style="width: 240px">
-    <RadioGroup :gap="[horizontalGap, verticalGap]" :options="options" v-model:value="value" />
+    <va-radio-group :gap="[horizontalGap, verticalGap]" :options="options" v-model:value="value" />
   </div>
 </template>
 ```
@@ -924,21 +924,21 @@ _组的 `gap` 传数字即统一间距；打开「垂直排列」后 `gap` 转�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex gap="large">
-    <Flex gap="small" vertical>
+<va-flex vertical align="start">
+  <va-flex gap="large">
+    <va-flex gap="small" vertical>
       <span>选项间距 {{ groupGap }}px</span>
-      <Slider v-model:value="groupGap" :width="200" />
-    </Flex>
-    <Flex gap="small" vertical align="flex-start">
+      <va-slider v-model:value="groupGap" :width="200" />
+    </va-flex>
+    <va-flex gap="small" vertical align="flex-start">
       <span>垂直排列</span>
-      <Switch v-model:value="groupVertical" />
-    </Flex>
-  </Flex>
-  <RadioGroup v-model:value="groupGapValue" :gap="groupGap" :vertical="groupVertical">
-    <Radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</Radio>
-  </RadioGroup>
-</Flex>
+      <va-switch v-model:value="groupVertical" />
+    </va-flex>
+  </va-flex>
+  <va-radio-group v-model:value="groupGapValue" :gap="groupGap" :vertical="groupVertical">
+    <va-radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</va-radio>
+  </va-radio-group>
+</va-flex>
 
 ::: details Show Code
 
@@ -957,17 +957,17 @@ const groupVertical = ref<boolean>(true)
 const value = ref<RadioProps['value']>(1)
 </script>
 <template>
-  <Flex gap="small" vertical>
+  <va-flex gap="small" vertical>
     <span>选项间距 {{ groupGap }}px</span>
-    <Slider v-model:value="groupGap" :width="200" />
-  </Flex>
-  <Flex gap="small" vertical align="flex-start">
+    <va-slider v-model:value="groupGap" :width="200" />
+  </va-flex>
+  <va-flex gap="small" vertical align="flex-start">
     <span>垂直排列</span>
-    <Switch v-model:value="groupVertical" />
-  </Flex>
-  <RadioGroup v-model:value="value" :gap="groupGap" :vertical="groupVertical">
-    <Radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</Radio>
-  </RadioGroup>
+    <va-switch v-model:value="groupVertical" />
+  </va-flex>
+  <va-radio-group v-model:value="value" :gap="groupGap" :vertical="groupVertical">
+    <va-radio v-for="item in groupItems" :key="item.value" :value="item.value">{{ item.label }}</va-radio>
+  </va-radio-group>
 </template>
 ```
 
@@ -979,41 +979,41 @@ _组件暴露 `focus` / `blur` 方法操作原生 `input`，程序化聚焦同�
 
 <br/>
 
-<Flex vertical gap="small" align="start">
+<va-flex vertical gap="small" align="start">
   <span class="demo-label">圆点形态</span>
-  <Flex gap="small" align="center">
-    <Radio
+  <va-flex gap="small" align="center">
+    <va-radio
       ref="focusRadioRef"
       v-model:checked="focusChecked"
       @focusin="focusFocused = true"
       @focusout="focusFocused = false"
     >
       Radio
-    </Radio>
-    <Button @click="focusRadioRef?.focus()">focus</Button>
-    <Button @click="focusRadioRef?.blur()">blur</Button>
+    </va-radio>
+    <va-button @click="focusRadioRef?.focus()">focus</va-button>
+    <va-button @click="focusRadioRef?.blur()">blur</va-button>
     <span>{{ focusFocused ? '已聚焦' : '未聚焦' }}</span>
-  </Flex>
-</Flex>
+  </va-flex>
+</va-flex>
 
 <br/>
 
-<Flex vertical gap="small" align="start">
+<va-flex vertical gap="small" align="start">
   <span class="demo-label">按钮形态</span>
-  <Flex gap="small" align="center">
-    <RadioButton
+  <va-flex gap="small" align="center">
+    <va-radio-button
       ref="focusButtonRef"
       v-model:checked="focusButtonChecked"
       @focusin="focusButtonFocused = true"
       @focusout="focusButtonFocused = false"
     >
       Radio Button
-    </RadioButton>
-    <Button @click="focusButtonRef?.focus()">focus</Button>
-    <Button @click="focusButtonRef?.blur()">blur</Button>
+    </va-radio-button>
+    <va-button @click="focusButtonRef?.focus()">focus</va-button>
+    <va-button @click="focusButtonRef?.blur()">blur</va-button>
     <span>{{ focusButtonFocused ? '已聚焦' : '未聚焦' }}</span>
-  </Flex>
-</Flex>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -1029,31 +1029,31 @@ const buttonFocused = ref<boolean>(false)
 const buttonRef = ref<InstanceType<typeof RadioButton> | null>(null)
 </script>
 <template>
-  <Flex vertical gap="small" align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">圆点形态</span>
-    <Flex gap="small" align="center">
-      <Radio ref="radioRef" v-model:checked="checked" @focusin="focused = true" @focusout="focused = false">Radio</Radio>
-      <Button @click="radioRef?.focus()">focus</Button>
-      <Button @click="radioRef?.blur()">blur</Button>
+    <va-flex gap="small" align="center">
+      <va-radio ref="radioRef" v-model:checked="checked" @focusin="focused = true" @focusout="focused = false">Radio</va-radio>
+      <va-button @click="radioRef?.focus()">focus</va-button>
+      <va-button @click="radioRef?.blur()">blur</va-button>
       <span>{{ focused ? '已聚焦' : '未聚焦' }}</span>
-    </Flex>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    </va-flex>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">按钮形态</span>
-    <Flex gap="small" align="center">
-      <RadioButton
+    <va-flex gap="small" align="center">
+      <va-radio-button
         ref="buttonRef"
         v-model:checked="buttonChecked"
         @focusin="buttonFocused = true"
         @focusout="buttonFocused = false"
       >
         Radio Button
-      </RadioButton>
-      <Button @click="buttonRef?.focus()">focus</Button>
-      <Button @click="buttonRef?.blur()">blur</Button>
+      </va-radio-button>
+      <va-button @click="buttonRef?.focus()">focus</va-button>
+      <va-button @click="buttonRef?.blur()">blur</va-button>
       <span>{{ buttonFocused ? '已聚焦' : '未聚焦' }}</span>
-    </Flex>
-  </Flex>
+    </va-flex>
+  </va-flex>
 </template>
 ```
 
@@ -1065,7 +1065,7 @@ const buttonRef = ref<InstanceType<typeof RadioButton> | null>(null)
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| checked <Tag color="cyan">v-model</Tag> | 当前是否选中；作为组内单项使用时以组的值为准，本属性不生效 | boolean | false |
+| checked <va-tag color="cyan">v-model</va-tag> | 当前是否选中；作为组内单项使用时以组的值为准，本属性不生效 | boolean | false |
 | value | 本项的值；脱离组时随 `change` 事件回传，置于 `RadioGroup` 内时作为本项的身份标识，与组内当前值比较得出选中态 | string &#124; number &#124; boolean | undefined |
 | button | 是否启用按钮样式；置于 `RadioGroup` 内时，组为按钮形态同样按按钮渲染（本属性为 `true` 时优先） | boolean | false |
 | buttonStyle | 按钮样式风格；置于 `RadioGroup` 内时以组的配置为准 | 'outline' &#124; 'solid' | 'outline' |
@@ -1081,7 +1081,7 @@ const buttonRef = ref<InstanceType<typeof RadioButton> | null>(null)
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| value <Tag color="cyan">v-model</Tag> | 组内当前选中的值；传入即受控，不传时由组自持（可用 `defaultValue` 指定初值） | string &#124; number &#124; boolean | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 组内当前选中的值；传入即受控，不传时由组自持（可用 `defaultValue` 指定初值） | string &#124; number &#124; boolean | undefined |
 | defaultValue | 非受控初始值，未绑 `v-model:value` 时生效 | string &#124; number &#124; boolean | undefined |
 | options | 单选框选项数据；提供后组内默认插槽不生效 | (string &#124; number &#124; [RadioGroupOption](#radiogroupoption-type))[] | [] |
 | button | 是否启用按钮样式 | boolean | false |
@@ -1098,7 +1098,7 @@ const buttonRef = ref<InstanceType<typeof RadioButton> | null>(null)
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| checked <Tag color="cyan">v-model</Tag> | 脱离组单独使用时的选中态 | boolean | false |
+| checked <va-tag color="cyan">v-model</va-tag> | 脱离组单独使用时的选中态 | boolean | false |
 | value | 该项的值，置于组内时据此判断选中 | string &#124; number &#124; boolean | undefined |
 | disabled | 是否禁用 | boolean | false |
 | autofocus | 是否自动聚焦原生 `input` | boolean | false |

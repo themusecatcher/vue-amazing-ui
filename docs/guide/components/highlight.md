@@ -16,7 +16,7 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
 
 ## 基本使用
 
-<Highlight :text="text" :patterns="patterns" />
+<va-highlight :text="text" :patterns="patterns" />
 
 ::: details Show Code
 
@@ -29,7 +29,7 @@ const text = ref(
 const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shaking'])
 </script>
 <template>
-  <Highlight :text="text" :patterns="patterns" />
+  <va-highlight :text="text" :patterns="patterns" />
 </template>
 ```
 
@@ -37,7 +37,7 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
 
 ## 样式
 
-<Highlight
+<va-highlight
   text="Vue Amazing UI 全量使用 TypeScript 编写，和你的 TypeScript 项目无缝衔接"
   :patterns="['Vue Amazing UI', 'TypeScript']"
   :highlight-style="{
@@ -54,7 +54,7 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
 
 ```vue
 <template>
-  <Highlight
+  <va-highlight
     text="Vue Amazing UI 全量使用 TypeScript 编写，和你的 TypeScript 项目无缝衔接"
     :patterns="['Vue Amazing UI', 'TypeScript']"
     :highlight-style="{
@@ -73,7 +73,7 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
 
 ## 区分大小写
 
-<Highlight
+<va-highlight
   text="Vue Amazing UI 全量使用 TypeScript 编写，和你的 TypeScript 项目无缝衔接"
   :patterns="['Vue Amazing UI', 'typeScript']"
   case-sensitive
@@ -83,7 +83,7 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
 
 ```vue
 <template>
-  <Highlight
+  <va-highlight
     text="Vue Amazing UI 全量使用 TypeScript 编写，和你的 TypeScript 项目无缝衔接"
     :patterns="['Vue Amazing UI', 'typeScript']"
     case-sensitive
@@ -95,7 +95,7 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
 
 ## 高亮标签
 
-<Highlight
+<va-highlight
   :text="text"
   :patterns="patterns"
   highlight-tag="span"
@@ -113,7 +113,7 @@ const text = ref(
 const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shaking'])
 </script>
 <template>
-  <Highlight
+  <va-highlight
     :text="text"
     :patterns="patterns"
     highlight-tag="span"

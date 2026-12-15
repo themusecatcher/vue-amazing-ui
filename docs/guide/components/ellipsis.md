@@ -16,17 +16,17 @@ function expandChange(open: boolean) {
 
 ## 基本使用
 
-<Ellipsis :max-width="240">
+<va-ellipsis :max-width="240">
   住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-</Ellipsis>
+</va-ellipsis>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Ellipsis :max-width="240">
+  <va-ellipsis :max-width="240">
     住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
+  </va-ellipsis>
 </template>
 ```
 
@@ -34,19 +34,19 @@ function expandChange(open: boolean) {
 
 ## 多行省略
 
-<Ellipsis :line="2">
+<va-ellipsis :line="2">
   电灯熄灭 物换星移 泥牛入海<br>黑暗好像 一颗巨石 按在胸口<br>独脚大盗
   百万富翁 摸爬滚打<br>黑暗好像 一颗巨石 按在胸口
-</Ellipsis>
+</va-ellipsis>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Ellipsis :line="2">
+  <va-ellipsis :line="2">
     电灯熄灭 物换星移 泥牛入海<br>黑暗好像 一颗巨石 按在胸口<br>独脚大盗
     百万富翁 摸爬滚打<br>黑暗好像 一颗巨石 按在胸口
-  </Ellipsis>
+  </va-ellipsis>
 </template>
 ```
 
@@ -58,10 +58,10 @@ _设置 `expand` 后，点击文本展开全部内容，再次点击收起；单
 
 <br/>
 
-<Ellipsis expand :line="2" @expandChange="expandChange">
+<va-ellipsis expand :line="2" @expandChange="expandChange">
   电灯熄灭 物换星移 泥牛入海<br>黑暗好像 一颗巨石 按在胸口<br>独脚大盗
   百万富翁 摸爬滚打<br>黑暗好像 一颗巨石 按在胸口
-</Ellipsis>
+</va-ellipsis>
 
 ::: details Show Code
 
@@ -72,10 +72,10 @@ function expandChange(open: boolean) {
 }
 </script>
 <template>
-  <Ellipsis expand :line="2" @expandChange="expandChange">
+  <va-ellipsis expand :line="2" @expandChange="expandChange">
     电灯熄灭 物换星移 泥牛入海<br>黑暗好像 一颗巨石 按在胸口<br>独脚大盗
     百万富翁 摸爬滚打<br>黑暗好像 一颗巨石 按在胸口
-  </Ellipsis>
+  </va-ellipsis>
 </template>
 ```
 
@@ -83,17 +83,17 @@ function expandChange(open: boolean) {
 
 ## 单行展开
 
-<Ellipsis expand :max-width="240">
+<va-ellipsis expand :max-width="240">
   住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-</Ellipsis>
+</va-ellipsis>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Ellipsis expand :max-width="240">
+  <va-ellipsis expand :max-width="240">
     住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
+  </va-ellipsis>
 </template>
 ```
 
@@ -101,7 +101,7 @@ function expandChange(open: boolean) {
 
 ## 定制 Tooltip 内容
 
-<Ellipsis :max-width="240">
+<va-ellipsis :max-width="240">
   住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
   <template #tooltip>
     <div style="text-align: center">
@@ -109,13 +109,13 @@ function expandChange(open: boolean) {
       深海的光 停滞的海浪
     </div>
   </template>
-</Ellipsis>
+</va-ellipsis>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Ellipsis :max-width="240">
+  <va-ellipsis :max-width="240">
     住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
     <template #tooltip>
       <div style="text-align: center">
@@ -123,7 +123,7 @@ function expandChange(open: boolean) {
         深海的光 停滞的海浪
       </div>
     </template>
-  </Ellipsis>
+  </va-ellipsis>
 </template>
 ```
 
@@ -131,7 +131,7 @@ function expandChange(open: boolean) {
 
 ## 自定义 Tooltip 样式
 
-<Ellipsis
+<va-ellipsis
   :max-width="240"
   :tooltip="{
     bgColor: '#4096ff',
@@ -144,13 +144,13 @@ function expandChange(open: boolean) {
   }"
 >
   住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-</Ellipsis>
+</va-ellipsis>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Ellipsis
+  <va-ellipsis
     :max-width="240"
     :tooltip="{
       bgColor: '#4096ff',
@@ -163,7 +163,7 @@ function expandChange(open: boolean) {
     }"
   >
     住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
+  </va-ellipsis>
 </template>
 ```
 
@@ -171,17 +171,17 @@ function expandChange(open: boolean) {
 
 ## 自定义过渡动画时间
 
-<Ellipsis :max-width="240" :tooltip="{ transitionDuration: 300 }">
+<va-ellipsis :max-width="240" :tooltip="{ transitionDuration: 300 }">
   住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-</Ellipsis>
+</va-ellipsis>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Ellipsis :max-width="240" :tooltip="{ transitionDuration: 300 }">
+  <va-ellipsis :max-width="240" :tooltip="{ transitionDuration: 300 }">
     住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
+  </va-ellipsis>
 </template>
 ```
 
@@ -189,27 +189,27 @@ function expandChange(open: boolean) {
 
 ## 不同的触发方式
 
-<Space>
-  <Ellipsis :max-width="240">
+<va-space>
+  <va-ellipsis :max-width="240">
     Hover Me 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
-  <Ellipsis :max-width="240" :tooltip="{ trigger: 'click' }">
+  </va-ellipsis>
+  <va-ellipsis :max-width="240" :tooltip="{ trigger: 'click' }">
     Click Me 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
-</Space>
+  </va-ellipsis>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Ellipsis :max-width="240">
+  <va-space>
+    <va-ellipsis :max-width="240">
       Hover Me 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-    </Ellipsis>
-    <Ellipsis :max-width="240" :tooltip="{ trigger: 'click' }">
+    </va-ellipsis>
+    <va-ellipsis :max-width="240" :tooltip="{ trigger: 'click' }">
       Click Me 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-    </Ellipsis>
-  </Space>
+    </va-ellipsis>
+  </va-space>
 </template>
 ```
 
@@ -217,27 +217,27 @@ function expandChange(open: boolean) {
 
 ## 延迟显示隐藏
 
-<Space>
-  <Ellipsis :max-width="240" :tooltip="{ showDelay: 300, hideDelay: 300 }">
+<va-space>
+  <va-ellipsis :max-width="240" :tooltip="{ showDelay: 300, hideDelay: 300 }">
     Delay 300ms 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
-  <Ellipsis :max-width="240" :tooltip="{ showDelay: 500, hideDelay: 500 }">
+  </va-ellipsis>
+  <va-ellipsis :max-width="240" :tooltip="{ showDelay: 500, hideDelay: 500 }">
     Delay 500ms 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
-</Space>
+  </va-ellipsis>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Ellipsis :max-width="240" :tooltip="{ showDelay: 300, hideDelay: 300 }">
+  <va-space>
+    <va-ellipsis :max-width="240" :tooltip="{ showDelay: 300, hideDelay: 300 }">
       Delay 300ms 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-    </Ellipsis>
-    <Ellipsis :max-width="240" :tooltip="{ showDelay: 500, hideDelay: 500 }">
+    </va-ellipsis>
+    <va-ellipsis :max-width="240" :tooltip="{ showDelay: 500, hideDelay: 500 }">
       Delay 500ms 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-    </Ellipsis>
-  </Space>
+    </va-ellipsis>
+  </va-space>
 </template>
 ```
 
@@ -245,17 +245,17 @@ function expandChange(open: boolean) {
 
 ## 隐藏箭头
 
-<Ellipsis :max-width="240" :tooltip="{ arrow: false }">
+<va-ellipsis :max-width="240" :tooltip="{ arrow: false }">
   Hide Arrow 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-</Ellipsis>
+</va-ellipsis>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Ellipsis :max-width="240" :tooltip="{ arrow: false }">
+  <va-ellipsis :max-width="240" :tooltip="{ arrow: false }">
     Hide Arrow 住在我心里孤独的 孤独的海怪 痛苦之王 开始厌倦 深海的光 停滞的海浪
-  </Ellipsis>
+  </va-ellipsis>
 </template>
 ```
 

@@ -123,22 +123,22 @@ _独立用法：`v-model:checked` 双向绑定选中态；「受控」示例由�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">基础</span>
-    <Checkbox v-model:checked="checked" @change="onChange">Checkbox</Checkbox>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-checkbox v-model:checked="checked" @change="onChange">Checkbox</va-checkbox>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">受控</span>
-    <Flex gap="small" align="center">
-      <Checkbox v-model:checked="controlled" :disabled="controlledDisabled">{{ controlledLabel }}</Checkbox>
-      <Button size="small" type="primary" @click="toggleControlled">{{ controlled ? 'Uncheck' : 'Check' }}</Button>
-      <Button size="small" type="primary" @click="toggleControlledDisabled">
+    <va-flex gap="small" align="center">
+      <va-checkbox v-model:checked="controlled" :disabled="controlledDisabled">{{ controlledLabel }}</va-checkbox>
+      <va-button size="small" type="primary" @click="toggleControlled">{{ controlled ? 'Uncheck' : 'Check' }}</va-button>
+      <va-button size="small" type="primary" @click="toggleControlledDisabled">
         {{ controlledDisabled ? 'Enable' : 'Disable' }}
-      </Button>
-    </Flex>
-  </Flex>
-</Flex>
+      </va-button>
+    </va-flex>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -162,12 +162,12 @@ const toggleControlledDisabled = () => {
 }
 </script>
 <template>
-  <Checkbox v-model:checked="checked" @change="onChange">Checkbox</Checkbox>
-  <Checkbox v-model:checked="controlled" :disabled="controlledDisabled">{{ controlledLabel }}</Checkbox>
-  <Button size="small" type="primary" @click="toggleControlled">{{ controlled ? 'Uncheck' : 'Check' }}</Button>
-  <Button size="small" type="primary" @click="toggleControlledDisabled">
+  <va-checkbox v-model:checked="checked" @change="onChange">Checkbox</va-checkbox>
+  <va-checkbox v-model:checked="controlled" :disabled="controlledDisabled">{{ controlledLabel }}</va-checkbox>
+  <va-button size="small" type="primary" @click="toggleControlled">{{ controlled ? 'Uncheck' : 'Check' }}</va-button>
+  <va-button size="small" type="primary" @click="toggleControlledDisabled">
     {{ controlledDisabled ? 'Enable' : 'Disable' }}
-  </Button>
+  </va-button>
 </template>
 ```
 
@@ -179,16 +179,16 @@ _`indeterminate` 用于表达「部分选中」：全选框的半选态由子项
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">全选</span>
-    <Checkbox :indeterminate="indeterminate" v-model:checked="checkAll" @change="onCheckAllChange">Check all</Checkbox>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-checkbox :indeterminate="indeterminate" v-model:checked="checkAll" @change="onCheckAllChange">Check all</va-checkbox>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">子项</span>
-    <CheckboxGroup v-model:value="checkedList" :options="plainOptions" />
-  </Flex>
-</Flex>
+    <va-checkbox-group v-model:value="checkedList" :options="plainOptions" />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -212,8 +212,8 @@ const onCheckAllChange = (value: boolean) => {
 }
 </script>
 <template>
-  <Checkbox :indeterminate="indeterminate" v-model:checked="checkAll" @change="onCheckAllChange">Check all</Checkbox>
-  <CheckboxGroup v-model:value="checkedList" :options="plainOptions" />
+  <va-checkbox :indeterminate="indeterminate" v-model:checked="checkAll" @change="onCheckAllChange">Check all</va-checkbox>
+  <va-checkbox-group v-model:value="checkedList" :options="plainOptions" />
 </template>
 ```
 
@@ -225,20 +225,20 @@ _选中值由 `CheckboxGroup` 统一维护，组内 `Checkbox` 用 `value` 标�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">默认</span>
-    <CheckboxGroup v-model:value="groupPlainValue" :options="plainOptions" name="checkboxGroup" />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-checkbox-group v-model:value="groupPlainValue" :options="plainOptions" name="checkboxGroup" />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">默认选中</span>
-    <CheckboxGroup v-model:value="groupSelectedValue" :options="plainOptions" />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-checkbox-group v-model:value="groupSelectedValue" :options="plainOptions" />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">对象选项</span>
-    <CheckboxGroup v-model:value="groupObjectValue" :options="groupOptions" />
-  </Flex>
-</Flex>
+    <va-checkbox-group v-model:value="groupObjectValue" :options="groupOptions" />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -257,9 +257,9 @@ const selectedValue = ref<string[]>([])
 const objectValue = ref<string[]>([])
 </script>
 <template>
-  <CheckboxGroup v-model:value="value" :options="plainOptions" name="checkboxGroup" />
-  <CheckboxGroup v-model:value="selectedValue" :options="plainOptions" />
-  <CheckboxGroup v-model:value="objectValue" :options="groupOptions" />
+  <va-checkbox-group v-model:value="value" :options="plainOptions" name="checkboxGroup" />
+  <va-checkbox-group v-model:value="selectedValue" :options="plainOptions" />
+  <va-checkbox-group v-model:value="objectValue" :options="groupOptions" />
 </template>
 ```
 
@@ -271,15 +271,15 @@ _`CheckboxGroup` 内嵌 `Checkbox` 并与栅格组合，可实现多列对齐布
 
 <br/>
 
-<Flex vertical gap="small" align="start" width="100%">
-  <CheckboxGroup v-model:value="gridValue" style="width: 100%">
-    <Row>
-      <Col v-for="item in gridItems" :key="item" :span="8">
-        <Checkbox :value="item">{{ item }}</Checkbox>
-      </Col>
-    </Row>
-  </CheckboxGroup>
-</Flex>
+<va-flex vertical gap="small" align="start" width="100%">
+  <va-checkbox-group v-model:value="gridValue" style="width: 100%">
+    <va-row>
+      <va-col v-for="item in gridItems" :key="item" :span="8">
+        <va-checkbox :value="item">{{ item }}</va-checkbox>
+      </va-col>
+    </va-row>
+  </va-checkbox-group>
+</va-flex>
 
 ::: details Show Code
 
@@ -290,13 +290,13 @@ const gridItems = ['A', 'B', 'C', 'D', 'E']
 const value = ref<string[]>([])
 </script>
 <template>
-  <CheckboxGroup v-model:value="value" style="width: 100%">
-    <Row>
-      <Col v-for="item in gridItems" :key="item" :span="8">
-        <Checkbox :value="item">{{ item }}</Checkbox>
-      </Col>
-    </Row>
-  </CheckboxGroup>
+  <va-checkbox-group v-model:value="value" style="width: 100%">
+    <va-row>
+      <va-col v-for="item in gridItems" :key="item" :span="8">
+        <va-checkbox :value="item">{{ item }}</va-checkbox>
+      </va-col>
+    </va-row>
+  </va-checkbox-group>
 </template>
 ```
 
@@ -308,7 +308,7 @@ _配置式写法：传入 `options` 数组即可渲染整组选项，选中值�
 
 <br/>
 
-<CheckboxGroup :options="options" v-model:value="listValue" @change="onChange" />
+<va-checkbox-group :options="options" v-model:value="listValue" @change="onChange" />
 
 ::: details Show Code
 
@@ -325,7 +325,7 @@ const options = ref<CheckboxGroupOption[]>([
 const value = ref<(string | number)[]>([2])
 </script>
 <template>
-  <CheckboxGroup :options="options" v-model:value="value" />
+  <va-checkbox-group :options="options" v-model:value="value" />
 </template>
 ```
 
@@ -333,18 +333,18 @@ const value = ref<(string | number)[]>([2])
 
 ## 垂直排列
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">配置式</span>
-    <CheckboxGroup :options="options" v-model:value="verticalValue" vertical />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-checkbox-group :options="options" v-model:value="verticalValue" vertical />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">组合式</span>
-    <CheckboxGroup v-model:value="verticalGroupValue" vertical>
-      <Checkbox v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</Checkbox>
-    </CheckboxGroup>
-  </Flex>
-</Flex>
+    <va-checkbox-group v-model:value="verticalGroupValue" vertical>
+      <va-checkbox v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</va-checkbox>
+    </va-checkbox-group>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -361,10 +361,10 @@ const options = ref<CheckboxGroupOption[]>([
 const value = ref<(string | number)[]>([1, 2])
 </script>
 <template>
-  <CheckboxGroup :options="options" v-model:value="value" vertical />
-  <CheckboxGroup v-model:value="value" vertical>
-    <Checkbox v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</Checkbox>
-  </CheckboxGroup>
+  <va-checkbox-group :options="options" v-model:value="value" vertical />
+  <va-checkbox-group v-model:value="value" vertical>
+    <va-checkbox v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</va-checkbox>
+  </va-checkbox-group>
 </template>
 ```
 
@@ -376,24 +376,24 @@ _开关演示禁用态：禁用后不可聚焦、不可切换，组的 `disabled
 
 <br/>
 
-<Flex vertical align="start">
-  <Button type="primary" @click="toggleDisabled">Toggle disabled</Button>
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-button type="primary" @click="toggleDisabled">Toggle disabled</va-button>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">复选框</span>
-    <Flex gap="small" align="center">
-      <Checkbox v-model:checked="disabledChecked" :disabled="disabled">Disabled</Checkbox>
-      <Checkbox v-model:checked="disabledUnchecked" :disabled="disabled">Disabled</Checkbox>
-    </Flex>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-flex gap="small" align="center">
+      <va-checkbox v-model:checked="disabledChecked" :disabled="disabled">Disabled</va-checkbox>
+      <va-checkbox v-model:checked="disabledUnchecked" :disabled="disabled">Disabled</va-checkbox>
+    </va-flex>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">配置式</span>
-    <CheckboxGroup :options="options" v-model:value="disabledListValue" disabled />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-checkbox-group :options="options" v-model:value="disabledListValue" disabled />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">复选框组</span>
-    <CheckboxGroup v-model:value="disabledGroupValue" :options="groupOptions" disabled />
-  </Flex>
-</Flex>
+    <va-checkbox-group v-model:value="disabledGroupValue" :options="groupOptions" disabled />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -417,11 +417,11 @@ const toggleDisabled = () => {
 }
 </script>
 <template>
-  <Button type="primary" @click="toggleDisabled">Toggle disabled</Button>
-  <Checkbox v-model:checked="checked1" :disabled="disabled">Disabled</Checkbox>
-  <Checkbox v-model:checked="checked2" :disabled="disabled">Disabled</Checkbox>
-  <CheckboxGroup :options="options" v-model:value="listValue" disabled />
-  <CheckboxGroup v-model:value="groupValue" :options="groupOptions" disabled />
+  <va-button type="primary" @click="toggleDisabled">Toggle disabled</va-button>
+  <va-checkbox v-model:checked="checked1" :disabled="disabled">Disabled</va-checkbox>
+  <va-checkbox v-model:checked="checked2" :disabled="disabled">Disabled</va-checkbox>
+  <va-checkbox-group :options="options" v-model:value="listValue" disabled />
+  <va-checkbox-group v-model:value="groupValue" :options="groupOptions" disabled />
 </template>
 ```
 
@@ -433,16 +433,16 @@ _在选项数据里给单项设置 `disabled: true`，仅该项不可选，其�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">配置式</span>
-    <CheckboxGroup :options="optionsDisabled" v-model:value="optionDisabledListValue" />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-checkbox-group :options="optionsDisabled" v-model:value="optionDisabledListValue" />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">复选框组</span>
-    <CheckboxGroup v-model:value="optionDisabledGroupValue" :options="groupOptionsDisabled" />
-  </Flex>
-</Flex>
+    <va-checkbox-group v-model:value="optionDisabledGroupValue" :options="groupOptionsDisabled" />
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -465,8 +465,8 @@ const value = ref<(string | number)[]>([1])
 const groupValue = ref<string[]>(['Apple'])
 </script>
 <template>
-  <CheckboxGroup :options="options" v-model:value="value" />
-  <CheckboxGroup v-model:value="groupValue" :options="groupOptions" />
+  <va-checkbox-group :options="options" v-model:value="value" />
+  <va-checkbox-group v-model:value="groupValue" :options="groupOptions" />
 </template>
 ```
 
@@ -478,27 +478,27 @@ _`options` 模式的默认插槽提供 `option` / `label` / `index`，可自行�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">插槽 · 配置式</span>
-    <CheckboxGroup :options="options" v-model:value="customSlotValue">
+    <va-checkbox-group :options="options" v-model:value="customSlotValue">
       <template #default="{ option, label, index }">
         <span v-if="index === 1" style="color: #ff6900">{{ label }}</span>
         <span v-else-if="index === 3" style="color: #1677ff">{{ option?.label }}</span>
         <span v-else>{{ label }}</span>
       </template>
-    </CheckboxGroup>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    </va-checkbox-group>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">插槽 · 组合式</span>
-    <CheckboxGroup v-model:value="customSlotGroupValue">
-      <Checkbox :value="1">拜占庭</Checkbox>
-      <Checkbox :value="2"><span style="color: #ff6900">君士坦丁堡</span></Checkbox>
-      <Checkbox :value="3">伊斯坦布尔</Checkbox>
-      <Checkbox :value="4"><span style="color: #1677ff">布宜诺斯艾利斯</span></Checkbox>
-    </CheckboxGroup>
-  </Flex>
-</Flex>
+    <va-checkbox-group v-model:value="customSlotGroupValue">
+      <va-checkbox :value="1">拜占庭</va-checkbox>
+      <va-checkbox :value="2"><span style="color: #ff6900">君士坦丁堡</span></va-checkbox>
+      <va-checkbox :value="3">伊斯坦布尔</va-checkbox>
+      <va-checkbox :value="4"><span style="color: #1677ff">布宜诺斯艾利斯</span></va-checkbox>
+    </va-checkbox-group>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -516,19 +516,19 @@ const value = ref<(string | number)[]>([2])
 const groupValue = ref<(string | number)[]>([2])
 </script>
 <template>
-  <CheckboxGroup :options="options" v-model:value="value">
+  <va-checkbox-group :options="options" v-model:value="value">
     <template #default="{ option, label, index }">
       <span v-if="index === 1" style="color: #ff6900">{{ label }}</span>
       <span v-else-if="index === 3" style="color: #1677ff">{{ option?.label }}</span>
       <span v-else>{{ label }}</span>
     </template>
-  </CheckboxGroup>
-  <CheckboxGroup v-model:value="groupValue">
-    <Checkbox :value="1">拜占庭</Checkbox>
-    <Checkbox :value="2"><span style="color: #ff6900">君士坦丁堡</span></Checkbox>
-    <Checkbox :value="3">伊斯坦布尔</Checkbox>
-    <Checkbox :value="4"><span style="color: #1677ff">布宜诺斯艾利斯</span></Checkbox>
-  </CheckboxGroup>
+  </va-checkbox-group>
+  <va-checkbox-group v-model:value="groupValue">
+    <va-checkbox :value="1">拜占庭</va-checkbox>
+    <va-checkbox :value="2"><span style="color: #ff6900">君士坦丁堡</span></va-checkbox>
+    <va-checkbox :value="3">伊斯坦布尔</va-checkbox>
+    <va-checkbox :value="4"><span style="color: #1677ff">布宜诺斯艾利斯</span></va-checkbox>
+  </va-checkbox-group>
 </template>
 ```
 
@@ -538,20 +538,20 @@ _选项名支持富内容：配置式可把 `VNode` 作为 `label` 传入，组�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex vertical gap="small" align="start">
+<va-flex vertical align="start">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">VNode · 配置式</span>
-    <CheckboxGroup :options="vnodeOptions" v-model:value="vnodeValue" />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-checkbox-group :options="vnodeOptions" v-model:value="vnodeValue" />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">VNode · 组合式</span>
-    <CheckboxGroup v-model:value="vnodeGroupValue">
-      <Checkbox :value="1">拜占庭</Checkbox>
-      <Checkbox :value="2"><span style="color: #1677ff">君士坦丁堡</span></Checkbox>
-      <Checkbox :value="3">伊斯坦布尔</Checkbox>
-    </CheckboxGroup>
-  </Flex>
-</Flex>
+    <va-checkbox-group v-model:value="vnodeGroupValue">
+      <va-checkbox :value="1">拜占庭</va-checkbox>
+      <va-checkbox :value="2"><span style="color: #1677ff">君士坦丁堡</span></va-checkbox>
+      <va-checkbox :value="3">伊斯坦布尔</va-checkbox>
+    </va-checkbox-group>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -568,12 +568,12 @@ const value = ref<(string | number)[]>([2])
 const groupValue = ref<(string | number)[]>([2])
 </script>
 <template>
-  <CheckboxGroup :options="vnodeOptions" v-model:value="value" />
-  <CheckboxGroup v-model:value="groupValue">
-    <Checkbox :value="1">拜占庭</Checkbox>
-    <Checkbox :value="2"><span style="color: #1677ff">君士坦丁堡</span></Checkbox>
-    <Checkbox :value="3">伊斯坦布尔</Checkbox>
-  </CheckboxGroup>
+  <va-checkbox-group :options="vnodeOptions" v-model:value="value" />
+  <va-checkbox-group v-model:value="groupValue">
+    <va-checkbox :value="1">拜占庭</va-checkbox>
+    <va-checkbox :value="2"><span style="color: #1677ff">君士坦丁堡</span></va-checkbox>
+    <va-checkbox :value="3">伊斯坦布尔</va-checkbox>
+  </va-checkbox-group>
 </template>
 ```
 
@@ -585,24 +585,24 @@ _`gap` 传数组时为「水平间距, 垂直间距」；垂直间距仅在选�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex gap="large">
-    <Flex gap="small" vertical>
+<va-flex vertical align="start">
+  <va-flex gap="large">
+    <va-flex gap="small" vertical>
       <span>水平间距 {{ horizontalGap }}px</span>
-      <Slider v-model:value="horizontalGap" :width="200" />
-    </Flex>
-    <Flex gap="small" vertical>
+      <va-slider v-model:value="horizontalGap" :width="200" />
+    </va-flex>
+    <va-flex gap="small" vertical>
       <span>垂直间距 {{ verticalGap }}px</span>
-      <Slider v-model:value="verticalGap" :width="200" />
-    </Flex>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+      <va-slider v-model:value="verticalGap" :width="200" />
+    </va-flex>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">窄容器</span>
     <div style="width: 240px">
-      <CheckboxGroup :gap="[horizontalGap, verticalGap]" :options="options" v-model:value="gapValue" />
+      <va-checkbox-group :gap="[horizontalGap, verticalGap]" :options="options" v-model:value="gapValue" />
     </div>
-  </Flex>
-</Flex>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -621,17 +621,17 @@ const verticalGap = ref(8)
 const value = ref<(string | number)[]>([2])
 </script>
 <template>
-  <Flex gap="small" vertical>
+  <va-flex gap="small" vertical>
     <span>水平间距 {{ horizontalGap }}px</span>
-    <Slider v-model:value="horizontalGap" :width="200" />
-  </Flex>
-  <Flex gap="small" vertical>
+    <va-slider v-model:value="horizontalGap" :width="200" />
+  </va-flex>
+  <va-flex gap="small" vertical>
     <span>垂直间距 {{ verticalGap }}px</span>
-    <Slider v-model:value="verticalGap" :width="200" />
-  </Flex>
+    <va-slider v-model:value="verticalGap" :width="200" />
+  </va-flex>
   <!-- 容器宽度不足时选项换行，此时垂直间距生效 -->
   <div style="width: 240px">
-    <CheckboxGroup :gap="[horizontalGap, verticalGap]" :options="options" v-model:value="value" />
+    <va-checkbox-group :gap="[horizontalGap, verticalGap]" :options="options" v-model:value="value" />
   </div>
 </template>
 ```
@@ -644,21 +644,21 @@ _组的 `gap` 传数字即统一间距；打开「垂直排列」后 `gap` 转�
 
 <br/>
 
-<Flex vertical align="start">
-  <Flex gap="large">
-    <Flex gap="small" vertical>
+<va-flex vertical align="start">
+  <va-flex gap="large">
+    <va-flex gap="small" vertical>
       <span>选项间距 {{ groupGap }}px</span>
-      <Slider v-model:value="groupGap" :width="200" />
-    </Flex>
-    <Flex gap="small" vertical align="flex-start">
+      <va-slider v-model:value="groupGap" :width="200" />
+    </va-flex>
+    <va-flex gap="small" vertical align="flex-start">
       <span>垂直排列</span>
-      <Switch v-model:value="groupVertical" />
-    </Flex>
-  </Flex>
-  <CheckboxGroup v-model:value="groupGapValue" :gap="groupGap" :vertical="groupVertical">
-    <Checkbox v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</Checkbox>
-  </CheckboxGroup>
-</Flex>
+      <va-switch v-model:value="groupVertical" />
+    </va-flex>
+  </va-flex>
+  <va-checkbox-group v-model:value="groupGapValue" :gap="groupGap" :vertical="groupVertical">
+    <va-checkbox v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</va-checkbox>
+  </va-checkbox-group>
+</va-flex>
 
 ::: details Show Code
 
@@ -677,17 +677,17 @@ const groupVertical = ref<boolean>(true)
 const value = ref<(string | number)[]>([1, 2])
 </script>
 <template>
-  <Flex gap="small" vertical>
+  <va-flex gap="small" vertical>
     <span>选项间距 {{ groupGap }}px</span>
-    <Slider v-model:value="groupGap" :width="200" />
-  </Flex>
-  <Flex gap="small" vertical align="flex-start">
+    <va-slider v-model:value="groupGap" :width="200" />
+  </va-flex>
+  <va-flex gap="small" vertical align="flex-start">
     <span>垂直排列</span>
-    <Switch v-model:value="groupVertical" />
-  </Flex>
-  <CheckboxGroup v-model:value="value" :gap="groupGap" :vertical="groupVertical">
-    <Checkbox v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</Checkbox>
-  </CheckboxGroup>
+    <va-switch v-model:value="groupVertical" />
+  </va-flex>
+  <va-checkbox-group v-model:value="value" :gap="groupGap" :vertical="groupVertical">
+    <va-checkbox v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</va-checkbox>
+  </va-checkbox-group>
 </template>
 ```
 
@@ -699,19 +699,19 @@ _组件暴露 `focus` / `blur` 方法操作原生 `input`，程序化聚焦同�
 
 <br/>
 
-<Flex gap="small" align="center">
-  <Checkbox
+<va-flex gap="small" align="center">
+  <va-checkbox
     ref="focusCheckboxRef"
     v-model:checked="focusChecked"
     @focusin="focusFocused = true"
     @focusout="focusFocused = false"
   >
     Checkbox
-  </Checkbox>
-  <Button @click="focusCheckboxRef?.focus()">focus</Button>
-  <Button @click="focusCheckboxRef?.blur()">blur</Button>
+  </va-checkbox>
+  <va-button @click="focusCheckboxRef?.focus()">focus</va-button>
+  <va-button @click="focusCheckboxRef?.blur()">blur</va-button>
   <span>{{ focusFocused ? '已聚焦' : '未聚焦' }}</span>
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -724,11 +724,11 @@ const focused = ref<boolean>(false)
 const checkboxRef = ref<InstanceType<typeof Checkbox> | null>(null)
 </script>
 <template>
-  <Checkbox ref="checkboxRef" v-model:checked="checked" @focusin="focused = true" @focusout="focused = false">
+  <va-checkbox ref="checkboxRef" v-model:checked="checked" @focusin="focused = true" @focusout="focused = false">
     Checkbox
-  </Checkbox>
-  <Button @click="checkboxRef?.focus()">focus</Button>
-  <Button @click="checkboxRef?.blur()">blur</Button>
+  </va-checkbox>
+  <va-button @click="checkboxRef?.focus()">focus</va-button>
+  <va-button @click="checkboxRef?.blur()">blur</va-button>
   <span>{{ focused ? '已聚焦' : '未聚焦' }}</span>
 </template>
 ```
@@ -741,7 +741,7 @@ const checkboxRef = ref<InstanceType<typeof Checkbox> | null>(null)
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| checked <Tag color="cyan">v-model</Tag> | 当前是否选中；作为组内单项使用时由组内已选值决定，本属性不生效 | boolean | false |
+| checked <va-tag color="cyan">v-model</va-tag> | 当前是否选中；作为组内单项使用时由组内已选值决定，本属性不生效 | boolean | false |
 | value | 本项的值；脱离组时随 `change` 事件回传，置于 `CheckboxGroup` 内时作为本项的身份标识 | string &#124; number | undefined |
 | disabled | 是否禁用 | boolean | false |
 | indeterminate | 半选（全选）时的样式控制 | boolean | false |
@@ -755,7 +755,7 @@ const checkboxRef = ref<InstanceType<typeof Checkbox> | null>(null)
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| value <Tag color="cyan">v-model</Tag> | 组内已选中的值；传入即受控，不传时由组自持（可用 `defaultValue` 指定初值，缺省无选中项） | (string &#124; number)[] | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 组内已选中的值；传入即受控，不传时由组自持（可用 `defaultValue` 指定初值，缺省无选中项） | (string &#124; number)[] | undefined |
 | defaultValue | 非受控初始值，未绑 `v-model:value` 时生效 | (string &#124; number)[] | undefined |
 | options | 复选框选项数据；提供后组内默认插槽不生效 | (string &#124; number &#124; [CheckboxGroupOption](#checkboxgroupoption-type))[] | [] |
 | vertical | 是否垂直排列 | boolean | false |

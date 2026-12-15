@@ -9,7 +9,7 @@ _模态对话框_
 - 在当前页面正中打开一个浮层，承载相应的操作或者提示内容
 
 ::: warning 提示
-`Modal` 提供两种组件内用法：命令式 `useModal()`（需外层存在 `<ModalProvider>`）与声明式 `<Modal v-model:open>`（由 `v-model:open` 驱动显隐）。<br/>
+`Modal` 提供两种组件内用法：命令式 `useModal()`（需外层存在 `<va-modal-provider>`）与声明式 `<va-modal v-model:open>`（由 `v-model:open` 驱动显隐）。<br/>
 如果你想在 `setup` 外使用（例如路由守卫、`axios` 拦截器、`Pinia action` 等），请参考文档末尾的 [在 setup 外使用](#在-setup-外使用)。
 :::
 
@@ -17,21 +17,21 @@ _模态对话框_
 
 | 调用方式 | `API` | 适用位置 |
 | :-- | :-- | :-- |
-| 组件树内调用 <Tag color="success" size="small">推荐</Tag> | `useModal()` | 组件 `setup` 内，需外层存在 `<ModalProvider>` |
-| 声明式用法 <Tag color="warning" size="small">插槽自定义</Tag> | `<Modal v-model:open>` | 模板中，标题 / 内容 / 底部需用插槽自定义时 |
-| 脱离组件树调用 <Tag color="processing" size="small">无需 ModalProvider</Tag> | `createDiscreteApi()` | 任意位置（`axios` 拦截器、路由守卫、`Pinia action` 等） |
+| 组件树内调用 <va-tag color="success" size="small">推荐</va-tag> | `useModal()` | 组件 `setup` 内，需外层存在 `<va-modal-provider>` |
+| 声明式用法 <va-tag color="warning" size="small">插槽自定义</va-tag> | `<va-modal v-model:open>` | 模板中，标题 / 内容 / 底部需用插槽自定义时 |
+| 脱离组件树调用 <va-tag color="processing" size="small">无需 ModalProvider</va-tag> | `createDiscreteApi()` | 任意位置（`axios` 拦截器、路由守卫、`Pinia action` 等） |
 
-### 一、组件树内使用：`useModal()` <Tag color="success" size="small">推荐</Tag>
+### 一、组件树内使用：`useModal()` <va-tag color="success" size="small">推荐</va-tag>
 
 <br/>
 
-_适用于命令式调用：先在应用根节点放置一次 `<ModalProvider>`，之后任意层级组件均可通过 `useModal()` 取得同一实例_
+_适用于命令式调用：先在应用根节点放置一次 `<va-modal-provider>`，之后任意层级组件均可通过 `useModal()` 取得同一实例_
 
 ::: info 关于 `ModalProvider` 与 `Modal`
 
 - `ModalProvider` 内部渲染一个 `Modal` 组件，并通过 `provide/inject` 向下提供 `useModal()` 所需的 `API`，自身不渲染任何可见内容
 - 组件级配置属性（`width` / `height` / `centered` / `top` / `blockScroll` / `to` 等）会透传给内部的 `Modal`，因此直接参考下方 [Modal Props](#modal-props) 设置即可
-- 使用 `useModal()` 时，组件级配置设置在 `<ModalProvider>` 上（无法直接接触内部 `Modal`）；每次调用的个性化配置（`title` / `content` / `icon` / `width` / `onOk` 等）则在调用 `info` / `confirm` 等方法时作为参数传入，参考 [ModalOptions Type](#modaloptions-type)
+- 使用 `useModal()` 时，组件级配置设置在 `<va-modal-provider>` 上（无法直接接触内部 `Modal`）；每次调用的个性化配置（`title` / `content` / `icon` / `width` / `onOk` 等）则在调用 `info` / `confirm` 等方法时作为参数传入，参考 [ModalOptions Type](#modaloptions-type)
 
 :::
 
@@ -44,9 +44,9 @@ _适用于命令式调用：先在应用根节点放置一次 `<ModalProvider>`�
 import { ModalProvider } from 'vue-amazing-ui'
 </script>
 <template>
-  <ModalProvider>
+  <va-modal-provider>
     <RouterView />
-  </ModalProvider>
+  </va-modal-provider>
 </template>
 ```
 
@@ -74,13 +74,13 @@ function onClick() {
 }
 </script>
 <template>
-  <Button @click="onClick">按钮</Button>
+  <va-button @click="onClick">按钮</va-button>
 </template>
 ```
 
 :::
 
-### 二、声明式用法：`<Modal v-model:open>` <Tag color="warning" size="small">插槽自定义</Tag>
+### 二、声明式用法：`<va-modal v-model:open>` <va-tag color="warning" size="small">插槽自定义</va-tag>
 
 <br/>
 
@@ -95,8 +95,8 @@ import { Modal } from 'vue-amazing-ui'
 const open = ref(false)
 </script>
 <template>
-  <Button type="primary" @click="open = true">打开弹窗</Button>
-  <Modal v-model:open="open" title="This is a declarative modal" content="Some descriptions ..." />
+  <va-button type="primary" @click="open = true">打开弹窗</va-button>
+  <va-modal v-model:open="open" title="This is a declarative modal" content="Some descriptions ..." />
 </template>
 ```
 
@@ -125,7 +125,7 @@ import {
 import { format } from 'date-fns'
 import { Button, Switch, createDiscreteApi, useMessage, useModal } from 'vue-amazing-ui'
 import type { DiscreteApiInstance, ModalApi, ModalReactive, ModalUpdate } from 'vue-amazing-ui'
-// setup 内调用 useModal()：需外层存在 <ModalProvider>（docs 站点已在主题层全局包裹）
+// setup 内调用 useModal()：需外层存在 <va-modal-provider>（docs 站点已在主题层全局包裹）
 const modal = useModal()
 // setup 内调用 useMessage()：用于把各类回调结果反馈到页面上，避免只能看控制台
 const message = useMessage()
@@ -913,7 +913,7 @@ const layerZIndexOpen = ref(false)
 
 ---
 
-> 本文档网站已在主题层全局包裹 `<ModalProvider>`，以下演示均通过 `useModal()` 获取实例（与真实项目用法一致）；需要不同组件级配置的演示，均通过页面内局部嵌套 `<ModalProvider>` 实现。
+> 本文档网站已在主题层全局包裹 `<va-modal-provider>`，以下演示均通过 `useModal()` 获取实例（与真实项目用法一致）；需要不同组件级配置的演示，均通过页面内局部嵌套 `<va-modal-provider>` 实现。
 
 ## 基本使用
 
@@ -921,14 +921,14 @@ _共有六种内置形态：`info` / `success` / `error` / `warning` 为单按�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onInfo">Info</Button>
-  <Button type="primary" @click="onSuccess">Success</Button>
-  <Button type="primary" @click="onError">Error</Button>
-  <Button type="primary" @click="onWarning">Warning</Button>
-  <Button type="primary" @click="onConfirm">Confirm</Button>
-  <Button type="primary" @click="onErase">Erase</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onInfo">Info</va-button>
+  <va-button type="primary" @click="onSuccess">Success</va-button>
+  <va-button type="primary" @click="onError">Error</va-button>
+  <va-button type="primary" @click="onWarning">Warning</va-button>
+  <va-button type="primary" @click="onConfirm">Confirm</va-button>
+  <va-button type="primary" @click="onErase">Erase</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -986,14 +986,14 @@ function onErase() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onInfo">Info</Button>
-    <Button type="primary" @click="onSuccess">Success</Button>
-    <Button type="primary" @click="onError">Error</Button>
-    <Button type="primary" @click="onWarning">Warning</Button>
-    <Button type="primary" @click="onConfirm">Confirm</Button>
-    <Button type="primary" @click="onErase">Erase</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onInfo">Info</va-button>
+    <va-button type="primary" @click="onSuccess">Success</va-button>
+    <va-button type="primary" @click="onError">Error</va-button>
+    <va-button type="primary" @click="onWarning">Warning</va-button>
+    <va-button type="primary" @click="onConfirm">Confirm</va-button>
+    <va-button type="primary" @click="onErase">Erase</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1005,13 +1005,13 @@ _用 `v-model:open` 控制显隐，标题、内容、底部均可用插槽自定
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="basicOpen = true">打开声明式弹窗</Button>
-  <Button type="primary" @click="slotOpen = true">插槽自定义标题与底部</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="basicOpen = true">打开声明式弹窗</va-button>
+  <va-button type="primary" @click="slotOpen = true">插槽自定义标题与底部</va-button>
+</va-space>
 
-<Modal v-model:open="basicOpen" title="This is a declarative modal" content="v-model:open 为 true 时打开，点击确定 / 取消 / 遮罩 / Esc 均会同步回写 false。" @ok="onDeclarativeOk" @cancel="onDeclarativeCancel" @change="onDeclarativeChange" />
-<Modal v-model:open="slotOpen" :width="460">
+<va-modal v-model:open="basicOpen" title="This is a declarative modal" content="v-model:open 为 true 时打开，点击确定 / 取消 / 遮罩 / Esc 均会同步回写 false。" @ok="onDeclarativeOk" @cancel="onDeclarativeCancel" @change="onDeclarativeChange" />
+<va-modal v-model:open="slotOpen" :width="460">
   <template #icon>
     <FireFilled style="color: #ff6900" />
   </template>
@@ -1021,12 +1021,12 @@ _用 `v-model:open` 控制显隐，标题、内容、底部均可用插槽自定
   <p>Some descriptions ...</p>
   <p>Some descriptions ...</p>
   <template #footer>
-    <Space>
-      <Button @click="slotOpen = false">稍后处理</Button>
-      <Button type="primary" @click="onSlotOk">立即处理</Button>
-    </Space>
+    <va-space>
+      <va-button @click="slotOpen = false">稍后处理</va-button>
+      <va-button type="primary" @click="onSlotOk">立即处理</va-button>
+    </va-space>
   </template>
-</Modal>
+</va-modal>
 
 ::: details Show Code
 
@@ -1054,11 +1054,11 @@ function onSlotOk() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="basicOpen = true">打开声明式弹窗</Button>
-    <Button type="primary" @click="slotOpen = true">插槽自定义标题与底部</Button>
-  </Space>
-  <Modal
+  <va-space>
+    <va-button type="primary" @click="basicOpen = true">打开声明式弹窗</va-button>
+    <va-button type="primary" @click="slotOpen = true">插槽自定义标题与底部</va-button>
+  </va-space>
+  <va-modal
     v-model:open="basicOpen"
     title="This is a declarative modal"
     content="v-model:open 为 true 时打开，点击确定 / 取消 / 遮罩 / Esc 均会同步回写 false。"
@@ -1066,7 +1066,7 @@ function onSlotOk() {
     @cancel="onDeclarativeCancel"
     @change="onDeclarativeChange"
   />
-  <Modal v-model:open="slotOpen" :width="460">
+  <va-modal v-model:open="slotOpen" :width="460">
     <template #icon>
       <FireFilled style="color: #ff6900" />
     </template>
@@ -1076,12 +1076,12 @@ function onSlotOk() {
     <p>Some descriptions ...</p>
     <p>Some descriptions ...</p>
     <template #footer>
-      <Space>
-        <Button @click="slotOpen = false">稍后处理</Button>
-        <Button type="primary" @click="onSlotOk">立即处理</Button>
-      </Space>
+      <va-space>
+        <va-button @click="slotOpen = false">稍后处理</va-button>
+        <va-button type="primary" @click="onSlotOk">立即处理</va-button>
+      </va-space>
     </template>
-  </Modal>
+  </va-modal>
 </template>
 ```
 
@@ -1093,105 +1093,105 @@ _命令式弹窗默认 `destroyOnClose: true`，关闭即销毁；声明式弹�
 
 <br/>
 
-<Card class="demo-group">
+<va-card class="demo-group">
   <template #title>
-    <Space :gap="8">
-      <Badge :value="1" color="blue" />
+    <va-space :gap="8">
+      <va-badge :value="1" color="blue" />
       <span>destroyOnClose：内容是否保留</span>
-    </Space>
+    </va-space>
   </template>
   <p class="demo-group-desc">
     两个弹窗都含 <code>Switch</code> 开关：打开开关 → 关闭 → 重新打开，对比开关状态是否保留。
   </p>
-  <Flex wrap="wrap" :gap="16">
-    <Card class="demo-variant">
+  <va-flex wrap="wrap" :gap="16">
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="onOpenDraftModal">草稿弹窗（保留内容）</Button>
+        <va-button type="primary" @click="onOpenDraftModal">草稿弹窗（保留内容）</va-button>
       </template>
       <template #extra>
-        <Tag>false</Tag>
+        <va-tag>false</va-tag>
       </template>
       <p class="demo-variant-desc">实例保留，重复打开复用同一实例，内部状态持久化</p>
-      <Statistic title="已打开" :value="draftOpenCount" suffix="次" :value-style="statisticValueStyle" />
-    </Card>
-    <Card class="demo-variant">
+      <va-statistic title="已打开" :value="draftOpenCount" suffix="次" :value-style="statisticValueStyle" />
+    </va-card>
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="onOpenOnceModal">一次性弹窗（关闭销毁）</Button>
+        <va-button type="primary" @click="onOpenOnceModal">一次性弹窗（关闭销毁）</va-button>
       </template>
       <template #extra>
-        <Tag color="success">true</Tag>
+        <va-tag color="success">true</va-tag>
       </template>
       <p class="demo-variant-desc">实例销毁，每次打开都创建全新实例，状态重置</p>
-      <Statistic title="已打开" :value="onceOpenCount" suffix="次" :value-style="statisticValueStyle" />
-    </Card>
-  </Flex>
-</Card>
+      <va-statistic title="已打开" :value="onceOpenCount" suffix="次" :value-style="statisticValueStyle" />
+    </va-card>
+  </va-flex>
+</va-card>
 
-<Card class="demo-group">
+<va-card class="demo-group">
   <template #title>
-    <Space :gap="8">
-      <Badge :value="2" color="blue" />
+    <va-space :gap="8">
+      <va-badge :value="2" color="blue" />
       <span>renderBeforeOpen：预渲染</span>
-    </Space>
+    </va-space>
   </template>
   <p class="demo-group-desc">
     弹窗内容的渲染时长实时同步到下方：懒渲染<b>首次打开前为「未渲染」</b>，预渲染<b>打开前已在计时</b>。
   </p>
-  <Flex wrap="wrap" :gap="16">
-    <Card class="demo-variant">
+  <va-flex wrap="wrap" :gap="16">
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="lazyOpen = true">懒渲染（默认）</Button>
+        <va-button type="primary" @click="lazyOpen = true">懒渲染（默认）</va-button>
       </template>
       <template #extra>
-        <Tag>false</Tag>
+        <va-tag>false</va-tag>
       </template>
       <p class="demo-variant-desc">首次打开时才渲染内容</p>
-      <Statistic title="渲染状态" :value-style="lazyRender.style">{{ lazyRender.text }}</Statistic>
-    </Card>
-    <Card class="demo-variant">
+      <va-statistic title="渲染状态" :value-style="lazyRender.style">{{ lazyRender.text }}</va-statistic>
+    </va-card>
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="preRenderOpen = true">预渲染</Button>
+        <va-button type="primary" @click="preRenderOpen = true">预渲染</va-button>
       </template>
       <template #extra>
-        <Tag color="success">true</Tag>
+        <va-tag color="success">true</va-tag>
       </template>
       <p class="demo-variant-desc">随页面一起渲染，打开即可见已有计时</p>
-      <Statistic title="渲染状态" :value-style="preRender.style">{{ preRender.text }}</Statistic>
-    </Card>
-  </Flex>
-  <Modal v-model:open="lazyOpen" title="懒渲染（默认）">
+      <va-statistic title="渲染状态" :value-style="preRender.style">{{ preRender.text }}</va-statistic>
+    </va-card>
+  </va-flex>
+  <va-modal v-model:open="lazyOpen" title="懒渲染（默认）">
     <ContentTimer @tick="onLazyRenderTick" />
-  </Modal>
-  <Modal v-model:open="preRenderOpen" title="预渲染（render-before-open）" render-before-open>
+  </va-modal>
+  <va-modal v-model:open="preRenderOpen" title="预渲染（render-before-open）" render-before-open>
     <ContentTimer @tick="onPreRenderTick" />
-  </Modal>
-</Card>
+  </va-modal>
+</va-card>
 
-<Card class="demo-group">
+<va-card class="demo-group">
   <template #title>
-    <Space :gap="8">
-      <Badge :value="3" color="blue" />
+    <va-space :gap="8">
+      <va-badge :value="3" color="blue" />
       <span>afterClose：关闭后回调</span>
-    </Space>
+    </va-space>
   </template>
   <p class="demo-group-desc">
     点击「知道了」或按 <code>Esc</code> 关闭均可触发，回调在<b>关闭动画播放结束后</b>才执行。
   </p>
-  <Flex wrap="wrap" :gap="16">
-    <Card class="demo-variant">
+  <va-flex wrap="wrap" :gap="16">
+    <va-card class="demo-variant">
       <template #title>
-        <Button type="primary" @click="onAfterCloseModal">打开弹窗</Button>
+        <va-button type="primary" @click="onAfterCloseModal">打开弹窗</va-button>
       </template>
       <p class="demo-variant-desc">适合做资源清理或路由跳转</p>
-      <Space :gap="32">
-        <Statistic title="触发次数" :value="afterCloseCount" :value-style="statisticValueStyle" />
-        <Statistic title="最近触发" :value-style="statisticValueStyle">
+      <va-space :gap="32">
+        <va-statistic title="触发次数" :value="afterCloseCount" :value-style="statisticValueStyle" />
+        <va-statistic title="最近触发" :value-style="statisticValueStyle">
           {{ lastAfterCloseTime ?? '—' }}
-        </Statistic>
-      </Space>
-    </Card>
-  </Flex>
-</Card>
+        </va-statistic>
+      </va-space>
+    </va-card>
+  </va-flex>
+</va-card>
 
 <style lang="less" scoped>
 .demo-group + .demo-group {
@@ -1338,105 +1338,105 @@ function onAfterCloseModal() {
 }
 </script>
 <template>
-  <Card class="demo-group">
+  <va-card class="demo-group">
     <template #title>
-      <Space :gap="8">
-        <Badge :value="1" color="blue" />
+      <va-space :gap="8">
+        <va-badge :value="1" color="blue" />
         <span>destroyOnClose：内容是否保留</span>
-      </Space>
+      </va-space>
     </template>
     <p class="demo-group-desc">
       两个弹窗都含 <code>Switch</code> 开关：打开开关 → 关闭 → 重新打开，对比开关状态是否保留。
     </p>
-    <Flex wrap="wrap" :gap="16">
-      <Card class="demo-variant">
+    <va-flex wrap="wrap" :gap="16">
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="onOpenDraftModal">草稿弹窗（保留内容）</Button>
+          <va-button type="primary" @click="onOpenDraftModal">草稿弹窗（保留内容）</va-button>
         </template>
         <template #extra>
-          <Tag>false</Tag>
+          <va-tag>false</va-tag>
         </template>
         <p class="demo-variant-desc">实例保留，重复打开复用同一实例，内部状态持久化</p>
-        <Statistic title="已打开" :value="draftOpenCount" suffix="次" :value-style="statisticValueStyle" />
-      </Card>
-      <Card class="demo-variant">
+        <va-statistic title="已打开" :value="draftOpenCount" suffix="次" :value-style="statisticValueStyle" />
+      </va-card>
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="onOpenOnceModal">一次性弹窗（关闭销毁）</Button>
+          <va-button type="primary" @click="onOpenOnceModal">一次性弹窗（关闭销毁）</va-button>
         </template>
         <template #extra>
-          <Tag color="success">true</Tag>
+          <va-tag color="success">true</va-tag>
         </template>
         <p class="demo-variant-desc">实例销毁，每次打开都创建全新实例，状态重置</p>
-        <Statistic title="已打开" :value="onceOpenCount" suffix="次" :value-style="statisticValueStyle" />
-      </Card>
-    </Flex>
-  </Card>
+        <va-statistic title="已打开" :value="onceOpenCount" suffix="次" :value-style="statisticValueStyle" />
+      </va-card>
+    </va-flex>
+  </va-card>
 
-  <Card class="demo-group">
+  <va-card class="demo-group">
     <template #title>
-      <Space :gap="8">
-        <Badge :value="2" color="blue" />
+      <va-space :gap="8">
+        <va-badge :value="2" color="blue" />
         <span>renderBeforeOpen：预渲染</span>
-      </Space>
+      </va-space>
     </template>
     <p class="demo-group-desc">
       弹窗内容的渲染时长实时同步到下方：懒渲染<b>首次打开前为「未渲染」</b>，预渲染<b>打开前已在计时</b>。
     </p>
-    <Flex wrap="wrap" :gap="16">
-      <Card class="demo-variant">
+    <va-flex wrap="wrap" :gap="16">
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="lazyOpen = true">懒渲染（默认）</Button>
+          <va-button type="primary" @click="lazyOpen = true">懒渲染（默认）</va-button>
         </template>
         <template #extra>
-          <Tag>false</Tag>
+          <va-tag>false</va-tag>
         </template>
         <p class="demo-variant-desc">首次打开时才渲染内容</p>
-        <Statistic title="渲染状态" :value-style="lazyRender.style">{{ lazyRender.text }}</Statistic>
-      </Card>
-      <Card class="demo-variant">
+        <va-statistic title="渲染状态" :value-style="lazyRender.style">{{ lazyRender.text }}</va-statistic>
+      </va-card>
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="preRenderOpen = true">预渲染</Button>
+          <va-button type="primary" @click="preRenderOpen = true">预渲染</va-button>
         </template>
         <template #extra>
-          <Tag color="success">true</Tag>
+          <va-tag color="success">true</va-tag>
         </template>
         <p class="demo-variant-desc">随页面一起渲染，打开即可见已有计时</p>
-        <Statistic title="渲染状态" :value-style="preRender.style">{{ preRender.text }}</Statistic>
-      </Card>
-    </Flex>
-    <Modal v-model:open="lazyOpen" title="懒渲染（默认）">
+        <va-statistic title="渲染状态" :value-style="preRender.style">{{ preRender.text }}</va-statistic>
+      </va-card>
+    </va-flex>
+    <va-modal v-model:open="lazyOpen" title="懒渲染（默认）">
       <ContentTimer @tick="onLazyRenderTick" />
-    </Modal>
-    <Modal v-model:open="preRenderOpen" title="预渲染（render-before-open）" render-before-open>
+    </va-modal>
+    <va-modal v-model:open="preRenderOpen" title="预渲染（render-before-open）" render-before-open>
       <ContentTimer @tick="onPreRenderTick" />
-    </Modal>
-  </Card>
+    </va-modal>
+  </va-card>
 
-  <Card class="demo-group">
+  <va-card class="demo-group">
     <template #title>
-      <Space :gap="8">
-        <Badge :value="3" color="blue" />
+      <va-space :gap="8">
+        <va-badge :value="3" color="blue" />
         <span>afterClose：关闭后回调</span>
-      </Space>
+      </va-space>
     </template>
     <p class="demo-group-desc">
       点击「知道了」或按 <code>Esc</code> 关闭均可触发，回调在<b>关闭动画播放结束后</b>才执行。
     </p>
-    <Flex wrap="wrap" :gap="16">
-      <Card class="demo-variant">
+    <va-flex wrap="wrap" :gap="16">
+      <va-card class="demo-variant">
         <template #title>
-          <Button type="primary" @click="onAfterCloseModal">打开弹窗</Button>
+          <va-button type="primary" @click="onAfterCloseModal">打开弹窗</va-button>
         </template>
         <p class="demo-variant-desc">适合做资源清理或路由跳转</p>
-        <Space :gap="32">
-          <Statistic title="触发次数" :value="afterCloseCount" :value-style="statisticValueStyle" />
-          <Statistic title="最近触发" :value-style="statisticValueStyle">
+        <va-space :gap="32">
+          <va-statistic title="触发次数" :value="afterCloseCount" :value-style="statisticValueStyle" />
+          <va-statistic title="最近触发" :value-style="statisticValueStyle">
             {{ lastAfterCloseTime ?? '—' }}
-          </Statistic>
-        </Space>
-      </Card>
-    </Flex>
-  </Card>
+          </va-statistic>
+        </va-space>
+      </va-card>
+    </va-flex>
+  </va-card>
 </template>
 <style lang="less" scoped>
 .demo-group + .demo-group {
@@ -1465,11 +1465,11 @@ function onAfterCloseModal() {
 
 ## 内容区高度与滚动
 
-<Space>
-  <Button type="primary" @click="onWholeScrollModal">整体弹框滚动</Button>
-  <Button type="primary" @click="onInnerScrollModal">内容区内部滚动</Button>
-  <Button type="primary" @click="onCustomScrollbarModal">自定义滚动条</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onWholeScrollModal">整体弹框滚动</va-button>
+  <va-button type="primary" @click="onInnerScrollModal">内容区内部滚动</va-button>
+  <va-button type="primary" @click="onCustomScrollbarModal">自定义滚动条</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1522,11 +1522,11 @@ function onCustomScrollbarModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onWholeScrollModal">整体弹框滚动</Button>
-    <Button type="primary" @click="onInnerScrollModal">内容区内部滚动</Button>
-    <Button type="primary" @click="onCustomScrollbarModal">自定义滚动条</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onWholeScrollModal">整体弹框滚动</va-button>
+    <va-button type="primary" @click="onInnerScrollModal">内容区内部滚动</va-button>
+    <va-button type="primary" @click="onCustomScrollbarModal">自定义滚动条</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1534,10 +1534,10 @@ function onCustomScrollbarModal() {
 
 ## 自定义宽度
 
-<Space>
-  <Button type="primary" @click="onNumberWidthModal">数值宽度</Button>
-  <Button type="primary" @click="onPercentWidthModal">百分比宽度</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onNumberWidthModal">数值宽度</va-button>
+  <va-button type="primary" @click="onPercentWidthModal">百分比宽度</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1561,10 +1561,10 @@ function onPercentWidthModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onNumberWidthModal">数值宽度</Button>
-    <Button type="primary" @click="onPercentWidthModal">百分比宽度</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onNumberWidthModal">数值宽度</va-button>
+    <va-button type="primary" @click="onPercentWidthModal">百分比宽度</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1576,13 +1576,13 @@ _`icon` 与 `closeIcon` 属性支持 `VNode` / 渲染函数（命令式与声明
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onVNodeIconModal">VNode 图标</Button>
-  <Button type="primary" @click="onRenderFnIconModal">渲染函数图标</Button>
-  <Button type="primary" @click="renderFnIconOpen = true">声明式渲染函数图标</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onVNodeIconModal">VNode 图标</va-button>
+  <va-button type="primary" @click="onRenderFnIconModal">渲染函数图标</va-button>
+  <va-button type="primary" @click="renderFnIconOpen = true">声明式渲染函数图标</va-button>
+</va-space>
 
-<Modal
+<va-modal
   v-model:open="renderFnIconOpen"
   title="声明式渲染函数图标"
   content="icon 与 closeIcon 在声明式用法下同样支持渲染函数形态，右上角关闭图标也是渲染函数。"
@@ -1618,12 +1618,12 @@ function onRenderFnIconModal() {
 const renderFnIconOpen = ref(false)
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onVNodeIconModal">VNode 图标</Button>
-    <Button type="primary" @click="onRenderFnIconModal">渲染函数图标</Button>
-    <Button type="primary" @click="renderFnIconOpen = true">声明式渲染函数图标</Button>
-  </Space>
-  <Modal
+  <va-space>
+    <va-button type="primary" @click="onVNodeIconModal">VNode 图标</va-button>
+    <va-button type="primary" @click="onRenderFnIconModal">渲染函数图标</va-button>
+    <va-button type="primary" @click="renderFnIconOpen = true">声明式渲染函数图标</va-button>
+  </va-space>
+  <va-modal
     v-model:open="renderFnIconOpen"
     title="声明式渲染函数图标"
     content="icon 与 closeIcon 在声明式用法下同样支持渲染函数形态，右上角关闭图标也是渲染函数。"
@@ -1651,13 +1651,13 @@ const renderFnIconOpen = ref(false)
 
 > 组件上的 `class` / `style` 透传到最外层容器 `.modal-wrap`（等价于 `wrapClass` / `wrapStyle`）；其余各层请使用上表对应的 `XxxClass` / `XxxStyle`。
 
-<Space>
-  <Button type="primary" @click="onCustomClass">自定义卡片类名</Button>
-  <Button type="primary" @click="onBodyMaskStyle">自定义卡片与遮罩样式</Button>
-  <Button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</Button>
-  <Button type="primary" @click="onContainerClass">自定义定位层类名</Button>
-  <Button type="primary" @click="onContainerStyle">自定义定位层样式</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onCustomClass">自定义卡片类名</va-button>
+  <va-button type="primary" @click="onBodyMaskStyle">自定义卡片与遮罩样式</va-button>
+  <va-button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</va-button>
+  <va-button type="primary" @click="onContainerClass">自定义定位层类名</va-button>
+  <va-button type="primary" @click="onContainerStyle">自定义定位层样式</va-button>
+</va-space>
 
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
@@ -1734,13 +1734,13 @@ function onContainerStyle() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onCustomClass">自定义卡片类名</Button>
-    <Button type="primary" @click="onBodyMaskStyle">自定义卡片与遮罩样式</Button>
-    <Button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</Button>
-    <Button type="primary" @click="onContainerClass">自定义定位层类名</Button>
-    <Button type="primary" @click="onContainerStyle">自定义定位层样式</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onCustomClass">自定义卡片类名</va-button>
+    <va-button type="primary" @click="onBodyMaskStyle">自定义卡片与遮罩样式</va-button>
+    <va-button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</va-button>
+    <va-button type="primary" @click="onContainerClass">自定义定位层类名</va-button>
+    <va-button type="primary" @click="onContainerStyle">自定义定位层样式</va-button>
+  </va-space>
 </template>
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
@@ -1764,11 +1764,11 @@ function onContainerStyle() {
 
 ## 自定义按钮
 
-<Space>
-  <Button type="primary" @click="onNoticeBtnModal">自定义按钮文案</Button>
-  <Button type="primary" @click="onConfirmBtnsModal">自定义确认按钮</Button>
-  <Button type="primary" @click="onHideCancelModal">隐藏取消按钮</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onNoticeBtnModal">自定义按钮文案</va-button>
+  <va-button type="primary" @click="onConfirmBtnsModal">自定义确认按钮</va-button>
+  <va-button type="primary" @click="onHideCancelModal">隐藏取消按钮</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1813,11 +1813,11 @@ function onHideCancelModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onNoticeBtnModal">自定义按钮文案</Button>
-    <Button type="primary" @click="onConfirmBtnsModal">自定义确认按钮</Button>
-    <Button type="primary" @click="onHideCancelModal">隐藏取消按钮</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onNoticeBtnModal">自定义按钮文案</va-button>
+    <va-button type="primary" @click="onConfirmBtnsModal">自定义确认按钮</va-button>
+    <va-button type="primary" @click="onHideCancelModal">隐藏取消按钮</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1825,10 +1825,10 @@ function onHideCancelModal() {
 
 ## 自定义底部区域
 
-<Space>
-  <Button type="primary" @click="onFooterRenderModal">自定义底部渲染</Button>
-  <Button type="primary" @click="onFooterlessModal">无底部按钮</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onFooterRenderModal">自定义底部渲染</va-button>
+  <va-button type="primary" @click="onFooterlessModal">无底部按钮</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1872,10 +1872,10 @@ function onFooterlessModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onFooterRenderModal">自定义底部渲染</Button>
-    <Button type="primary" @click="onFooterlessModal">无底部按钮</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onFooterRenderModal">自定义底部渲染</va-button>
+    <va-button type="primary" @click="onFooterlessModal">无底部按钮</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1887,7 +1887,7 @@ _`create()` 不渲染内置图标与按钮组，图标、内容、底部均由 `
 
 <br/>
 
-<Button type="primary" @click="onCreateModal">自定义模态框</Button>
+<va-button type="primary" @click="onCreateModal">自定义模态框</va-button>
 
 ::: details Show Code
 
@@ -1926,7 +1926,7 @@ function onCreateModal() {
 }
 </script>
 <template>
-  <Button type="primary" @click="onCreateModal">自定义模态框</Button>
+  <va-button type="primary" @click="onCreateModal">自定义模态框</va-button>
 </template>
 ```
 
@@ -1938,11 +1938,11 @@ _命令式弹窗默认不显示右上角关闭按钮，`closable: true` 时显�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onClosableModal">显示关闭按钮</Button>
-  <Button type="primary" @click="onCustomCloseIconModal">自定义关闭图标</Button>
-  <Button type="primary" @click="onNoCloseFocusableModal">关闭按钮不参与 Tab 序列</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onClosableModal">显示关闭按钮</va-button>
+  <va-button type="primary" @click="onCustomCloseIconModal">自定义关闭图标</va-button>
+  <va-button type="primary" @click="onNoCloseFocusableModal">关闭按钮不参与 Tab 序列</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1984,11 +1984,11 @@ function onNoCloseFocusableModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onClosableModal">显示关闭按钮</Button>
-    <Button type="primary" @click="onCustomCloseIconModal">自定义关闭图标</Button>
-    <Button type="primary" @click="onNoCloseFocusableModal">关闭按钮不参与 Tab 序列</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onClosableModal">显示关闭按钮</va-button>
+    <va-button type="primary" @click="onCustomCloseIconModal">自定义关闭图标</va-button>
+    <va-button type="primary" @click="onNoCloseFocusableModal">关闭按钮不参与 Tab 序列</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1996,11 +1996,11 @@ function onNoCloseFocusableModal() {
 
 ## 自定义位置
 
-<Space>
-  <Button type="primary" @click="onNumberTopModal">数值顶距</Button>
-  <Button type="primary" @click="onPercentTopModal">百分比顶距</Button>
-  <Button type="primary" @click="onCenteredModal">垂直居中</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onNumberTopModal">数值顶距</va-button>
+  <va-button type="primary" @click="onPercentTopModal">百分比顶距</va-button>
+  <va-button type="primary" @click="onCenteredModal">垂直居中</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2033,11 +2033,11 @@ function onCenteredModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onNumberTopModal">数值顶距</Button>
-    <Button type="primary" @click="onPercentTopModal">百分比顶距</Button>
-    <Button type="primary" @click="onCenteredModal">垂直居中</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onNumberTopModal">数值顶距</va-button>
+    <va-button type="primary" @click="onPercentTopModal">百分比顶距</va-button>
+    <va-button type="primary" @click="onCenteredModal">垂直居中</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2045,10 +2045,10 @@ function onCenteredModal() {
 
 ## 动画出现位置
 
-<Space>
-  <Button type="primary" @click="onMouseOriginModal">从鼠标位置展开（默认）</Button>
-  <Button type="primary" @click="onCenterOriginModal">从中心展开</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onMouseOriginModal">从鼠标位置展开（默认）</va-button>
+  <va-button type="primary" @click="onCenterOriginModal">从中心展开</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2072,10 +2072,10 @@ function onCenterOriginModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onMouseOriginModal">从鼠标位置展开（默认）</Button>
-    <Button type="primary" @click="onCenterOriginModal">从中心展开</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onMouseOriginModal">从鼠标位置展开（默认）</va-button>
+    <va-button type="primary" @click="onCenterOriginModal">从中心展开</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2087,12 +2087,12 @@ _`onOk` / `onKnow` / `onCancel` 返回 `false` 或 `Promise` `reject` 时阻止�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onAsyncOkModal">异步关闭（自动）</Button>
-  <Button type="primary" @click="onRejectOkModal">阻止关闭（失败）</Button>
-  <Button type="primary" @click="onPreventOkModal">阻止关闭（同步）</Button>
-  <Button type="primary" @click="onPreventCancelModal">阻止取消</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onAsyncOkModal">异步关闭（自动）</va-button>
+  <va-button type="primary" @click="onRejectOkModal">阻止关闭（失败）</va-button>
+  <va-button type="primary" @click="onPreventOkModal">阻止关闭（同步）</va-button>
+  <va-button type="primary" @click="onPreventCancelModal">阻止取消</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2165,12 +2165,12 @@ function onPreventCancelModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onAsyncOkModal">异步关闭（自动）</Button>
-    <Button type="primary" @click="onRejectOkModal">阻止关闭（失败）</Button>
-    <Button type="primary" @click="onPreventOkModal">阻止关闭（同步）</Button>
-    <Button type="primary" @click="onPreventCancelModal">阻止取消</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onAsyncOkModal">异步关闭（自动）</va-button>
+    <va-button type="primary" @click="onRejectOkModal">阻止关闭（失败）</va-button>
+    <va-button type="primary" @click="onPreventOkModal">阻止关闭（同步）</va-button>
+    <va-button type="primary" @click="onPreventCancelModal">阻止取消</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2182,7 +2182,7 @@ _`update` 可更新 `ModalOptions` 的全部属性，另支持 `mode`（切换�
 
 <br/>
 
-<Button type="primary" @click="onProgressUpload">异步上传</Button>
+<va-button type="primary" @click="onProgressUpload">异步上传</va-button>
 
 ::: details Show Code
 
@@ -2253,7 +2253,7 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <Button type="primary" @click="onProgressUpload">异步上传</Button>
+  <va-button type="primary" @click="onProgressUpload">异步上传</va-button>
 </template>
 ```
 
@@ -2265,10 +2265,10 @@ _连续调用依次入栈，各实例按自身 `zIndex` 分层（遮罩取 `zInd
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onStackModal">开启 3 层弹窗</Button>
-  <Button type="danger" @click="onDestroyAllModals">开启 3 层并 2 秒后全部销毁</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onStackModal">开启 3 层弹窗</va-button>
+  <va-button type="danger" @click="onDestroyAllModals">开启 3 层并 2 秒后全部销毁</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2304,10 +2304,10 @@ function onDestroyAllModals() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onStackModal">开启 3 层弹窗</Button>
-    <Button type="danger" @click="onDestroyAllModals">开启 3 层并 2 秒后全部销毁</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onStackModal">开启 3 层弹窗</va-button>
+    <va-button type="danger" @click="onDestroyAllModals">开启 3 层并 2 秒后全部销毁</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2319,23 +2319,23 @@ _弹窗内的 `Tooltip` / `Select` 会自动排在遮罩与弹窗之上；也可
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="layerOpen = true">Open Modal</Button>
-  <Button type="primary" @click="layerZIndexOpen = true">Custom zIndex</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="layerOpen = true">Open Modal</va-button>
+  <va-button type="primary" @click="layerZIndexOpen = true">Custom zIndex</va-button>
+</va-space>
 
-<Modal v-model:open="layerOpen" title="弹窗内浮层" :width="520">
-  <Space align="center">
-    <Tooltip tooltip="Vue Amazing UI">
-      <Button>Hover me</Button>
-    </Tooltip>
-    <Select :options="layerOptions" v-model:value="layerSelect" :width="200" />
-  </Space>
-</Modal>
+<va-modal v-model:open="layerOpen" title="弹窗内浮层" :width="520">
+  <va-space align="center">
+    <va-tooltip tooltip="Vue Amazing UI">
+      <va-button>Hover me</va-button>
+    </va-tooltip>
+    <va-select :options="layerOptions" v-model:value="layerSelect" :width="200" />
+  </va-space>
+</va-modal>
 
-<Modal v-model:open="layerZIndexOpen" title="Custom zIndex" :z-index="3000" :width="520">
+<va-modal v-model:open="layerZIndexOpen" title="Custom zIndex" :z-index="3000" :width="520">
   <p>zIndex 优先级最高，覆盖自动分配结果</p>
-</Modal>
+</va-modal>
 
 ::: details Show Code
 
@@ -2353,21 +2353,21 @@ const layerSelect = ref<number>(1)
 const layerZIndexOpen = ref(false)
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="layerOpen = true">Open Modal</Button>
-    <Button type="primary" @click="layerZIndexOpen = true">Custom zIndex</Button>
-  </Space>
-  <Modal v-model:open="layerOpen" title="弹窗内浮层" :width="520">
-    <Space align="center">
-      <Tooltip tooltip="Vue Amazing UI">
-        <Button>Hover me</Button>
-      </Tooltip>
-      <Select :options="layerOptions" v-model:value="layerSelect" :width="200" />
-    </Space>
-  </Modal>
-  <Modal v-model:open="layerZIndexOpen" title="Custom zIndex" :z-index="3000" :width="520">
+  <va-space>
+    <va-button type="primary" @click="layerOpen = true">Open Modal</va-button>
+    <va-button type="primary" @click="layerZIndexOpen = true">Custom zIndex</va-button>
+  </va-space>
+  <va-modal v-model:open="layerOpen" title="弹窗内浮层" :width="520">
+    <va-space align="center">
+      <va-tooltip tooltip="Vue Amazing UI">
+        <va-button>Hover me</va-button>
+      </va-tooltip>
+      <va-select :options="layerOptions" v-model:value="layerSelect" :width="200" />
+    </va-space>
+  </va-modal>
+  <va-modal v-model:open="layerZIndexOpen" title="Custom zIndex" :z-index="3000" :width="520">
     <p>zIndex 优先级最高，覆盖自动分配结果</p>
-  </Modal>
+  </va-modal>
 </template>
 ```
 
@@ -2379,14 +2379,14 @@ _命令式调用默认 `maskClosable: false`、`keyboard: true`、`blockScroll: 
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onNoMaskModal">无遮罩</Button>
-  <Button type="primary" @click="onMaskClosableModal">点击遮罩关闭</Button>
-  <Button type="primary" @click="onNoKeyboardModal">禁用 Esc 关闭</Button>
-  <Button type="primary" @click="onMaskEscCallbackModal">遮罩与 Esc 回调</Button>
-  <Button type="primary" @click="onBlockScrollModal">锁定背景滚动</Button>
-  <Button type="primary" @click="onNoBlockScrollModal">不锁定滚动</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onNoMaskModal">无遮罩</va-button>
+  <va-button type="primary" @click="onMaskClosableModal">点击遮罩关闭</va-button>
+  <va-button type="primary" @click="onNoKeyboardModal">禁用 Esc 关闭</va-button>
+  <va-button type="primary" @click="onMaskEscCallbackModal">遮罩与 Esc 回调</va-button>
+  <va-button type="primary" @click="onBlockScrollModal">锁定背景滚动</va-button>
+  <va-button type="primary" @click="onNoBlockScrollModal">不锁定滚动</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2448,14 +2448,14 @@ function onNoBlockScrollModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onNoMaskModal">无遮罩</Button>
-    <Button type="primary" @click="onMaskClosableModal">点击遮罩关闭</Button>
-    <Button type="primary" @click="onNoKeyboardModal">禁用 Esc 关闭</Button>
-    <Button type="primary" @click="onMaskEscCallbackModal">遮罩与 Esc 回调</Button>
-    <Button type="primary" @click="onBlockScrollModal">锁定背景滚动</Button>
-    <Button type="primary" @click="onNoBlockScrollModal">不锁定滚动</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onNoMaskModal">无遮罩</va-button>
+    <va-button type="primary" @click="onMaskClosableModal">点击遮罩关闭</va-button>
+    <va-button type="primary" @click="onNoKeyboardModal">禁用 Esc 关闭</va-button>
+    <va-button type="primary" @click="onMaskEscCallbackModal">遮罩与 Esc 回调</va-button>
+    <va-button type="primary" @click="onBlockScrollModal">锁定背景滚动</va-button>
+    <va-button type="primary" @click="onNoBlockScrollModal">不锁定滚动</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2467,11 +2467,11 @@ _`autoFocusButton` 控制入场后自动聚焦的按钮（默认确定按钮）�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onAutoFocusOkModal">聚焦确定按钮</Button>
-  <Button type="primary" @click="onAutoFocusCancelModal">聚焦取消按钮</Button>
-  <Button type="primary" @click="onNoFocusRestoreModal">关闭不归还焦点</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onAutoFocusOkModal">聚焦确定按钮</va-button>
+  <va-button type="primary" @click="onAutoFocusCancelModal">聚焦取消按钮</va-button>
+  <va-button type="primary" @click="onNoFocusRestoreModal">关闭不归还焦点</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -2506,11 +2506,11 @@ function onNoFocusRestoreModal() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onAutoFocusOkModal">聚焦确定按钮</Button>
-    <Button type="primary" @click="onAutoFocusCancelModal">聚焦取消按钮</Button>
-    <Button type="primary" @click="onNoFocusRestoreModal">关闭不归还焦点</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onAutoFocusOkModal">聚焦确定按钮</va-button>
+    <va-button type="primary" @click="onAutoFocusCancelModal">聚焦取消按钮</va-button>
+    <va-button type="primary" @click="onNoFocusRestoreModal">关闭不归还焦点</va-button>
+  </va-space>
 </template>
 ```
 
@@ -2522,12 +2522,12 @@ _`modalRender` 可拿到默认内容节点 `originVNode`，包一层自定义容
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onDraggableModal">可拖拽模态框（命令式）</Button>
-  <Button type="primary" @click="dragModalOpen = true">可拖拽模态框（声明式）</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onDraggableModal">可拖拽模态框（命令式）</va-button>
+  <va-button type="primary" @click="dragModalOpen = true">可拖拽模态框（声明式）</va-button>
+</va-space>
 
-<Modal v-model:open="dragModalOpen" title="按住标题栏拖动我（声明式）" :width="460" centered>
+<va-modal v-model:open="dragModalOpen" title="按住标题栏拖动我（声明式）" :width="460" centered>
   <template #modalRender="{ originVNode }">
     <div class="draggable-modal" v-drag-modal>
       <VNodeRenderer :vnode="originVNode" />
@@ -2537,7 +2537,7 @@ _`modalRender` 可拿到默认内容节点 `originVNode`，包一层自定义容
     声明式用法下同样通过 <code>#modalRender</code> 作用域插槽拿到 <code>originVNode</code>，
     外包一层 <code>.draggable-modal</code> 容器并挂上 <code>v-drag-modal</code> 指令即可。
   </p>
-</Modal>
+</va-modal>
 
 <style lang="less">
 .draggable-modal {
@@ -2622,9 +2622,9 @@ const VNodeRenderer = defineComponent({
 })
 </script>
 <template>
-  <Button type="primary" @click="onDraggableModal">可拖拽模态框（命令式）</Button>
-  <Button type="primary" @click="dragModalOpen = true">可拖拽模态框（声明式）</Button>
-  <Modal v-model:open="dragModalOpen" title="按住标题栏拖动我（声明式）" :width="460" centered>
+  <va-button type="primary" @click="onDraggableModal">可拖拽模态框（命令式）</va-button>
+  <va-button type="primary" @click="dragModalOpen = true">可拖拽模态框（声明式）</va-button>
+  <va-modal v-model:open="dragModalOpen" title="按住标题栏拖动我（声明式）" :width="460" centered>
     <template #modalRender="{ originVNode }">
       <div class="draggable-modal" v-drag-modal>
         <VNodeRenderer :vnode="originVNode" />
@@ -2634,7 +2634,7 @@ const VNodeRenderer = defineComponent({
       声明式用法下同样通过 <code>#modalRender</code> 作用域插槽拿到 <code>originVNode</code>，
       外包一层 <code>.draggable-modal</code> 容器并挂上 <code>v-drag-modal</code> 指令即可。
     </p>
-  </Modal>
+  </va-modal>
 </template>
 <style lang="less">
 .draggable-modal {
@@ -2655,11 +2655,11 @@ const VNodeRenderer = defineComponent({
 当目标与组件位于同一组件树内时，组件挂载瞬间目标尚未插入文档，需用 `v-if` 将组件延迟到挂载完成后再渲染。
 :::
 
-<ModalProvider v-if="toReady" to="#modal-to-container" @ready="toModal = $event" />
+<va-modal-provider v-if="toReady" to="#modal-to-container" @ready="toModal = $event" />
 
 <div id="modal-to-container" class="teleport-container"></div>
 
-<Button type="primary" @click="onToModal">挂载到指定容器</Button>
+<va-button type="primary" @click="onToModal">挂载到指定容器</va-button>
 
 <style lang="less" scoped>
 .teleport-container {
@@ -2695,9 +2695,9 @@ function onToModal() {
 }
 </script>
 <template>
-  <ModalProvider v-if="toReady" to="#modal-to-container" @ready="toModal = $event" />
+  <va-modal-provider v-if="toReady" to="#modal-to-container" @ready="toModal = $event" />
   <div id="modal-to-container" class="teleport-container"></div>
-  <Button type="primary" @click="onToModal">挂载到指定容器</Button>
+  <va-button type="primary" @click="onToModal">挂载到指定容器</va-button>
 </template>
 <style lang="less" scoped>
 .teleport-container {
@@ -2720,7 +2720,7 @@ function onToModal() {
 
 <br/>
 
-_组件级配置属性：使用 `useModal()` 时设置在 `<ModalProvider>` 上（会透传给内部 `Modal`），直接使用 `<Modal>` 组件时设置在 `<Modal>` 上，两者等价。_
+_组件级配置属性：使用 `useModal()` 时设置在 `<va-modal-provider>` 上（会透传给内部 `Modal`），直接使用 `<va-modal>` 组件时设置在 `<va-modal>` 上，两者等价。_
 
 <br/>
 
@@ -2775,7 +2775,7 @@ _每次调用的个性化配置请参考 [ModalOptions Type](#modaloptions-type)
 | onEsc | 按下 `Esc` 键的回调，无论是否允许关闭都会触发 | (e: KeyboardEvent) => void | undefined |
 | onMaskClick | 点击遮罩的回调，无论是否允许关闭都会触发 | (e: MouseEvent) => void | undefined |
 | to | 容器 `Teleport` 的目标 | string &#124; HTMLElement | 'body' |
-| open <Tag color="cyan">v-model</Tag> | 模态框是否可见，声明式用法下生效 | boolean | false |
+| open <va-tag color="cyan">v-model</va-tag> | 模态框是否可见，声明式用法下生效 | boolean | false |
 
 > 多实例同时打开时，各实例按自身 `zIndex` 分层（遮罩取 `zIndex`，弹窗取 `zIndex + 10`）；外层容器的层级取栈中打开实例的最大 `zIndex`，`wrapClass` / `wrapStyle` 以栈顶为准。
 
@@ -2864,7 +2864,7 @@ _`update` 可更新的字段为 `ModalOptions` 的全部属性，另支持 `mode
 
 ## Events
 
-_`cancel` / `ok` / `know` / `change` / `ready` 为 `<Modal>` 与 `<ModalProvider>` 组件的事件（需通过组件标签监听）；使用 `useModal()` 时，请在调用参数中使用 `onOk` / `onCancel` / `onKnow` 等回调。_
+_`cancel` / `ok` / `know` / `change` / `ready` 为 `<va-modal>` 与 `<va-modal-provider>` 组件的事件（需通过组件标签监听）；使用 `useModal()` 时，请在调用参数中使用 `onOk` / `onCancel` / `onKnow` 等回调。_
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
@@ -2876,7 +2876,7 @@ _`cancel` / `ok` / `know` / `change` / `ready` 为 `<Modal>` 与 `<ModalProvider
 
 ## Methods
 
-_`useModal()` 返回的 `ModalApi`，或通过 `<Modal>` / `<ModalProvider>` 的 `@ready` 事件获取：_
+_`useModal()` 返回的 `ModalApi`，或通过 `<va-modal>` / `<va-modal-provider>` 的 `@ready` 事件获取：_
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
@@ -2982,7 +2982,7 @@ router.beforeEach((to, from, next) => {
 
 :::
 
-<Button type="primary" @click="onDiscreteModal">Discrete Modal（脱离组件树调用）</Button>
+<va-button type="primary" @click="onDiscreteModal">Discrete Modal（脱离组件树调用）</va-button>
 
 ### 选择 2：挂载到 `window`（复用组件树内实例）
 
@@ -2999,15 +2999,15 @@ router.beforeEach((to, from, next) => {
 import { ModalProvider } from 'vue-amazing-ui'
 </script>
 <template>
-  <ModalProvider>
+  <va-modal-provider>
     <Content />
-  </ModalProvider>
+  </va-modal-provider>
 </template>
 ```
 
 :::
 
-::: tip content.vue（`<ModalProvider>` 内的顶层组件）
+::: tip content.vue（`<va-modal-provider>` 内的顶层组件）
 
 ```vue
 <script setup lang="ts">

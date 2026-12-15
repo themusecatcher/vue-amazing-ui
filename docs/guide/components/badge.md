@@ -40,20 +40,20 @@ function increase() {
 
 ## 基本使用
 
-<Space>
-  <Badge :value="5">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge :value="0" show-zero>
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge>
+<va-space>
+  <va-badge :value="5">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge :value="0" show-zero>
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge>
     <template #value>
       <ClockCircleOutlined style="color: #f5222d" />
     </template>
-    <Avatar shape="square" size="large" />
-  </Badge>
-</Space>
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+</va-space>
 
 ::: details Show Code
 
@@ -62,20 +62,20 @@ function increase() {
 import { ClockCircleOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Space>
-    <Badge :value="5">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge :value="0" show-zero>
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge>
+  <va-space>
+    <va-badge :value="5">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge :value="0" show-zero>
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge>
       <template #value>
         <ClockCircleOutlined style="color: #f5222d" />
       </template>
-      <Avatar shape="square" size="large" />
-    </Badge>
-  </Space>
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+  </va-space>
 </template>
 ```
 
@@ -83,9 +83,9 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
 
 ## 独立使用
 
-<Space>
-  <Badge :value="25" />
-  <Badge
+<va-space>
+  <va-badge :value="25" />
+  <va-badge
     :value="4"
     :value-style="{
       backgroundColor: '#fff',
@@ -93,16 +93,16 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
       boxShadow: '0 0 0 1px #d9d9d9 inset'
     }"
   />
-  <Badge :value="109" :value-style="{ backgroundColor: '#52c41a' }" />
-</Space>
+  <va-badge :value="109" :value-style="{ backgroundColor: '#52c41a' }" />
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Badge :value="25" />
-    <Badge
+  <va-space>
+    <va-badge :value="25" />
+    <va-badge
       :value="4"
       :value-style="{
         backgroundColor: '#fff',
@@ -110,8 +110,8 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
         boxShadow: '0 0 0 1px #d9d9d9 inset'
       }"
     />
-    <Badge :value="109" :value-style="{ backgroundColor: '#52c41a' }" />
-  </Space>
+    <va-badge :value="109" :value-style="{ backgroundColor: '#52c41a' }" />
+  </va-space>
 </template>
 ```
 
@@ -119,39 +119,39 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
 
 ## 封顶数字
 
-<Space gap="large">
-  <Badge :value="99">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge :value="100">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge :value="99" :max="10">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge :value="1000" :max="999">
-    <Avatar shape="square" size="large" />
-  </Badge>
-</Space>
+<va-space gap="large">
+  <va-badge :value="99">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge :value="100">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge :value="99" :max="10">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge :value="1000" :max="999">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space gap="large">
-    <Badge :value="99">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge :value="100">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge :value="99" :max="10">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge :value="1000" :max="999">
-      <Avatar shape="square" size="large" />
-    </Badge>
-  </Space>
+  <va-space gap="large">
+    <va-badge :value="99">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge :value="100">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge :value="99" :max="10">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge :value="1000" :max="999">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+  </va-space>
 </template>
 ```
 
@@ -159,33 +159,33 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
 
 ## 自定义内容
 
-<Space gap="large">
-  <Badge value="hello" :value-style="{ backgroundColor: '#1677FF' }">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge>
+<va-space gap="large">
+  <va-badge value="hello" :value-style="{ backgroundColor: '#1677FF' }">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge>
     <template #value>
       <span class="badge-value">world</span>
     </template>
-    <Avatar shape="square" size="large" />
-  </Badge>
-</Space>
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space gap="large">
-    <Badge value="hello" :value-style="{ backgroundColor: '#1677FF' }">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge>
+  <va-space gap="large">
+    <va-badge value="hello" :value-style="{ backgroundColor: '#1677FF' }">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge>
       <template #value>
         <span class="badge-value">world</span>
       </template>
-      <Avatar shape="square" size="large" />
-    </Badge>
-  </Space>
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+  </va-space>
 </template>
 <style lang="less" scoped>
 .badge-value {
@@ -204,33 +204,33 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
 
 ## 自定义徽标样式
 
-<Space gap="large">
-  <Badge :value="99" :value-style="{ backgroundColor: 'magenta' }">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge value="hello" :value-style="{ backgroundColor: 'gold' }">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge dot :value-style="{ width: '10px', height: '10px', backgroundColor: 'purple' }">
-    <Avatar shape="square" size="large" />
-  </Badge>
-</Space>
+<va-space gap="large">
+  <va-badge :value="99" :value-style="{ backgroundColor: 'magenta' }">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge value="hello" :value-style="{ backgroundColor: 'gold' }">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge dot :value-style="{ width: '10px', height: '10px', backgroundColor: 'purple' }">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space gap="large">
-    <Badge :value="99" :value-style="{ backgroundColor: 'magenta' }">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge value="hello" :value-style="{ backgroundColor: 'gold' }">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge dot :value-style="{ width: '10px', height: '10px', backgroundColor: 'purple' }">
-      <Avatar shape="square" size="large" />
-    </Badge>
-  </Space>
+  <va-space gap="large">
+    <va-badge :value="99" :value-style="{ backgroundColor: 'magenta' }">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge value="hello" :value-style="{ backgroundColor: 'gold' }">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge dot :value-style="{ width: '10px', height: '10px', backgroundColor: 'purple' }">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+  </va-space>
 </template>
 ```
 
@@ -238,33 +238,33 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
 
 ## 徽标偏移
 
-<Space gap="large">
-  <Badge value="9" :offset="[-20, 10]">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge dot :offset="[-15, 10]">
-    <Avatar shape="square" size="large" />
-  </Badge>
-  <Badge dot status="success" :offset="['-50%', '30%']">
-    <Avatar shape="square" size="large" />
-  </Badge>
-</Space>
+<va-space gap="large">
+  <va-badge value="9" :offset="[-20, 10]">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge dot :offset="[-15, 10]">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+  <va-badge dot status="success" :offset="['-50%', '30%']">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space gap="large">
-    <Badge value="9" :offset="[-20, 10]">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge dot :offset="[-15, 10]">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Badge dot status="success" :offset="['-50%', '30%']">
-      <Avatar shape="square" size="large" />
-    </Badge>
-  </Space>
+  <va-space gap="large">
+    <va-badge value="9" :offset="[-20, 10]">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge dot :offset="[-15, 10]">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-badge dot status="success" :offset="['-50%', '30%']">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+  </va-space>
 </template>
 ```
 
@@ -272,17 +272,17 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
 
 ## 小红点
 
-<Badge dot>
+<va-badge dot>
   <a href="#">Link something</a>
-</Badge>
+</va-badge>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Badge dot>
+  <va-badge dot>
     <a href="#">Link something</a>
-  </Badge>
+  </va-badge>
 </template>
 ```
 
@@ -290,41 +290,41 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
 
 ## 状态点
 
-<Space>
-  <Badge status="success" ripple />
-  <Badge status="error" ripple />
-  <Badge status="default" ripple />
-  <Badge status="processing" ripple />
-  <Badge status="warning" ripple />
-</Space>
+<va-space>
+  <va-badge status="success" ripple />
+  <va-badge status="error" ripple />
+  <va-badge status="default" ripple />
+  <va-badge status="processing" ripple />
+  <va-badge status="warning" ripple />
+</va-space>
 <br/>
-<Space style="margin-top: 10px;" vertical>
-  <Badge status="success" text="Success" />
-  <Badge status="error" text="Error" />
-  <Badge status="default" text="Default" />
-  <Badge status="processing" text="Processing" />
-  <Badge status="warning" text="warning" />
-</Space>
+<va-space style="margin-top: 10px;" vertical>
+  <va-badge status="success" text="Success" />
+  <va-badge status="error" text="Error" />
+  <va-badge status="default" text="Default" />
+  <va-badge status="processing" text="Processing" />
+  <va-badge status="warning" text="warning" />
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Badge status="success" ripple />
-    <Badge status="error" ripple />
-    <Badge status="default" ripple />
-    <Badge status="processing" ripple />
-    <Badge status="warning" ripple />
-  </Space>
+  <va-space>
+    <va-badge status="success" ripple />
+    <va-badge status="error" ripple />
+    <va-badge status="default" ripple />
+    <va-badge status="processing" ripple />
+    <va-badge status="warning" ripple />
+  </va-space>
   <br/>
-  <Space style="margin-top: 10px;" vertical>
-    <Badge status="success" text="Success" />
-    <Badge status="error" text="Error" />
-    <Badge status="default" text="Default" />
-    <Badge status="processing" text="Processing" />
-    <Badge status="warning" text="warning" />
-  </Space>
+  <va-space style="margin-top: 10px;" vertical>
+    <va-badge status="success" text="Success" />
+    <va-badge status="error" text="Error" />
+    <va-badge status="default" text="Default" />
+    <va-badge status="processing" text="Processing" />
+    <va-badge status="warning" text="warning" />
+  </va-space>
 </template>
 ```
 
@@ -336,25 +336,25 @@ _数值变化时数字逐位上下滚动，隐藏前保留最后一次展示的�
 
 <br/>
 
-<Flex vertical>
-  <Space gap="large" align="center">
-    <Badge :value="value">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Button @click="decline">
+<va-flex vertical>
+  <va-space gap="large" align="center">
+    <va-badge :value="value">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-button @click="decline">
       <MinusOutlined />
-    </Button>
-    <Button @click="increase">
+    </va-button>
+    <va-button @click="increase">
       <PlusOutlined />
-    </Button>
-  </Space>
-  <Space gap="large" align="center">
-    <Badge :dot="dot">
-      <Avatar shape="square" size="large" />
-    </Badge>
-    <Switch v-model:value="dot" />
-  </Space>
-</Flex>
+    </va-button>
+  </va-space>
+  <va-space gap="large" align="center">
+    <va-badge :dot="dot">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+    <va-switch v-model:value="dot" />
+  </va-space>
+</va-flex>
 
 ::: details Show Code
 
@@ -373,25 +373,25 @@ function increase() {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space gap="large" align="center">
-      <Badge :value="value">
-        <Avatar shape="square" size="large" />
-      </Badge>
-      <Button @click="decline">
+  <va-flex vertical>
+    <va-space gap="large" align="center">
+      <va-badge :value="value">
+        <va-avatar shape="square" size="large" />
+      </va-badge>
+      <va-button @click="decline">
         <MinusOutlined />
-      </Button>
-      <Button @click="increase">
+      </va-button>
+      <va-button @click="increase">
         <PlusOutlined />
-      </Button>
-    </Space>
-    <Space gap="large" align="center">
-      <Badge :dot="dot">
-        <Avatar shape="square" size="large" />
-      </Badge>
-      <Switch v-model:value="dot" />
-    </Space>
-  </Flex>
+      </va-button>
+    </va-space>
+    <va-space gap="large" align="center">
+      <va-badge :dot="dot">
+        <va-avatar shape="square" size="large" />
+      </va-badge>
+      <va-switch v-model:value="dot" />
+    </va-space>
+  </va-flex>
 </template>
 ```
 
@@ -399,17 +399,17 @@ function increase() {
 
 ## 自定义悬浮状态点的显示文字
 
-<Badge :value="5" title="Custom hover text">
-  <Avatar shape="square" size="large" />
-</Badge>
+<va-badge :value="5" title="Custom hover text">
+  <va-avatar shape="square" size="large" />
+</va-badge>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Badge :value="5" title="Custom hover text">
-    <Avatar shape="square" size="large" />
-  </Badge>
+  <va-badge :value="5" title="Custom hover text">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
 </template>
 ```
 
@@ -419,9 +419,9 @@ function increase() {
 
 ### Presets
 
-<Space>
-  <Badge v-for="color in colors" :key="color" :color="color" :text="color" />
-</Space>
+<va-space>
+  <va-badge v-for="color in colors" :key="color" :color="color" :text="color" />
+</va-space>
 
 ::: details Show Code
 
@@ -444,9 +444,9 @@ const colors = [
 ]
 </script>
 <template>
-  <Space>
-    <Badge v-for="color in colors" :key="color" :color="color" :text="color" />
-  </Space>
+  <va-space>
+    <va-badge v-for="color in colors" :key="color" :color="color" :text="color" />
+  </va-space>
 </template>
 ```
 
@@ -454,23 +454,23 @@ const colors = [
 
 ### Custom
 
-<Space>
-  <Badge color="#f50" text="#f50" />
-  <Badge color="#2db7f5" text="#2db7f5" />
-  <Badge color="#87d068" text="#87d068" />
-  <Badge color="#108ee9" text="#108ee9" />
-</Space>
+<va-space>
+  <va-badge color="#f50" text="#f50" />
+  <va-badge color="#2db7f5" text="#2db7f5" />
+  <va-badge color="#87d068" text="#87d068" />
+  <va-badge color="#108ee9" text="#108ee9" />
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Badge color="#f50" text="#f50" />
-    <Badge color="#2db7f5" text="#2db7f5" />
-    <Badge color="#87d068" text="#87d068" />
-    <Badge color="#108ee9" text="#108ee9" />
-  </Space>
+  <va-space>
+    <va-badge color="#f50" text="#f50" />
+    <va-badge color="#2db7f5" text="#2db7f5" />
+    <va-badge color="#87d068" text="#87d068" />
+    <va-badge color="#108ee9" text="#108ee9" />
+  </va-space>
 </template>
 ```
 
@@ -494,21 +494,21 @@ _徽标是装饰层（默认 `z-index: 9`），始终位于 `Tooltip` 等浮层�
 
 <br/>
 
-<Tooltip tooltip="Vue Amazing UI">
-  <Badge :value="5">
-    <Avatar shape="square" size="large" />
-  </Badge>
-</Tooltip>
+<va-tooltip tooltip="Vue Amazing UI">
+  <va-badge :value="5">
+    <va-avatar shape="square" size="large" />
+  </va-badge>
+</va-tooltip>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Tooltip tooltip="Vue Amazing UI">
-    <Badge :value="5">
-      <Avatar shape="square" size="large" />
-    </Badge>
-  </Tooltip>
+  <va-tooltip tooltip="Vue Amazing UI">
+    <va-badge :value="5">
+      <va-avatar shape="square" size="large" />
+    </va-badge>
+  </va-tooltip>
 </template>
 ```
 

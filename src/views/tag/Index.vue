@@ -49,62 +49,62 @@ const layoutTags = ref<string[]>(['天空', '大海', '湖泊'])
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本用法</h2>
-    <Space gap="small">
-      <Tag>Tag 1</Tag>
-      <Tag><a href="https://themusecatcher.blog.csdn.net">Link</a></Tag>
-      <Tag closable @close="onClose">Tag 2</Tag>
-      <Tag closable @close.prevent>Prevent Default</Tag>
-    </Space>
+    <va-space gap="small">
+      <va-tag>Tag 1</va-tag>
+      <va-tag><a href="https://themusecatcher.blog.csdn.net">Link</a></va-tag>
+      <va-tag closable @close="onClose">Tag 2</va-tag>
+      <va-tag closable @close.prevent>Prevent Default</va-tag>
+    </va-space>
     <h2 class="mt30 mb10">可选择标签</h2>
     <p class="mb10">通过 <code>CheckableTag</code> 实现 Checkbox 效果，点击或按 Enter / Space 切换。</p>
-    <Space gap="small" align="center">
+    <va-space gap="small" align="center">
       <span>Categories:</span>
-      <CheckableTag
+      <va-checkable-tag
         v-for="(tag, index) in checkableOptions"
         :key="tag"
         v-model:checked="checkableTags[index]"
         @change="(checked: boolean) => onCheckableChange(tag, checked)"
       >
         {{ tag }}
-      </CheckableTag>
-    </Space>
+      </va-checkable-tag>
+    </va-space>
     <h2 class="mt30 mb10">多彩标签</h2>
     <p class="mb10">预设色板覆盖常用场景；预设值不满足需求时可直接传具体色值。</p>
-    <Space gap="small">
-      <Tag color="pink">pink</Tag>
-      <Tag color="red">red</Tag>
-      <Tag color="yellow">yellow</Tag>
-      <Tag color="orange">orange</Tag>
-      <Tag color="cyan">cyan</Tag>
-      <Tag color="green">green</Tag>
-      <Tag color="blue">blue</Tag>
-      <Tag color="purple">purple</Tag>
-      <Tag color="geekblue">geekblue</Tag>
-      <Tag color="magenta">magenta</Tag>
-      <Tag color="volcano">volcano</Tag>
-      <Tag color="gold">gold</Tag>
-      <Tag color="lime">lime</Tag>
-    </Space>
+    <va-space gap="small">
+      <va-tag color="pink">pink</va-tag>
+      <va-tag color="red">red</va-tag>
+      <va-tag color="yellow">yellow</va-tag>
+      <va-tag color="orange">orange</va-tag>
+      <va-tag color="cyan">cyan</va-tag>
+      <va-tag color="green">green</va-tag>
+      <va-tag color="blue">blue</va-tag>
+      <va-tag color="purple">purple</va-tag>
+      <va-tag color="geekblue">geekblue</va-tag>
+      <va-tag color="magenta">magenta</va-tag>
+      <va-tag color="volcano">volcano</va-tag>
+      <va-tag color="gold">gold</va-tag>
+      <va-tag color="lime">lime</va-tag>
+    </va-space>
     <br />
     <br />
-    <Space gap="small">
-      <Tag color="pink-inverse">pink-inverse</Tag>
-      <Tag color="blue-inverse">blue-inverse</Tag>
-      <Tag color="green-inverse">green-inverse</Tag>
-    </Space>
+    <va-space gap="small">
+      <va-tag color="pink-inverse">pink-inverse</va-tag>
+      <va-tag color="blue-inverse">blue-inverse</va-tag>
+      <va-tag color="green-inverse">green-inverse</va-tag>
+    </va-space>
     <br />
     <br />
-    <Space gap="small">
-      <Tag color="#f50">#f50</Tag>
-      <Tag color="#2db7f5">#2db7f5</Tag>
-      <Tag color="#87d068">#87d068</Tag>
-      <Tag color="#108ee9">#108ee9</Tag>
-    </Space>
+    <va-space gap="small">
+      <va-tag color="#f50">#f50</va-tag>
+      <va-tag color="#2db7f5">#2db7f5</va-tag>
+      <va-tag color="#87d068">#87d068</va-tag>
+      <va-tag color="#108ee9">#108ee9</va-tag>
+    </va-space>
     <h2 class="mt30 mb10">动态添加和删除</h2>
     <p class="mb10">使用字符串格式数组</p>
-    <Tag dynamic v-model:value="dynamicTags" @dynamic-close="onDynamicClose" />
+    <va-tag dynamic v-model:value="dynamicTags" @dynamic-close="onDynamicClose" />
     <p class="mt30 mb10"> 使用对象格式数组，配合 <code>label</code> / <code>icon</code> 插槽自定义单项内容 </p>
-    <Tag dynamic v-model:value="objectTags">
+    <va-tag dynamic v-model:value="objectTags">
       <template #label="{ label, index }">
         <template v-if="index === 1">{{ label }} {{ index }}</template>
         <template v-else>{{ label }}</template>
@@ -114,132 +114,132 @@ const layoutTags = ref<string[]>(['天空', '大海', '湖泊'])
           <CheckCircleOutlined />
         </template>
       </template>
-    </Tag>
+    </va-tag>
     <h2 class="mt30 mb10">热门标签</h2>
     <p class="mb10">选择你感兴趣的话题，选中项汇总成集合实时回显（与「可选择标签」的独立受控不同）。</p>
-    <Space gap="small" align="center">
+    <va-space gap="small" align="center">
       <span>Categories:</span>
-      <CheckableTag
+      <va-checkable-tag
         v-for="tag in hotTags"
         :key="tag"
         :checked="selectedTags.includes(tag)"
         @change="(checked: boolean) => onHotTagChange(tag, checked)"
       >
         {{ tag }}
-      </CheckableTag>
-    </Space>
+      </va-checkable-tag>
+    </va-space>
     <p class="mt10 demo-label">已选话题：{{ selectedTags.length ? selectedTags.join('、') : '暂无' }}</p>
     <h2 class="mt30 mb10">图标按钮</h2>
     <p class="mb10">设置 <code>icon</code> 属性或在 <code>icon</code> 插槽内放置图标。</p>
-    <Space gap="small">
-      <Tag color="#cd853f">
+    <va-space gap="small">
+      <va-tag color="#cd853f">
         <template #icon>
           <AppleOutlined />
         </template>
         Apple
-      </Tag>
-      <Tag color="#55acee">
+      </va-tag>
+      <va-tag color="#55acee">
         <template #icon>
           <TwitterOutlined />
         </template>
         Twitter
-      </Tag>
-      <Tag color="#cd201f">
+      </va-tag>
+      <va-tag color="#cd201f">
         <template #icon>
           <YoutubeOutlined />
         </template>
         Youtube
-      </Tag>
-      <Tag color="#3b5999">
+      </va-tag>
+      <va-tag color="#3b5999">
         <template #icon>
           <InstagramOutlined />
         </template>
         Instagram
-      </Tag>
-      <Tag color="processing" icon="😉">emoji</Tag>
-    </Space>
+      </va-tag>
+      <va-tag color="processing" icon="😉">emoji</va-tag>
+    </va-space>
     <h2 class="mt30 mb10">预设状态的标签</h2>
-    <Divider orientation="left">Without icon</Divider>
-    <Space gap="small">
-      <Tag color="success">success</Tag>
-      <Tag color="processing">processing</Tag>
-      <Tag color="error">error</Tag>
-      <Tag color="warning">warning</Tag>
-      <Tag color="default">default</Tag>
-    </Space>
-    <Divider orientation="left">With icon</Divider>
-    <Space gap="small">
-      <Tag color="success">
+    <va-divider orientation="left">Without icon</va-divider>
+    <va-space gap="small">
+      <va-tag color="success">success</va-tag>
+      <va-tag color="processing">processing</va-tag>
+      <va-tag color="error">error</va-tag>
+      <va-tag color="warning">warning</va-tag>
+      <va-tag color="default">default</va-tag>
+    </va-space>
+    <va-divider orientation="left">With icon</va-divider>
+    <va-space gap="small">
+      <va-tag color="success">
         <template #icon>
           <CheckCircleOutlined />
         </template>
         success
-      </Tag>
-      <Tag color="processing">
+      </va-tag>
+      <va-tag color="processing">
         <template #icon>
           <SyncOutlined spin />
         </template>
         processing
-      </Tag>
-      <Tag color="error">
+      </va-tag>
+      <va-tag color="error">
         <template #icon>
           <CloseCircleOutlined />
         </template>
         error
-      </Tag>
-      <Tag color="warning">
+      </va-tag>
+      <va-tag color="warning">
         <template #icon>
           <ExclamationCircleOutlined />
         </template>
         warning
-      </Tag>
-      <Tag color="default">
+      </va-tag>
+      <va-tag color="default">
         <template #icon>
           <ClockCircleOutlined />
         </template>
         waiting
-      </Tag>
-      <Tag color="default">
+      </va-tag>
+      <va-tag color="default">
         <template #icon>
           <MinusCircleOutlined />
         </template>
         stop
-      </Tag>
-    </Space>
+      </va-tag>
+    </va-space>
     <h2 class="mt30 mb10">无边框</h2>
-    <Space gap="small">
-      <Tag :bordered="false">Tag 1</Tag>
-      <Tag :bordered="false">Tag 2</Tag>
-      <Tag :bordered="false" closable>Tag 3</Tag>
-      <Tag :bordered="false" closable>Tag 4</Tag>
-    </Space>
-    <Divider />
-    <Space gap="small">
-      <Tag :bordered="false" color="processing">processing</Tag>
-      <Tag :bordered="false" color="success">success</Tag>
-      <Tag :bordered="false" color="error">error</Tag>
-      <Tag :bordered="false" color="warning">warning</Tag>
-      <Tag :bordered="false" color="magenta">magenta</Tag>
-      <Tag :bordered="false" color="red">red</Tag>
-      <Tag :bordered="false" color="volcano">volcano</Tag>
-      <Tag :bordered="false" color="orange">orange</Tag>
-      <Tag :bordered="false" color="gold">gold</Tag>
-      <Tag :bordered="false" color="lime">lime</Tag>
-      <Tag :bordered="false" color="green">green</Tag>
-      <Tag :bordered="false" color="cyan">cyan</Tag>
-      <Tag :bordered="false" color="blue">blue</Tag>
-      <Tag :bordered="false" color="geekblue">geekblue</Tag>
-      <Tag :bordered="false" color="purple">purple</Tag>
-    </Space>
+    <va-space gap="small">
+      <va-tag :bordered="false">Tag 1</va-tag>
+      <va-tag :bordered="false">Tag 2</va-tag>
+      <va-tag :bordered="false" closable>Tag 3</va-tag>
+      <va-tag :bordered="false" closable>Tag 4</va-tag>
+    </va-space>
+    <va-divider />
+    <va-space gap="small">
+      <va-tag :bordered="false" color="processing">processing</va-tag>
+      <va-tag :bordered="false" color="success">success</va-tag>
+      <va-tag :bordered="false" color="error">error</va-tag>
+      <va-tag :bordered="false" color="warning">warning</va-tag>
+      <va-tag :bordered="false" color="magenta">magenta</va-tag>
+      <va-tag :bordered="false" color="red">red</va-tag>
+      <va-tag :bordered="false" color="volcano">volcano</va-tag>
+      <va-tag :bordered="false" color="orange">orange</va-tag>
+      <va-tag :bordered="false" color="gold">gold</va-tag>
+      <va-tag :bordered="false" color="lime">lime</va-tag>
+      <va-tag :bordered="false" color="green">green</va-tag>
+      <va-tag :bordered="false" color="cyan">cyan</va-tag>
+      <va-tag :bordered="false" color="blue">blue</va-tag>
+      <va-tag :bordered="false" color="geekblue">geekblue</va-tag>
+      <va-tag :bordered="false" color="purple">purple</va-tag>
+    </va-space>
     <h2 class="mt30 mb10">三种尺寸</h2>
-    <Space gap="small" align="center">
-      <Tag size="small" closable @close="onClose">爱在西元前</Tag>
-      <Tag color="warning" closable @close="onClose">超人不会飞</Tag>
-      <Tag color="blue" size="large" dynamic v-model:value="sizeTags" @dynamic-close="onDynamicClose" />
-    </Space>
+    <va-space gap="small" align="center">
+      <va-tag size="small" closable @close="onClose">爱在西元前</va-tag>
+      <va-tag color="warning" closable @close="onClose">超人不会飞</va-tag>
+      <va-tag color="blue" size="large" dynamic v-model:value="sizeTags" @dynamic-close="onDynamicClose" />
+    </va-space>
     <h2 class="mt30 mb10">自定义动态标签排列</h2>
     <p class="mb10">通过 <code>spaceProps</code> 配置标签组的排列方式，<code>Space</code> 支持的全部配置均可透传</p>
-    <Tag
+    <va-tag
       dynamic
       color="blue"
       size="large"
@@ -249,37 +249,37 @@ const layoutTags = ref<string[]>(['天空', '大海', '湖泊'])
     />
     <h2 class="mt30 mb10">自定义配色</h2>
     <p class="mb10">对象形式可分别指定背景、文字与边框色，适合浅色底等需要自定义文字色的场景</p>
-    <Space gap="small">
-      <Tag :color="{ color: '#f0f0f0', textColor: '#333333', borderColor: '#d9d9d9' }">浅色底</Tag>
-      <Tag :color="{ color: '#ffe7ba', textColor: '#ad4e00' }">文字色独立</Tag>
-      <Tag :color="{ textColor: '#1677ff', borderColor: '#1677ff' }">仅文字与边框</Tag>
-    </Space>
+    <va-space gap="small">
+      <va-tag :color="{ color: '#f0f0f0', textColor: '#333333', borderColor: '#d9d9d9' }">浅色底</va-tag>
+      <va-tag :color="{ color: '#ffe7ba', textColor: '#ad4e00' }">文字色独立</va-tag>
+      <va-tag :color="{ textColor: '#1677ff', borderColor: '#1677ff' }">仅文字与边框</va-tag>
+    </va-space>
     <h2 class="mt30 mb10">禁用</h2>
     <p class="mb10">禁用后不再响应点击与关闭，可选择标签也不再切换选中态</p>
-    <Space gap="small">
-      <Tag disabled>不可点击</Tag>
-      <Tag disabled closable>不可关闭</Tag>
-      <Tag disabled color="success">success</Tag>
-      <CheckableTag disabled>不可选择</CheckableTag>
-      <CheckableTag disabled checked>已选中且禁用</CheckableTag>
-    </Space>
+    <va-space gap="small">
+      <va-tag disabled>不可点击</va-tag>
+      <va-tag disabled closable>不可关闭</va-tag>
+      <va-tag disabled color="success">success</va-tag>
+      <va-checkable-tag disabled>不可选择</va-checkable-tag>
+      <va-checkable-tag disabled checked>已选中且禁用</va-checkable-tag>
+    </va-space>
     <h2 class="mt30 mb10">圆角</h2>
-    <Space gap="small">
-      <Tag round>圆角标签</Tag>
-      <Tag round color="processing">processing</Tag>
-      <Tag round closable>可关闭</Tag>
-      <CheckableTag round checked>可选</CheckableTag>
-    </Space>
+    <va-space gap="small">
+      <va-tag round>圆角标签</va-tag>
+      <va-tag round color="processing">processing</va-tag>
+      <va-tag round closable>可关闭</va-tag>
+      <va-checkable-tag round checked>可选</va-checkable-tag>
+    </va-space>
     <h2 class="mt30 mb10">自定义关闭图标</h2>
     <p class="mb10"><code>closeIcon</code> 属性或同名插槽均可替换默认关闭图标。</p>
-    <Space gap="small">
-      <Tag closable :close-icon="h(CloseOutlined)">属性形态</Tag>
-      <Tag closable>
+    <va-space gap="small">
+      <va-tag closable :close-icon="h(CloseOutlined)">属性形态</va-tag>
+      <va-tag closable>
         <template #closeIcon>
           <CloseOutlined />
         </template>
         插槽形态
-      </Tag>
-    </Space>
+      </va-tag>
+    </va-space>
   </div>
 </template>

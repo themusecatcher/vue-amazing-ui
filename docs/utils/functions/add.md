@@ -54,10 +54,10 @@ _消除 `js` 浮点数计算精度问题_
 
 <br/>
 
-<Space vertical align="stretch" :gap="8">
-  <Alert type="warning" :message="`js 直接计算 0.1 + 0.2 = ${rawResult}`" />
-  <Alert type="success" :message="`使用 add 计算 add(0.1, 0.2) = ${addResult}`" />
-</Space>
+<va-space vertical align="stretch" :gap="8">
+  <va-alert type="warning" :message="`js 直接计算 0.1 + 0.2 = ${rawResult}`" />
+  <va-alert type="success" :message="`使用 add 计算 add(0.1, 0.2) = ${addResult}`" />
+</va-space>
 
 ```vue
 <script setup lang="ts">
@@ -66,10 +66,10 @@ const rawResult = 0.1 + 0.2
 const addResult = add(0.1, 0.2)
 </script>
 <template>
-  <Space vertical align="stretch" :gap="8">
-    <Alert type="warning" :message="`js 直接计算 0.1 + 0.2 = ${rawResult}`" />
-    <Alert type="success" :message="`使用 add 计算 add(0.1, 0.2) = ${addResult}`" />
-  </Space>
+  <va-space vertical align="stretch" :gap="8">
+    <va-alert type="warning" :message="`js 直接计算 0.1 + 0.2 = ${rawResult}`" />
+    <va-alert type="success" :message="`使用 add 计算 add(0.1, 0.2) = ${addResult}`" />
+  </va-space>
 </template>
 ```
 

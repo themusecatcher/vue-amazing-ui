@@ -70,9 +70,9 @@ _自定义保留 `precision` 位小数，并使用 `separator` 分隔符进行�
 
 <br/>
 
-<Space vertical align="stretch" :gap="8">
-  <Alert v-for="item in samples" :key="item.label" type="info" :message="`${item.label}：${item.value}`" />
-</Space>
+<va-space vertical align="stretch" :gap="8">
+  <va-alert v-for="item in samples" :key="item.label" type="info" :message="`${item.label}：${item.value}`" />
+</va-space>
 
 ```vue
 <script setup lang="ts">
@@ -86,9 +86,9 @@ const samples = [
 ]
 </script>
 <template>
-  <Space vertical align="stretch" :gap="8">
-    <Alert v-for="item in samples" :key="item.label" type="info" :message="`${item.label}：${item.value}`" />
-  </Space>
+  <va-space vertical align="stretch" :gap="8">
+    <va-alert v-for="item in samples" :key="item.label" type="info" :message="`${item.label}：${item.value}`" />
+  </va-space>
 </template>
 ```
 

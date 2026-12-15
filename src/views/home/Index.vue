@@ -131,69 +131,73 @@ function onOpenWindow() {
 </script>
 <template>
   <div>
-    <Space gap="small">
+    <va-space gap="small">
       <h1>Vue Amazing UI</h1>
-      <Tag color="#FC5404">{{ pkg.version }}</Tag>
-    </Space>
+      <va-tag color="#FC5404">{{ pkg.version }}</va-tag>
+    </va-space>
     <br />
     <br />
-    <Tag color="purple">FPS：{{ fps }}</Tag>
+    <va-tag color="purple">FPS：{{ fps }}</va-tag>
     <br />
     <br />
-    <Button type="primary" @click="onOpenWindow">Open New Window</Button>
+    <va-button type="primary" @click="onOpenWindow">Open New Window</va-button>
     <p class="demo-tip mt30 mb10"
-      >组件库采用 <Tag color="magenta">Vue@{{ devDependencies['vue'] }}</Tag> +
-      <Tag color="magenta">TypeScript@{{ devDependencies['typescript'] }}</Tag> +
-      <Tag color="magenta">Vite@{{ devDependencies['vite'] }}</Tag> +
-      <Tag color="magenta">Less@{{ devDependencies['less'] }}</Tag> 实现！
+      >组件库采用 <va-tag color="magenta">Vue@{{ devDependencies['vue'] }}</va-tag> +
+      <va-tag color="magenta">TypeScript@{{ devDependencies['typescript'] }}</va-tag> +
+      <va-tag color="magenta">Vite@{{ devDependencies['vite'] }}</va-tag> +
+      <va-tag color="magenta">Less@{{ devDependencies['less'] }}</va-tag> 实现！
     </p>
     <p class="demo-tip mb10">
       目前共包含
-      <Tag color="magenta">{{ componentsTotal }}</Tag>
+      <va-tag color="magenta">{{ componentsTotal }}</va-tag>
       个基础
-      <Tag color="magenta">UI</Tag>
+      <va-tag color="magenta">UI</va-tag>
       组件以及
-      <Tag color="magenta">{{ toolFunctions.length }}</Tag>
+      <va-tag color="magenta">{{ toolFunctions.length }}</va-tag>
       个工具函数，并且持续探索更新中...
     </p>
-    <p class="demo-tip mb10"> 顺便一提，它们全都可以 <Tag color="magenta">treeshaking</Tag> </p>
+    <p class="demo-tip mb10"> 顺便一提，它们全都可以 <va-tag color="magenta">treeshaking</va-tag> </p>
     <p class="demo-tip mb10"> 主题可调，你只需提供一个主题色，剩下的都交给我 </p>
     <p class="demo-tip mb10">
-      <Tag color="magenta">Vue Amazing UI</Tag> 全量使用 <Tag color="magenta">TypeScript</Tag> 编写，和你的
-      <Tag color="magenta">TypeScript</Tag> 项目无缝衔接
+      <va-tag color="magenta">Vue Amazing UI</va-tag> 全量使用 <va-tag color="magenta">TypeScript</va-tag> 编写，和你的
+      <va-tag color="magenta">TypeScript</va-tag> 项目无缝衔接
     </p>
-    <p class="demo-tip mb10"> 全部组件均采用单文件组件 <Tag color="magenta">SFC</Tag>，可独立使用 </p>
+    <p class="demo-tip mb10"> 全部组件均采用单文件组件 <va-tag color="magenta">SFC</va-tag>，可独立使用 </p>
     <p class="demo-tip"> 开箱即用，不墨迹 </p>
     <h2 class="mt30 mb10">使用方式：</h2>
-    <Collapse lang="bash" :fontSize="16" :items="installItems" v-model:activeKey="usageActiveKey" copyable />
+    <va-collapse lang="bash" :fontSize="16" :items="installItems" v-model:activeKey="usageActiveKey" copyable />
     <ul class="demo-list">
       <li class="demo-tip mb10 mt10">全局完整注册所有组件（不推荐）</li>
       <li class="demo-tip mb10 mt10">全局部分注册组件</li>
       <li class="demo-tip mb10 mt10">局部注册组件</li>
       <li class="demo-tip mb10 mt10">自动按需引入（强烈推荐）</li>
-      <li class="demo-tip mb10">无需任何安装引入，直接使用单文件组件 <Tag color="magenta">SFC</Tag> </li>
+      <li class="demo-tip mb10">无需任何安装引入，直接使用单文件组件 <va-tag color="magenta">SFC</va-tag> </li>
     </ul>
     <h2 class="mt30">常用工具函数：</h2>
     <ul class="demo-list">
       <li class="demo-tip mb10" :class="{ mt10: index === 0 }" v-for="(func, index) in toolFunctions" :key="index">
-        <Tag color="geekblue">{{ func.name }}</Tag>
+        <va-tag color="geekblue">{{ func.name }}</va-tag>
         : {{ func.description }}
       </li>
     </ul>
-    <Collapse lang="vue" :fontSize="16" :items="functionItems" v-model:activeKey="utilsActiveKey" copyable />
-    <Descriptions class="mb10 mt30" title="生产环境依赖 (dependencies)" :column="{ md: 2, lg: 3, xl: 4 }">
-      <DescriptionsItem :label="String(dependency)" v-for="(version, dependency) in pkg.dependencies" :key="dependency">
-        <Tag color="volcano">{{ version }}</Tag>
-      </DescriptionsItem>
-    </Descriptions>
-    <Descriptions class="mb10 mt30" title="开发环境依赖 (devDependencies)" :column="{ md: 2, lg: 3, xl: 4 }">
-      <DescriptionsItem
+    <va-collapse lang="vue" :fontSize="16" :items="functionItems" v-model:activeKey="utilsActiveKey" copyable />
+    <va-descriptions class="mb10 mt30" title="生产环境依赖 (dependencies)" :column="{ md: 2, lg: 3, xl: 4 }">
+      <va-descriptions-item
+        :label="String(dependency)"
+        v-for="(version, dependency) in pkg.dependencies"
+        :key="dependency"
+      >
+        <va-tag color="volcano">{{ version }}</va-tag>
+      </va-descriptions-item>
+    </va-descriptions>
+    <va-descriptions class="mb10 mt30" title="开发环境依赖 (devDependencies)" :column="{ md: 2, lg: 3, xl: 4 }">
+      <va-descriptions-item
         :label="String(dependency)"
         v-for="(version, dependency) in pkg.devDependencies"
         :key="dependency"
       >
-        <Tag color="cyan">{{ version }}</Tag>
-      </DescriptionsItem>
-    </Descriptions>
+        <va-tag color="cyan">{{ version }}</va-tag>
+      </va-descriptions-item>
+    </va-descriptions>
   </div>
 </template>

@@ -336,30 +336,30 @@ const emptyOptions: SelectOption[] = []
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Space vertical>
-      <Select
+    <va-space vertical>
+      <va-select
         :options="basicOptions"
         v-model:value="basicValue"
         :width="120"
         @change="onBasicChange"
         @focus="onBasicFocus"
       />
-      <Select :options="basicOptions" v-model:value="basicValue" :width="120" disabled />
-      <Select :options="basicOptions" v-model:value="basicValue" :width="120" loading />
-    </Space>
+      <va-select :options="basicOptions" v-model:value="basicValue" :width="120" disabled />
+      <va-select :options="basicOptions" v-model:value="basicValue" :width="120" loading />
+    </va-space>
     <h2 class="mt30 mb10">三种大小</h2>
-    <Flex vertical align="start">
-      <RadioGroup :options="sizeRadios" v-model:value="size" button button-style="solid" />
+    <va-flex vertical align="start">
+      <va-radio-group :options="sizeRadios" v-model:value="size" button button-style="solid" />
       <!-- 单选 / 多选 / 标签三条同行展示 -->
-      <Space>
-        <Select
+      <va-space>
+        <va-select
           :options="sizeOptions"
           v-model:value="sizeValue"
           :size="size"
           :width="200"
           @popup-scroll="onPopupScroll"
         />
-        <Select
+        <va-select
           :options="sizeOptions"
           v-model:value="sizeMultipleValue"
           mode="multiple"
@@ -368,7 +368,7 @@ const emptyOptions: SelectOption[] = []
           :width="200"
           @popup-scroll="onPopupScroll"
         />
-        <Select
+        <va-select
           :options="sizeOptions"
           v-model:value="sizeTagsValue"
           mode="tags"
@@ -376,26 +376,26 @@ const emptyOptions: SelectOption[] = []
           placeholder="Please select"
           :width="200"
         />
-      </Space>
-    </Flex>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">无边框</h2>
-    <Space>
-      <Select :options="cityOptions" v-model:value="borderlessValue" :bordered="false" :width="120" />
-      <Select :options="cityOptions" v-model:value="borderlessValue" :bordered="false" :width="120" disabled />
-    </Space>
+    <va-space>
+      <va-select :options="cityOptions" v-model:value="borderlessValue" :bordered="false" :width="120" />
+      <va-select :options="cityOptions" v-model:value="borderlessValue" :bordered="false" :width="120" disabled />
+    </va-space>
     <h2 class="mt30 mb10">禁用</h2>
-    <Select :options="cityOptions" v-model:value="disabledValue" disabled />
+    <va-select :options="cityOptions" v-model:value="disabledValue" disabled />
     <h2 class="mt30 mb10">禁用选项</h2>
-    <Select :options="cityOptionsDisabled" v-model:value="disabledOptionValue" />
+    <va-select :options="cityOptionsDisabled" v-model:value="disabledOptionValue" />
     <h2 class="mt30 mb10">自定义状态</h2>
     <p class="mb10"><code>status</code> 可选 <code>error</code> 或 <code>warning</code></p>
-    <Space>
-      <Select :options="cityOptions" v-model:value="statusValue" status="error" />
-      <Select :options="cityOptions" v-model:value="statusValue" status="warning" />
-    </Space>
+    <va-space>
+      <va-select :options="cityOptions" v-model:value="statusValue" status="error" />
+      <va-select :options="cityOptions" v-model:value="statusValue" status="warning" />
+    </va-space>
     <h2 class="mt30 mb10">多选</h2>
     <p class="mb10">从已有条目中选择多个值，下拉列表可滚动查看全部选项</p>
-    <Select
+    <va-select
       v-model:value="multipleValue"
       mode="multiple"
       placeholder="Please select"
@@ -404,7 +404,7 @@ const emptyOptions: SelectOption[] = []
     />
     <h2 class="mt30 mb10">标签</h2>
     <p class="mb10">输入任意内容并回车即可创建为标签，下拉列表可滚动查看全部选项</p>
-    <Select v-model:value="tagsValue" mode="tags" placeholder="Tags Mode" :options="sizeOptions" :width="300" />
+    <va-select v-model:value="tagsValue" mode="tags" placeholder="Tags Mode" :options="sizeOptions" :width="300" />
     <h2 class="mt30 mb10">最多显示多少个选项及选项最大长度</h2>
     <!-- 长中文描述 + 行内 code 标签：交由 prettier 排版会在标签中间断行并引入多余空格，故整体跳过格式化 -->
     <!-- prettier-ignore -->
@@ -412,14 +412,14 @@ const emptyOptions: SelectOption[] = []
       超出 <code>maxTagCount</code> 的标签会折叠为省略提示，<code>maxTagTextLength</code> 截断过长的标签文本；<code>maxTagCount</code>
       设为 <code>responsive</code> 时按容器宽度自动折叠（有性能消耗，不建议在大表单场景使用）
     </p>
-    <Flex vertical gap="large" align="start">
+    <va-flex vertical gap="large" align="start">
       <!-- maxTagCount：折叠数量（数值或 responsive） -->
-      <Flex vertical align="start">
-        <Flex gap="small" align="center" wrap="wrap">
+      <va-flex vertical align="start">
+        <va-flex gap="small" align="center" wrap="wrap">
           <code>maxTagCount</code>
-          <RadioGroup :options="maxTagCountRadios" v-model:value="maxTagCount" button button-style="solid" />
-        </Flex>
-        <Select
+          <va-radio-group :options="maxTagCountRadios" v-model:value="maxTagCount" button button-style="solid" />
+        </va-flex>
+        <va-select
           v-model:value="responsiveValue"
           mode="multiple"
           placeholder="Select Item..."
@@ -430,15 +430,20 @@ const emptyOptions: SelectOption[] = []
           <template #maxTagPlaceholder="{ omittedValues }">
             <span style="color: red">+ {{ omittedValues.length }} ...</span>
           </template>
-        </Select>
-      </Flex>
+        </va-select>
+      </va-flex>
       <!-- maxTagTextLength：标签文本截断长度 -->
-      <Flex vertical align="start">
-        <Flex gap="small" align="center" wrap="wrap">
+      <va-flex vertical align="start">
+        <va-flex gap="small" align="center" wrap="wrap">
           <code>maxTagTextLength</code>
-          <RadioGroup :options="maxTagTextLengthRadios" v-model:value="maxTagTextLength" button button-style="solid" />
-        </Flex>
-        <Select
+          <va-radio-group
+            :options="maxTagTextLengthRadios"
+            v-model:value="maxTagTextLength"
+            button
+            button-style="solid"
+          />
+        </va-flex>
+        <va-select
           v-model:value="responsiveValue"
           mode="multiple"
           placeholder="Select Item..."
@@ -446,11 +451,11 @@ const emptyOptions: SelectOption[] = []
           :options="responsiveOptions"
           :width="360"
         />
-      </Flex>
-    </Flex>
+      </va-flex>
+    </va-flex>
     <h2 class="mt30 mb10">隐藏已选择选项</h2>
     <p class="mb10">隐藏下拉列表中已选择的选项，已选项的标签由组件内部的选项缓存保留</p>
-    <Select
+    <va-select
       v-model:value="hideSelectedValue"
       mode="multiple"
       placeholder="Inserted are removed"
@@ -461,7 +466,7 @@ const emptyOptions: SelectOption[] = []
     <p class="mb10">
       试下复制 <code>特斯拉,哥斯拉</code> 到输入框里。只在 <code>tags</code> 和 <code>multiple</code> 模式下可用
     </p>
-    <Select
+    <va-select
       v-model:value="tokenValue"
       mode="tags"
       placeholder="Automatic tokenization"
@@ -475,7 +480,7 @@ const emptyOptions: SelectOption[] = []
         >{ label, value, key, originLabel }</code
       >
     </p>
-    <Select
+    <va-select
       v-model:value="labelInValueValue"
       label-in-value
       :options="labelInValueOptions"
@@ -486,22 +491,22 @@ const emptyOptions: SelectOption[] = []
     <p class="mb10">
       用 <code>SelectOptGroup</code> / <code>SelectOption</code> 子组件或 <code>options</code> 的嵌套写法进行选项分组
     </p>
-    <Space>
-      <Select v-model:value="groupValue" :width="200">
-        <SelectOptGroup>
+    <va-space>
+      <va-select v-model:value="groupValue" :width="200">
+        <va-select-opt-group>
           <template #label>
             <span><UserOutlined /> Manager</span>
           </template>
-          <SelectOption value="jack">Jack</SelectOption>
-          <SelectOption value="lucy">Lucy</SelectOption>
-        </SelectOptGroup>
-        <SelectOptGroup label="Engineer">
-          <SelectOption value="Yiminghe">yiminghe</SelectOption>
-          <SelectOption value="Yiminghe1">yiminghe1</SelectOption>
-        </SelectOptGroup>
-      </Select>
-      <Select v-model:value="groupValue" :options="groupOptions" :width="200" />
-    </Space>
+          <va-select-option value="jack">Jack</va-select-option>
+          <va-select-option value="lucy">Lucy</va-select-option>
+        </va-select-opt-group>
+        <va-select-opt-group label="Engineer">
+          <va-select-option value="Yiminghe">yiminghe</va-select-option>
+          <va-select-option value="Yiminghe1">yiminghe1</va-select-option>
+        </va-select-opt-group>
+      </va-select>
+      <va-select v-model:value="groupValue" :options="groupOptions" :width="200" />
+    </va-space>
     <h2 class="mt30 mb10">组件式用法</h2>
     <!-- prettier-ignore -->
     <p class="mb10">
@@ -511,37 +516,37 @@ const emptyOptions: SelectOption[] = []
       <code>optionLabelProp</code> 可指定回填取哪个字段；选项来自接口或需搜索过滤、大数据虚拟滚动时请用
       <code>options</code>（两者同时提供以子组件为准）
     </p>
-    <Space>
-      <Select v-model:value="componentValue" :width="220">
-        <SelectOption value="jack"><UserOutlined /> Jack</SelectOption>
-        <SelectOption value="lucy"><SmileOutlined /> Lucy</SelectOption>
-        <SelectOption value="yiminghe" disabled><MehOutlined /> Yiminghe</SelectOption>
-      </Select>
-      <Select v-model:value="componentMultipleValue" mode="multiple" placeholder="Please select" :width="320">
-        <SelectOption value="jack"><UserOutlined /> Jack</SelectOption>
-        <SelectOption value="lucy"><SmileOutlined /> Lucy</SelectOption>
-        <SelectOption value="yiminghe" disabled><MehOutlined /> Yiminghe</SelectOption>
-      </Select>
-      <Select v-model:value="componentPlainValue" option-label-prop="label" :width="220">
-        <SelectOption value="jack" label="Jack"><UserOutlined /> Jack (职员)</SelectOption>
-        <SelectOption value="lucy" label="Lucy"><SmileOutlined /> Lucy (职员)</SelectOption>
-      </Select>
-    </Space>
+    <va-space>
+      <va-select v-model:value="componentValue" :width="220">
+        <va-select-option value="jack"><UserOutlined /> Jack</va-select-option>
+        <va-select-option value="lucy"><SmileOutlined /> Lucy</va-select-option>
+        <va-select-option value="yiminghe" disabled><MehOutlined /> Yiminghe</va-select-option>
+      </va-select>
+      <va-select v-model:value="componentMultipleValue" mode="multiple" placeholder="Please select" :width="320">
+        <va-select-option value="jack"><UserOutlined /> Jack</va-select-option>
+        <va-select-option value="lucy"><SmileOutlined /> Lucy</va-select-option>
+        <va-select-option value="yiminghe" disabled><MehOutlined /> Yiminghe</va-select-option>
+      </va-select>
+      <va-select v-model:value="componentPlainValue" option-label-prop="label" :width="220">
+        <va-select-option value="jack" label="Jack"><UserOutlined /> Jack (职员)</va-select-option>
+        <va-select-option value="lucy" label="Lucy"><SmileOutlined /> Lucy (职员)</va-select-option>
+      </va-select>
+    </va-space>
     <h2 class="mt30 mb10">自定义 label、value、options 字段</h2>
     <p class="mb10">
       通过 <code>fieldNames</code> 指定选项的文本 / 值字段，以及分组子选项的字段（<code>options</code>）
     </p>
-    <Space>
-      <Select :options="fieldOptions" :field-names="fieldNames" v-model:value="fieldValue" :width="200" />
-      <Select
+    <va-space>
+      <va-select :options="fieldOptions" :field-names="fieldNames" v-model:value="fieldValue" :width="200" />
+      <va-select
         :options="groupFieldOptions"
         :field-names="groupFieldNames"
         v-model:value="groupFieldValue"
         :width="200"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">搜索框</h2>
-    <Select
+    <va-select
       v-model:value="remoteValue"
       show-search
       placeholder="请输入搜索内容"
@@ -554,7 +559,7 @@ const emptyOptions: SelectOption[] = []
       @search="onRemoteSearch"
     />
     <h2 class="mt30 mb10">带搜索框</h2>
-    <Select
+    <va-select
       v-model:value="searchValue"
       show-search
       placeholder="请选择"
@@ -568,7 +573,7 @@ const emptyOptions: SelectOption[] = []
     <p class="mb10">
       远程搜索 + 节流控制 + 请求时序控制 + 加载状态的多选示例（示例数据由本地模拟，可输入姓名或账号搜索）
     </p>
-    <Select
+    <va-select
       v-model:value="userValue"
       mode="multiple"
       placeholder="请选择用户"
@@ -580,75 +585,75 @@ const emptyOptions: SelectOption[] = []
     >
       <template #notFoundContent>
         <span class="select-loading">
-          <Spin size="small" />
+          <va-spin size="small" />
         </span>
       </template>
-    </Select>
+    </va-select>
     <h2 class="mt30 mb10">联动</h2>
-    <Space>
-      <Select :options="provinceData.map((pro) => ({ value: pro }))" v-model:value="province" :width="120" />
-      <Select :options="cities.map((city) => ({ value: city }))" v-model:value="secondCity" :width="120" />
-    </Space>
+    <va-space>
+      <va-select :options="provinceData.map((pro) => ({ value: pro }))" v-model:value="province" :width="120" />
+      <va-select :options="cities.map((city) => ({ value: city }))" v-model:value="secondCity" :width="120" />
+    </va-space>
     <h2 class="mt30 mb10">支持清除</h2>
-    <Select :options="cityOptions" v-model:value="clearableValue" allow-clear />
+    <va-select :options="cityOptions" v-model:value="clearableValue" allow-clear />
     <h2 class="mt30 mb10">键盘操作</h2>
     <p class="mb10">
       聚焦后按 <code>↑</code> <code>↓</code> 移动高亮（自动跳过禁用项、到达列表端点时环形回绕并滚入可视区），按
       <code>Enter</code> 选中，按 <code>Esc</code> 关闭面板；面板收起时按 <code>↑</code> <code>↓</code> 可直接展开
     </p>
-    <Select :options="cityOptionsDisabled" v-model:value="keyboardValue" />
+    <va-select :options="cityOptionsDisabled" v-model:value="keyboardValue" />
     <h2 class="mt30 mb10">受控展开</h2>
     <p class="mb10"><code>open</code> 受控时面板显隐由外部驱动，配合 <code>dropdownVisibleChange</code> 同步开合</p>
-    <Space>
-      <Select
+    <va-space>
+      <va-select
         :options="cityOptions"
         v-model:value="controlledOpenValue"
         :open="controlledOpen"
         @dropdown-visible-change="onControlledVisibleChange"
       />
-      <Button type="primary" @mousedown="onToggleMousedown" @click="onToggleClick">
+      <va-button type="primary" @mousedown="onToggleMousedown" @click="onToggleClick">
         {{ controlledOpen ? '关闭面板' : '展开面板' }}
-      </Button>
-    </Space>
+      </va-button>
+    </va-space>
     <h2 class="mt30 mb10">后缀图标</h2>
-    <Space>
-      <Select :options="suffixOptions" v-model:value="suffixValue" :width="120">
+    <va-space>
+      <va-select :options="suffixOptions" v-model:value="suffixValue" :width="120">
         <template #suffixIcon>
           <SmileOutlined class="select-suffix" />
         </template>
-      </Select>
-      <Select :options="suffixOptions" v-model:value="suffixValue" :width="120" disabled>
+      </va-select>
+      <va-select :options="suffixOptions" v-model:value="suffixValue" :width="120" disabled>
         <template #suffixIcon>
           <MehOutlined class="select-suffix" />
         </template>
-      </Select>
-    </Space>
+      </va-select>
+    </va-space>
     <h2 class="mt30 mb10">自定义选中标识</h2>
     <p class="mb10">通过 <code>menuItemSelectedIcon</code> 插槽自定义选中项的标识图标，单选模式默认不展示</p>
-    <Select :options="cityOptions" v-model:value="stateIconValue" :width="180">
+    <va-select :options="cityOptions" v-model:value="stateIconValue" :width="180">
       <template #menuItemSelectedIcon="{ isSelected }">
         <CheckOutlined v-if="isSelected" style="color: #ff6900" />
       </template>
-    </Select>
+    </va-select>
     <h2 class="mt30 mb10">定制回填内容</h2>
     <p class="mb10">
       使用 <code>optionLabelProp</code> 指定回填到选择框的 <code>option</code> 字段；<code>optionLabel</code>
       插槽可完全自定义回填节点
     </p>
-    <Flex vertical align="start">
+    <va-flex vertical align="start">
       <!-- 单选：optionLabelProp 指定回填字段 vs optionLabel 插槽完全自定义回填节点 -->
-      <Space>
-        <Select :options="countryOptions" v-model:value="countryValue" option-label-prop="label" :width="220">
+      <va-space>
+        <va-select :options="countryOptions" v-model:value="countryValue" option-label-prop="label" :width="220">
           <template #option="{ icon, label }">{{ icon }} {{ label }}</template>
-        </Select>
-        <Select :options="countryOptions" v-model:value="countryValue" :width="220">
+        </va-select>
+        <va-select :options="countryOptions" v-model:value="countryValue" :width="220">
           <template #option="{ icon, label }">{{ icon }} {{ label }}</template>
           <template #optionLabel="option">{{ option.icon }} {{ option.label }}</template>
-        </Select>
-      </Space>
+        </va-select>
+      </va-space>
       <!-- 多选：optionLabelProp 指定字段 + tagRender 自定义标签 -->
-      <Space>
-        <Select
+      <va-space>
+        <va-select
           :options="countryOptions"
           v-model:value="countryMultipleValue"
           mode="multiple"
@@ -657,8 +662,8 @@ const emptyOptions: SelectOption[] = []
           :width="320"
         >
           <template #option="{ icon, label }">{{ icon }} {{ label }}</template>
-        </Select>
-        <Select
+        </va-select>
+        <va-select
           :options="countryOptions"
           v-model:value="countryMultipleValue"
           mode="multiple"
@@ -667,24 +672,24 @@ const emptyOptions: SelectOption[] = []
         >
           <template #option="{ icon, label }">{{ icon }} {{ label }}</template>
           <template #tagRender="{ label, closable, onClose, option }">
-            <Tag :closable="closable" color="volcano" style="margin: 2px 3px 2px 0" @close="onClose">
+            <va-tag :closable="closable" color="volcano" style="margin: 2px 3px 2px 0" @close="onClose">
               {{ label }}&nbsp;&nbsp;{{ option.icon }}
-            </Tag>
+            </va-tag>
           </template>
-        </Select>
-      </Space>
-    </Flex>
+        </va-select>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">下拉面板弹出位置</h2>
-    <Space vertical>
-      <RadioGroup :options="placementRadios" v-model:value="placement" button button-style="solid" />
-      <Space :gap="24">
-        <Select
+    <va-space vertical>
+      <va-radio-group :options="placementRadios" v-model:value="placement" button button-style="solid" />
+      <va-space :gap="24">
+        <va-select
           :options="cityOptions"
           v-model:value="placementValue"
           :placement="placement"
           :dropdown-match-select-width="200"
         />
-        <Select
+        <va-select
           :options="cityOptions"
           v-model:value="placementValue"
           :placement="placement"
@@ -693,44 +698,49 @@ const emptyOptions: SelectOption[] = []
           show-search
           allow-clear
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">下拉面板宽度</h2>
     <p class="mb10">
       <code>dropdownMatchSelectWidth</code> 为 <code>true</code> 时与触发器等宽，为数字时指定面板宽度，为
       <code>false</code> 时按内容自适应
     </p>
-    <Space :gap="40">
-      <Select :options="longOptions" v-model:value="matchWidthValue" :width="160" />
-      <Select :options="longOptions" v-model:value="matchWidthValue" :width="160" :dropdown-match-select-width="240" />
-      <Select
+    <va-space :gap="40">
+      <va-select :options="longOptions" v-model:value="matchWidthValue" :width="160" />
+      <va-select
+        :options="longOptions"
+        v-model:value="matchWidthValue"
+        :width="160"
+        :dropdown-match-select-width="240"
+      />
+      <va-select
         :options="adaptiveOptions"
         v-model:value="matchWidthValue"
         :width="160"
         :dropdown-match-select-width="false"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">下拉面板挂载容器</h2>
     <p class="mb10">
       不传 <code>to</code> 时面板优先挂到最近的承载层内容容器（<code>Modal</code> / <code>Drawer</code> /
       <code>Dialog</code> 卡片或上层浮层面板），无承载层时为 <code>body</code>；设为 <code>false</code> 时面板留在原地
     </p>
-    <Space>
-      <Select :options="longOptions" v-model:value="mountValue" :width="200" />
-      <Select :options="longOptions" v-model:value="mountValue" :to="false" :width="200" />
-    </Space>
+    <va-space>
+      <va-select :options="longOptions" v-model:value="mountValue" :width="200" />
+      <va-select :options="longOptions" v-model:value="mountValue" :to="false" :width="200" />
+    </va-space>
     <h2 class="mt30 mb10">下拉面板数</h2>
     <p class="mb10">
       <code>maxDisplay</code> 按项数限制面板高度（默认展示 <code>8</code> 项），<code>listHeight</code> 直接指定像素高度
     </p>
-    <Space :gap="40">
-      <Select :options="longOptions" v-model:value="listHeightValue" />
-      <Select :options="longOptions" v-model:value="listHeightValue" :max-display="4" />
-      <Select :options="longOptions" v-model:value="listHeightValue" :list-height="160" />
-    </Space>
+    <va-space :gap="40">
+      <va-select :options="longOptions" v-model:value="listHeightValue" />
+      <va-select :options="longOptions" v-model:value="listHeightValue" :max-display="4" />
+      <va-select :options="longOptions" v-model:value="listHeightValue" :list-height="160" />
+    </va-space>
     <h2 class="mt30 mb10">下拉面板滚动条</h2>
     <p class="mb10">通过 <code>scrollbarProps</code> 定制面板内滚动条</p>
-    <Select :options="longOptions" v-model:value="scrollbarValue" :scrollbar-props="{ size: 8, delay: 2000 }" />
+    <va-select :options="longOptions" v-model:value="scrollbarValue" :scrollbar-props="{ size: 8, delay: 2000 }" />
     <h2 class="mt30 mb10">自定义下拉面板</h2>
     <p class="mb10">
       面板本体（底色 / 边框 / 圆角 / 阴影 / 裁剪）用 <code>dropdownMenuStyle</code> 即可，它落在
@@ -738,29 +748,29 @@ const emptyOptions: SelectOption[] = []
       <code>popupClassName</code>（其样式需写在全局样式中， <code>scoped</code> 样式无法命中）；<code>zIndex</code>
       用于覆盖面板层级（默认 <code>1050</code>，需与其它浮层同时展开才能看出上下关系）
     </p>
-    <Flex gap="large" wrap="wrap">
-      <Flex vertical gap="small" align="start">
+    <va-flex gap="large" wrap="wrap">
+      <va-flex vertical gap="small" align="start">
         <span class="demo-label">默认面板</span>
-        <Select :options="cityOptions" v-model:value="panelValue" :width="180" />
-      </Flex>
-      <Flex vertical gap="small" align="start">
+        <va-select :options="cityOptions" v-model:value="panelValue" :width="180" />
+      </va-flex>
+      <va-flex vertical gap="small" align="start">
         <span class="demo-label">自定义类名与样式</span>
-        <Select
+        <va-select
           :options="cityOptions"
           v-model:value="panelCustomValue"
           :width="180"
           popup-class-name="custom-select-panel"
           :dropdown-menu-style="customPanelStyle"
         />
-      </Flex>
-      <Flex vertical gap="small" align="start">
+      </va-flex>
+      <va-flex vertical gap="small" align="start">
         <span class="demo-label">自定义层级</span>
-        <Select :options="cityOptions" v-model:value="panelZIndexValue" :width="180" :z-index="1200" />
-      </Flex>
-    </Flex>
+        <va-select :options="cityOptions" v-model:value="panelZIndexValue" :width="180" :z-index="1200" />
+      </va-flex>
+    </va-flex>
     <h2 class="mt30 mb10">扩展菜单</h2>
     <p class="mb10">使用 <code>dropdownRender</code> 对下拉菜单自由扩展，<code>menuNode</code> 为内置菜单节点</p>
-    <Select
+    <va-select
       v-model:value="addableValue"
       placeholder="custom dropdown render"
       :width="300"
@@ -768,29 +778,29 @@ const emptyOptions: SelectOption[] = []
     >
       <template #dropdownRender="{ menuNode }">
         <component :is="menuNode" />
-        <Divider style="margin: 4px 0" />
-        <Space :wrap="false" style="padding: 4px 8px">
-          <Input v-model:value="addableName" placeholder="Please enter item" />
-          <Button type="text" @click="addItem">
+        <va-divider style="margin: 4px 0" />
+        <va-space :wrap="false" style="padding: 4px 8px">
+          <va-input v-model:value="addableName" placeholder="Please enter item" />
+          <va-button type="text" @click="addItem">
             <template #icon>
               <PlusOutlined />
             </template>
             Add item
-          </Button>
-        </Space>
+          </va-button>
+        </va-space>
       </template>
-    </Select>
+    </va-select>
     <h2 class="mt30 mb10">大数据</h2>
     <p class="mb10">
       <code>virtual</code>
       默认开启，只渲染可视区选项；关闭开关后渲染全部 <code>10</code> 万项，可对比两者的滚动表现（页面会明显变慢）
     </p>
-    <Flex vertical>
-      <Flex gap="small" align="center">
+    <va-flex vertical>
+      <va-flex gap="small" align="center">
         <code>virtual</code>
-        <Switch v-model:value="bigDataVirtual" />
-      </Flex>
-      <Select
+        <va-switch v-model:value="bigDataVirtual" />
+      </va-flex>
+      <va-select
         v-model:value="bigDataValue"
         mode="multiple"
         placeholder="Please select"
@@ -798,14 +808,14 @@ const emptyOptions: SelectOption[] = []
         :virtual="bigDataVirtual"
         :width="300"
       />
-    </Flex>
+    </va-flex>
     <h2 class="mt30 mb10">空数据</h2>
     <p class="mb10">选项为空时展示 <code>notFoundContent</code>，传 <code>null</code> 时不展开面板</p>
-    <Space>
-      <Select :options="emptyOptions" :width="180" placeholder="默认空态" />
-      <Select :options="emptyOptions" :width="180" not-found-content="暂时没有数据" />
-      <Select :options="emptyOptions" :width="180" :not-found-content="null" placeholder="不展开面板" />
-    </Space>
+    <va-space>
+      <va-select :options="emptyOptions" :width="180" placeholder="默认空态" />
+      <va-select :options="emptyOptions" :width="180" not-found-content="暂时没有数据" />
+      <va-select :options="emptyOptions" :width="180" :not-found-content="null" placeholder="不展开面板" />
+    </va-space>
   </div>
 </template>
 <style lang="less">

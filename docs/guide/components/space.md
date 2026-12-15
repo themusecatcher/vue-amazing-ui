@@ -41,25 +41,25 @@ _基础用法，默认为水平排列_
 
 <br/>
 
-<Space align="center">
+<va-space align="center">
   Space
-  <Button type="primary">Button</Button>
-  <Popconfirm title="Are you sure delete this task?" ok-text="Yes" cancel-text="No">
-    <Button>Confirm</Button>
-  </Popconfirm>
-</Space>
+  <va-button type="primary">Button</va-button>
+  <va-popconfirm title="Are you sure delete this task?" ok-text="Yes" cancel-text="No">
+    <va-button>Confirm</va-button>
+  </va-popconfirm>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space align="center">
+  <va-space align="center">
     Space
-    <Button type="primary">Button</Button>
-    <Popconfirm title="Are you sure delete this task?" ok-text="Yes" cancel-text="No">
-      <Button>Confirm</Button>
-    </Popconfirm>
-  </Space>
+    <va-button type="primary">Button</va-button>
+    <va-popconfirm title="Are you sure delete this task?" ok-text="Yes" cancel-text="No">
+      <va-button>Confirm</va-button>
+    </va-popconfirm>
+  </va-space>
 </template>
 ```
 
@@ -71,16 +71,16 @@ _通过 `gap` 设置间距，可选档位或自定义数值_
 
 <br/>
 
-<Flex vertical>
-  <RadioGroup :options="gapOptions" v-model:value="gapSize" />
-  <Slider v-if="gapSize === 'customize'" v-model:value="customGapSize" />
-  <Space :gap="gapSize !== 'customize' ? gapSize : customGapSize">
-    <Button type="primary">Primary</Button>
-    <Button>Default</Button>
-    <Button type="dashed">Dashed</Button>
-    <Button type="link">Link</Button>
-  </Space>
-</Flex>
+<va-flex vertical>
+  <va-radio-group :options="gapOptions" v-model:value="gapSize" />
+  <va-slider v-if="gapSize === 'customize'" v-model:value="customGapSize" />
+  <va-space :gap="gapSize !== 'customize' ? gapSize : customGapSize">
+    <va-button type="primary">Primary</va-button>
+    <va-button>Default</va-button>
+    <va-button type="dashed">Dashed</va-button>
+    <va-button type="link">Link</va-button>
+  </va-space>
+</va-flex>
 
 ::: details Show Code
 
@@ -109,16 +109,16 @@ const gapSize = ref('middle')
 const customGapSize = ref(16)
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="gapOptions" v-model:value="gapSize" />
-    <Slider v-if="gapSize === 'customize'" v-model:value="customGapSize" />
-    <Space :gap="gapSize !== 'customize' ? gapSize : customGapSize">
-      <Button type="primary">Primary</Button>
-      <Button>Default</Button>
-      <Button type="dashed">Dashed</Button>
-      <Button type="link">Link</Button>
-    </Space>
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="gapOptions" v-model:value="gapSize" />
+    <va-slider v-if="gapSize === 'customize'" v-model:value="customGapSize" />
+    <va-space :gap="gapSize !== 'customize' ? gapSize : customGapSize">
+      <va-button type="primary">Primary</va-button>
+      <va-button>Default</va-button>
+      <va-button type="dashed">Dashed</va-button>
+      <va-button type="link">Link</va-button>
+    </va-space>
+  </va-flex>
 </template>
 ```
 
@@ -130,31 +130,31 @@ _开启 `vertical` 后内容按垂直方向排列_
 
 <br/>
 
-<Space vertical>
-  <Card title="Card" style="width: 300px">
+<va-space vertical>
+  <va-card title="Card" style="width: 300px">
     <p>Card content</p>
     <p>Card content</p>
-  </Card>
-  <Card title="Card" style="width: 300px">
+  </va-card>
+  <va-card title="Card" style="width: 300px">
     <p>Card content</p>
     <p>Card content</p>
-  </Card>
-</Space>
+  </va-card>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space vertical>
-    <Card title="Card" style="width: 300px">
+  <va-space vertical>
+    <va-card title="Card" style="width: 300px">
       <p>Card content</p>
       <p>Card content</p>
-    </Card>
-    <Card title="Card" style="width: 300px">
+    </va-card>
+    <va-card title="Card" style="width: 300px">
       <p>Card content</p>
       <p>Card content</p>
-    </Card>
-  </Space>
+    </va-card>
+  </va-space>
 </template>
 ```
 
@@ -168,32 +168,32 @@ _通过 `align` 控制交叉轴的对齐方式_
 
 <div class="space-align-container">
   <div class="space-align-block">
-    <Space align="center">
+    <va-space align="center">
       center
-      <Button type="primary">Primary</Button>
+      <va-button type="primary">Primary</va-button>
       <span class="mock-block">Block</span>
-    </Space>
+    </va-space>
   </div>
   <div class="space-align-block">
-    <Space align="start">
+    <va-space align="start">
       start
-      <Button type="primary">Primary</Button>
+      <va-button type="primary">Primary</va-button>
       <span class="mock-block">Block</span>
-    </Space>
+    </va-space>
   </div>
   <div class="space-align-block">
-    <Space align="end">
+    <va-space align="end">
       end
-      <Button type="primary">Primary</Button>
+      <va-button type="primary">Primary</va-button>
       <span class="mock-block">Block</span>
-    </Space>
+    </va-space>
   </div>
   <div class="space-align-block">
-    <Space align="baseline">
+    <va-space align="baseline">
       baseline
-      <Button type="primary">Primary</Button>
+      <va-button type="primary">Primary</va-button>
       <span class="mock-block">Block</span>
-    </Space>
+    </va-space>
   </div>
 </div>
 
@@ -222,32 +222,32 @@ _通过 `align` 控制交叉轴的对齐方式_
 <template>
   <div class="space-align-container">
     <div class="space-align-block">
-      <Space align="center">
+      <va-space align="center">
         center
-        <Button type="primary">Primary</Button>
+        <va-button type="primary">Primary</va-button>
         <span class="mock-block">Block</span>
-      </Space>
+      </va-space>
     </div>
     <div class="space-align-block">
-      <Space align="start">
+      <va-space align="start">
         start
-        <Button type="primary">Primary</Button>
+        <va-button type="primary">Primary</va-button>
         <span class="mock-block">Block</span>
-      </Space>
+      </va-space>
     </div>
     <div class="space-align-block">
-      <Space align="end">
+      <va-space align="end">
         end
-        <Button type="primary">Primary</Button>
+        <va-button type="primary">Primary</va-button>
         <span class="mock-block">Block</span>
-      </Space>
+      </va-space>
     </div>
     <div class="space-align-block">
-      <Space align="baseline">
+      <va-space align="baseline">
         baseline
-        <Button type="primary">Primary</Button>
+        <va-button type="primary">Primary</va-button>
         <span class="mock-block">Block</span>
-      </Space>
+      </va-space>
     </div>
   </div>
 </template>
@@ -279,11 +279,11 @@ _`gap` 数组分别设置水平与垂直间距，超出容器宽度时自动换�
 
 <br/>
 
-<Space :gap="[8, 16]" style="width: 100%">
+<va-space :gap="[8, 16]" style="width: 100%">
   <template v-for="n in 16" :key="n">
-    <Button type="primary">Button</Button>
+    <va-button type="primary">Button</va-button>
   </template>
-</Space>
+</va-space>
 <br/>
 <br/>
 
@@ -291,11 +291,11 @@ _`gap` 数组分别设置水平与垂直间距，超出容器宽度时自动换�
 
 ```vue
 <template>
-  <Space :gap="[8, 16]" style="width: 100%">
+  <va-space :gap="[8, 16]" style="width: 100%">
     <template v-for="n in 16" :key="n">
-      <Button type="primary">Button</Button>
+      <va-button type="primary">Button</va-button>
     </template>
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -307,27 +307,27 @@ _通过 `split` 插槽在相邻内容之间插入间隔元素，分隔符两侧�
 
 <br/>
 
-<Space align="center" :gap="8">
+<va-space align="center" :gap="8">
   <template #split>
-    <Divider vertical />
+    <va-divider vertical />
   </template>
   <a href="#">Link</a>
   <a href="#">Link</a>
   <a href="#">Link</a>
-</Space>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space align="center" :gap="8">
+  <va-space align="center" :gap="8">
     <template #split>
-      <Divider vertical />
+      <va-divider vertical />
     </template>
     <a href="#">Link</a>
     <a href="#">Link</a>
     <a href="#">Link</a>
-  </Space>
+  </va-space>
 </template>
 ```
 

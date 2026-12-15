@@ -27,27 +27,27 @@ function playNumsCompare() {
 
 ## 基本使用
 
-<Row>
-  <Col :span="12">
-    <Statistic title="Active Users" :value="112893" />
-  </Col>
-  <Col :span="12">
-    <Statistic title="Account Balance (CNY)" :precision="2" :value="112893" />
-  </Col>
-</Row>
+<va-row>
+  <va-col :span="12">
+    <va-statistic title="Active Users" :value="112893" />
+  </va-col>
+  <va-col :span="12">
+    <va-statistic title="Account Balance (CNY)" :precision="2" :value="112893" />
+  </va-col>
+</va-row>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Row>
-    <Col :span="12">
-      <Statistic title="Active Users" :value="112893" />
-    </Col>
-    <Col :span="12">
-      <Statistic title="Account Balance (CNY)" :precision="2" :value="112893" />
-    </Col>
-  </Row>
+  <va-row>
+    <va-col :span="12">
+      <va-statistic title="Active Users" :value="112893" />
+    </va-col>
+    <va-col :span="12">
+      <va-statistic title="Account Balance (CNY)" :precision="2" :value="112893" />
+    </va-col>
+  </va-row>
 </template>
 ```
 
@@ -55,22 +55,22 @@ function playNumsCompare() {
 
 ## 添加前缀和后缀
 
-<Row :gutter="16">
-  <Col :span="12">
-    <Statistic title="Feedback" :value="1128">
+<va-row :gutter="16">
+  <va-col :span="12">
+    <va-statistic title="Feedback" :value="1128">
       <template #suffix>
         <LikeOutlined />
       </template>
-    </Statistic>
-  </Col>
-  <Col :span="12">
-    <Statistic title="Unmerged" :value="90">
+    </va-statistic>
+  </va-col>
+  <va-col :span="12">
+    <va-statistic title="Unmerged" :value="90">
       <template #suffix>
         <span>%</span>
       </template>
-    </Statistic>
-  </Col>
-</Row>
+    </va-statistic>
+  </va-col>
+</va-row>
 
 ::: details Show Code
 
@@ -79,22 +79,22 @@ function playNumsCompare() {
 import { LikeOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Row :gutter="16">
-    <Col :span="12">
-      <Statistic title="Feedback" :value="1128">
+  <va-row :gutter="16">
+    <va-col :span="12">
+      <va-statistic title="Feedback" :value="1128">
         <template #suffix>
           <LikeOutlined />
         </template>
-      </Statistic>
-    </Col>
-    <Col :span="12">
-      <Statistic title="Unmerged" :value="90">
+      </va-statistic>
+    </va-col>
+    <va-col :span="12">
+      <va-statistic title="Unmerged" :value="90">
         <template #suffix>
           <span>%</span>
         </template>
-      </Statistic>
-    </Col>
-  </Row>
+      </va-statistic>
+    </va-col>
+  </va-row>
 </template>
 ```
 
@@ -103,10 +103,10 @@ import { LikeOutlined } from '@ant-design/icons-vue'
 ## 在卡片中使用
 
 <div style="width: 425px; background: #ececec; padding: 30px; border-radius: 8px;">
-  <Row :gutter="16">
-    <Col :span="12">
-      <Card>
-        <Statistic
+  <va-row :gutter="16">
+    <va-col :span="12">
+      <va-card>
+        <va-statistic
           title="Feedback"
           :value="11.28"
           :precision="2"
@@ -117,19 +117,19 @@ import { LikeOutlined } from '@ant-design/icons-vue'
           <template #prefix>
             <ArrowUpOutlined />
           </template>
-        </Statistic>
-      </Card>
-    </Col>
-    <Col :span="12">
-      <Card>
-        <Statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
+        </va-statistic>
+      </va-card>
+    </va-col>
+    <va-col :span="12">
+      <va-card>
+        <va-statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
           <template #prefix>
             <ArrowDownOutlined />
           </template>
-        </Statistic>
-      </Card>
-    </Col>
-  </Row>
+        </va-statistic>
+      </va-card>
+    </va-col>
+  </va-row>
 </div>
 
 ::: details Show Code
@@ -140,10 +140,10 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
   <div style="width: 425px; background: #ececec; padding: 30px; border-radius: 8px;">
-    <Row :gutter="16">
-      <Col :span="12">
-        <Card>
-          <Statistic
+    <va-row :gutter="16">
+      <va-col :span="12">
+        <va-card>
+          <va-statistic
             title="Feedback"
             :value="11.28"
             :precision="2"
@@ -154,19 +154,19 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
             <template #prefix>
               <ArrowUpOutlined />
             </template>
-          </Statistic>
-        </Card>
-      </Col>
-      <Col :span="12">
-        <Card>
-          <Statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
+          </va-statistic>
+        </va-card>
+      </va-col>
+      <va-col :span="12">
+        <va-card>
+          <va-statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
             <template #prefix>
               <ArrowDownOutlined />
             </template>
-          </Statistic>
-        </Card>
-      </Col>
-    </Row>
+          </va-statistic>
+        </va-card>
+      </va-col>
+    </va-row>
   </div>
 </template>
 ```
@@ -175,7 +175,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 
 ## 自定义数值样式
 
-<Statistic
+<va-statistic
   title="Worth"
   :value="1600000"
   :value-style="{ color: '#3f8600' }"
@@ -186,7 +186,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 
 ```vue
 <template>
-  <Statistic
+  <va-statistic
     title="Worth"
     :value="1600000"
     :value-style="{ color: '#3f8600' }"
@@ -199,7 +199,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 
 ## 设置数值精度
 
-<Statistic
+<va-statistic
   title="Precision"
   :value="100000000.1"
   :precision="2" />
@@ -208,7 +208,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 
 ```vue
 <template>
-  <Statistic
+  <va-statistic
     title="Precision"
     :value="100000000.1"
     :precision="2" />
@@ -219,7 +219,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 
 ## 自定义千分位标识符
 
-<Statistic
+<va-statistic
   title="Precision"
   :value="100000000.1"
   separator=";"
@@ -229,7 +229,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 
 ```vue
 <template>
-  <Statistic
+  <va-statistic
     title="Precision"
     :value="100000000.1"
     separator=";"
@@ -241,7 +241,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 
 ## 自定义数值展示
 
-<Statistic
+<va-statistic
   title="Formatter"
   :value="365"
   :value-style="{ color: '#1677ff' }"
@@ -257,7 +257,7 @@ function formatter(value: string): string {
 }
 </script>
 <template>
-  <Statistic
+  <va-statistic
     title="Formatter"
     :value="365"
     :value-style="{ color: '#1677ff' }"
@@ -273,20 +273,20 @@ _使用 `tabularNums` 使数值滚动时宽度保持稳定_
 
 <br/>
 
-<Row>
-  <Col :span="12">
-    <Statistic title="默认">
-      <NumberAnimation ref="defaultNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
-    </Statistic>
-  </Col>
-  <Col :span="12">
-    <Statistic title="tabularNums" tabular-nums>
-      <NumberAnimation ref="tabularNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
-    </Statistic>
-  </Col>
-</Row>
+<va-row>
+  <va-col :span="12">
+    <va-statistic title="默认">
+      <va-number-animation ref="defaultNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
+    </va-statistic>
+  </va-col>
+  <va-col :span="12">
+    <va-statistic title="tabularNums" tabular-nums>
+      <va-number-animation ref="tabularNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
+    </va-statistic>
+  </va-col>
+</va-row>
 <br/>
-<Button type="primary" @click="playNumsCompare">播放对比</Button>
+<va-button type="primary" @click="playNumsCompare">播放对比</va-button>
 
 ::: details Show Code
 
@@ -302,20 +302,20 @@ function playNumsCompare() {
 }
 </script>
 <template>
-  <Row>
-    <Col :span="12">
-      <Statistic title="默认">
-        <NumberAnimation ref="defaultNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
-      </Statistic>
-    </Col>
-    <Col :span="12">
-      <Statistic title="tabularNums" tabular-nums>
-        <NumberAnimation ref="tabularNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
-      </Statistic>
-    </Col>
-  </Row>
+  <va-row>
+    <va-col :span="12">
+      <va-statistic title="默认">
+        <va-number-animation ref="defaultNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
+      </va-statistic>
+    </va-col>
+    <va-col :span="12">
+      <va-statistic title="tabularNums" tabular-nums>
+        <va-number-animation ref="tabularNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
+      </va-statistic>
+    </va-col>
+  </va-row>
   <br/>
-  <Button type="primary" @click="playNumsCompare">播放对比</Button>
+  <va-button type="primary" @click="playNumsCompare">播放对比</va-button>
 </template>
 ```
 

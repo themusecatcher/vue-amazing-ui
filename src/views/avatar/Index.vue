@@ -7,115 +7,115 @@ const color = ref('#87d068')
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Space vertical>
-      <Space align="center">
-        <Avatar :size="64">
+    <va-space vertical>
+      <va-space align="center">
+        <va-avatar :size="64">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-        <Avatar size="large">
+        </va-avatar>
+        <va-avatar size="large">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-        <Avatar>
+        </va-avatar>
+        <va-avatar>
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-        <Avatar size="small">
+        </va-avatar>
+        <va-avatar size="small">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-      </Space>
-      <Space align="center">
-        <Avatar shape="square" :size="64">
+        </va-avatar>
+      </va-space>
+      <va-space align="center">
+        <va-avatar shape="square" :size="64">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-        <Avatar shape="square" size="large">
+        </va-avatar>
+        <va-avatar shape="square" size="large">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-        <Avatar shape="square">
+        </va-avatar>
+        <va-avatar shape="square">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-        <Avatar shape="square" size="small">
+        </va-avatar>
+        <va-avatar shape="square" size="small">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-      </Space>
-    </Space>
+        </va-avatar>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">自定义背景色</h2>
-    <Space>
-      <Avatar color="#1677ff">
+    <va-space>
+      <va-avatar color="#1677ff">
         <template #icon>
           <UserOutlined />
         </template>
-      </Avatar>
-      <Avatar color="#ff6900" shape="square">
+      </va-avatar>
+      <va-avatar color="#ff6900" shape="square">
         <template #icon>
           <UserOutlined />
         </template>
-      </Avatar>
-      <Avatar :color="color">
+      </va-avatar>
+      <va-avatar :color="color">
         <template #icon>
           <UserOutlined />
         </template>
-      </Avatar>
-      <ColorPicker style="width: 200px" v-model:value="color" />
-    </Space>
+      </va-avatar>
+      <va-color-picker style="width: 200px" v-model:value="color" />
+    </va-space>
     <h2 class="mt30 mb10">自定义图标类型</h2>
-    <Space align="center">
-      <Avatar :icon="() => h(TeamOutlined)" />
-      <Avatar>
+    <va-space align="center">
+      <va-avatar :icon="() => h(TeamOutlined)" />
+      <va-avatar>
         <template #icon>
           <UserOutlined />
         </template>
-      </Avatar>
-      <Avatar>U</Avatar>
-      <Avatar :size="40">USER</Avatar>
-      <Avatar :size="40" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
-      <Avatar style="color: #f56a00; background-color: #fde3cf">U</Avatar>
-    </Space>
+      </va-avatar>
+      <va-avatar>U</va-avatar>
+      <va-avatar :size="40">USER</va-avatar>
+      <va-avatar :size="40" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+      <va-avatar style="color: #f56a00; background-color: #fde3cf">U</va-avatar>
+    </va-space>
     <h2 class="mt30 mb10">带徽标的头像</h2>
-    <Space>
-      <Badge :value="1">
-        <Avatar shape="square">
+    <va-space>
+      <va-badge :value="1">
+        <va-avatar shape="square">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-      </Badge>
-      <Badge dot>
-        <Avatar shape="square">
+        </va-avatar>
+      </va-badge>
+      <va-badge dot>
+        <va-avatar shape="square">
           <template #icon>
             <UserOutlined />
           </template>
-        </Avatar>
-      </Badge>
-    </Space>
+        </va-avatar>
+      </va-badge>
+    </va-space>
     <h2 class="mt30 mb10">响应式尺寸</h2>
-    <Avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }">
+    <va-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }">
       <template #icon>
         <SketchOutlined />
       </template>
-    </Avatar>
+    </va-avatar>
     <h2 class="mt30 mb10">链接跳转</h2>
-    <Tooltip tooltip="GitHub@themusecatcher">
-      <Avatar
+    <va-tooltip tooltip="GitHub@themusecatcher">
+      <va-avatar
         :size="36"
         src="https://github.com/themusecatcher.png"
         href="https://github.com/themusecatcher"
         target="_blank"
       />
-    </Tooltip>
+    </va-tooltip>
   </div>
 </template>

@@ -38,9 +38,9 @@ watch(
 )
 </script>
 <template>
-  <Scrollbar class="side-menu" :class="`side-menu--${size}`" style="height: 100vh">
-    <Menu style="min-height: 100vh" v-model:selectedKeys="current" mode="inline" :theme="theme" :items="menuItems" />
-  </Scrollbar>
+  <va-scrollbar class="side-menu" :class="`side-menu--${size}`" style="height: 100vh">
+    <va-menu style="min-height: 100vh" v-model:selectedKeys="current" mode="inline" :theme="theme" :items="menuItems" />
+  </va-scrollbar>
 </template>
 <style lang="less" scoped>
 /* 菜单密度随侧栏档位收窄：字号、行高、左右内边距与项间距同步减小。

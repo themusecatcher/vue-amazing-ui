@@ -6,7 +6,7 @@ description: Amazing UI 组件库的核心特性——主题可调、明暗双�
 
 <GlobalElement />
 
-<Alert type="info" show-icon :bordered="false">
+<va-alert type="info" show-icon :bordered="false">
   <template #icon>
     <TeamOutlined />
   </template>
@@ -14,7 +14,7 @@ description: Amazing UI 组件库的核心特性——主题可调、明暗双�
   <template #description>
     <p style="font-size: 16px;">
       如果您对
-      <GradientText
+      <va-gradient-text
         :size="18"
         :weight="600"
         :gradient="{
@@ -24,9 +24,9 @@ description: Amazing UI 组件库的核心特性——主题可调、明暗双�
         }"
       >
         Vue Amazing UI
-      </GradientText>
+      </va-gradient-text>
       感兴趣，欢迎加入我，一起开发、维护和迭代组件库。您的贡献将帮助组件库不断的更新与完善，共同打造更
-      <GradientText
+      <va-gradient-text
         :size="18"
         :weight="600"
         :gradient="{
@@ -36,9 +36,9 @@ description: Amazing UI 组件库的核心特性——主题可调、明暗双�
         }"
       >
         Amazing
-      </GradientText>
+      </va-gradient-text>
       的
-      <GradientText
+      <va-gradient-text
         :size="18"
         :weight="600"
         :gradient="{
@@ -48,11 +48,11 @@ description: Amazing UI 组件库的核心特性——主题可调、明暗双�
         }"
       >
         UI
-      </GradientText>
+      </va-gradient-text>
       组件库！
     </p>
   </template>
-</Alert>
+</va-alert>
 
 ## 简要介绍
 
@@ -78,10 +78,10 @@ _种子 → 派生 → `CSS` 变量 → 组件消费，`JS` 只算一次，换�
 
 | 引入方式 | 特点 | 推荐度 |
 | :-- | :-- | :-- |
-| [全局完整注册所有组件](/guide/getting-started.html#使用组件) | 一次全量注册，引入即用，包体积最大 | <Tag color="error" size="small">不推荐</Tag> |
-| [全局部分注册组件](/guide/import-on-demand.html#全局注册) | 手动注册需要的组件 | <Tag color="processing" size="small">按需</Tag> |
-| [局部注册组件](/guide/import-on-demand.html#局部注册) | 单个组件内 `import` 后使用 | <Tag color="processing" size="small">按需</Tag> |
-| [自动按需引入](/guide/import-on-demand.html#自动按需引入-强烈推荐) | `unplugin-vue-components` 自动解析并导入组件与样式 | <Tag color="success" size="small">强烈推荐</Tag> |
+| [全局完整注册所有组件](/guide/getting-started.html#使用组件) | 一次全量注册，引入即用，包体积最大 | <va-tag color="error" size="small">不推荐</va-tag> |
+| [全局部分注册组件](/guide/import-on-demand.html#全局注册) | 手动注册需要的组件 | <va-tag color="processing" size="small">按需</va-tag> |
+| [局部注册组件](/guide/import-on-demand.html#局部注册) | 单个组件内 `import` 后使用 | <va-tag color="processing" size="small">按需</va-tag> |
+| [自动按需引入](/guide/import-on-demand.html#自动按需引入-强烈推荐) | `unplugin-vue-components` 自动解析并导入组件与样式 | <va-tag color="success" size="small">强烈推荐</va-tag> |
 | 单文件组件 `SFC` | 无需任何安装引入，直接使用组件源码 | — |
 
 ## 全局默认样式

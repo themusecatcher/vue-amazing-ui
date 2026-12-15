@@ -44,46 +44,46 @@ function onSearch(value: string, e: MouseEvent | KeyboardEvent) {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Space gap="small" vertical>
-      <Alert type="info">
+    <va-space gap="small" vertical>
+      <va-alert type="info">
         .lazy:
         <br />
         默认情况下，v-model 会在每次 input 事件后更新数据 (IME 拼字阶段的状态例外)。
         <br />
         你可以添加 lazy 修饰符来改为在每次 change 事件后更新数据：
         <br />
-        {{ '<InputSearch v-model:value.lazy="msg" />' }}
-      </Alert>
-      <InputSearch
+        {{ '<va-input-search v-model:value.lazy="msg" />' }}
+      </va-alert>
+      <va-input-search
         :width="200"
         v-model:value="basicValue"
         placeholder="Basic search usage"
         @change="onChange"
         @search="onSearch"
       />
-      <InputSearch
+      <va-input-search
         :width="200"
         v-model:value.lazy="lazyValue"
         placeholder="Lazy search usage"
         @change="onChange"
         @search="onSearch"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">非受控模式</h2>
     <p class="mb10"
       >不传 v-model:value，用 defaultValue 指定初始值；输入、清除与搜索照常生效；placeholder
       只是占位提示，不能替代初值</p
     >
-    <InputSearch :width="200" default-value="非受控初值" allow-clear placeholder="default value" />
+    <va-input-search :width="200" default-value="非受控初值" allow-clear placeholder="default value" />
     <h2 class="mt30 mb10">自定义搜索按钮</h2>
-    <Space vertical>
-      <InputSearch
+    <va-space vertical>
+      <va-input-search
         v-model:value="customButtonValue"
         :search-props="{ type: 'primary' }"
         placeholder="input search text"
         @search="onSearch"
       />
-      <InputSearch
+      <va-input-search
         v-model:value="customButtonValue"
         placeholder="input search text"
         :icon="false"
@@ -91,17 +91,17 @@ function onSearch(value: string, e: MouseEvent | KeyboardEvent) {
         :search-props="{ type: 'primary' }"
         @search="onSearch"
       />
-      <InputSearch v-model:value="customButtonValue" placeholder="input search text" @search="onSearch">
+      <va-input-search v-model:value="customButtonValue" placeholder="input search text" @search="onSearch">
         <template #search>
-          <Button type="primary">
+          <va-button type="primary">
             <template #icon>
               <SearchOutlined />
             </template>
             Search
-          </Button>
+          </va-button>
         </template>
-      </InputSearch>
-      <InputSearch
+      </va-input-search>
+      <va-input-search
         v-model:value="customButtonValue"
         placeholder="input search text"
         search="Search"
@@ -111,29 +111,29 @@ function onSearch(value: string, e: MouseEvent | KeyboardEvent) {
         <template #icon>
           <CompassOutlined />
         </template>
-      </InputSearch>
-      <InputSearch v-model:value="customButtonValue" placeholder="input search text" @search="onSearch">
+      </va-input-search>
+      <va-input-search v-model:value="customButtonValue" placeholder="input search text" @search="onSearch">
         <template #search>
-          <Button>
+          <va-button>
             <template #icon>
               <CompassOutlined />
             </template>
             Custom
-          </Button>
+          </va-button>
         </template>
-      </InputSearch>
-    </Space>
+      </va-input-search>
+    </va-space>
     <h2 class="mt30 mb10">三种大小</h2>
-    <Space vertical>
-      <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-      <InputSearch
+    <va-space vertical>
+      <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+      <va-input-search
         v-model:value="sizeValue"
         :size="size"
         :search-props="{ type: 'primary' }"
         placeholder="input search text"
         @search="onSearch"
       />
-      <InputSearch
+      <va-input-search
         v-model:value="sizeValue"
         :size="size"
         placeholder="input search text"
@@ -142,25 +142,25 @@ function onSearch(value: string, e: MouseEvent | KeyboardEvent) {
         :search-props="{ type: 'primary' }"
         @search="onSearch"
       />
-      <InputSearch v-model:value="sizeValue" :size="size" placeholder="input search text" @search="onSearch">
+      <va-input-search v-model:value="sizeValue" :size="size" placeholder="input search text" @search="onSearch">
         <template #search>
-          <Button type="primary" :size="size">
+          <va-button type="primary" :size="size">
             <template #icon>
               <SearchOutlined />
             </template>
             Search
-          </Button>
+          </va-button>
         </template>
-      </InputSearch>
-    </Space>
+      </va-input-search>
+    </va-space>
     <h2 class="mt30 mb10">带清除图标</h2>
-    <Space>
-      <InputSearch v-model:value="clearValue" allow-clear placeholder="input search text" @search="onSearch" />
-    </Space>
+    <va-space>
+      <va-input-search v-model:value="clearValue" allow-clear placeholder="input search text" @search="onSearch" />
+    </va-space>
     <h2 class="mt30 mb10">带字数提示</h2>
-    <Space :width="300">
-      <InputSearch v-model:value="showCountValue" show-count placeholder="input search text" @search="onSearch" />
-      <InputSearch
+    <va-space :width="300">
+      <va-input-search v-model:value="showCountValue" show-count placeholder="input search text" @search="onSearch" />
+      <va-input-search
         v-model:value="showCountValue"
         allow-clear
         show-count
@@ -168,16 +168,16 @@ function onSearch(value: string, e: MouseEvent | KeyboardEvent) {
         placeholder="input search text"
         @search="onSearch"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">前置标签</h2>
-    <Space :width="300">
-      <InputSearch
+    <va-space :width="300">
+      <va-input-search
         v-model:value="addonValue"
         addon-before="Please"
         placeholder="input search text"
         @search="onSearch"
       />
-      <InputSearch
+      <va-input-search
         v-model:value="addonValue"
         :search-props="{ type: 'primary' }"
         placeholder="input search text"
@@ -186,39 +186,39 @@ function onSearch(value: string, e: MouseEvent | KeyboardEvent) {
         <template #addonBefore>
           <CompassOutlined />
         </template>
-      </InputSearch>
-    </Space>
+      </va-input-search>
+    </va-space>
     <h2 class="mt30 mb10">前缀和后缀</h2>
-    <Space :width="300">
-      <InputSearch
+    <va-space :width="300">
+      <va-input-search
         v-model:value="prefixSuffixValue"
         prefix="¥"
         suffix="RMB"
         placeholder="input search text"
         @search="onSearch"
       />
-      <InputSearch v-model:value="prefixSuffixValue" placeholder="input search text" @search="onSearch">
+      <va-input-search v-model:value="prefixSuffixValue" placeholder="input search text" @search="onSearch">
         <template #prefix>
           <EnvironmentOutlined />
         </template>
         <template #suffix>
-          <Tooltip :max-width="150" tooltip="Extra information">
+          <va-tooltip :max-width="150" tooltip="Extra information">
             <InfoCircleOutlined />
-          </Tooltip>
+          </va-tooltip>
         </template>
-      </InputSearch>
-    </Space>
+      </va-input-search>
+    </va-space>
     <h2 class="mt30 mb10">搜索中</h2>
-    <Space vertical>
-      <Space align="center"> Loading state:<Switch v-model:value="loading" /> </Space>
-      <InputSearch
+    <va-space vertical>
+      <va-space align="center"> Loading state:<va-switch v-model:value="loading" /> </va-space>
+      <va-input-search
         v-model:value="searchingValue"
         :loading="loading"
         :search-props="{ type: 'primary' }"
         placeholder="input search text"
         @search="onSearch"
       />
-      <InputSearch
+      <va-input-search
         v-model:value="searchingValue"
         :loading="loading"
         placeholder="input search text"
@@ -227,34 +227,34 @@ function onSearch(value: string, e: MouseEvent | KeyboardEvent) {
         :search-props="{ type: 'primary' }"
         @search="onSearch"
       />
-      <InputSearch v-model:value="searchingValue" placeholder="input search text" @search="onSearch">
+      <va-input-search v-model:value="searchingValue" placeholder="input search text" @search="onSearch">
         <template #search>
-          <Button type="primary" :loading="loading">
+          <va-button type="primary" :loading="loading">
             <template #icon>
               <SearchOutlined />
             </template>
             Search
-          </Button>
+          </va-button>
         </template>
-      </InputSearch>
-    </Space>
+      </va-input-search>
+    </va-space>
     <h2 class="mt30 mb10">禁用</h2>
-    <Space vertical>
-      <Space align="center"> Disabled state:<Switch v-model:value="disabled" /> </Space>
-      <InputSearch
+    <va-space vertical>
+      <va-space align="center"> Disabled state:<va-switch v-model:value="disabled" /> </va-space>
+      <va-input-search
         v-model:value="disabledValue"
         :disabled="disabled"
         placeholder="input search text"
         @search="onSearch"
       />
-      <InputSearch
+      <va-input-search
         v-model:value="disabledValue"
         :disabled="disabled"
         :search-props="{ type: 'primary' }"
         placeholder="input search text"
         @search="onSearch"
       />
-      <InputSearch
+      <va-input-search
         v-model:value="disabledValue"
         :disabled="disabled"
         placeholder="input search text"
@@ -263,21 +263,21 @@ function onSearch(value: string, e: MouseEvent | KeyboardEvent) {
         :search-props="{ type: 'primary' }"
         @search="onSearch"
       />
-      <InputSearch
+      <va-input-search
         v-model:value="disabledValue"
         :disabled="disabled"
         placeholder="input search text"
         @search="onSearch"
       >
         <template #search>
-          <Button type="primary" :disabled="disabled">
+          <va-button type="primary" :disabled="disabled">
             <template #icon>
               <SearchOutlined />
             </template>
             Search
-          </Button>
+          </va-button>
         </template>
-      </InputSearch>
-    </Space>
+      </va-input-search>
+    </va-space>
   </div>
 </template>

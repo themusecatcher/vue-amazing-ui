@@ -126,10 +126,10 @@ _通过开关控制 `header` 插槽是否渲染内容，实时查看检测结果
 
 <br/>
 
-<Space :gap="8">
+<va-space :gap="8">
   <span>header 插槽内容</span>
-  <Switch v-model:value="showHeader" />
-</Space>
+  <va-switch v-model:value="showHeader" />
+</va-space>
 
 <br/>
 
@@ -158,10 +158,10 @@ const SlotChecker = {
 }
 </script>
 <template>
-  <Space :gap="8">
+  <va-space :gap="8">
     <span>header 插槽内容</span>
-    <Switch v-model:value="showHeader" />
-  </Space>
+    <va-switch v-model:value="showHeader" />
+  </va-space>
   <SlotChecker>
     <template #header>
       <span v-if="showHeader">header 内容</span>
@@ -177,16 +177,16 @@ const SlotChecker = {
 
 <br/>
 
-<Space :gap="12" vertical>
-  <Space :gap="8">
+<va-space :gap="12" vertical>
+  <va-space :gap="8">
     <span>提供 header 插槽</span>
-    <Switch v-model:value="provideHeader" />
-  </Space>
-  <Space :gap="8">
+    <va-switch v-model:value="provideHeader" />
+  </va-space>
+  <va-space :gap="8">
     <span>插槽内渲染内容</span>
-    <Switch v-model:value="renderContent" />
-  </Space>
-</Space>
+    <va-switch v-model:value="renderContent" />
+  </va-space>
+</va-space>
 
 <br/>
 
@@ -215,16 +215,16 @@ const SlotCompare = {
 }
 </script>
 <template>
-  <Space :gap="12" vertical>
-    <Space :gap="8">
+  <va-space :gap="12" vertical>
+    <va-space :gap="8">
       <span>提供 header 插槽</span>
-      <Switch v-model:value="provideHeader" />
-    </Space>
-    <Space :gap="8">
+      <va-switch v-model:value="provideHeader" />
+    </va-space>
+    <va-space :gap="8">
       <span>插槽内渲染内容</span>
-      <Switch v-model:value="renderContent" />
-    </Space>
-  </Space>
+      <va-switch v-model:value="renderContent" />
+    </va-space>
+  </va-space>
   <SlotCompare>
     <template v-if="provideHeader" #header>
       <span v-if="renderContent">header 内容</span>

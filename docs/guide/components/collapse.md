@@ -233,7 +233,7 @@ _`activeKey` 传入 `number[]` | `string[]`，所有面板可同时展开_
 
 <br/>
 
-<Collapse :items="collapseItems" v-model:active-key="activeKey" @change="onChange" />
+<va-collapse :items="collapseItems" v-model:active-key="activeKey" @change="onChange" />
 
 ::: details Show Code
 
@@ -270,7 +270,7 @@ function onChange(key: number | string) {
 }
 </script>
 <template>
-  <Collapse :items="collapseItems" v-model:active-key="activeKey" @change="onChange" />
+  <va-collapse :items="collapseItems" v-model:active-key="activeKey" @change="onChange" />
 </template>
 ```
 
@@ -282,7 +282,7 @@ _只允许单个内容区域展开，只需 `activeKey` 传入 `number` | `strin
 
 <br/>
 
-<Collapse :items="collapseItems" v-model:active-key="accordionActiveKey" />
+<va-collapse :items="collapseItems" v-model:active-key="accordionActiveKey" />
 
 ::: details Show Code
 
@@ -316,7 +316,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse :items="collapseItems" v-model:active-key="accordionActiveKey" />
+  <va-collapse :items="collapseItems" v-model:active-key="accordionActiveKey" />
 </template>
 ```
 
@@ -324,7 +324,7 @@ watchEffect(() => {
 
 ## 无边框
 
-<Collapse :items="collapseItems" v-model:active-key="borderlessActiveKey" :bordered="false" />
+<va-collapse :items="collapseItems" v-model:active-key="borderlessActiveKey" :bordered="false" />
 
 ::: details Show Code
 
@@ -358,7 +358,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse :items="collapseItems" v-model:active-key="borderlessActiveKey" :bordered="false" />
+  <va-collapse :items="collapseItems" v-model:active-key="borderlessActiveKey" :bordered="false" />
 </template>
 ```
 
@@ -366,10 +366,10 @@ watchEffect(() => {
 
 ## 禁用
 
-<Flex vertical>
-  <Collapse disabled :items="collapseItems" v-model:active-key="disabledActiveKey" />
-  <Collapse :items="disabledCollapseItems" v-model:active-key="disabledItemActiveKey" />
-</Flex>
+<va-flex vertical>
+  <va-collapse disabled :items="collapseItems" v-model:active-key="disabledActiveKey" />
+  <va-collapse :items="disabledCollapseItems" v-model:active-key="disabledItemActiveKey" />
+</va-flex>
 
 ::: details Show Code
 
@@ -428,10 +428,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical>
-    <Collapse disabled :items="collapseItems" v-model:active-key="disabledActiveKey" />
-    <Collapse :items="disabledCollapseItems" v-model:active-key="disabledItemActiveKey" />
-  </Flex>
+  <va-flex vertical>
+    <va-collapse disabled :items="collapseItems" v-model:active-key="disabledActiveKey" />
+    <va-collapse :items="disabledCollapseItems" v-model:active-key="disabledItemActiveKey" />
+  </va-flex>
 </template>
 ```
 
@@ -439,7 +439,7 @@ watchEffect(() => {
 
 ## 幽灵折叠面板
 
-<Collapse :items="collapseItems" v-model:active-key="ghostActiveKey" ghost />
+<va-collapse :items="collapseItems" v-model:active-key="ghostActiveKey" ghost />
 
 ::: details Show Code
 
@@ -473,7 +473,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse :items="collapseItems" v-model:active-key="ghostActiveKey" ghost />
+  <va-collapse :items="collapseItems" v-model:active-key="ghostActiveKey" ghost />
 </template>
 ```
 
@@ -481,11 +481,11 @@ watchEffect(() => {
 
 ## 面板嵌套
 
-<Collapse :items="collapseItems" v-model:active-key="nestOuterActiveKey">
+<va-collapse :items="collapseItems" v-model:active-key="nestOuterActiveKey">
   <template #content="{ key }">
-    <Collapse v-if="key === '1'" :items="nestCollapseItems" v-model:active-key="nestInnerActiveKey" />
+    <va-collapse v-if="key === '1'" :items="nestCollapseItems" v-model:active-key="nestInnerActiveKey" />
   </template>
-</Collapse>
+</va-collapse>
 
 ::: details Show Code
 
@@ -531,11 +531,11 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse :items="collapseItems" v-model:active-key="nestOuterActiveKey">
+  <va-collapse :items="collapseItems" v-model:active-key="nestOuterActiveKey">
     <template #content="{ key }">
-      <Collapse v-if="key === '1'" :items="nestCollapseItems" v-model:active-key="nestInnerActiveKey" />
+      <va-collapse v-if="key === '1'" :items="nestCollapseItems" v-model:active-key="nestInnerActiveKey" />
     </template>
-  </Collapse>
+  </va-collapse>
 </template>
 ```
 
@@ -547,7 +547,7 @@ _自定义各个面板的背景色、圆角、边距_
 
 <br/>
 
-<Collapse
+<va-collapse
   style="background-color: #fff"
   :items="collapseItems"
   v-model:active-key="customActiveKey"
@@ -592,7 +592,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse
+  <va-collapse
     style="background-color: #fff"
     :items="collapseItems"
     v-model:active-key="customActiveKey"
@@ -611,7 +611,7 @@ watchEffect(() => {
 
 ## 自定义样式
 
-<Collapse
+<va-collapse
   :items="customStyleItems"
   v-model:active-key="customStyleActiveKey"
   :header-style="{ fontSize: '16px', color: '#ff6900' }"
@@ -659,7 +659,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse
+  <va-collapse
     :items="customStyleItems"
     v-model:active-key="customStyleActiveKey"
     :header-style="{ fontSize: '16px', color: '#ff6900' }"
@@ -673,13 +673,13 @@ watchEffect(() => {
 
 ## 自定义箭头
 
-<Flex vertical>
-  <Collapse
+<va-flex vertical>
+  <va-collapse
     :items="customArrowItems"
     :arrow-style="{ color: '#ff6900' }"
     v-model:active-key="customArrowActiveKey1"
   />
-  <Collapse
+  <va-collapse
     :items="customArrowItems"
     :arrow-style="{ color: '#ff6900' }"
     v-model:active-key="customArrowActiveKey2"
@@ -688,8 +688,8 @@ watchEffect(() => {
       <DoubleRightOutlined v-if="key === '2'" :rotate="active ? 90 : 0" />
       <RightCircleFilled v-if="key === '3'" :rotate="active ? 90 : 0" />
     </template>
-  </Collapse>
-</Flex>
+  </va-collapse>
+</va-flex>
 
 ::: details Show Code
 
@@ -736,13 +736,13 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical>
-    <Collapse
+  <va-flex vertical>
+    <va-collapse
       :items="customArrowItems"
       :arrow-style="{ color: '#ff6900' }"
       v-model:active-key="customArrowActiveKey1"
     />
-    <Collapse
+    <va-collapse
       :items="customArrowItems"
       :arrow-style="{ color: '#ff6900' }"
       v-model:active-key="customArrowActiveKey2"
@@ -751,8 +751,8 @@ watchEffect(() => {
         <DoubleRightOutlined v-if="key === '2'" :rotate="active ? 90 : 0" />
         <RightCircleFilled v-if="key === '3'" :rotate="active ? 90 : 0" />
       </template>
-    </Collapse>
-  </Flex>
+    </va-collapse>
+  </va-flex>
 </template>
 ```
 
@@ -760,7 +760,7 @@ watchEffect(() => {
 
 ## 隐藏箭头
 
-<Collapse :items="collapseItems" v-model:active-key="hideArrowActiveKey" :show-arrow="false" />
+<va-collapse :items="collapseItems" v-model:active-key="hideArrowActiveKey" :show-arrow="false" />
 
 ::: details Show Code
 
@@ -794,7 +794,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse :items="collapseItems" v-model:active-key="hideArrowActiveKey" :show-arrow="false" />
+  <va-collapse :items="collapseItems" v-model:active-key="hideArrowActiveKey" :show-arrow="false" />
 </template>
 ```
 
@@ -802,10 +802,10 @@ watchEffect(() => {
 
 ## 箭头位置
 
-<Flex vertical>
-  <RadioGroup :options="positionOptions" v-model:value="arrowPlacement" button button-style="solid" />
-  <Collapse :items="collapseItems" v-model:active-key="arrowPlaceActiveKey" :arrow-placement="arrowPlacement" />
-</Flex>
+<va-flex vertical>
+  <va-radio-group :options="positionOptions" v-model:value="arrowPlacement" button button-style="solid" />
+  <va-collapse :items="collapseItems" v-model:active-key="arrowPlaceActiveKey" :arrow-placement="arrowPlacement" />
+</va-flex>
 
 ::: details Show Code
 
@@ -850,10 +850,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="positionOptions" v-model:value="arrowPlacement" button button-style="solid" />
-    <Collapse :items="collapseItems" v-model:active-key="arrowPlaceActiveKey" :arrow-placement="arrowPlacement" />
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="positionOptions" v-model:value="arrowPlacement" button button-style="solid" />
+    <va-collapse :items="collapseItems" v-model:active-key="arrowPlaceActiveKey" :arrow-placement="arrowPlacement" />
+  </va-flex>
 </template>
 ```
 
@@ -861,12 +861,12 @@ watchEffect(() => {
 
 ## 面板额外内容
 
-<Collapse :items="extraCollapseItems" v-model:active-key="extraActiveKey">
+<va-collapse :items="extraCollapseItems" v-model:active-key="extraActiveKey">
   <template #extra="{ key }">
     <StarFilled v-if="key === '1'" @click.stop="handleClick(key)" />
     <StarOutlined v-if="key === '3'" @click.stop="handleClick(key)" />
   </template>
-</Collapse>
+</va-collapse>
 
 ::: details Show Code
 
@@ -905,12 +905,12 @@ function handleClick(key: string | number) {
 }
 </script>
 <template>
-  <Collapse :items="extraCollapseItems" v-model:active-key="extraActiveKey">
+  <va-collapse :items="extraCollapseItems" v-model:active-key="extraActiveKey">
     <template #extra="{ key }">
       <StarFilled v-if="key === '1'" @click.stop="handleClick(key)" />
       <StarOutlined v-if="key === '3'" @click.stop="handleClick(key)" />
     </template>
-  </Collapse>
+  </va-collapse>
 </template>
 ```
 
@@ -918,7 +918,7 @@ function handleClick(key: string | number) {
 
 ## 可复制
 
-<Collapse :items="collapseItems" v-model:active-key="copyableActiveKey" lang="template" copyable />
+<va-collapse :items="collapseItems" v-model:active-key="copyableActiveKey" lang="template" copyable />
 
 ::: details Show Code
 
@@ -952,7 +952,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse :items="collapseItems" v-model:active-key="copyableActiveKey" lang="template" copyable />
+  <va-collapse :items="collapseItems" v-model:active-key="copyableActiveKey" lang="template" copyable />
 </template>
 ```
 
@@ -960,7 +960,7 @@ watchEffect(() => {
 
 ## 自定义复制按钮
 
-<Collapse
+<va-collapse
   :items="collapseItems"
   v-model:active-key="customCopyActiveKey"
   lang="javascript"
@@ -974,7 +974,7 @@ watchEffect(() => {
   <template #lang="{ key }">
     <span v-if="key === '2'">typescript</span>
   </template>
-</Collapse>
+</va-collapse>
 
 ::: details Show Code
 
@@ -1008,7 +1008,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Collapse
+  <va-collapse
     :items="collapseItems"
     v-model:active-key="customCopyActiveKey"
     lang="javascript"
@@ -1022,7 +1022,7 @@ watchEffect(() => {
     <template #lang="{ key }">
       <span v-if="key === '2'">typescript</span>
     </template>
-  </Collapse>
+  </va-collapse>
 </template>
 ```
 
@@ -1037,7 +1037,7 @@ watchEffect(() => {
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
 | items | 折叠面板数据 | [CollapseItem](#collapseitem-type)[] | [] |
-| activeKey <Tag color="cyan">v-model</Tag> | 当前激活面板的 `key`（不传时组件自持，可用 `defaultActiveKey` 指定初值） | number[] &#124; number &#124; string[] &#124; string &#124; null | undefined |
+| activeKey <va-tag color="cyan">v-model</va-tag> | 当前激活面板的 `key`（不传时组件自持，可用 `defaultActiveKey` 指定初值） | number[] &#124; number &#124; string[] &#124; string &#124; null | undefined |
 | defaultActiveKey | 非受控时的初始激活 `key`，未绑 `v-model:active-key` 时生效；缺省为全部收起 | number[] &#124; number &#124; string[] &#124; string &#124; null | undefined |
 | bordered | 带边框风格的折叠面板 | boolean | true |
 | disabled | 是否禁用展开收起 | boolean | false |

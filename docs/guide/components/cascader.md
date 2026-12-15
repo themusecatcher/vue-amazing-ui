@@ -398,7 +398,7 @@ _省市区三级联动，面板按列展示，选中回填完整路径_
 
 <br/>
 
-<Cascader v-model:value="basicValue" placeholder="请选择" :options="options" @change="onChange" />
+<va-cascader v-model:value="basicValue" placeholder="请选择" :options="options" @change="onChange" />
 
 ::: details Show Code
 
@@ -452,7 +452,7 @@ function onChange(values: (string | number)[], selectedOptions: CascaderOption[]
 }
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" @change="onChange" />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" @change="onChange" />
 </template>
 ```
 
@@ -466,9 +466,9 @@ _默认插槽替换整个触发器，选中结果由外部展示_
 
 <span>
   {{ customTriggerValue?.length ? '已选择' : '未选择' }} &nbsp;
-  <Cascader v-model:value="customTriggerValue" placeholder="请选择" :options="options" @change="onChange">
+  <va-cascader v-model:value="customTriggerValue" placeholder="请选择" :options="options" @change="onChange">
     <a href="#" @click.prevent>切换城市</a>
-  </Cascader>
+  </va-cascader>
 </span>
 
 ::: details Show Code
@@ -521,9 +521,9 @@ const value = ref<(string | number)[]>([])
 <template>
   <span>
     {{ value?.length ? '已选择' : '未选择' }} &nbsp;
-    <Cascader v-model:value="value" placeholder="请选择" :options="options">
+    <va-cascader v-model:value="value" placeholder="请选择" :options="options">
       <a href="#" @click.prevent>切换城市</a>
-    </Cascader>
+    </va-cascader>
   </span>
 </template>
 ```
@@ -536,7 +536,7 @@ _通过 `expand-trigger="hover"` 把次级菜单的展开方式改为悬浮_
 
 <br/>
 
-<Cascader v-model:value="hoverValue" placeholder="请选择" :options="options" expand-trigger="hover" @change="onChange" />
+<va-cascader v-model:value="hoverValue" placeholder="请选择" :options="options" expand-trigger="hover" @change="onChange" />
 
 ::: details Show Code
 
@@ -586,7 +586,7 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>([])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" expand-trigger="hover" />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" expand-trigger="hover" />
 </template>
 ```
 
@@ -598,7 +598,7 @@ _在 `options` 中给选项设置 `disabled` 即可禁用整棵子树_
 
 <br/>
 
-<Cascader v-model:value="disabledOptionValue" placeholder="请选择" :options="disabledOptions" @change="onChange" />
+<va-cascader v-model:value="disabledOptionValue" placeholder="请选择" :options="disabledOptions" @change="onChange" />
 
 ::: details Show Code
 
@@ -623,7 +623,7 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>([])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" />
 </template>
 ```
 
@@ -635,7 +635,7 @@ _`change-on-select` 打开后点选任意层级都会改变 `value`，面板保�
 
 <br/>
 
-<Cascader v-model:value="changeOnSelectValue" placeholder="请选择" :options="options" change-on-select @change="onChange" />
+<va-cascader v-model:value="changeOnSelectValue" placeholder="请选择" :options="options" change-on-select @change="onChange" />
 
 ::: details Show Code
 
@@ -685,7 +685,7 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>(['zhejiang'])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" change-on-select />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" change-on-select />
 </template>
 ```
 
@@ -697,7 +697,7 @@ _打开 `multiple` 后面板每列出现复选按钮，勾选父级会连带全�
 
 <br/>
 
-<Cascader v-model:value="multipleValue" placeholder="请选择" :options="options" multiple @change="onChange" />
+<va-cascader v-model:value="multipleValue" placeholder="请选择" :options="options" multiple @change="onChange" />
 
 ::: details Show Code
 
@@ -747,7 +747,7 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[][]>([['zhejiang', 'hangzhou', 'xihu']])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" multiple />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" multiple />
 </template>
 ```
 
@@ -759,10 +759,10 @@ _通过 `size` 切换选择器尺寸_
 
 <br/>
 
-<Space vertical>
-  <RadioGroup :options="sizeRadios" v-model:value="size" button button-style="solid" />
-  <Cascader v-model:value="sizeValue" placeholder="请选择" :options="options" :size="size" @change="onChange" />
-</Space>
+<va-space vertical>
+  <va-radio-group :options="sizeRadios" v-model:value="size" button button-style="solid" />
+  <va-cascader v-model:value="sizeValue" placeholder="请选择" :options="options" :size="size" @change="onChange" />
+</va-space>
 
 ::: details Show Code
 
@@ -818,10 +818,10 @@ const sizeRadios = [
 const value = ref<(string | number)[]>(['zhejiang', 'hangzhou', 'xihu'])
 </script>
 <template>
-  <Space vertical>
-    <RadioGroup :options="sizeRadios" v-model:value="size" button button-style="solid" />
-    <Cascader v-model:value="value" placeholder="请选择" :options="options" :size="size" />
-  </Space>
+  <va-space vertical>
+    <va-radio-group :options="sizeRadios" v-model:value="size" button button-style="solid" />
+    <va-cascader v-model:value="value" placeholder="请选择" :options="options" :size="size" />
+  </va-space>
 </template>
 ```
 
@@ -833,7 +833,7 @@ _通过 `#displayRender` 插槽接管回填内容，末级可附自定义信息_
 
 <br/>
 
-<Cascader v-model:value="displayRenderValue" placeholder="请选择" :options="options" @change="onChange">
+<va-cascader v-model:value="displayRenderValue" placeholder="请选择" :options="options" @change="onChange">
   <template #displayRender="{ labels, selectedOptions }">
     <span v-for="(label, index) in labels" :key="selectedOptions[index]?.value">
       <span v-if="index === labels.length - 1">
@@ -844,7 +844,7 @@ _通过 `#displayRender` 插槽接管回填内容，末级可附自定义信息_
       <span v-else>{{ label }} /</span>
     </span>
   </template>
-</Cascader>
+</va-cascader>
 
 ::: details Show Code
 
@@ -898,7 +898,7 @@ function onAreaClick(e: MouseEvent, code?: number) {
 }
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options">
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options">
     <template #displayRender="{ labels, selectedOptions }">
       <span v-for="(label, index) in labels" :key="selectedOptions[index]?.value">
         <span v-if="index === labels.length - 1">
@@ -909,7 +909,7 @@ function onAreaClick(e: MouseEvent, code?: number) {
         <span v-else>{{ label }} /</span>
       </span>
     </template>
-  </Cascader>
+  </va-cascader>
 </template>
 ```
 
@@ -921,12 +921,12 @@ _通过 `#option` 插槽接管选项渲染，作用域参数为当前选项数�
 
 <br/>
 
-<Cascader v-model:value="optionSlotValue" placeholder="请选择" :options="options" @change="onChange">
+<va-cascader v-model:value="optionSlotValue" placeholder="请选择" :options="options" @change="onChange">
   <template #option="{ label, code }">
     <span>{{ label }}</span>
     <span v-if="code" class="option-code">{{ code }}</span>
   </template>
-</Cascader>
+</va-cascader>
 
 ::: details Show Code
 
@@ -976,12 +976,12 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>([])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options">
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options">
     <template #option="{ label, code }">
       <span>{{ label }}</span>
       <span v-if="code" class="option-code">{{ code }}</span>
     </template>
-  </Cascader>
+  </va-cascader>
 </template>
 ```
 
@@ -993,7 +993,7 @@ _打开 `show-search` 后可直接输入关键词，结果按完整路径展示�
 
 <br/>
 
-<Cascader v-model:value="searchValue" placeholder="请选择" :options="options" :show-search="{ filter: searchFilter }" @change="onChange" />
+<va-cascader v-model:value="searchValue" placeholder="请选择" :options="options" :show-search="{ filter: searchFilter }" @change="onChange" />
 
 ::: details Show Code
 
@@ -1050,7 +1050,7 @@ function filter(inputValue: string, path: CascaderOption[]) {
 }
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" :show-search="{ filter }" />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" :show-search="{ filter }" />
 </template>
 ```
 
@@ -1062,14 +1062,14 @@ _`#showSearchRender` 插槽接管搜索结果项的内容，作用域参数含�
 
 <br/>
 
-<Cascader v-model:value="searchRenderValue" placeholder="请选择" :options="options" show-search @change="onChange">
+<va-cascader v-model:value="searchRenderValue" placeholder="请选择" :options="options" show-search @change="onChange">
   <template #showSearchRender="{ segments, disabled }">
     <template v-for="(level, levelIndex) in segments" :key="levelIndex">
       <span v-if="levelIndex > 0" :class="{ 'search-disabled': disabled }"> / </span>
       <span v-for="(segment, segmentIndex) in level" :key="segmentIndex" :class="{ 'search-keyword': segment.hit, 'search-disabled': disabled }">{{ segment.text }}</span>
     </template>
   </template>
-</Cascader>
+</va-cascader>
 
 ::: details Show Code
 
@@ -1119,14 +1119,14 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>([])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" show-search>
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" show-search>
     <template #showSearchRender="{ segments, disabled }">
       <template v-for="(level, levelIndex) in segments" :key="levelIndex">
         <span v-if="levelIndex > 0" :class="{ 'search-disabled': disabled }"> / </span>
         <span v-for="(segment, segmentIndex) in level" :key="segmentIndex" :class="{ 'search-keyword': segment.hit, 'search-disabled': disabled }">{{ segment.text }}</span>
       </template>
     </template>
-  </Cascader>
+  </va-cascader>
 </template>
 <style lang="less" scoped>
 .search-keyword {
@@ -1146,7 +1146,7 @@ _通过 `loadData` 按需加载子级：父级先以 `isLeaf: false` 占位，�
 
 <br/>
 
-<Cascader v-model:value="lazyValue" placeholder="请选择" :options="lazyOptions" :load-data="loadLazyData" @change="onChange" />
+<va-cascader v-model:value="lazyValue" placeholder="请选择" :options="lazyOptions" :load-data="loadLazyData" @change="onChange" />
 
 ::: details Show Code
 
@@ -1172,7 +1172,7 @@ function loadData(selectedOptions: CascaderOption[]) {
 }
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" :load-data="loadData" />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" :load-data="loadData" />
 </template>
 ```
 
@@ -1184,7 +1184,7 @@ _通过 `fieldNames` 指定 `label` / `value` / `children` 对应的字段_
 
 <br/>
 
-<Cascader
+<va-cascader
   v-model:value="fieldNameValue"
   placeholder="请选择" :options="customFieldOptions"
   :field-names="{ label: 'name', value: 'code', children: 'items' }"
@@ -1215,7 +1215,7 @@ const options = [
 const value = ref<(string | number)[]>(['1', '11', '111'])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" :field-names="{ label: 'name', value: 'code', children: 'items' }" />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" :field-names="{ label: 'name', value: 'code', children: 'items' }" />
 </template>
 ```
 
@@ -1227,14 +1227,14 @@ _通过 `#tagRender` 插槽接管多选 `tag` 的渲染，作用域参数含路�
 
 <br/>
 
-<Cascader v-model:value="tagRenderValue" placeholder="请选择" :options="options" multiple @change="onChange">
+<va-cascader v-model:value="tagRenderValue" placeholder="请选择" :options="options" multiple @change="onChange">
   <template #tagRender="{ label, onClose }">
     <span class="custom-tag">
       {{ label }}
       <a @click="onClose">移除</a>
     </span>
   </template>
-</Cascader>
+</va-cascader>
 
 ::: details Show Code
 
@@ -1284,14 +1284,14 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[][]>([['zhejiang', 'hangzhou', 'xihu']])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" multiple>
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" multiple>
     <template #tagRender="{ label, onClose }">
       <span class="custom-tag">
         {{ label }}
         <a @click="onClose">移除</a>
       </span>
     </template>
-  </Cascader>
+  </va-cascader>
 </template>
 ```
 
@@ -1303,17 +1303,17 @@ _通过 `#suffixIcon` 插槽或 `suffixIcon` 属性替换默认箭头_
 
 <br/>
 
-<Space>
-  <Cascader v-model:value="suffixSlotValue" placeholder="请选择" :options="options" @change="onChange">
+<va-space>
+  <va-cascader v-model:value="suffixSlotValue" placeholder="请选择" :options="options" @change="onChange">
     <template #suffixIcon>
       <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
         <path d="M8 12h8" stroke="currentColor" stroke-width="2" />
       </svg>
     </template>
-  </Cascader>
-  <Cascader v-model:value="suffixIconValue" placeholder="请选择" :options="options" suffix-icon="ab" @change="onChange" />
-</Space>
+  </va-cascader>
+  <va-cascader v-model:value="suffixIconValue" placeholder="请选择" :options="options" suffix-icon="ab" @change="onChange" />
+</va-space>
 
 ::: details Show Code
 
@@ -1363,17 +1363,17 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>([])
 </script>
 <template>
-  <Space>
-    <Cascader v-model:value="value" placeholder="请选择" :options="options">
+  <va-space>
+    <va-cascader v-model:value="value" placeholder="请选择" :options="options">
       <template #suffixIcon>
         <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
           <path d="M8 12h8" stroke="currentColor" stroke-width="2" />
         </svg>
       </template>
-    </Cascader>
-    <Cascader v-model:value="value" placeholder="请选择" :options="options" suffix-icon="ab" />
-  </Space>
+    </va-cascader>
+    <va-cascader v-model:value="value" placeholder="请选择" :options="options" suffix-icon="ab" />
+  </va-space>
 </template>
 ```
 
@@ -1385,7 +1385,7 @@ _整体禁用时不响应点击，清除图标与面板均不可用_
 
 <br/>
 
-<Cascader v-model:value="disabledValue" placeholder="请选择" :options="options" disabled @change="onChange" />
+<va-cascader v-model:value="disabledValue" placeholder="请选择" :options="options" disabled @change="onChange" />
 
 ::: details Show Code
 
@@ -1435,7 +1435,7 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>(['zhejiang', 'ningbo', 'yinzhou'])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" disabled />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" disabled />
 </template>
 ```
 
@@ -1447,7 +1447,7 @@ _悬浮时出现清除图标，点击回写空路径；`change` 收到空数组_
 
 <br/>
 
-<Cascader v-model:value="clearValue" placeholder="请选择" :options="options" allow-clear @change="onChange" />
+<va-cascader v-model:value="clearValue" placeholder="请选择" :options="options" allow-clear @change="onChange" />
 
 ::: details Show Code
 
@@ -1497,7 +1497,7 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>(['jiangsu', 'nanjing', 'zhonghuamen'])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" allow-clear />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" allow-clear />
 </template>
 ```
 
@@ -1509,16 +1509,16 @@ _无选项或搜索无结果时展示 `Empty`，传 `notFoundContent: null` 时�
 
 <br/>
 
-<Space>
-  <Cascader v-model:value="emptyOptionsValue" placeholder="请选择" :options="[]" />
-  <Cascader v-model:value="emptyFallbackValue" placeholder="请选择" :options="[]" :not-found-content="null" />
-  <Cascader v-model:value="emptySearchValue" placeholder="请选择" :options="[{ value: '1', label: '浙江', children: [] }]" show-search />
-  <Cascader v-model:value="emptySlotValue" placeholder="请选择" :options="[]">
+<va-space>
+  <va-cascader v-model:value="emptyOptionsValue" placeholder="请选择" :options="[]" />
+  <va-cascader v-model:value="emptyFallbackValue" placeholder="请选择" :options="[]" :not-found-content="null" />
+  <va-cascader v-model:value="emptySearchValue" placeholder="请选择" :options="[{ value: '1', label: '浙江', children: [] }]" show-search />
+  <va-cascader v-model:value="emptySlotValue" placeholder="请选择" :options="[]">
     <template #notFoundContent>
       <span class="empty-slot-text">暂无数据</span>
     </template>
-  </Cascader>
-</Space>
+  </va-cascader>
+</va-space>
 
 ::: details Show Code
 
@@ -1528,16 +1528,16 @@ import { ref } from 'vue'
 const value = ref<(string | number)[]>([])
 </script>
 <template>
-  <Space>
-    <Cascader v-model:value="value" placeholder="请选择" :options="[]" />
-    <Cascader v-model:value="value" placeholder="请选择" :options="[]" :not-found-content="null" />
-    <Cascader v-model:value="value" placeholder="请选择" :options="[{ value: '1', label: '浙江', children: [] }]" show-search />
-    <Cascader v-model:value="value" placeholder="请选择" :options="[]">
+  <va-space>
+    <va-cascader v-model:value="value" placeholder="请选择" :options="[]" />
+    <va-cascader v-model:value="value" placeholder="请选择" :options="[]" :not-found-content="null" />
+    <va-cascader v-model:value="value" placeholder="请选择" :options="[{ value: '1', label: '浙江', children: [] }]" show-search />
+    <va-cascader v-model:value="value" placeholder="请选择" :options="[]">
       <template #notFoundContent>
         <span class="empty-slot-text">暂无数据</span>
       </template>
-    </Cascader>
-  </Space>
+    </va-cascader>
+  </va-space>
 </template>
 ```
 
@@ -1549,11 +1549,11 @@ _通过 `status` 设置校验状态，与 `Input` / `Select` 同一口径_
 
 <br/>
 
-<Space>
-  <Cascader v-model:value="statusErrorValue" placeholder="请选择" :options="options" status="error" />
-  <Cascader v-model:value="statusWarningValue" placeholder="请选择" :options="options" status="warning" />
-  <Cascader v-model:value="statusBorderlessValue" placeholder="请选择" :options="options" :bordered="false" />
-</Space>
+<va-space>
+  <va-cascader v-model:value="statusErrorValue" placeholder="请选择" :options="options" status="error" />
+  <va-cascader v-model:value="statusWarningValue" placeholder="请选择" :options="options" status="warning" />
+  <va-cascader v-model:value="statusBorderlessValue" placeholder="请选择" :options="options" :bordered="false" />
+</va-space>
 
 ::: details Show Code
 
@@ -1603,11 +1603,11 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[]>([])
 </script>
 <template>
-  <Space>
-    <Cascader v-model:value="value" placeholder="请选择" :options="options" status="error" />
-    <Cascader v-model:value="value" placeholder="请选择" :options="options" status="warning" />
-    <Cascader v-model:value="value" placeholder="请选择" :options="options" :bordered="false" />
-  </Space>
+  <va-space>
+    <va-cascader v-model:value="value" placeholder="请选择" :options="options" status="error" />
+    <va-cascader v-model:value="value" placeholder="请选择" :options="options" status="warning" />
+    <va-cascader v-model:value="value" placeholder="请选择" :options="options" :bordered="false" />
+  </va-space>
 </template>
 ```
 
@@ -1619,17 +1619,17 @@ _通过 `v-model:open` 控制面板显隐，配套 `open-change` 事件；`searc
 
 <br/>
 
-<Space vertical>
-  <Space>
-    <Cascader v-model:value="controlledValue" v-model:open="open" placeholder="请选择" :options="options" @change="onChange" />
-    <Button type="primary" @click="open = !open">{{ open ? '收起面板' : '展开面板' }}</Button>
-  </Space>
-  <Space>
-    <Cascader v-model:value="controlledSearchValue" v-model:search-value="controlledKeyword" placeholder="请选择" :options="options" show-search @change="onChange" />
-    <Button @click="controlledKeyword = 'hang'">设为 hang</Button>
-    <Button @click="controlledKeyword = ''">清空关键词</Button>
-  </Space>
-</Space>
+<va-space vertical>
+  <va-space>
+    <va-cascader v-model:value="controlledValue" v-model:open="open" placeholder="请选择" :options="options" @change="onChange" />
+    <va-button type="primary" @click="open = !open">{{ open ? '收起面板' : '展开面板' }}</va-button>
+  </va-space>
+  <va-space>
+    <va-cascader v-model:value="controlledSearchValue" v-model:search-value="controlledKeyword" placeholder="请选择" :options="options" show-search @change="onChange" />
+    <va-button @click="controlledKeyword = 'hang'">设为 hang</va-button>
+    <va-button @click="controlledKeyword = ''">清空关键词</va-button>
+  </va-space>
+</va-space>
 
 ::: details Show Code
 
@@ -1681,17 +1681,17 @@ const value = ref<(string | number)[]>([])
 const keyword = ref('')
 </script>
 <template>
-  <Space vertical>
-    <Space>
-      <Cascader v-model:value="value" v-model:open="open" placeholder="请选择" :options="options" />
-      <Button type="primary" @click="open = !open">{{ open ? '收起面板' : '展开面板' }}</Button>
-    </Space>
-    <Space>
-      <Cascader v-model:value="value" v-model:search-value="keyword" placeholder="请选择" :options="options" show-search />
-      <Button @click="keyword = 'hang'">设为 hang</Button>
-      <Button @click="keyword = ''">清空关键词</Button>
-    </Space>
-  </Space>
+  <va-space vertical>
+    <va-space>
+      <va-cascader v-model:value="value" v-model:open="open" placeholder="请选择" :options="options" />
+      <va-button type="primary" @click="open = !open">{{ open ? '收起面板' : '展开面板' }}</va-button>
+    </va-space>
+    <va-space>
+      <va-cascader v-model:value="value" v-model:search-value="keyword" placeholder="请选择" :options="options" show-search />
+      <va-button @click="keyword = 'hang'">设为 hang</va-button>
+      <va-button @click="keyword = ''">清空关键词</va-button>
+    </va-space>
+  </va-space>
 </template>
 ```
 
@@ -1703,16 +1703,16 @@ _`show-checked-strategy` 决定父级全选时的回填形态：`SHOW_PARENT`（
 
 <br/>
 
-<Space>
-  <Cascader v-model:value="strategyValue" placeholder="请选择" :options="options" multiple show-checked-strategy="SHOW_PARENT" @change="onChange" />
-  <Cascader
+<va-space>
+  <va-cascader v-model:value="strategyValue" placeholder="请选择" :options="options" multiple show-checked-strategy="SHOW_PARENT" @change="onChange" />
+  <va-cascader
     v-model:value="childStrategyValue"
     placeholder="请选择" :options="options"
     multiple
     show-checked-strategy="SHOW_CHILD"
     @change="onChange"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -1763,10 +1763,10 @@ const parentValue = ref<(string | number)[][]>([])
 const childValue = ref<(string | number)[][]>([])
 </script>
 <template>
-  <Space>
-    <Cascader v-model:value="parentValue" placeholder="请选择" :options="options" multiple show-checked-strategy="SHOW_PARENT" />
-    <Cascader v-model:value="childValue" placeholder="请选择" :options="options" multiple show-checked-strategy="SHOW_CHILD" />
-  </Space>
+  <va-space>
+    <va-cascader v-model:value="parentValue" placeholder="请选择" :options="options" multiple show-checked-strategy="SHOW_PARENT" />
+    <va-cascader v-model:value="childValue" placeholder="请选择" :options="options" multiple show-checked-strategy="SHOW_CHILD" />
+  </va-space>
 </template>
 ```
 
@@ -1778,7 +1778,7 @@ _已选内容的顺序跟随值中路径的先后：可折叠为父级的分支�
 
 <br/>
 
-<Cascader v-model:value="orderValue" placeholder="请选择" :options="options" multiple @change="onChange" />
+<va-cascader v-model:value="orderValue" placeholder="请选择" :options="options" multiple @change="onChange" />
 
 ::: details Show Code
 
@@ -1834,7 +1834,7 @@ const value = ref<(string | number)[][]>([
 ])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" multiple />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" multiple />
 </template>
 ```
 
@@ -1846,8 +1846,8 @@ _通过 `max-tag-count` 折叠超出数量的 `tag`（传 `'responsive'` 时按�
 
 <br/>
 
-<Space>
-  <Cascader
+<va-space>
+  <va-cascader
     v-model:value="maxTagCountValue"
     placeholder="请选择"
     :options="longOptions"
@@ -1855,7 +1855,7 @@ _通过 `max-tag-count` 折叠超出数量的 `tag`（传 `'responsive'` 时按�
     :max-tag-count="3"
     @change="onChange"
   />
-  <Cascader
+  <va-cascader
     v-model:value="maxTagResponsiveValue"
     placeholder="请选择"
     :options="longOptions"
@@ -1864,7 +1864,7 @@ _通过 `max-tag-count` 折叠超出数量的 `tag`（传 `'responsive'` 时按�
     :width="240"
     @change="onChange"
   />
-  <Cascader
+  <va-cascader
     v-model:value="maxTagSlotValue"
     placeholder="请选择"
     :options="longOptions"
@@ -1873,8 +1873,8 @@ _通过 `max-tag-count` 折叠超出数量的 `tag`（传 `'responsive'` 时按�
     @change="onChange"
   >
     <template #maxTagPlaceholder="{ omittedValues }">+ {{ omittedValues.length }} 项</template>
-  </Cascader>
-</Space>
+  </va-cascader>
+</va-space>
 
 ::: details Show Code
 
@@ -2010,8 +2010,8 @@ const value = ref<(string | number)[][]>([
 ])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="longOptions" multiple :max-tag-count="3" />
-  <Cascader
+  <va-cascader v-model:value="value" placeholder="请选择" :options="longOptions" multiple :max-tag-count="3" />
+  <va-cascader
     v-model:value="responsiveValue"
     placeholder="请选择"
     :options="longOptions"
@@ -2019,9 +2019,9 @@ const value = ref<(string | number)[][]>([
     max-tag-count="responsive"
     :width="240"
   />
-  <Cascader v-model:value="slotValue" placeholder="请选择" :options="longOptions" multiple :max-tag-count="3">
+  <va-cascader v-model:value="slotValue" placeholder="请选择" :options="longOptions" multiple :max-tag-count="3">
     <template #maxTagPlaceholder="{ omittedValues }">+ {{ omittedValues.length }} 项</template>
-  </Cascader>
+  </va-cascader>
 </template>
 ```
 
@@ -2033,15 +2033,15 @@ _通过实例方法 `getCheckedData()` 读取已勾选项的选项数据_
 
 <br/>
 
-<Space>
-  <Cascader ref="checkedRef" v-model:value="checkedValue" placeholder="请选择" :options="options" multiple />
-  <Button type="primary" @click="onReadCheckedData">读取已勾选项</Button>
-</Space>
+<va-space>
+  <va-cascader ref="checkedRef" v-model:value="checkedValue" placeholder="请选择" :options="options" multiple />
+  <va-button type="primary" @click="onReadCheckedData">读取已勾选项</va-button>
+</va-space>
 <div class="demo-checked-result">
   <template v-if="checkedData.length">
-    <Tag v-for="(path, index) in checkedData" :key="index" color="blue">
+    <va-tag v-for="(path, index) in checkedData" :key="index" color="blue">
       {{ path.map((option) => option.label).join(' / ') }}
-    </Tag>
+    </va-tag>
   </template>
   <span v-else class="demo-checked-result-empty">点击「读取已勾选项」查看返回值，同时输出到控制台</span>
 </div>
@@ -2120,15 +2120,15 @@ function onRead() {
 }
 </script>
 <template>
-  <Space>
-    <Cascader ref="cascaderRef" v-model:value="value" placeholder="请选择" :options="options" multiple />
-    <Button type="primary" @click="onRead">读取已勾选项</Button>
-  </Space>
+  <va-space>
+    <va-cascader ref="cascaderRef" v-model:value="value" placeholder="请选择" :options="options" multiple />
+    <va-button type="primary" @click="onRead">读取已勾选项</va-button>
+  </va-space>
   <div class="demo-checked-result">
     <template v-if="data.length">
-      <Tag v-for="(path, index) in data" :key="index" color="blue">
+      <va-tag v-for="(path, index) in data" :key="index" color="blue">
         {{ path.map((option) => option.label).join(' / ') }}
-      </Tag>
+      </va-tag>
     </template>
     <span v-else class="demo-checked-result-empty">点击「读取已勾选项」查看返回值，同时输出到控制台</span>
   </div>
@@ -2171,7 +2171,7 @@ _聚焦后 `↑` `↓` 在当前列内移动（搜索态下在结果间移动）
 | `Space` | 多选时切换当前激活项的勾选 |
 | `Backspace` | 多选且搜索文本为空时移除最后一个 `tag` |
 
-<Cascader v-model:value="keyboardValue" placeholder="请选择" :options="options" multiple @change="onChange" />
+<va-cascader v-model:value="keyboardValue" placeholder="请选择" :options="options" multiple @change="onChange" />
 
 ::: details Show Code
 
@@ -2221,7 +2221,7 @@ const options: CascaderOption[] = [
 const value = ref<(string | number)[][]>([])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="options" multiple />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="options" multiple />
 </template>
 ```
 
@@ -2233,10 +2233,10 @@ _通过 `placement` 指定面板展开方向，空间不足时 `flip` 会自动�
 
 <br/>
 
-<Space vertical>
-  <Space align="center"> placement: <Segmented v-model:value="placement" :options="placementOptions" /> </Space>
-  <Cascader v-model:value="placementValue" placeholder="请选择" :options="options" :placement="placement" @change="onChange" />
-</Space>
+<va-space vertical>
+  <va-space align="center"> placement: <va-segmented v-model:value="placement" :options="placementOptions" /> </va-space>
+  <va-cascader v-model:value="placementValue" placeholder="请选择" :options="options" :placement="placement" @change="onChange" />
+</va-space>
 
 ::: details Show Code
 
@@ -2293,10 +2293,10 @@ const placementOptions = [
 ]
 </script>
 <template>
-  <Space vertical>
-    <Space align="center"> placement: <Segmented v-model:value="placement" :options="placementOptions" /> </Space>
-    <Cascader v-model:value="value" placeholder="请选择" :options="options" :placement="placement" />
-  </Space>
+  <va-space vertical>
+    <va-space align="center"> placement: <va-segmented v-model:value="placement" :options="placementOptions" /> </va-space>
+    <va-cascader v-model:value="value" placeholder="请选择" :options="options" :placement="placement" />
+  </va-space>
 </template>
 ```
 
@@ -2308,10 +2308,10 @@ _通过 `panelHeight` 调整每列高度，超出后列内滚动_
 
 <br/>
 
-<Space>
-  <Cascader v-model:value="panelHeightSmallValue" placeholder="请选择" :options="longOptions" :panel-height="120" />
-  <Cascader v-model:value="panelHeightLargeValue" placeholder="请选择" :options="longOptions" :panel-height="240" />
-</Space>
+<va-space>
+  <va-cascader v-model:value="panelHeightSmallValue" placeholder="请选择" :options="longOptions" :panel-height="120" />
+  <va-cascader v-model:value="panelHeightLargeValue" placeholder="请选择" :options="longOptions" :panel-height="240" />
+</va-space>
 
 ::: details Show Code
 
@@ -2438,10 +2438,10 @@ const longOptions: CascaderOption[] = [
 const value = ref<(string | number)[]>(['zhejiang', 'hangzhou', 'xihu'])
 </script>
 <template>
-  <Space>
-    <Cascader v-model:value="value" placeholder="请选择" :options="longOptions" :panel-height="120" />
-    <Cascader v-model:value="value" placeholder="请选择" :options="longOptions" :panel-height="240" />
-  </Space>
+  <va-space>
+    <va-cascader v-model:value="value" placeholder="请选择" :options="longOptions" :panel-height="120" />
+    <va-cascader v-model:value="value" placeholder="请选择" :options="longOptions" :panel-height="240" />
+  </va-space>
 </template>
 ```
 
@@ -2453,7 +2453,7 @@ _省级 `1000`、每省 `200` 个市级的长列表，显式开启 `virtual` 后
 
 <br/>
 
-<Cascader v-model:value="virtualValue" placeholder="请选择" :options="manyOptions" virtual />
+<va-cascader v-model:value="virtualValue" placeholder="请选择" :options="manyOptions" virtual />
 
 ::: details Show Code
 
@@ -2480,7 +2480,7 @@ const manyOptions: CascaderOption[] = Array.from({ length: MANY_PROVINCE_LENGTH 
 const value = ref<(string | number)[]>([])
 </script>
 <template>
-  <Cascader v-model:value="value" placeholder="请选择" :options="manyOptions" virtual />
+  <va-cascader v-model:value="value" placeholder="请选择" :options="manyOptions" virtual />
 </template>
 ```
 
@@ -2492,12 +2492,12 @@ _通过 `#action` 插槽在面板底部加入自定义操作_
 
 <br/>
 
-<Cascader ref="actionRef" v-model:value="actionValue" placeholder="请选择" :options="options" multiple>
+<va-cascader ref="actionRef" v-model:value="actionValue" placeholder="请选择" :options="options" multiple>
   <template #action>
-    <Button size="small" @click="actionValue = []">重置</Button>
-    <Button size="small" type="primary" @click="onActionConfirm">确定</Button>
+    <va-button size="small" @click="actionValue = []">重置</va-button>
+    <va-button size="small" type="primary" @click="onActionConfirm">确定</va-button>
   </template>
-</Cascader>
+</va-cascader>
 
 ::: details Show Code
 
@@ -2529,12 +2529,12 @@ function onConfirm() {
 }
 </script>
 <template>
-  <Cascader ref="cascaderRef" v-model:value="value" placeholder="请选择" :options="options" multiple>
+  <va-cascader ref="cascaderRef" v-model:value="value" placeholder="请选择" :options="options" multiple>
     <template #action>
-      <Button size="small" @click="value = []">重置</Button>
-      <Button size="small" type="primary" @click="onConfirm">确定</Button>
+      <va-button size="small" @click="value = []">重置</va-button>
+      <va-button size="small" type="primary" @click="onConfirm">确定</va-button>
     </template>
-  </Cascader>
+  </va-cascader>
 </template>
 ```
 
@@ -2548,10 +2548,10 @@ function onConfirm() {
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| value <Tag color="cyan">v-model</Tag> | 选中路径：单选为单条路径，多选为路径数组；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值） | [CascaderModelValue](#cascadermodelvalue-type) | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 选中路径：单选为单条路径，多选为路径数组；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值） | [CascaderModelValue](#cascadermodelvalue-type) | undefined |
 | defaultValue | 非受控初始值，形态同 `value` | [CascaderModelValue](#cascadermodelvalue-type) | undefined |
-| open <Tag color="cyan">v-model</Tag> | 面板是否展开；显式传入即为受控，内部触发只经 `update:open` / `openChange` 上报（不传时由组件内部维护） | boolean | undefined |
-| searchValue <Tag color="cyan">v-model</Tag> | 搜索文本；传入即受控，不传时由组件内部维护 | string | undefined |
+| open <va-tag color="cyan">v-model</va-tag> | 面板是否展开；显式传入即为受控，内部触发只经 `update:open` / `openChange` 上报（不传时由组件内部维护） | boolean | undefined |
+| searchValue <va-tag color="cyan">v-model</va-tag> | 搜索文本；传入即受控，不传时由组件内部维护 | string | undefined |
 | options | 可选项数据源 | [CascaderOption](#cascaderoption-type)[] | [] |
 | fieldNames | 选项的文本 / 值 / 子选项字段名配置 | [CascaderFieldNames](#cascaderfieldnames-type) | undefined |
 | width | 选择器宽度，单位 `px` | string &#124; number | 184 |

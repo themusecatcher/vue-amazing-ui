@@ -38,22 +38,22 @@ const asideWidth = computed<number>(() => ASIDE_WIDTH[asideSize.value])
 const asideColStyle = computed(() => ({ position: 'relative' as const, width: `${asideWidth.value}px` }))
 </script>
 <template>
-  <Row style="width: 100%">
+  <va-row style="width: 100%">
     <!--
       侧栏宽度按视口分档（232 / 204 / 176 / 152），档位随菜单密度一起变化，见上方 asideSize。
       宽度写在 `width` 上、flex-basis 交由 `0 0 auto` 遵循：flex-basis 直接写像素值会被 min-width: auto
       的 min-content（菜单最长项）撑开，`width` 则能提供 specified size suggestion 解除该限制
     -->
-    <Col :flex="'0 0 auto'" :style="asideColStyle">
+    <va-col :flex="'0 0 auto'" :style="asideColStyle">
       <SideMenu :theme="isDark ? 'dark' : 'light'" :size="asideSize" />
-    </Col>
-    <Col :flex="'1 1 0%'" style="min-width: 0">
+    </va-col>
+    <va-col :flex="'1 1 0%'" style="min-width: 0">
       <!--
         不开 x-scrollable：该模式下 Scrollbar 会把内容层内联设为 `width: fit-content`，
         内容比容器宽时按 max-content 撑开（无上限），页面内所有 `width: 100%` 的组件会跟着变宽。
         这里要求内容宽度始终限制在内容区宽度内（溢出由容器自身承载），故保持默认
       -->
-      <Scrollbar ref="contentScrollRef" style="height: 100vh">
+      <va-scrollbar ref="contentScrollRef" style="height: 100vh">
         <div class="router-view">
           <RouterView v-slot="{ Component }">
             <Transition name="fade" mode="out-in">
@@ -62,11 +62,11 @@ const asideColStyle = computed(() => ({ position: 'relative' as const, width: `$
           </RouterView>
           <ThemeColorButton />
           <ThemeModeButton />
-          <BackTop v-if="route.meta.backTop !== false" />
+          <va-back-top v-if="route.meta.backTop !== false" />
         </div>
-      </Scrollbar>
-    </Col>
-  </Row>
+      </va-scrollbar>
+    </va-col>
+  </va-row>
 </template>
 <style lang="less" scoped>
 .router-view {

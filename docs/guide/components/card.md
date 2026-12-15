@@ -35,27 +35,27 @@ const loading = ref(true)
 
 ## 基本使用
 
-<Card title="Default size card" :width="300">
+<va-card title="Default size card" :width="300">
   <template #extra>
     <a href="#">more</a>
   </template>
   <p>card content</p>
   <p>card content</p>
   <p>card content</p>
-</Card>
+</va-card>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Card title="Default size card" :width="300">
+  <va-card title="Default size card" :width="300">
     <template #extra>
       <a href="#">more</a>
     </template>
     <p>card content</p>
     <p>card content</p>
     <p>card content</p>
-  </Card>
+  </va-card>
 </template>
 ```
 
@@ -64,11 +64,11 @@ const loading = ref(true)
 ## 在灰色背景上使用无边框的卡片
 
 <div style="display: inline-block; background: #ececec; padding: 30px; border-radius: 8px;">
-  <Card title="Card title" :bordered="false" :width="300">
+  <va-card title="Card title" :bordered="false" :width="300">
     <p>Card content</p>
     <p>Card content</p>
     <p>Card content</p>
-  </Card>
+  </va-card>
 </div>
 
 ::: details Show Code
@@ -76,11 +76,11 @@ const loading = ref(true)
 ```vue
 <template>
   <div style="display: inline-block; background: #ececec; padding: 30px; border-radius: 8px;">
-    <Card title="Card title" :bordered="false" :width="300">
+    <va-card title="Card title" :bordered="false" :width="300">
       <p>Card content</p>
       <p>Card content</p>
       <p>Card content</p>
-    </Card>
+    </va-card>
   </div>
 </template>
 ```
@@ -89,21 +89,21 @@ const loading = ref(true)
 
 ## 简洁卡片
 
-<Card :width="300">
+<va-card :width="300">
   <p>Card content</p>
   <p>Card content</p>
   <p>Card content</p>
-</Card>
+</va-card>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Card :width="300">
+  <va-card :width="300">
     <p>Card content</p>
     <p>Card content</p>
     <p>Card content</p>
-  </Card>
+  </va-card>
 </template>
 ```
 
@@ -111,17 +111,17 @@ const loading = ref(true)
 
 ## 三种尺寸
 
-<Space vertical>
-  <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-  <Card :size="size" :title="`${size.toUpperCase()} size card`" :width="cardWidth[size as keyof typeof cardWidth]">
+<va-space vertical>
+  <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+  <va-card :size="size" :title="`${size.toUpperCase()} size card`" :width="cardWidth[size as keyof typeof cardWidth]">
     <template #extra>
       <a href="#">more</a>
     </template>
     <p>card content</p>
     <p>card content</p>
     <p>card content</p>
-  </Card>
-</Space>
+  </va-card>
+</va-space>
 
 ::: details Show Code
 
@@ -150,17 +150,17 @@ const cardWidth = {
 const size = ref('middle')
 </script>
 <template>
-  <Space vertical>
-    <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-    <Card :size="size" :title="`${size.toUpperCase()} size card`" :width="cardWidth[size as keyof typeof cardWidth]">
+  <va-space vertical>
+    <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+    <va-card :size="size" :title="`${size.toUpperCase()} size card`" :width="cardWidth[size as keyof typeof cardWidth]">
       <template #extra>
         <a href="#">more</a>
       </template>
       <p>card content</p>
       <p>card content</p>
       <p>card content</p>
-    </Card>
-  </Space>
+    </va-card>
+  </va-space>
 </template>
 ```
 
@@ -168,21 +168,21 @@ const size = ref('middle')
 
 ## 鼠标移过时可浮起
 
-<Card hoverable title="Card title" :width="300">
+<va-card hoverable title="Card title" :width="300">
   <p>Card content</p>
   <p>Card content</p>
   <p>Card content</p>
-</Card>
+</va-card>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Card hoverable title="Card title" :width="300">
+  <va-card hoverable title="Card title" :width="300">
     <p>Card content</p>
     <p>Card content</p>
     <p>Card content</p>
-  </Card>
+  </va-card>
 </template>
 ```
 
@@ -190,14 +190,14 @@ const size = ref('middle')
 
 ## 预加载卡片
 
-<Space vertical>
-  <Space align="center">Loading State:<Switch v-model:value="loading" /></Space>
-  <Card :loading="loading" title="Card title" :width="300">
+<va-space vertical>
+  <va-space align="center">Loading State:<va-switch v-model:value="loading" /></va-space>
+  <va-card :loading="loading" title="Card title" :width="300">
     <p>Card content</p>
     <p>Card content</p>
     <p>Card content</p>
-  </Card>
-</Space>
+  </va-card>
+</va-space>
 
 ::: details Show Code
 
@@ -207,14 +207,14 @@ import { ref } from 'vue'
 const loading = ref(true)
 </script>
 <template>
-  <Space vertical>
-    <Space align="center">Loading State:<Switch v-model:value="loading" /></Space>
-    <Card :loading="loading" title="Card title" :width="300">
+  <va-space vertical>
+    <va-space align="center">Loading State:<va-switch v-model:value="loading" /></va-space>
+    <va-card :loading="loading" title="Card title" :width="300">
       <p>Card content</p>
       <p>Card content</p>
       <p>Card content</p>
-    </Card>
-  </Space>
+    </va-card>
+  </va-space>
 </template>
 ```
 
@@ -222,7 +222,7 @@ const loading = ref(true)
 
 ## 自定义样式
 
-<Card
+<va-card
   title="Default size card"
   :width="300"
   :headStyle="{ fontSize: '18px', color: '#fff', backgroundColor: '#1677ff'}"
@@ -231,13 +231,13 @@ const loading = ref(true)
   <p>card content</p>
   <p>card content</p>
   <p>card content</p>
-</Card>
+</va-card>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Card
+  <va-card
     title="Default size card"
     :width="300"
     :headStyle="{ fontSize: '18px', color: '#fff', backgroundColor: '#1677ff'}"
@@ -246,7 +246,7 @@ const loading = ref(true)
     <p>card content</p>
     <p>card content</p>
     <p>card content</p>
-  </Card>
+  </va-card>
 </template>
 ```
 
@@ -254,45 +254,45 @@ const loading = ref(true)
 
 ## 内部嵌套卡片
 
-<Card title="Card title" :width="360">
+<va-card title="Card title" :width="360">
   <p style="font-size: 14px; color: rgba(0, 0, 0, 0.85); margin-bottom: 16px; font-weight: 500;">
     Group title
   </p>
-  <Card title="Inner card title">
+  <va-card title="Inner card title">
     <template #extra>
       <a href="#">More</a>
     </template>
     Inner Card content
-  </Card>
-  <Card title="Inner card title" :style="{ marginTop: '16px' }">
+  </va-card>
+  <va-card title="Inner card title" :style="{ marginTop: '16px' }">
     <template #extra>
       <a href="#">More</a>
     </template>
     Inner Card content
-  </Card>
-</Card>
+  </va-card>
+</va-card>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Card title="Card title" :width="360">
+  <va-card title="Card title" :width="360">
     <p style="font-size: 14px; color: rgba(0, 0, 0, 0.85); margin-bottom: 16px; font-weight: 500;">
       Group title
     </p>
-    <Card title="Inner card title">
+    <va-card title="Inner card title">
       <template #extra>
         <a href="#">More</a>
       </template>
       Inner Card content
-    </Card>
-    <Card title="Inner card title" :style="{ marginTop: '16px' }">
+    </va-card>
+    <va-card title="Inner card title" :style="{ marginTop: '16px' }">
       <template #extra>
         <a href="#">More</a>
       </template>
       Inner Card content
-    </Card>
-  </Card>
+    </va-card>
+  </va-card>
 </template>
 ```
 
@@ -301,23 +301,23 @@ const loading = ref(true)
 ## 栅格卡片
 
 <div style="background-color: #ececec; padding: 20px; border-radius: 8px;">
-  <Row :gutter="16">
-    <Col :span="8">
-      <Card title="Card title" :bordered="false">
+  <va-row :gutter="16">
+    <va-col :span="8">
+      <va-card title="Card title" :bordered="false">
         <p>card content</p>
-      </Card>
-    </Col>
-    <Col :span="8">
-      <Card title="Card title" :bordered="false">
+      </va-card>
+    </va-col>
+    <va-col :span="8">
+      <va-card title="Card title" :bordered="false">
         <p>card content</p>
-      </Card>
-    </Col>
-    <Col :span="8">
-      <Card title="Card title" :bordered="false">
+      </va-card>
+    </va-col>
+    <va-col :span="8">
+      <va-card title="Card title" :bordered="false">
         <p>card content</p>
-      </Card>
-    </Col>
-  </Row>
+      </va-card>
+    </va-col>
+  </va-row>
 </div>
 
 ::: details Show Code
@@ -325,23 +325,23 @@ const loading = ref(true)
 ```vue
 <template>
   <div style="background-color: #ececec; padding: 20px; border-radius: 8px;">
-    <Row :gutter="16">
-      <Col :span="8">
-        <Card title="Card title" :bordered="false">
+    <va-row :gutter="16">
+      <va-col :span="8">
+        <va-card title="Card title" :bordered="false">
           <p>card content</p>
-        </Card>
-      </Col>
-      <Col :span="8">
-        <Card title="Card title" :bordered="false">
+        </va-card>
+      </va-col>
+      <va-col :span="8">
+        <va-card title="Card title" :bordered="false">
           <p>card content</p>
-        </Card>
-      </Col>
-      <Col :span="8">
-        <Card title="Card title" :bordered="false">
+        </va-card>
+      </va-col>
+      <va-col :span="8">
+        <va-card title="Card title" :bordered="false">
           <p>card content</p>
-        </Card>
-      </Col>
-    </Row>
+        </va-card>
+      </va-col>
+    </va-row>
   </div>
 </template>
 ```

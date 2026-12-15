@@ -99,9 +99,9 @@ const sponsors: Sponsor[] = [
 
 ## 赞助
 
-<Flex vertical gap="large">
+<va-flex vertical gap="large">
   <ClientOnly>
-    <TextScroll
+    <va-text-scroll
       v-if="!isMobile"
       class="sponsor-slogan-scroll"
       :items="sloganItem"
@@ -110,10 +110,10 @@ const sponsors: Sponsor[] = [
       :item-style="sloganItemStyle"
       pause-on-mouse-enter
     />
-    <Card v-else class="sponsor-card" :body-style="sloganBodyStyle">
+    <va-card v-else class="sponsor-card" :body-style="sloganBodyStyle">
       {{ sloganItem.title }}
-    </Card>
-    <Segmented
+    </va-card>
+    <va-segmented
       v-if="isMobile"
       v-model:value="sponsorType"
       size="large"
@@ -126,17 +126,17 @@ const sponsors: Sponsor[] = [
           {{ label }}
         </span>
       </template>
-    </Segmented>
-    <Card class="sponsor-card" :size="cardSize">
+    </va-segmented>
+    <va-card class="sponsor-card" :size="cardSize">
       <div class="qrcode-list">
         <div class="qrcode-item" v-for="platform in visiblePlatforms" :key="platform.name">
-          <Tag v-if="!isMobile" class="qrcode-tag" :color="platform.color" size="large" :bordered="false">
+          <va-tag v-if="!isMobile" class="qrcode-tag" :color="platform.color" size="large" :bordered="false">
             <template #icon>
               <component :is="platform.icon" />
             </template>
             {{ platform.name }}
-          </Tag>
-          <Image
+          </va-tag>
+          <va-image
             :src="platform.src"
             :width="qrcodeSize"
             :height="qrcodeSize"
@@ -145,15 +145,15 @@ const sponsors: Sponsor[] = [
           />
         </div>
       </div>
-    </Card>
+    </va-card>
   </ClientOnly>
-  <Alert type="info" :bordered="false" show-icon>
+  <va-alert type="info" :bordered="false" show-icon>
     <template #icon>
       <HeartFilled class="tips-icon" />
     </template>
-    <GradientText :size="24" :weight="700" :gradient="tipsGradient">
+    <va-gradient-text :size="24" :weight="700" :gradient="tipsGradient">
       Vue Amazing UI to YOU：
-    </GradientText>
+    </va-gradient-text>
     <template #description>
       <ul class="tips-list">
         <li>感谢每一位使用者、Issue 提交者与赞助者。</li>
@@ -161,8 +161,8 @@ const sponsors: Sponsor[] = [
         <li>生命不息，迭代不止！</li>
       </ul>
     </template>
-  </Alert>
-</Flex>
+  </va-alert>
+</va-flex>
 
 ## 赞助者 🫡
 
@@ -170,8 +170,8 @@ const sponsors: Sponsor[] = [
 
 *名单排名不分先后，想出现在这里或希望匿名，把信息发到右下角邮箱即可*
 
-<Space gap="small" class="sponsor-wall">
-  <Tooltip v-for="sponsor in sponsors" :key="sponsor.name">
+<va-space gap="small" class="sponsor-wall">
+  <va-tooltip v-for="sponsor in sponsors" :key="sponsor.name">
     <template #tooltip>
       <div class="sponsor-tooltip">
         {{ sponsor.platform }}
@@ -179,7 +179,7 @@ const sponsors: Sponsor[] = [
         {{ sponsor.name }}
       </div>
     </template>
-    <Avatar
+    <va-avatar
       class="sponsor-avatar"
       :class="{ 'sponsor-avatar-bordered': sponsor.needBorder }"
       :size="48"
@@ -192,9 +192,9 @@ const sponsors: Sponsor[] = [
       <template #icon>
         <UserOutlined />
       </template>
-    </Avatar>
-  </Tooltip>
-</Space>
+    </va-avatar>
+  </va-tooltip>
+</va-space>
 
 <style scoped lang="less">
 // 导语三段的段落间距：文档站全局把 .vp-doc p 的 margin 置 0（global.less），

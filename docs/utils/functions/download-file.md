@@ -258,7 +258,7 @@ _自动分流：同源走 `anchor`，跨域走 `iframe`；未传文件名时从 
 
 <br/>
 
-<Button type="primary" @click="handleDownload">下载同源示例文件</Button>
+<va-button type="primary" @click="handleDownload">下载同源示例文件</va-button>
 
 ```vue
 <script setup lang="ts">
@@ -269,7 +269,7 @@ function handleDownload() {
 }
 </script>
 <template>
-  <Button type="primary" @click="handleDownload">下载同源示例文件</Button>
+  <va-button type="primary" @click="handleDownload">下载同源示例文件</va-button>
 </template>
 ```
 

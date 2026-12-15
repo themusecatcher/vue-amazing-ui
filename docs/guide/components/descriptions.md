@@ -122,18 +122,18 @@ const activeColumnTip = computed(() => {
 ## 基本
 
 <ClientOnly>
-  <Descriptions title="User Info">
+  <va-descriptions title="User Info">
     <template #extra>
       <a href="#" @click="onClick">more</a>
     </template>
-    <DescriptionsItem label="UserName">Zhou Maomao</DescriptionsItem>
-    <DescriptionsItem label="Telephone">1810000000</DescriptionsItem>
-    <DescriptionsItem label="Live">Hangzhou, Zhejiang</DescriptionsItem>
-    <DescriptionsItem label="Remark">empty</DescriptionsItem>
-    <DescriptionsItem label="Address"
-      >No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China</DescriptionsItem
+    <va-descriptions-item label="UserName">Zhou Maomao</va-descriptions-item>
+    <va-descriptions-item label="Telephone">1810000000</va-descriptions-item>
+    <va-descriptions-item label="Live">Hangzhou, Zhejiang</va-descriptions-item>
+    <va-descriptions-item label="Remark">empty</va-descriptions-item>
+    <va-descriptions-item label="Address"
+      >No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China</va-descriptions-item
     >
-  </Descriptions>
+  </va-descriptions>
 </ClientOnly>
 
 ::: details Show Code
@@ -145,18 +145,18 @@ const onClick = (): void => {
 }
 </script>
 <template>
-  <Descriptions title="User Info">
+  <va-descriptions title="User Info">
     <template #extra>
       <a href="#" @click="onClick">more</a>
     </template>
-    <DescriptionsItem label="UserName">Zhou Maomao</DescriptionsItem>
-    <DescriptionsItem label="Telephone">1810000000</DescriptionsItem>
-    <DescriptionsItem label="Live">Hangzhou, Zhejiang</DescriptionsItem>
-    <DescriptionsItem label="Remark">empty</DescriptionsItem>
-    <DescriptionsItem label="Address"
-      >No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China</DescriptionsItem
+    <va-descriptions-item label="UserName">Zhou Maomao</va-descriptions-item>
+    <va-descriptions-item label="Telephone">1810000000</va-descriptions-item>
+    <va-descriptions-item label="Live">Hangzhou, Zhejiang</va-descriptions-item>
+    <va-descriptions-item label="Remark">empty</va-descriptions-item>
+    <va-descriptions-item label="Address"
+      >No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China</va-descriptions-item
     >
-  </Descriptions>
+  </va-descriptions>
 </template>
 ```
 
@@ -165,19 +165,19 @@ const onClick = (): void => {
 ## 带边框的
 
 <ClientOnly>
-  <Descriptions title="User Info" bordered>
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing Mode">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Automatic Renewal">YES</DescriptionsItem>
-    <DescriptionsItem label="Order time">2018-04-24 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Usage Time" :span="2">2030-10-10 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Status" :span="3">
-      <Badge status="processing" ripple text="Running" />
-    </DescriptionsItem>
-    <DescriptionsItem label="Negotiated Amount">$80.00</DescriptionsItem>
-    <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-    <DescriptionsItem label="Official Receipts">$60.00</DescriptionsItem>
-    <DescriptionsItem label="Config Info">
+  <va-descriptions title="User Info" bordered>
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing Mode">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Automatic Renewal">YES</va-descriptions-item>
+    <va-descriptions-item label="Order time">2018-04-24 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Usage Time" :span="2">2030-10-10 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Status" :span="3">
+      <va-badge status="processing" ripple text="Running" />
+    </va-descriptions-item>
+    <va-descriptions-item label="Negotiated Amount">$80.00</va-descriptions-item>
+    <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+    <va-descriptions-item label="Official Receipts">$60.00</va-descriptions-item>
+    <va-descriptions-item label="Config Info">
       Data disk type: MongoDB
       <br/>
       Database version: 3.4
@@ -190,27 +190,27 @@ const onClick = (): void => {
       <br/>
       Region: East China 1
       <br/>
-    </DescriptionsItem>
-  </Descriptions>
+    </va-descriptions-item>
+  </va-descriptions>
 </ClientOnly>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Descriptions title="User Info" bordered>
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing Mode">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Automatic Renewal">YES</DescriptionsItem>
-    <DescriptionsItem label="Order time">2018-04-24 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Usage Time" :span="2">2030-10-10 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Status" :span="3">
-      <Badge status="processing" ripple text="Running" />
-    </DescriptionsItem>
-    <DescriptionsItem label="Negotiated Amount">$80.00</DescriptionsItem>
-    <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-    <DescriptionsItem label="Official Receipts">$60.00</DescriptionsItem>
-    <DescriptionsItem label="Config Info">
+  <va-descriptions title="User Info" bordered>
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing Mode">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Automatic Renewal">YES</va-descriptions-item>
+    <va-descriptions-item label="Order time">2018-04-24 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Usage Time" :span="2">2030-10-10 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Status" :span="3">
+      <va-badge status="processing" ripple text="Running" />
+    </va-descriptions-item>
+    <va-descriptions-item label="Negotiated Amount">$80.00</va-descriptions-item>
+    <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+    <va-descriptions-item label="Official Receipts">$60.00</va-descriptions-item>
+    <va-descriptions-item label="Config Info">
       Data disk type: MongoDB
       <br/>
       Database version: 3.4
@@ -223,8 +223,8 @@ const onClick = (): void => {
       <br/>
       Region: East China 1
       <br/>
-    </DescriptionsItem>
-  </Descriptions>
+    </va-descriptions-item>
+  </va-descriptions>
 </template>
 ```
 
@@ -233,19 +233,19 @@ const onClick = (): void => {
 ## 自定义尺寸
 
 <ClientOnly>
-  <Flex vertical>
-    <RadioGroup :options="options" v-model:value="size" button button-style="solid" />
-    <Descriptions bordered title="Custom Size" :size="size">
+  <va-flex vertical>
+    <va-radio-group :options="options" v-model:value="size" button button-style="solid" />
+    <va-descriptions bordered title="Custom Size" :size="size">
       <template #extra>
-        <Button type="primary">Edit</Button>
+        <va-button type="primary">Edit</va-button>
       </template>
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount">$80.00</DescriptionsItem>
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-      <DescriptionsItem label="Config Info">
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount">$80.00</va-descriptions-item>
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+      <va-descriptions-item label="Config Info">
         Data disk type: MongoDB
         <br/>
         Database version: 3.4
@@ -258,20 +258,20 @@ const onClick = (): void => {
         <br/>
         Region: East China 1
         <br/>
-      </DescriptionsItem>
-    </Descriptions>
-    <Descriptions title="Custom Size" :size="size">
+      </va-descriptions-item>
+    </va-descriptions>
+    <va-descriptions title="Custom Size" :size="size">
       <template #extra>
-        <Button type="primary">Edit</Button>
+        <va-button type="primary">Edit</va-button>
       </template>
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount">$80.00</DescriptionsItem>
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-    </Descriptions>
-  </Flex>
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount">$80.00</va-descriptions-item>
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+    </va-descriptions>
+  </va-flex>
 </ClientOnly>
 
 ::: details Show Code
@@ -296,19 +296,19 @@ const options = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="options" v-model:value="size" button button-style="solid" />
-    <Descriptions bordered title="Custom Size" :size="size">
+  <va-flex vertical>
+    <va-radio-group :options="options" v-model:value="size" button button-style="solid" />
+    <va-descriptions bordered title="Custom Size" :size="size">
       <template #extra>
-        <Button type="primary">Edit</Button>
+        <va-button type="primary">Edit</va-button>
       </template>
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount">$80.00</DescriptionsItem>
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-      <DescriptionsItem label="Config Info">
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount">$80.00</va-descriptions-item>
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+      <va-descriptions-item label="Config Info">
         Data disk type: MongoDB
         <br/>
         Database version: 3.4
@@ -321,20 +321,20 @@ const options = [
         <br/>
         Region: East China 1
         <br/>
-      </DescriptionsItem>
-    </Descriptions>
-    <Descriptions title="Custom Size" :size="size">
+      </va-descriptions-item>
+    </va-descriptions>
+    <va-descriptions title="Custom Size" :size="size">
       <template #extra>
-        <Button type="primary">Edit</Button>
+        <va-button type="primary">Edit</va-button>
       </template>
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount">$80.00</DescriptionsItem>
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-    </Descriptions>
-  </Flex>
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount">$80.00</va-descriptions-item>
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+    </va-descriptions>
+  </va-flex>
 </template>
 ```
 
@@ -343,14 +343,14 @@ const options = [
 ## 响应式
 
 <ClientOnly>
-  <Descriptions title="Responsive Descriptions" bordered :column="{ xxl: 4, xl: 3, lg: 3, md: 3, sm: 2, xs: 1 }">
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Amount">$80.00</DescriptionsItem>
-    <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-    <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-    <DescriptionsItem label="Config Info">
+  <va-descriptions title="Responsive Descriptions" bordered :column="{ xxl: 4, xl: 3, lg: 3, md: 3, sm: 2, xs: 1 }">
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Amount">$80.00</va-descriptions-item>
+    <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+    <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+    <va-descriptions-item label="Config Info">
       Data disk type: MongoDB
       <br/>
       Database version: 3.4
@@ -362,22 +362,22 @@ const options = [
       Replication factor: 3
       <br/>
       Region: East China 1
-    </DescriptionsItem>
-  </Descriptions>
+    </va-descriptions-item>
+  </va-descriptions>
 </ClientOnly>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Descriptions title="Responsive Descriptions" bordered :column="{ xxl: 4, xl: 3, lg: 3, md: 3, sm: 2, xs: 1 }">
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Amount">$80.00</DescriptionsItem>
-    <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-    <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-    <DescriptionsItem label="Config Info">
+  <va-descriptions title="Responsive Descriptions" bordered :column="{ xxl: 4, xl: 3, lg: 3, md: 3, sm: 2, xs: 1 }">
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Amount">$80.00</va-descriptions-item>
+    <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+    <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+    <va-descriptions-item label="Config Info">
       Data disk type: MongoDB
       <br/>
       Database version: 3.4
@@ -389,8 +389,8 @@ const options = [
       Replication factor: 3
       <br/>
       Region: East China 1
-    </DescriptionsItem>
-  </Descriptions>
+    </va-descriptions-item>
+  </va-descriptions>
 </template>
 ```
 
@@ -399,30 +399,30 @@ const options = [
 ## 垂直
 
 <ClientOnly>
-  <Descriptions title="User Info" layout="vertical">
-    <DescriptionsItem label="UserName">Zhou Maomao</DescriptionsItem>
-    <DescriptionsItem label="Telephone">1810000000</DescriptionsItem>
-    <DescriptionsItem label="Live">Hangzhou, Zhejiang</DescriptionsItem>
-    <DescriptionsItem label="Address" :span="2">
+  <va-descriptions title="User Info" layout="vertical">
+    <va-descriptions-item label="UserName">Zhou Maomao</va-descriptions-item>
+    <va-descriptions-item label="Telephone">1810000000</va-descriptions-item>
+    <va-descriptions-item label="Live">Hangzhou, Zhejiang</va-descriptions-item>
+    <va-descriptions-item label="Address" :span="2">
       No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China
-    </DescriptionsItem>
-    <DescriptionsItem label="Remark">empty</DescriptionsItem>
-  </Descriptions>
+    </va-descriptions-item>
+    <va-descriptions-item label="Remark">empty</va-descriptions-item>
+  </va-descriptions>
 </ClientOnly>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Descriptions title="User Info" layout="vertical">
-    <DescriptionsItem label="UserName">Zhou Maomao</DescriptionsItem>
-    <DescriptionsItem label="Telephone">1810000000</DescriptionsItem>
-    <DescriptionsItem label="Live">Hangzhou, Zhejiang</DescriptionsItem>
-    <DescriptionsItem label="Address" :span="2">
+  <va-descriptions title="User Info" layout="vertical">
+    <va-descriptions-item label="UserName">Zhou Maomao</va-descriptions-item>
+    <va-descriptions-item label="Telephone">1810000000</va-descriptions-item>
+    <va-descriptions-item label="Live">Hangzhou, Zhejiang</va-descriptions-item>
+    <va-descriptions-item label="Address" :span="2">
       No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China
-    </DescriptionsItem>
-    <DescriptionsItem label="Remark">empty</DescriptionsItem>
-  </Descriptions>
+    </va-descriptions-item>
+    <va-descriptions-item label="Remark">empty</va-descriptions-item>
+  </va-descriptions>
 </template>
 ```
 
@@ -431,19 +431,19 @@ const options = [
 ## 垂直带边框的
 
 <ClientOnly>
-  <Descriptions title="User Info" layout="vertical" bordered>
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing Mode">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Automatic Renewal">YES</DescriptionsItem>
-    <DescriptionsItem label="Order time">2018-04-24 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Usage Time" :span="2">2030-10-10 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Status" :span="3">
-      <Badge status="processing" ripple text="Running" />
-    </DescriptionsItem>
-    <DescriptionsItem label="Negotiated Amount">$80.00</DescriptionsItem>
-    <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-    <DescriptionsItem label="Official Receipts">$60.00</DescriptionsItem>
-    <DescriptionsItem label="Config Info">
+  <va-descriptions title="User Info" layout="vertical" bordered>
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing Mode">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Automatic Renewal">YES</va-descriptions-item>
+    <va-descriptions-item label="Order time">2018-04-24 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Usage Time" :span="2">2030-10-10 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Status" :span="3">
+      <va-badge status="processing" ripple text="Running" />
+    </va-descriptions-item>
+    <va-descriptions-item label="Negotiated Amount">$80.00</va-descriptions-item>
+    <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+    <va-descriptions-item label="Official Receipts">$60.00</va-descriptions-item>
+    <va-descriptions-item label="Config Info">
       Data disk type: MongoDB
       <br/>
       Database version: 3.4
@@ -456,27 +456,27 @@ const options = [
       <br/>
       Region: East China 1
       <br/>
-    </DescriptionsItem>
-  </Descriptions>
+    </va-descriptions-item>
+  </va-descriptions>
 </ClientOnly>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Descriptions title="User Info" layout="vertical" bordered>
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing Mode">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Automatic Renewal">YES</DescriptionsItem>
-    <DescriptionsItem label="Order time">2018-04-24 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Usage Time" :span="2">2030-10-10 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Status" :span="3">
-      <Badge status="processing" ripple text="Running" />
-    </DescriptionsItem>
-    <DescriptionsItem label="Negotiated Amount">$80.00</DescriptionsItem>
-    <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-    <DescriptionsItem label="Official Receipts">$60.00</DescriptionsItem>
-    <DescriptionsItem label="Config Info">
+  <va-descriptions title="User Info" layout="vertical" bordered>
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing Mode">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Automatic Renewal">YES</va-descriptions-item>
+    <va-descriptions-item label="Order time">2018-04-24 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Usage Time" :span="2">2030-10-10 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Status" :span="3">
+      <va-badge status="processing" ripple text="Running" />
+    </va-descriptions-item>
+    <va-descriptions-item label="Negotiated Amount">$80.00</va-descriptions-item>
+    <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+    <va-descriptions-item label="Official Receipts">$60.00</va-descriptions-item>
+    <va-descriptions-item label="Config Info">
       Data disk type: MongoDB
       <br/>
       Database version: 3.4
@@ -489,8 +489,8 @@ const options = [
       <br/>
       Region: East China 1
       <br/>
-    </DescriptionsItem>
-  </Descriptions>
+    </va-descriptions-item>
+  </va-descriptions>
 </template>
 ```
 
@@ -503,22 +503,22 @@ _使用 `colon` 属性关闭标签后的冒号_
 <br/>
 
 <ClientOnly>
-  <Descriptions title="User Info" :colon="false">
-    <DescriptionsItem label="UserName">Zhou Maomao</DescriptionsItem>
-    <DescriptionsItem label="Telephone">1810000000</DescriptionsItem>
-    <DescriptionsItem label="Live">Hangzhou, Zhejiang</DescriptionsItem>
-  </Descriptions>
+  <va-descriptions title="User Info" :colon="false">
+    <va-descriptions-item label="UserName">Zhou Maomao</va-descriptions-item>
+    <va-descriptions-item label="Telephone">1810000000</va-descriptions-item>
+    <va-descriptions-item label="Live">Hangzhou, Zhejiang</va-descriptions-item>
+  </va-descriptions>
 </ClientOnly>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Descriptions title="User Info" :colon="false">
-    <DescriptionsItem label="UserName">Zhou Maomao</DescriptionsItem>
-    <DescriptionsItem label="Telephone">1810000000</DescriptionsItem>
-    <DescriptionsItem label="Live">Hangzhou, Zhejiang</DescriptionsItem>
-  </Descriptions>
+  <va-descriptions title="User Info" :colon="false">
+    <va-descriptions-item label="UserName">Zhou Maomao</va-descriptions-item>
+    <va-descriptions-item label="Telephone">1810000000</va-descriptions-item>
+    <va-descriptions-item label="Live">Hangzhou, Zhejiang</va-descriptions-item>
+  </va-descriptions>
 </template>
 ```
 
@@ -527,14 +527,14 @@ _使用 `colon` 属性关闭标签后的冒号_
 ## 标签对齐
 
 <ClientOnly>
-  <Flex vertical>
-    <RadioGroup :options="labelAlignOptions" v-model:value="labelAlign" button button-style="solid" />
-    <Descriptions title="User Info" bordered :labelAlign="labelAlign">
-      <DescriptionsItem label="UserName">Zhou Maomao</DescriptionsItem>
-      <DescriptionsItem label="Telephone">1810000000</DescriptionsItem>
-      <DescriptionsItem label="Live">Hangzhou, Zhejiang</DescriptionsItem>
-    </Descriptions>
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="labelAlignOptions" v-model:value="labelAlign" button button-style="solid" />
+    <va-descriptions title="User Info" bordered :labelAlign="labelAlign">
+      <va-descriptions-item label="UserName">Zhou Maomao</va-descriptions-item>
+      <va-descriptions-item label="Telephone">1810000000</va-descriptions-item>
+      <va-descriptions-item label="Live">Hangzhou, Zhejiang</va-descriptions-item>
+    </va-descriptions>
+  </va-flex>
 </ClientOnly>
 
 ::: details Show Code
@@ -559,14 +559,14 @@ const labelAlignOptions = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="labelAlignOptions" v-model:value="labelAlign" button button-style="solid" />
-    <Descriptions title="User Info" bordered :labelAlign="labelAlign">
-      <DescriptionsItem label="UserName">Zhou Maomao</DescriptionsItem>
-      <DescriptionsItem label="Telephone">1810000000</DescriptionsItem>
-      <DescriptionsItem label="Live">Hangzhou, Zhejiang</DescriptionsItem>
-    </Descriptions>
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="labelAlignOptions" v-model:value="labelAlign" button button-style="solid" />
+    <va-descriptions title="User Info" bordered :labelAlign="labelAlign">
+      <va-descriptions-item label="UserName">Zhou Maomao</va-descriptions-item>
+      <va-descriptions-item label="Telephone">1810000000</va-descriptions-item>
+      <va-descriptions-item label="Live">Hangzhou, Zhejiang</va-descriptions-item>
+    </va-descriptions>
+  </va-flex>
 </template>
 ```
 
@@ -575,32 +575,32 @@ const labelAlignOptions = [
 ## 自定义类名
 
 <ClientOnly>
-  <Descriptions
+  <va-descriptions
     bordered
     title="Custom Class"
     labelClass="descriptions-demo-label"
     contentClass="descriptions-demo-content"
   >
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-  </Descriptions>
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+  </va-descriptions>
 </ClientOnly>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Descriptions
+  <va-descriptions
     bordered
     title="Custom Class"
     labelClass="descriptions-demo-label"
     contentClass="descriptions-demo-content"
   >
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-  </Descriptions>
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+  </va-descriptions>
 </template>
 
 <style lang="less">
@@ -630,34 +630,34 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
 <br/>
 
 <ClientOnly>
-  <Descriptions>
+  <va-descriptions>
     <template #header>
-      <Flex align="center" justify="space-between" style="width: 100%">
+      <va-flex align="center" justify="space-between" style="width: 100%">
         <span style="font-weight: 600; font-size: 16px">Custom Header</span>
-        <Button type="primary">Edit</Button>
-      </Flex>
+        <va-button type="primary">Edit</va-button>
+      </va-flex>
     </template>
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-  </Descriptions>
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+  </va-descriptions>
 </ClientOnly>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Descriptions>
+  <va-descriptions>
     <template #header>
-      <Flex align="center" justify="space-between" style="width: 100%">
+      <va-flex align="center" justify="space-between" style="width: 100%">
         <span style="font-weight: 600; font-size: 16px">Custom Header</span>
-        <Button type="primary">Edit</Button>
-      </Flex>
+        <va-button type="primary">Edit</va-button>
+      </va-flex>
     </template>
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-  </Descriptions>
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+  </va-descriptions>
 </template>
 ```
 
@@ -666,25 +666,25 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
 ## 自定义内容 & 标签样式
 
 <ClientOnly>
-  <Flex vertical>
-    <Descriptions
+  <va-flex vertical>
+    <va-descriptions
       bordered
       title="Custom Style"
       :labelStyle="{ fontWeight: 800, color: '#faad14' }"
       :contentStyle="{ fontWeight: 600, color: '#1677ff' }"
     >
       <template #extra>
-        <Button type="primary">Edit</Button>
+        <va-button type="primary">Edit</va-button>
       </template>
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount" :labelStyle="{ color: '#52c41a' }" :contentStyle="{ color: '#ff4d4f' }"
-        >$80.00</DescriptionsItem
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount" :labelStyle="{ color: '#52c41a' }" :contentStyle="{ color: '#ff4d4f' }"
+        >$80.00</va-descriptions-item
       >
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-      <DescriptionsItem label="Config Info">
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+      <va-descriptions-item label="Config Info">
         Data disk type: MongoDB
         <br/>
         Database version: 3.4
@@ -697,51 +697,51 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
         <br/>
         Region: East China 1
         <br/>
-      </DescriptionsItem>
-    </Descriptions>
-    <Descriptions
+      </va-descriptions-item>
+    </va-descriptions>
+    <va-descriptions
       title="Custom Style"
       :labelStyle="{ fontWeight: 800, color: '#faad14' }"
       :contentStyle="{ fontWeight: 600, color: '#1677ff' }"
     >
       <template #extra>
-        <Button type="primary">Edit</Button>
+        <va-button type="primary">Edit</va-button>
       </template>
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount" :labelStyle="{ color: '#52c41a' }" :contentStyle="{ color: '#ff4d4f' }"
-        >$80.00</DescriptionsItem
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount" :labelStyle="{ color: '#52c41a' }" :contentStyle="{ color: '#ff4d4f' }"
+        >$80.00</va-descriptions-item
       >
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-    </Descriptions>
-  </Flex>
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+    </va-descriptions>
+  </va-flex>
 </ClientOnly>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Flex vertical>
-    <Descriptions
+  <va-flex vertical>
+    <va-descriptions
       bordered
       title="Custom Style"
       :labelStyle="{ fontWeight: 800, color: '#faad14' }"
       :contentStyle="{ fontWeight: 600, color: '#1677ff' }"
     >
       <template #extra>
-        <Button type="primary">Edit</Button>
+        <va-button type="primary">Edit</va-button>
       </template>
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount" :labelStyle="{ color: '#52c41a' }" :contentStyle="{ color: '#ff4d4f' }"
-        >$80.00</DescriptionsItem
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount" :labelStyle="{ color: '#52c41a' }" :contentStyle="{ color: '#ff4d4f' }"
+        >$80.00</va-descriptions-item
       >
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-      <DescriptionsItem label="Config Info">
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+      <va-descriptions-item label="Config Info">
         Data disk type: MongoDB
         <br/>
         Database version: 3.4
@@ -754,26 +754,26 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
         <br/>
         Region: East China 1
         <br/>
-      </DescriptionsItem>
-    </Descriptions>
-    <Descriptions
+      </va-descriptions-item>
+    </va-descriptions>
+    <va-descriptions
       title="Custom Style"
       :labelStyle="{ fontWeight: 800, color: '#faad14' }"
       :contentStyle="{ fontWeight: 600, color: '#1677ff' }"
     >
       <template #extra>
-        <Button type="primary">Edit</Button>
+        <va-button type="primary">Edit</va-button>
       </template>
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount" :labelStyle="{ color: '#52c41a' }" :contentStyle="{ color: '#ff4d4f' }"
-        >$80.00</DescriptionsItem
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount" :labelStyle="{ color: '#52c41a' }" :contentStyle="{ color: '#ff4d4f' }"
+        >$80.00</va-descriptions-item
       >
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-    </Descriptions>
-  </Flex>
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+    </va-descriptions>
+  </va-flex>
 </template>
 ```
 
@@ -781,59 +781,59 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
 
 ## 描述列表配置器
 
-<Flex vertical>
-  <Row :gutter="[24, 12]">
-    <Col :span="6">
-      <Flex gap="small" vertical>
+<va-flex vertical>
+  <va-row :gutter="[24, 12]">
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         title:
-        <Input v-model:value="state.title" placeholder="title" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+        <va-input v-model:value="state.title" placeholder="title" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         extra:
-        <Input v-model:value="state.extra" placeholder="extra" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
+        <va-input v-model:value="state.extra" placeholder="extra" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
         bordered:
-        <Switch v-model:value="state.bordered" />
-      </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
+        <va-switch v-model:value="state.bordered" />
+      </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
         layout:
-        <Switch v-model:value="state.layout" checked-value="vertical" un-checked-value="horizontal" />
-      </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+        <va-switch v-model:value="state.layout" checked-value="vertical" un-checked-value="horizontal" />
+      </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         size:
-        <Select :options="options" v-model:value="state.size" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
+        <va-select :options="options" v-model:value="state.size" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
         colon:
-        <Switch v-model:value="state.colon" />
-      </Space>
-    </Col>
-    <Col :span="24">
-      <Flex gap="small" vertical>
-        <Flex align="center" wrap="wrap">
+        <va-switch v-model:value="state.colon" />
+      </va-space>
+    </va-col>
+    <va-col :span="24">
+      <va-flex gap="small" vertical>
+        <va-flex align="center" wrap="wrap">
           column:
-          <Segmented v-model:value="state.columnMode" :options="columnModeOptions" />
-          <InputNumber
+          <va-segmented v-model:value="state.columnMode" :options="columnModeOptions" />
+          <va-input-number
             v-if="state.columnMode === 'number'"
             v-model:value="state.columnValue"
             :min="1"
             :max="9"
           />
           <span class="descriptions-column-tip">{{ activeColumnTip }}</span>
-        </Flex>
-        <Flex v-if="state.columnMode === 'responsive'" align="flex-start" wrap="wrap">
-          <Flex
+        </va-flex>
+        <va-flex v-if="state.columnMode === 'responsive'" align="flex-start" wrap="wrap">
+          <va-flex
             v-for="bp in breakpoints"
             :key="bp.key"
             gap="small"
@@ -841,71 +841,71 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
             align="center"
             class="descriptions-column-breakpoint"
           >
-            <Tag size="small" :color="bp.key === currentBreakpoint ? 'processing' : undefined">
+            <va-tag size="small" :color="bp.key === currentBreakpoint ? 'processing' : undefined">
               {{ bp.key }}
-            </Tag>
+            </va-tag>
             <span class="descriptions-column-rule">{{ bp.rule }}</span>
-            <InputNumber v-model:value="state.column[bp.key]" :min="1" :max="9" />
-          </Flex>
-        </Flex>
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+            <va-input-number v-model:value="state.column[bp.key]" :min="1" :max="9" />
+          </va-flex>
+        </va-flex>
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         labelAlign:
-        <Select :options="labelAlignOptions" v-model:value="state.labelAlign" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+        <va-select :options="labelAlignOptions" v-model:value="state.labelAlign" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         labelStyle fontSize:
-        <Input v-model:value="state.labelStyle.fontSize" placeholder="labelStyle fontSize" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+        <va-input v-model:value="state.labelStyle.fontSize" placeholder="labelStyle fontSize" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         labelStyle color:
-        <ColorPicker v-model:value="state.labelStyle.color" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+        <va-color-picker v-model:value="state.labelStyle.color" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         labelStyle fontWeight:
-        <InputNumber
+        <va-input-number
           v-model:value="state.labelStyle.fontWeight"
           :step="100"
           :min="100"
           :max="1000"
           placeholder="labelStyle fontWeight"
         />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         contentStyle fontSize:
-        <Input v-model:value="state.contentStyle.fontSize" placeholder="contentStyle fontSize" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+        <va-input v-model:value="state.contentStyle.fontSize" placeholder="contentStyle fontSize" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         contentStyle color:
-        <ColorPicker v-model:value="state.contentStyle.color" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+        <va-color-picker v-model:value="state.contentStyle.color" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         contentStyle fontWeight:
-        <InputNumber
+        <va-input-number
           v-model:value="state.contentStyle.fontWeight"
           :step="100"
           :min="100"
           :max="1000"
           placeholder="contentStyle fontWeight"
         />
-      </Flex>
-    </Col>
-  </Row>
-  <Descriptions
+      </va-flex>
+    </va-col>
+  </va-row>
+  <va-descriptions
     :title="state.title"
     :extra="state.extra"
     :bordered="state.bordered"
@@ -917,21 +917,21 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
     :label-style="state.labelStyle"
     :content-style="state.contentStyle"
   >
-    <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-    <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-    <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Amount">$80.00</DescriptionsItem>
-    <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-    <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-    <DescriptionsItem label="Status" :span="1">
-      <Badge status="processing" ripple text="Running" />
-    </DescriptionsItem>
-    <DescriptionsItem label="Usage Time" :span="2">2030-04-24 18:00:00</DescriptionsItem>
-    <DescriptionsItem label="Address" :span="3"
-      >No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China</DescriptionsItem
+    <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+    <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+    <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Amount">$80.00</va-descriptions-item>
+    <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+    <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+    <va-descriptions-item label="Status" :span="1">
+      <va-badge status="processing" ripple text="Running" />
+    </va-descriptions-item>
+    <va-descriptions-item label="Usage Time" :span="2">2030-04-24 18:00:00</va-descriptions-item>
+    <va-descriptions-item label="Address" :span="3"
+      >No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China</va-descriptions-item
     >
-  </Descriptions>
-</Flex>
+  </va-descriptions>
+</va-flex>
 
 ::: details Show Code
 
@@ -1040,59 +1040,59 @@ const activeColumnTip = computed(() => {
 })
 </script>
 <template>
-  <Flex vertical>
-    <Row :gutter="[24, 12]">
-      <Col :span="6">
-        <Flex gap="small" vertical>
+  <va-flex vertical>
+    <va-row :gutter="[24, 12]">
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           title:
-          <Input v-model:value="state.title" placeholder="title" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+          <va-input v-model:value="state.title" placeholder="title" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           extra:
-          <Input v-model:value="state.extra" placeholder="extra" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-input v-model:value="state.extra" placeholder="extra" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           bordered:
-          <Switch v-model:value="state.bordered" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-switch v-model:value="state.bordered" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           layout:
-          <Switch v-model:value="state.layout" checked-value="vertical" un-checked-value="horizontal" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+          <va-switch v-model:value="state.layout" checked-value="vertical" un-checked-value="horizontal" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           size:
-          <Select :options="options" v-model:value="state.size" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-select :options="options" v-model:value="state.size" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           colon:
-          <Switch v-model:value="state.colon" />
-        </Space>
-      </Col>
-      <Col :span="24">
-        <Flex gap="small" vertical>
-          <Flex align="center" wrap="wrap">
+          <va-switch v-model:value="state.colon" />
+        </va-space>
+      </va-col>
+      <va-col :span="24">
+        <va-flex gap="small" vertical>
+          <va-flex align="center" wrap="wrap">
             column:
-            <Segmented v-model:value="state.columnMode" :options="columnModeOptions" />
-            <InputNumber
+            <va-segmented v-model:value="state.columnMode" :options="columnModeOptions" />
+            <va-input-number
               v-if="state.columnMode === 'number'"
               v-model:value="state.columnValue"
               :min="1"
               :max="9"
             />
             <span class="descriptions-column-tip">{{ activeColumnTip }}</span>
-          </Flex>
-          <Flex v-if="state.columnMode === 'responsive'" align="flex-start" wrap="wrap">
-            <Flex
+          </va-flex>
+          <va-flex v-if="state.columnMode === 'responsive'" align="flex-start" wrap="wrap">
+            <va-flex
               v-for="bp in breakpoints"
               :key="bp.key"
               gap="small"
@@ -1100,71 +1100,71 @@ const activeColumnTip = computed(() => {
               align="center"
               class="descriptions-column-breakpoint"
             >
-              <Tag size="small" :color="bp.key === currentBreakpoint ? 'processing' : undefined">
+              <va-tag size="small" :color="bp.key === currentBreakpoint ? 'processing' : undefined">
                 {{ bp.key }}
-              </Tag>
+              </va-tag>
               <span class="descriptions-column-rule">{{ bp.rule }}</span>
-              <InputNumber v-model:value="state.column[bp.key]" :min="1" :max="9" />
-            </Flex>
-          </Flex>
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+              <va-input-number v-model:value="state.column[bp.key]" :min="1" :max="9" />
+            </va-flex>
+          </va-flex>
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           labelAlign:
-          <Select :options="labelAlignOptions" v-model:value="state.labelAlign" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+          <va-select :options="labelAlignOptions" v-model:value="state.labelAlign" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           labelStyle fontSize:
-          <Input v-model:value="state.labelStyle.fontSize" placeholder="labelStyle fontSize" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+          <va-input v-model:value="state.labelStyle.fontSize" placeholder="labelStyle fontSize" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           labelStyle color:
-          <ColorPicker v-model:value="state.labelStyle.color" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+          <va-color-picker v-model:value="state.labelStyle.color" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           labelStyle fontWeight:
-          <InputNumber
+          <va-input-number
             v-model:value="state.labelStyle.fontWeight"
             :step="100"
             :min="100"
             :max="1000"
             placeholder="labelStyle fontWeight"
           />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           contentStyle fontSize:
-          <Input v-model:value="state.contentStyle.fontSize" placeholder="contentStyle fontSize" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+          <va-input v-model:value="state.contentStyle.fontSize" placeholder="contentStyle fontSize" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           contentStyle color:
-          <ColorPicker v-model:value="state.contentStyle.color" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+          <va-color-picker v-model:value="state.contentStyle.color" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           contentStyle fontWeight:
-          <InputNumber
+          <va-input-number
             v-model:value="state.contentStyle.fontWeight"
             :step="100"
             :min="100"
             :max="1000"
             placeholder="contentStyle fontWeight"
           />
-        </Flex>
-      </Col>
-    </Row>
-    <Descriptions
+        </va-flex>
+      </va-col>
+    </va-row>
+    <va-descriptions
       :title="state.title"
       :extra="state.extra"
       :bordered="state.bordered"
@@ -1176,21 +1176,21 @@ const activeColumnTip = computed(() => {
       :label-style="state.labelStyle"
       :content-style="state.contentStyle"
     >
-      <DescriptionsItem label="Product">Cloud Database</DescriptionsItem>
-      <DescriptionsItem label="Billing">Prepaid</DescriptionsItem>
-      <DescriptionsItem label="Time">18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Amount">$80.00</DescriptionsItem>
-      <DescriptionsItem label="Discount">$20.00</DescriptionsItem>
-      <DescriptionsItem label="Official">$60.00</DescriptionsItem>
-      <DescriptionsItem label="Status" :span="1">
-        <Badge status="processing" ripple text="Running" />
-      </DescriptionsItem>
-      <DescriptionsItem label="Usage Time" :span="2">2030-04-24 18:00:00</DescriptionsItem>
-      <DescriptionsItem label="Address" :span="3"
-        >No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China</DescriptionsItem
+      <va-descriptions-item label="Product">Cloud Database</va-descriptions-item>
+      <va-descriptions-item label="Billing">Prepaid</va-descriptions-item>
+      <va-descriptions-item label="Time">18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Amount">$80.00</va-descriptions-item>
+      <va-descriptions-item label="Discount">$20.00</va-descriptions-item>
+      <va-descriptions-item label="Official">$60.00</va-descriptions-item>
+      <va-descriptions-item label="Status" :span="1">
+        <va-badge status="processing" ripple text="Running" />
+      </va-descriptions-item>
+      <va-descriptions-item label="Usage Time" :span="2">2030-04-24 18:00:00</va-descriptions-item>
+      <va-descriptions-item label="Address" :span="3"
+        >No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China</va-descriptions-item
       >
-    </Descriptions>
-  </Flex>
+    </va-descriptions>
+  </va-flex>
 </template>
 <style lang="less">
 .descriptions-column-breakpoint {

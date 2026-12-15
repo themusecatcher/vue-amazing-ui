@@ -43,42 +43,42 @@ const customStyle = {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Breadcrumb :routes="routes" />
+    <va-breadcrumb :routes="routes" />
     <h2 class="mt30 mb10">自定义分隔符</h2>
-    <Flex vertical>
-      <Breadcrumb :routes="routes" separator="/" />
-      <Breadcrumb :routes="routes">
+    <va-flex vertical>
+      <va-breadcrumb :routes="routes" separator="/" />
+      <va-breadcrumb :routes="routes">
         <template #separator>
           <ArrowRightOutlined />
         </template>
-      </Breadcrumb>
-      <Breadcrumb :routes="routes">
+      </va-breadcrumb>
+      <va-breadcrumb :routes="routes">
         <template #separator>
           <DoubleRightOutlined />
         </template>
-      </Breadcrumb>
-    </Flex>
+      </va-breadcrumb>
+    </va-flex>
     <h2 class="mt30 mb10">自定义样式</h2>
-    <Flex vertical>
-      <Breadcrumb
+    <va-flex vertical>
+      <va-breadcrumb
         :routes="longNameRoutes"
         breadcrumb-class="custom-breadcrumb-class"
         :max-width="210"
         :style="customStyle"
       />
-      <Breadcrumb
+      <va-breadcrumb
         :routes="longNameRoutes"
         :max-width="210"
         :breadcrumb-style="{ fontSize: '20px' }"
         :style="customStyle"
       />
-      <Breadcrumb
+      <va-breadcrumb
         :routes="longNameRoutes"
         :breadcrumb-style="{ fontSize: '20px', height: '40px' }"
         :separator-style="{ fontSize: '18px' }"
         :max-width="210"
       />
-      <Breadcrumb
+      <va-breadcrumb
         :routes="longNameRoutes"
         :breadcrumb-style="{ fontSize: '20px', height: '40px' }"
         :separator-style="{ fontSize: '18px' }"
@@ -87,8 +87,8 @@ const customStyle = {
         <template #separator>
           <ArrowRightOutlined />
         </template>
-      </Breadcrumb>
-      <Breadcrumb
+      </va-breadcrumb>
+      <va-breadcrumb
         :routes="longNameRoutes"
         :breadcrumb-style="{ fontSize: '20px', height: '40px' }"
         :separator-style="{ fontSize: '18px' }"
@@ -98,10 +98,10 @@ const customStyle = {
           <ArrowRightOutlined v-if="index === 0" />
           <DoubleRightOutlined v-if="index === 1" />
         </template>
-      </Breadcrumb>
-    </Flex>
+      </va-breadcrumb>
+    </va-flex>
     <h2 class="mt30 mb10">新页面打开目标链接</h2>
-    <Breadcrumb :routes="routes" target="_blank" />
+    <va-breadcrumb :routes="routes" target="_blank" />
   </div>
 </template>
 <style lang="less" scoped>

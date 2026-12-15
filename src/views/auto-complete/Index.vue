@@ -223,21 +223,21 @@ const panelZIndexValue = ref('')
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="value1"
           :options="options1"
           :width="200"
           placeholder="input here"
           @search="onSearch1"
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">自定义选项</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="value2"
           :options="options2"
           :width="200"
@@ -248,33 +248,39 @@ const panelZIndexValue = ref('')
             {{ String(val).split('@')[0] }} @
             <span style="font-weight: bold">{{ String(val).split('@')[1] }}</span>
           </template>
-        </AutoComplete>
-      </Space>
-    </Space>
+        </va-auto-complete>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">自定义输入组件</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete v-model:value="value3" :options="options3" :width="200" @search="onSearch3" @select="onSelect3">
-          <Textarea placeholder="input here" style="height: 50px" />
-        </AutoComplete>
-      </Space>
-    </Space>
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
+          v-model:value="value3"
+          :options="options3"
+          :width="200"
+          @search="onSearch3"
+          @select="onSelect3"
+        >
+          <va-textarea placeholder="input here" style="height: 50px" />
+        </va-auto-complete>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">不区分大小写</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="value4"
           :options="options4"
           :width="200"
           placeholder="input here"
           :filter-option="filterOption"
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">查询模式 - 确定类目</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete v-model:value="value5" :options="options5" :width="250" :dropdown-match-select-width="500">
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete v-model:value="value5" :options="options5" :width="250" :dropdown-match-select-width="500">
           <template #option="item">
             <template v-if="item.options">
               <div style="display: flex; justify-content: space-between; align-items: center">
@@ -299,14 +305,20 @@ const panelZIndexValue = ref('')
               </div>
             </template>
           </template>
-          <InputSearch placeholder="input here" size="large" />
-        </AutoComplete>
-      </Space>
-    </Space>
+          <va-input-search placeholder="input here" size="large" />
+        </va-auto-complete>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">查询模式 - 不确定类目</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete v-model:value="value6" :options="options6" :width="300" @select="onSelect6" @search="onSearch6">
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
+          v-model:value="value6"
+          :options="options6"
+          :width="300"
+          @select="onSelect6"
+          @search="onSearch6"
+        >
           <template #option="item">
             <div style="display: flex; justify-content: space-between">
               <span>
@@ -322,14 +334,14 @@ const panelZIndexValue = ref('')
               <span>{{ item.count }} results</span>
             </div>
           </template>
-          <InputSearch size="large" placeholder="input here" allow-clear :search-props="{ type: 'primary' }" />
-        </AutoComplete>
-      </Space>
-    </Space>
+          <va-input-search size="large" placeholder="input here" allow-clear :search-props="{ type: 'primary' }" />
+        </va-auto-complete>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">自定义状态</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="value7"
           :options="options7"
           :width="200"
@@ -338,7 +350,7 @@ const panelZIndexValue = ref('')
           @search="onSearch7"
           @select="onSelect7"
         />
-        <AutoComplete
+        <va-auto-complete
           v-model:value="value8"
           :options="options7"
           :width="200"
@@ -349,12 +361,12 @@ const panelZIndexValue = ref('')
           @select="onSelect7"
           @clear="onClear"
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">无边框</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="value9"
           :options="options7"
           :width="200"
@@ -363,12 +375,12 @@ const panelZIndexValue = ref('')
           @search="onSearch7"
           @select="onSelect7"
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">自定义清除按钮</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="value10"
           :options="options7"
           :width="200"
@@ -377,7 +389,7 @@ const panelZIndexValue = ref('')
           @search="onSearch7"
           @select="onSelect7"
         />
-        <AutoComplete
+        <va-auto-complete
           v-model:value="value11"
           :options="options7"
           :width="200"
@@ -401,45 +413,45 @@ const panelZIndexValue = ref('')
               ></path>
             </svg>
           </template>
-        </AutoComplete>
-      </Space>
-    </Space>
+        </va-auto-complete>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">下拉面板宽度</h2>
     <p class="mb10">
       通过 <code>dropdownMatchSelectWidth</code> 指定面板宽度：<code>true</code> 与输入框等宽；<code>false</code>
       时以输入框宽度为最小宽度、内容更宽则随之撑开；数字则为固定宽度
     </p>
-    <Space :gap="40">
-      <AutoComplete
+    <va-space :gap="40">
+      <va-auto-complete
         v-model:value="valueMatchWidthTrue"
         :options="optionsMatchWidth"
         :width="200"
         placeholder="面板与输入框等宽"
       />
-      <AutoComplete
+      <va-auto-complete
         v-model:value="valueMatchWidthFalse"
         :options="optionsMatchWidth"
         :width="200"
         placeholder="面板由内容撑开"
         :dropdown-match-select-width="false"
       />
-      <AutoComplete
+      <va-auto-complete
         v-model:value="valueMatchWidth"
         :options="optionsMatchWidth"
         :width="200"
         placeholder="面板宽 300"
         :dropdown-match-select-width="300"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">下拉面板挂载容器</h2>
     <p class="mb10">
       不传 <code>to</code> 时面板优先挂到最近的承载层内容容器（<code>Modal</code> / <code>Drawer</code> /
       <code>Dialog</code> 卡片或上层浮层面板），无承载层时为 <code>body</code>；设为 <code>false</code> 时面板留在原地
     </p>
-    <Space>
-      <AutoComplete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="默认挂载" />
-      <AutoComplete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="留在原地" :to="false" />
-    </Space>
+    <va-space>
+      <va-auto-complete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="默认挂载" />
+      <va-auto-complete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="留在原地" :to="false" />
+    </va-space>
     <h2 class="mt30 mb10">自定义下拉面板</h2>
     <p class="mb10">
       面板本体（底色 / 边框 / 圆角 / 阴影 / 裁剪）用 <code>dropdownMenuStyle</code> 即可，它落在
@@ -447,14 +459,14 @@ const panelZIndexValue = ref('')
       <code>popupClassName</code>（其样式需写在全局样式中， <code>scoped</code> 样式无法命中）；<code>zIndex</code>
       用于覆盖面板层级（默认 <code>1050</code>，需与其它浮层同时展开才能看出上下关系）
     </p>
-    <Flex gap="large" wrap="wrap">
-      <Flex vertical gap="small" align="start">
+    <va-flex gap="large" wrap="wrap">
+      <va-flex vertical gap="small" align="start">
         <span class="demo-label">默认面板</span>
-        <AutoComplete v-model:value="panelValue" :options="options4" :width="180" placeholder="input here" />
-      </Flex>
-      <Flex vertical gap="small" align="start">
+        <va-auto-complete v-model:value="panelValue" :options="options4" :width="180" placeholder="input here" />
+      </va-flex>
+      <va-flex vertical gap="small" align="start">
         <span class="demo-label">自定义类名与样式</span>
-        <AutoComplete
+        <va-auto-complete
           v-model:value="panelCustomValue"
           :options="options4"
           :width="180"
@@ -468,71 +480,77 @@ const panelZIndexValue = ref('')
             overflow: 'hidden'
           }"
         />
-      </Flex>
-      <Flex vertical gap="small" align="start">
+      </va-flex>
+      <va-flex vertical gap="small" align="start">
         <span class="demo-label">自定义层级</span>
-        <AutoComplete
+        <va-auto-complete
           v-model:value="panelZIndexValue"
           :options="options4"
           :width="180"
           placeholder="input here"
           :z-index="1200"
         />
-      </Flex>
-    </Flex>
+      </va-flex>
+    </va-flex>
     <h2 class="mt30 mb10">三种尺寸</h2>
-    <Space vertical>
-      <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-      <Space :gap="40">
-        <Space vertical>
-          <AutoComplete v-model:value="valueS" :options="optionsD" :width="200" placeholder="input here" :size="size" />
-        </Space>
-      </Space>
-    </Space>
+    <va-space vertical>
+      <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+      <va-space :gap="40">
+        <va-space vertical>
+          <va-auto-complete
+            v-model:value="valueS"
+            :options="optionsD"
+            :width="200"
+            placeholder="input here"
+            :size="size"
+          />
+        </va-space>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">禁用</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete v-model:value="valueD" :options="optionsD" :width="200" placeholder="input here" disabled />
-      </Space>
-    </Space>
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete v-model:value="valueD" :options="optionsD" :width="200" placeholder="input here" disabled />
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">禁用选项</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete v-model:value="valueDD" :options="optionsD" :width="200" placeholder="input here" />
-      </Space>
-    </Space>
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete v-model:value="valueDD" :options="optionsD" :width="200" placeholder="input here" />
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">字符串数组数据源</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete v-model:value="valueArr" :options="optionsArr" :width="200" placeholder="input here" />
-      </Space>
-    </Space>
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete v-model:value="valueArr" :options="optionsArr" :width="200" placeholder="input here" />
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">分组数据源</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete v-model:value="valueGroup" :options="optionsGroup" :width="200" placeholder="input here" />
-      </Space>
-    </Space>
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete v-model:value="valueGroup" :options="optionsGroup" :width="200" placeholder="input here" />
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">键盘/悬浮回填</h2>
     <p class="mb10"
       >键盘 <code>↑</code> <code>↓</code> 导航选项时会回填选中项到输入框中，按 <code>Enter</code> 确认选中，按
       <code>Esc</code> 还原输入，悬浮选项同样会回填。</p
     >
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="valueBackfill"
           :options="optionsBackfill"
           :width="200"
           placeholder="input here"
           backfill
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">受控展开</h2>
     <p class="mb10">通过 <code>open</code> 控制面板显隐，配合 <code>dropdownVisibleChange</code> 事件使用。</p>
-    <Space>
-      <AutoComplete
+    <va-space>
+      <va-auto-complete
         v-model:value="valueOpen"
         :options="optionsOpen"
         :open="openControlled"
@@ -540,35 +558,35 @@ const panelZIndexValue = ref('')
         placeholder="input here"
         @dropdown-visible-change="openControlled = $event"
       />
-      <Button type="primary" @click="openControlled = !openControlled"
-        >{{ openControlled ? '收起' : '展开' }}下拉</Button
+      <va-button type="primary" @click="openControlled = !openControlled"
+        >{{ openControlled ? '收起' : '展开' }}下拉</va-button
       >
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">默认展开</h2>
     <p class="mb10">初始即展开面板，区别于受控的 <code>open</code>，初始值生效后不受外部状态控制。</p>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="valueDefaultOpen"
           :options="optionsOpen"
           :width="200"
           placeholder="input here"
           default-open
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">关闭默认高亮首项</h2>
-    <Space :gap="40">
-      <Space vertical>
-        <AutoComplete
+    <va-space :gap="40">
+      <va-space vertical>
+        <va-auto-complete
           v-model:value="valueActiveFirst"
           :options="optionsOpen"
           :width="200"
           placeholder="input here"
           :default-active-first-option="false"
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
   </div>
 </template>
 <style lang="less">

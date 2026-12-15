@@ -9,9 +9,9 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Highlight :text="text" :patterns="patterns" />
+    <va-highlight :text="text" :patterns="patterns" />
     <h2 class="mt30 mb10">样式</h2>
-    <Highlight
+    <va-highlight
       text="Vue Amazing UI 全量使用 TypeScript 编写，和你的 TypeScript 项目无缝衔接"
       :patterns="['Vue Amazing UI', 'TypeScript']"
       :highlight-style="{
@@ -24,13 +24,13 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
       }"
     />
     <h2 class="mt30 mb10">区分大小写</h2>
-    <Highlight
+    <va-highlight
       text="Vue Amazing UI 全量使用 TypeScript 编写，和你的 TypeScript 项目无缝衔接"
       :patterns="['Vue Amazing UI', 'typeScript']"
       case-sensitive
     />
     <h2 class="mt30 mb10">高亮标签</h2>
-    <Highlight
+    <va-highlight
       :text="text"
       :patterns="patterns"
       highlight-tag="span"

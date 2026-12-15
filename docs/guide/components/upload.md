@@ -173,7 +173,7 @@ function onUploadFailRequest(file: File) {
 
 ## 基本使用
 
-<Upload v-model:fileList="basicFiles" @drop="onDrop" @change="onChange" @preview="onPreview" />
+<va-upload v-model:fileList="basicFiles" @drop="onDrop" @change="onChange" @preview="onPreview" />
 
 ::: details Show Code
 
@@ -196,7 +196,7 @@ function onPreview(file: UploadFileType) {
 }
 </script>
 <template>
-  <Upload v-model:fileList="files" @drop="onDrop" @change="onChange" @preview="onPreview" />
+  <va-upload v-model:fileList="files" @drop="onDrop" @change="onChange" @preview="onPreview" />
 </template>
 ```
 
@@ -208,7 +208,7 @@ _不传 `v-model:fileList`，用 `defaultFileList` 预填文件列表；继续�
 
 <br/>
 
-<Upload
+<va-upload
   :default-file-list="[
     {
       name: '1.jpg',
@@ -221,7 +221,7 @@ _不传 `v-model:fileList`，用 `defaultFileList` 预填文件列表；继续�
 
 ```vue
 <template>
-  <Upload
+  <va-upload
     :default-file-list="[
       {
         name: '1.jpg',
@@ -240,7 +240,7 @@ _只能预览，不能删除和上传_
 
 <br/>
 
-<Upload disabled v-model:fileList="disabledFileList" />
+<va-upload disabled v-model:fileList="disabledFileList" />
 
 ::: details Show Code
 
@@ -260,7 +260,7 @@ const fileList = ref<UploadFileType[]>([
 ])
 </script>
 <template>
-  <Upload disabled v-model:fileList="fileList" />
+  <va-upload disabled v-model:fileList="fileList" />
 </template>
 ```
 
@@ -272,10 +272,10 @@ _通过 `maxCount` 限制上传数量；当为 `1` 时占满后仍显示上传�
 
 <br/>
 
-<Space vertical>
-  <Upload :max-count="1" tip="maxCount: 1" v-model:fileList="singleFile" />
-  <Upload :max-count="3" tip="maxCount: 3" v-model:fileList="limitFileList" />
-</Space>
+<va-space vertical>
+  <va-upload :max-count="1" tip="maxCount: 1" v-model:fileList="singleFile" />
+  <va-upload :max-count="3" tip="maxCount: 3" v-model:fileList="limitFileList" />
+</va-space>
 
 ::: details Show Code
 
@@ -304,10 +304,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Space vertical>
-    <Upload :max-count="1" tip="maxCount: 1" v-model:fileList="singleFile" />
-    <Upload :max-count="3" tip="maxCount: 3" v-model:fileList="fileList" />
-  </Space>
+  <va-space vertical>
+    <va-upload :max-count="1" tip="maxCount: 1" v-model:fileList="singleFile" />
+    <va-upload :max-count="3" tip="maxCount: 3" v-model:fileList="fileList" />
+  </va-space>
 </template>
 ```
 
@@ -319,7 +319,7 @@ _可一次选择多个文件进行上传_
 
 <br/>
 
-<Upload multiple v-model:fileList="multipleFiles" />
+<va-upload multiple v-model:fileList="multipleFiles" />
 
 ::: details Show Code
 
@@ -333,7 +333,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Upload multiple v-model:fileList="files" />
+  <va-upload multiple v-model:fileList="files" />
 </template>
 ```
 
@@ -345,7 +345,7 @@ _`draggable` 默认开启，把文件拖入上传框即可上传；拖拽路径�
 
 <br/>
 
-<Upload
+<va-upload
   accept="image/*"
   tip="拖拽图片到此"
   v-model:fileList="dragList"
@@ -375,7 +375,7 @@ function onReject(rejectedFiles: File[]) {
 }
 </script>
 <template>
-  <Upload
+  <va-upload
     accept="image/*"
     tip="拖拽图片到此"
     v-model:fileList="dragList"
@@ -393,7 +393,7 @@ _缩略图等比覆盖；上传描述文字使用：上传_
 
 <br/>
 
-<Upload tip="上传" fit="cover" v-model:fileList="customStyleFileList" />
+<va-upload tip="上传" fit="cover" v-model:fileList="customStyleFileList" />
 
 ::: details Show Code
 
@@ -413,7 +413,7 @@ const fileList = ref<UploadFileType[]>([
 ])
 </script>
 <template>
-  <Upload tip="上传" fit="cover" v-model:fileList="fileList" />
+  <va-upload tip="上传" fit="cover" v-model:fileList="fileList" />
 </template>
 ```
 
@@ -423,7 +423,7 @@ _排列间距使用：`'middle'`；自定义上传 `uploading` 动画样式_
 
 <br/>
 
-<Upload
+<va-upload
   :space-props="{ gap: 'middle' }"
   :spin-props="{ indicator: 'dot-wheel', color: '#ff6900', tip: '上传中...' }"
   v-model:fileList="customStyleFileList"
@@ -447,7 +447,7 @@ const fileList = ref<UploadFileType[]>([
 ])
 </script>
 <template>
-  <Upload
+  <va-upload
     :space-props="{ gap: 'middle' }"
     :spin-props="{ indicator: 'dot-wheel', color: '#ff6900', tip: '上传中...' }"
     v-model:fileList="fileList"
@@ -463,19 +463,19 @@ _全局提示由使用方监听 `@success` / `@remove` / `@error` 后调用_
 
 <br/>
 
-<Space vertical>
-  <Upload
+<va-space vertical>
+  <va-upload
     v-model:fileList="messageFileList"
     @success="onSuccess"
     @remove="onRemove"
   />
-  <Upload
+  <va-upload
     upload-mode="custom"
     :custom-request="onUploadFailRequest"
     v-model:fileList="messageFileList"
     @error="onError"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -518,19 +518,19 @@ function onUploadFailRequest(file: File) {
 }
 </script>
 <template>
-  <Space vertical>
-    <Upload
+  <va-space vertical>
+    <va-upload
       v-model:fileList="fileList"
       @success="onSuccess"
       @remove="onRemove"
     />
-    <Upload
+    <va-upload
       upload-mode="custom"
       :custom-request="onUploadFailRequest"
       v-model:fileList="fileList"
       @error="onError"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -542,8 +542,8 @@ _上传文件最大 `500KB`；同时限定文件类型（拖拽路径的类型�
 
 <br/>
 
-<Space vertical>
-  <Upload
+<va-space vertical>
+  <va-upload
     accept="image/*"
     tip="Only Image"
     :before-upload="onBeforeImageUpload"
@@ -551,7 +551,7 @@ _上传文件最大 `500KB`；同时限定文件类型（拖拽路径的类型�
     @change="onChange"
     @remove="onRemove"
   />
-  <Upload
+  <va-upload
     accept="application/pdf"
     tip="Only PDF"
     :before-upload="onBeforePdfUpload"
@@ -559,7 +559,7 @@ _上传文件最大 `500KB`；同时限定文件类型（拖拽路径的类型�
     @change="onChange"
     @remove="onRemove"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -624,8 +624,8 @@ function onRemove(file: UploadFileType) {
 }
 </script>
 <template>
-  <Space vertical>
-    <Upload
+  <va-space vertical>
+    <va-upload
       accept="image/*"
       tip="Only Image"
       :before-upload="onBeforeImageUpload"
@@ -633,7 +633,7 @@ function onRemove(file: UploadFileType) {
       @change="onChange"
       @remove="onRemove"
     />
-    <Upload
+    <va-upload
       accept="application/pdf"
       tip="Only PDF"
       :before-upload="onBeforePdfUpload"
@@ -641,7 +641,7 @@ function onRemove(file: UploadFileType) {
       @change="onChange"
       @remove="onRemove"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -649,7 +649,7 @@ function onRemove(file: UploadFileType) {
 
 ## 自定义上传行为
 
-<Upload multiple upload-mode="custom" :custom-request="onCustomRequest" v-model:fileList="customRequestFileList" @change="onChange" @remove="onRemove" @success="onSuccess" @error="onError" />
+<va-upload multiple upload-mode="custom" :custom-request="onCustomRequest" v-model:fileList="customRequestFileList" @change="onChange" @remove="onRemove" @success="onSuccess" @error="onError" />
 
 ::: details Show Code
 
@@ -709,7 +709,7 @@ function onError(err: unknown) {
 }
 </script>
 <template>
-  <Upload
+  <va-upload
     multiple
     upload-mode="custom"
     :custom-request="onCustomRequest"
@@ -726,7 +726,7 @@ function onError(err: unknown) {
 
 ## 自定义分片上传
 
-<Upload upload-mode="custom" :custom-request="onCustomSliceUpload" v-model:fileList="chunkFileList" @change="onChange" @remove="onRemove" @success="onSuccess" @error="onError" />
+<va-upload upload-mode="custom" :custom-request="onCustomSliceUpload" v-model:fileList="chunkFileList" @change="onChange" @remove="onRemove" @success="onSuccess" @error="onError" />
 
 ::: details Show Code
 
@@ -792,7 +792,7 @@ function onError(err: unknown) {
 }
 </script>
 <template>
-  <Upload
+  <va-upload
     upload-mode="custom"
     :custom-request="onCustomSliceUpload"
     v-model:fileList="fileList"
@@ -911,7 +911,7 @@ onmessage = async (e: MessageEvent) => {
 | beforeUpload | 上传文件之前的钩子，参数为上传的文件，返回 `false` 则停止上传，返回 `true` 开始上传；支持返回一个 `Promise` 对象（如服务端校验等），`Promise` 对象 `reject` 时停止上传，`resolve` 时开始上传；通常用来校验用户上传的文件格式和大小 | (file: File) => boolean &#124; void &#124; Promise&lt;unknown&gt; | () => true |
 | uploadMode | 上传文件的方式 | 'base64' &#124; 'custom' | 'base64' |
 | customRequest | 自定义上传行为，只有 `uploadMode: custom` 时，才会使用 `customRequest` 自定义上传行为；未配置时默认返回空结果，避免调用 `.then` 报错 | (file: File) => Promise&lt;[UploadFileType](#uploadfiletype-type)&gt; | () => Promise.resolve({ url: '' }) |
-| fileList <Tag color="cyan">v-model</Tag> | 已上传的文件列表；传入即受控，不传时组件自持（未传 `defaultFileList` 时为空列表） | [UploadFileType](#uploadfiletype-type)[] | undefined |
+| fileList <va-tag color="cyan">v-model</va-tag> | 已上传的文件列表；传入即受控，不传时组件自持（未传 `defaultFileList` 时为空列表） | [UploadFileType](#uploadfiletype-type)[] | undefined |
 | defaultFileList | 非受控初始值，未绑 `v-model:fileList` 时生效 | [UploadFileType](#uploadfiletype-type)[] | undefined |
 
 ### UploadFileType Type

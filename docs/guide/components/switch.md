@@ -29,7 +29,7 @@ function onChange(checked: boolean | string | number) {
 
 ## 基本使用
 
-<Switch v-model:value="basicValue" />
+<va-switch v-model:value="basicValue" />
 
 ::: details Show Code
 
@@ -42,7 +42,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Switch v-model:value="checked" />
+  <va-switch v-model:value="checked" />
 </template>
 ```
 
@@ -50,7 +50,7 @@ watchEffect(() => {
 
 ## 禁用开关
 
-<Switch v-model:value="disabledValue" disabled />
+<va-switch v-model:value="disabledValue" disabled />
 
 ::: details Show Code
 
@@ -60,7 +60,7 @@ import { ref } from 'vue'
 const checked = ref(true)
 </script>
 <template>
-  <Switch v-model:value="checked" disabled />
+  <va-switch v-model:value="checked" disabled />
 </template>
 ```
 
@@ -68,11 +68,11 @@ const checked = ref(true)
 
 ## 三种大小
 
-<Space>
-  <Switch v-model:value="sizeValue" size="small" />
-  <Switch v-model:value="sizeValue" />
-  <Switch v-model:value="sizeValue" size="large" />
-</Space>
+<va-space>
+  <va-switch v-model:value="sizeValue" size="small" />
+  <va-switch v-model:value="sizeValue" />
+  <va-switch v-model:value="sizeValue" size="large" />
+</va-space>
 
 ::: details Show Code
 
@@ -85,11 +85,11 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Space>
-    <Switch v-model:value="checked" size="small" />
-    <Switch v-model:value="checked" />
-    <Switch v-model:value="checked" size="large" />
-  </Space>
+  <va-space>
+    <va-switch v-model:value="checked" size="small" />
+    <va-switch v-model:value="checked" />
+    <va-switch v-model:value="checked" size="large" />
+  </va-space>
 </template>
 ```
 
@@ -97,11 +97,11 @@ watchEffect(() => {
 
 ## 加载中
 
-<Space>
-  <Switch v-model:value="loadingValue" size="small" loading />
-  <Switch v-model:value="loadingValue" loading />
-  <Switch v-model:value="loadingValue" size="large" loading />
-</Space>
+<va-space>
+  <va-switch v-model:value="loadingValue" size="small" loading />
+  <va-switch v-model:value="loadingValue" loading />
+  <va-switch v-model:value="loadingValue" size="large" loading />
+</va-space>
 
 ::: details Show Code
 
@@ -111,11 +111,11 @@ import { ref } from 'vue'
 const checked = ref(true)
 </script>
 <template>
-  <Space>
-    <Switch v-model:value="checked" size="small" loading />
-    <Switch v-model:value="checked" loading />
-    <Switch v-model:value="checked" size="large" loading />
-  </Space>
+  <va-space>
+    <va-switch v-model:value="checked" size="small" loading />
+    <va-switch v-model:value="checked" loading />
+    <va-switch v-model:value="checked" size="large" loading />
+  </va-space>
 </template>
 ```
 
@@ -123,11 +123,11 @@ const checked = ref(true)
 
 ## 带 文字 / 数字 / 字母 的开关
 
-<Space>
-  <Switch v-model:value="textValue" checked="开" unchecked="关" />
-  <Switch v-model:value="textValue" checked="1" unchecked="0" />
-  <Switch v-model:value="textValue" checked="yes" unchecked="no" />
-</Space>
+<va-space>
+  <va-switch v-model:value="textValue" checked="开" unchecked="关" />
+  <va-switch v-model:value="textValue" checked="1" unchecked="0" />
+  <va-switch v-model:value="textValue" checked="yes" unchecked="no" />
+</va-space>
 
 ::: details Show Code
 
@@ -140,11 +140,11 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Space>
-    <Switch v-model:value="checked" checked="开" unchecked="关" />
-    <Switch v-model:value="checked" checked="1" unchecked="0" />
-    <Switch v-model:value="checked" checked="yes" unchecked="no" />
-  </Space>
+  <va-space>
+    <va-switch v-model:value="checked" checked="开" unchecked="关" />
+    <va-switch v-model:value="checked" checked="1" unchecked="0" />
+    <va-switch v-model:value="checked" checked="yes" unchecked="no" />
+  </va-space>
 </template>
 ```
 
@@ -152,7 +152,7 @@ watchEffect(() => {
 
 ## 自定义图标和样式
 
-<Switch class="theme-switch" v-model:value="themeValue" ripple-color="#faad14" :circle-style="{ background: themeValue ? '#001529' : '#fff' }">
+<va-switch class="theme-switch" v-model:value="themeValue" ripple-color="#faad14" :circle-style="{ background: themeValue ? '#001529' : '#fff' }">
   <template #node="{ checked }">
     <svg
       v-if="checked"
@@ -195,7 +195,7 @@ watchEffect(() => {
       ></path>
     </svg>
   </template>
-</Switch>
+</va-switch>
 
 <style lang="less" scoped>
 .theme-switch {
@@ -227,7 +227,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Switch
+  <va-switch
     class="theme-switch"
     v-model:value="checked"
     ripple-color="#faad14"
@@ -275,7 +275,7 @@ watchEffect(() => {
         ></path>
       </svg>
     </template>
-  </Switch>
+  </va-switch>
 </template>
 <style lang="less" scoped>
 .theme-switch {
@@ -301,22 +301,22 @@ watchEffect(() => {
 
 ## 自定义选中的值
 
-<Space gap="large">
-  <Space vertical align="center">
-    <Switch v-model:value="customValue1" checked-value="on" unchecked-value="off">
+<va-space gap="large">
+  <va-space vertical align="center">
+    <va-switch v-model:value="customValue1" checked-value="on" unchecked-value="off">
       <template #checked>on</template>
       <template #unchecked>off</template>
-    </Switch>
+    </va-switch>
     Current Value: {{ customValue1 }}
-  </Space>
-  <Space vertical align="center">
-    <Switch v-model:value="customValue2" :checked-value="1" :unchecked-value="2">
+  </va-space>
+  <va-space vertical align="center">
+    <va-switch v-model:value="customValue2" :checked-value="1" :unchecked-value="2">
       <template #checked>yes</template>
       <template #unchecked>no</template>
-    </Switch>
+    </va-switch>
     Current Value: {{ customValue2 }}
-  </Space>
-</Space>
+  </va-space>
+</va-space>
 
 ::: details Show Code
 
@@ -327,22 +327,22 @@ const customValue1 = ref('no')
 const customValue2 = ref(2)
 </script>
 <template>
-  <Space gap="large">
-    <Space vertical align="center">
-      <Switch v-model:value="customValue1" checked-value="on" unchecked-value="off">
+  <va-space gap="large">
+    <va-space vertical align="center">
+      <va-switch v-model:value="customValue1" checked-value="on" unchecked-value="off">
         <template #checked>on</template>
         <template #unchecked>off</template>
-      </Switch>
+      </va-switch>
       Current Value: {{ customValue1 }}
-    </Space>
-    <Space vertical align="center">
-      <Switch v-model:value="customValue2" :checked-value="1" :unchecked-value="2">
+    </va-space>
+    <va-space vertical align="center">
+      <va-switch v-model:value="customValue2" :checked-value="1" :unchecked-value="2">
         <template #checked>yes</template>
         <template #unchecked>no</template>
-      </Switch>
+      </va-switch>
       Current Value: {{ customValue2 }}
-    </Space>
-  </Space>
+    </va-space>
+  </va-space>
 </template>
 ```
 
@@ -363,7 +363,7 @@ const customValue2 = ref(2)
 | size | 开关大小 | 'small' &#124; 'middle' &#124; 'large' | 'middle' |
 | rippleColor | 点击时的波纹颜色，当自定义选中颜色时需要设置 | string | undefined |
 | circleStyle | 圆点样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
-| value <Tag color="cyan">v-model</Tag> | 指定当前是否选中 | boolean &#124; string &#124; number | false |
+| value <va-tag color="cyan">v-model</va-tag> | 指定当前是否选中 | boolean &#124; string &#124; number | false |
 
 ## Slots
 

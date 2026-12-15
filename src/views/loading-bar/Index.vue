@@ -3,7 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import { ExclamationCircleFilled } from '@ant-design/icons-vue'
 import { createDiscreteApi, useLoadingBar } from 'vue-amazing-ui'
 import type { ConfigProviderTheme, DiscreteApiInstance, LoadingBarApi, LoadingBarProps } from 'vue-amazing-ui'
-// 组件树内获取 api：外层 <LoadingBarProvider> 由 App.vue 入口全局包裹
+// 组件树内获取 api：外层 <va-loading-bar-provider> 由 App.vue 入口全局包裹
 const loadingBar = useLoadingBar()
 /**
  * 各按钮组共享状态：结束按钮仅在「开始」后可用
@@ -76,12 +76,12 @@ const discreteGroup = createGroup(getDiscreteLoadingBar)
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">使用方式</h2>
-    <Alert type="warning" message="提示" show-icon style="max-width: 800px">
+    <va-alert type="warning" message="提示" show-icon style="max-width: 800px">
       <template #icon>
         <ExclamationCircleFilled />
       </template>
       <template #description>
-        <Space vertical>
+        <va-space vertical>
           <p>
             本页示例在 <code>setup</code> 内通过 <code>useLoadingBar()</code> 获取 api，需在应用入口
             <code>App.vue</code> 用 <code>&lt;LoadingBarProvider&gt;</code> 包裹（本项目已在入口全局包裹）。
@@ -91,21 +91,21 @@ const discreteGroup = createGroup(getDiscreteLoadingBar)
             <code>createDiscreteApi(['loadingBar'])</code> 创建脱离组件树的独立实例，无需外层
             <code>&lt;LoadingBarProvider&gt;</code>：
           </p>
-          <Space>
-            <Button type="primary" @click="discreteGroup.start">开始</Button>
-            <Button :disabled="discreteGroup.finishDisabled" @click="discreteGroup.finish">结束</Button>
-            <Button type="danger" @click="discreteGroup.error">报个错</Button>
-          </Space>
-        </Space>
+          <va-space>
+            <va-button type="primary" @click="discreteGroup.start">开始</va-button>
+            <va-button :disabled="discreteGroup.finishDisabled" @click="discreteGroup.finish">结束</va-button>
+            <va-button type="danger" @click="discreteGroup.error">报个错</va-button>
+          </va-space>
+        </va-space>
       </template>
-    </Alert>
+    </va-alert>
     <h2 class="mt30 mb10">基本使用</h2>
     <p class="mb10">点击「开始」后加载条出现在页面顶部</p>
-    <Space>
-      <Button type="primary" @click="basicGroup.start">开始</Button>
-      <Button :disabled="basicGroup.finishDisabled" @click="basicGroup.finish">结束</Button>
-      <Button type="danger" @click="basicGroup.error">报个错</Button>
-    </Space>
+    <va-space>
+      <va-button type="primary" @click="basicGroup.start">开始</va-button>
+      <va-button :disabled="basicGroup.finishDisabled" @click="basicGroup.finish">结束</va-button>
+      <va-button type="danger" @click="basicGroup.error">报个错</va-button>
+    </va-space>
     <h2 class="mt30 mb10">局部加载条</h2>
     <p class="mb10">
       通过 <code>to</code> 指定加载条的挂载位置，配合 <code>container-style</code> 让它落在局部容器内；<code>to</code>
@@ -113,17 +113,17 @@ const discreteGroup = createGroup(getDiscreteLoadingBar)
     </p>
     <div class="card-container">
       <div ref="localCardRef" class="card-target"></div>
-      <LoadingBarProvider
+      <va-loading-bar-provider
         :to="localCardRef"
         :container-style="{ position: 'absolute' }"
         @ready="localLoadingBar = $event"
       >
-        <Space>
-          <Button type="primary" @click="localGroup.start">开始</Button>
-          <Button :disabled="localGroup.finishDisabled" @click="localGroup.finish">结束</Button>
-          <Button type="danger" @click="localGroup.error">报个错</Button>
-        </Space>
-      </LoadingBarProvider>
+        <va-space>
+          <va-button type="primary" @click="localGroup.start">开始</va-button>
+          <va-button :disabled="localGroup.finishDisabled" @click="localGroup.finish">结束</va-button>
+          <va-button type="danger" @click="localGroup.error">报个错</va-button>
+        </va-space>
+      </va-loading-bar-provider>
     </div>
     <h2 class="mt30 mb10">自定义加载条样式</h2>
     <p class="mb10">
@@ -132,7 +132,7 @@ const discreteGroup = createGroup(getDiscreteLoadingBar)
     </p>
     <div class="card-container">
       <div ref="customCardRef" class="card-target"></div>
-      <LoadingBarProvider
+      <va-loading-bar-provider
         :to="customCardRef"
         :container-style="{ position: 'absolute' }"
         :loading-bar-size="5"
@@ -141,12 +141,12 @@ const discreteGroup = createGroup(getDiscreteLoadingBar)
         color-error="magenta"
         @ready="customLoadingBar = $event"
       >
-        <Space>
-          <Button type="primary" @click="customGroup.start">开始</Button>
-          <Button :disabled="customGroup.finishDisabled" @click="customGroup.finish">结束</Button>
-          <Button type="danger" @click="customGroup.error">报个错</Button>
-        </Space>
-      </LoadingBarProvider>
+        <va-space>
+          <va-button type="primary" @click="customGroup.start">开始</va-button>
+          <va-button :disabled="customGroup.finishDisabled" @click="customGroup.finish">结束</va-button>
+          <va-button type="danger" @click="customGroup.error">报个错</va-button>
+        </va-space>
+      </va-loading-bar-provider>
     </div>
     <h2 class="mt30 mb10">按状态自定义样式</h2>
     <p class="mb10">
@@ -156,47 +156,47 @@ const discreteGroup = createGroup(getDiscreteLoadingBar)
     </p>
     <div class="card-container">
       <div ref="stateCardRef" class="card-target"></div>
-      <LoadingBarProvider
+      <va-loading-bar-provider
         :to="stateCardRef"
         :container-style="{ position: 'absolute' }"
         :loading-bar-style="stateLoadingBarStyle"
         @ready="stateLoadingBar = $event"
       >
-        <Space>
-          <Button type="primary" @click="stateGroup.start">开始</Button>
-          <Button :disabled="stateGroup.finishDisabled" @click="stateGroup.finish">结束</Button>
-          <Button type="danger" @click="stateGroup.error">报个错</Button>
-        </Space>
-      </LoadingBarProvider>
+        <va-space>
+          <va-button type="primary" @click="stateGroup.start">开始</va-button>
+          <va-button :disabled="stateGroup.finishDisabled" @click="stateGroup.finish">结束</va-button>
+          <va-button type="danger" @click="stateGroup.error">报个错</va-button>
+        </va-space>
+      </va-loading-bar-provider>
     </div>
     <h2 class="mt30 mb10">主题跟随</h2>
     <p class="mb10">
       加载条跟随 <code>ConfigProvider</code> 主题色：改 <code>theme.seed.primary</code> 即同步跟随，也可用
       <code>theme.components.LoadingBar.primaryColor</code> 单独覆盖加载条
     </p>
-    <Flex vertical>
-      <Space align="center" class="mb10">
+    <va-flex vertical>
+      <va-space align="center" class="mb10">
         primaryColor:
         <!-- ColorPicker 的 width 默认 '100%'，在 Space 中会被解析成整行宽度把标签挤到上一行，故显式给定宽度 -->
-        <ColorPicker :width="200" v-model:value="themeColor" />
-      </Space>
-      <ConfigProvider :theme="loadingBarTheme">
+        <va-color-picker :width="200" v-model:value="themeColor" />
+      </va-space>
+      <va-config-provider :theme="loadingBarTheme">
         <div class="card-container">
           <div ref="themeCardRef" class="card-target"></div>
-          <LoadingBarProvider
+          <va-loading-bar-provider
             :to="themeCardRef"
             :container-style="{ position: 'absolute' }"
             @ready="themeLoadingBar = $event"
           >
-            <Space>
-              <Button type="primary" @click="themeGroup.start">开始</Button>
-              <Button :disabled="themeGroup.finishDisabled" @click="themeGroup.finish">结束</Button>
-              <Button type="danger" @click="themeGroup.error">报个错</Button>
-            </Space>
-          </LoadingBarProvider>
+            <va-space>
+              <va-button type="primary" @click="themeGroup.start">开始</va-button>
+              <va-button :disabled="themeGroup.finishDisabled" @click="themeGroup.finish">结束</va-button>
+              <va-button type="danger" @click="themeGroup.error">报个错</va-button>
+            </va-space>
+          </va-loading-bar-provider>
         </div>
-      </ConfigProvider>
-    </Flex>
+      </va-config-provider>
+    </va-flex>
   </div>
 </template>
 <style lang="less" scoped>

@@ -1,4 +1,4 @@
-# 触摸滑动 Swiper<Tag color="volcano" style="vertical-align: top; margin-left: 6px;">12.1.2</Tag>
+# 触摸滑动 Swiper<va-tag color="volcano" style="vertical-align: top; margin-left: 6px;">12.1.2</va-tag>
 
 <GlobalElement />
 
@@ -121,7 +121,7 @@ function onNext() {
 
 ## 基本使用
 
-<Swiper :images="images" :height="450" :speed="800" :pagination="{ dynamicBullets: true, clickable: true }" @change="onChange" />
+<va-swiper :images="images" :height="450" :speed="800" :pagination="{ dynamicBullets: true, clickable: true }" @change="onChange" />
 
 ::: details Show Code
 
@@ -148,7 +148,7 @@ function onChange(swiper: any) {
 }
 </script>
 <template>
-  <Swiper
+  <va-swiper
     :images="images"
     :height="450"
     :speed="800"
@@ -165,9 +165,9 @@ function onChange(swiper: any) {
 
 ## 各种切换动画
 
-<Flex :gap="36" wrap="wrap">
-  <Badge style="width: 30%" :value="effect" color="volcano" v-for="(effect, index) in effects" :key="index">
-    <Swiper
+<va-flex :gap="36" wrap="wrap">
+  <va-badge style="width: 30%" :value="effect" color="volcano" v-for="(effect, index) in effects" :key="index">
+    <va-swiper
       style="display: inline-block"
       :images="images"
       :height="160"
@@ -178,8 +178,8 @@ function onChange(swiper: any) {
       }"
       :effect="effect"
     />
-  </Badge>
-</Flex>
+  </va-badge>
+</va-flex>
 
 ::: details Show Code
 
@@ -204,9 +204,9 @@ onBeforeMount(() => {
 const effects = ['slide', 'fade', 'cube', 'flip', 'coverflow', 'cards']
 </script>
 <template>
-  <Flex :gap="36" wrap="wrap">
-    <Badge style="width: 30%" :value="effect" color="volcano" v-for="(effect, index) in effects" :key="index">
-      <Swiper
+  <va-flex :gap="36" wrap="wrap">
+    <va-badge style="width: 30%" :value="effect" color="volcano" v-for="(effect, index) in effects" :key="index">
+      <va-swiper
         style="display: inline-block"
         :images="images"
         :height="160"
@@ -217,8 +217,8 @@ const effects = ['slide', 'fade', 'cube', 'flip', 'coverflow', 'cards']
         }"
         :effect="effect"
       />
-    </Badge>
-  </Flex>
+    </va-badge>
+  </va-flex>
 </template>
 ```
 
@@ -226,15 +226,15 @@ const effects = ['slide', 'fade', 'cube', 'flip', 'coverflow', 'cards']
 
 ## 自定义切换动画
 
-<Flex :gap="36" wrap="wrap">
-  <Badge
+<va-flex :gap="36" wrap="wrap">
+  <va-badge
     style="width: 30%"
     value="creative"
     color="cyan"
     v-for="(creativeEffect, index) in creativeEffects"
     :key="index"
   >
-    <Swiper
+    <va-swiper
       style="display: inline-block"
       :images="images"
       :height="160"
@@ -246,8 +246,8 @@ const effects = ['slide', 'fade', 'cube', 'flip', 'coverflow', 'cards']
       effect="creative"
       :creativeEffect="creativeEffect"
     />
-  </Badge>
-</Flex>
+  </va-badge>
+</va-flex>
 
 ::: details Show Code
 
@@ -338,15 +338,15 @@ const creativeEffects = [
 ]
 </script>
 <template>
-  <Flex :gap="36" wrap="wrap">
-    <Badge
+  <va-flex :gap="36" wrap="wrap">
+    <va-badge
       style="width: 30%"
       value="creative"
       color="cyan"
       v-for="(creativeEffect, index) in creativeEffects"
       :key="index"
     >
-      <Swiper
+      <va-swiper
         style="display: inline-block"
         :images="images"
         :height="160"
@@ -358,8 +358,8 @@ const creativeEffects = [
         effect="creative"
         :creativeEffect="creativeEffect"
       />
-    </Badge>
-  </Flex>
+    </va-badge>
+  </va-flex>
 </template>
 ```
 
@@ -367,7 +367,7 @@ const creativeEffects = [
 
 ## 走马灯
 
-<Swiper
+<va-swiper
   :images="images"
   mode="carousel"
   :height="200"
@@ -398,7 +398,7 @@ onBeforeMount(() => {
 })
 </script>
 <template>
-  <Swiper :images="images" mode="carousel" :height="200" :slides-per-view="3" :space-between="20" :speed="2500" />
+  <va-swiper :images="images" mode="carousel" :height="200" :slides-per-view="3" :space-between="20" :speed="2500" />
 </template>
 ```
 
@@ -406,12 +406,12 @@ onBeforeMount(() => {
 
 ## 信息展播
 
-<Flex vertical>
-  <Space>
-    <Button type="primary" @click="onPrev">Prev</Button>
-    <Button type="primary" @click="onNext">Next</Button>
-  </Space>
-  <Swiper
+<va-flex vertical>
+  <va-space>
+    <va-button type="primary" @click="onPrev">Prev</va-button>
+    <va-button type="primary" @click="onNext">Next</va-button>
+  </va-space>
+  <va-swiper
     :images="images"
     mode="broadcast"
     :height="200"
@@ -426,7 +426,7 @@ onBeforeMount(() => {
     mousewheel
     @swiper="onBroadcastSwiper"
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -463,12 +463,12 @@ function onNext() {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <Button type="primary" @click="onPrev">Prev</Button>
-      <Button type="primary" @click="onNext">Next</Button>
-    </Space>
-    <Swiper
+  <va-flex vertical>
+    <va-space>
+      <va-button type="primary" @click="onPrev">Prev</va-button>
+      <va-button type="primary" @click="onNext">Next</va-button>
+    </va-space>
+    <va-swiper
       :images="images"
       mode="broadcast"
       :height="200"
@@ -483,7 +483,7 @@ function onNext() {
       mousewheel
       @swiper="onBroadcastSwiper"
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 

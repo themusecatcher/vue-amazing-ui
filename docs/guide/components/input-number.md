@@ -52,27 +52,27 @@ function onEnter(e: KeyboardEvent) {
 
 ```vue
 <!-- 在 "change" 事件后同步更新而不是 "input" -->
-<InputNumber v-model:value.lazy="value" />
+<va-input-number v-model:value.lazy="value" />
 ```
 
 :::
 
-<Space gap="small" vertical>
-  <InputNumber
+<va-space gap="small" vertical>
+  <va-input-number
     :width="120"
     v-model:value="basicValue"
     placeholder="Basic usage"
     @change="onChange"
     @enter="onEnter"
   />
-  <InputNumber
+  <va-input-number
     :width="120"
     v-model:value.lazy="lazyValue"
     placeholder="Lazy usage"
     @change="onChange"
     @enter="onEnter"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -95,22 +95,22 @@ function onEnter(e: KeyboardEvent) {
 }
 </script>
 <template>
-  <Space gap="small" vertical>
-    <InputNumber
+  <va-space gap="small" vertical>
+    <va-input-number
       :width="120"
       v-model:value="value"
       placeholder="Basic usage"
       @change="onChange"
       @enter="onEnter"
     />
-    <InputNumber
+    <va-input-number
       :width="120"
       v-model:value.lazy="lazyValue"
       placeholder="Lazy usage"
       @change="onChange"
       @enter="onEnter"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -122,13 +122,13 @@ _不传 `v-model:value`，用 `defaultValue` 指定初始值；输入、步进�
 
 <br/>
 
-<InputNumber :width="120" :default-value="5" :precision="2" />
+<va-input-number :width="120" :default-value="5" :precision="2" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <InputNumber :width="120" :default-value="5" :precision="2" />
+  <va-input-number :width="120" :default-value="5" :precision="2" />
 </template>
 ```
 
@@ -136,7 +136,7 @@ _不传 `v-model:value`，用 `defaultValue` 指定初始值；输入、步进�
 
 ## 步数为小数
 
-<InputNumber :step="0.1" v-model:value="stepValue" />
+<va-input-number :step="0.1" v-model:value="stepValue" />
 
 ::: details Show Code
 
@@ -149,7 +149,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <InputNumber :step="0.1" v-model:value="value" />
+  <va-input-number :step="0.1" v-model:value="value" />
 </template>
 ```
 
@@ -157,7 +157,7 @@ watchEffect(() => {
 
 ## 设置数值精度
 
-<InputNumber :step="0.3" :precision="2" v-model:value="precisionValue" />
+<va-input-number :step="0.3" :precision="2" v-model:value="precisionValue" />
 
 ::: details Show Code
 
@@ -170,7 +170,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <InputNumber :step="0.3" :precision="2" v-model:value="value" />
+  <va-input-number :step="0.3" :precision="2" v-model:value="value" />
 </template>
 ```
 
@@ -178,20 +178,20 @@ watchEffect(() => {
 
 ## 格式化展示
 
-<Space>
-  <InputNumber
+<va-space>
+  <va-input-number
     :width="120"
     v-model:value="formatValue1"
     :formatter="(value: string) => `$ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')"
     :parser="(value: string) => value.replace(/\$\s?|(,*)/g, '')"
   />
-  <InputNumber
+  <va-input-number
     :width="120"
     v-model:value="formatValue2"
     :formatter="formatter"
     :parser="parser"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -215,20 +215,20 @@ function parser(value: string): number {
 }
 </script>
 <template>
-  <Space>
-    <InputNumber
+  <va-space>
+    <va-input-number
       :width="120"
       v-model:value="formatValue1"
       :formatter="(value: string) => `$ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')"
       :parser="(value: string) => value.replace(/\$\s?|(,*)/g, '')"
     />
-    <InputNumber
+    <va-input-number
       :width="120"
       v-model:value="formatValue2"
       :formatter="formatter"
       :parser="parser"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -236,7 +236,7 @@ function parser(value: string): number {
 
 ## 自定义最大最小值
 
-<InputNumber :min="0" :max="10" v-model:value="rangeValue" />
+<va-input-number :min="0" :max="10" v-model:value="rangeValue" />
 
 ::: details Show Code
 
@@ -249,7 +249,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <InputNumber :min="0" :max="10" v-model:value="value" />
+  <va-input-number :min="0" :max="10" v-model:value="value" />
 </template>
 ```
 
@@ -257,7 +257,7 @@ watchEffect(() => {
 
 ## 添加前缀图标 $
 
-<InputNumber prefix="$" v-model:value="prefixValue" />
+<va-input-number prefix="$" v-model:value="prefixValue" />
 
 ::: details Show Code
 
@@ -270,7 +270,7 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <InputNumber prefix="$" v-model:value="value" />
+  <va-input-number prefix="$" v-model:value="value" />
 </template>
 ```
 
@@ -278,10 +278,10 @@ watchEffect(() => {
 
 ## 禁用
 
-<Space vertical>
-  <Space align="center">disabled: <Switch v-model:value="disabled" /></Space>
-  <InputNumber v-model:value="disabledValue" :disabled="disabled" />
-</Space>
+<va-space vertical>
+  <va-space align="center">disabled: <va-switch v-model:value="disabled" /></va-space>
+  <va-input-number v-model:value="disabledValue" :disabled="disabled" />
+</va-space>
 
 ::: details Show Code
 
@@ -292,10 +292,10 @@ const value = ref(3)
 const disabled = ref(true)
 </script>
 <template>
-  <Space vertical>
-    <Space align="center">disabled: <Switch v-model:value="disabled" /></Space>
-    <InputNumber v-model:value="value" :disabled="disabled" />
-  </Space>
+  <va-space vertical>
+    <va-space align="center">disabled: <va-switch v-model:value="disabled" /></va-space>
+    <va-input-number v-model:value="value" :disabled="disabled" />
+  </va-space>
 </template>
 ```
 
@@ -318,7 +318,7 @@ const disabled = ref(true)
 | keyboard | 是否启用键盘快捷键行为（上方向键增，下方向键减） | boolean | true |
 | disabled | 是否禁用 | boolean | false |
 | placeholder | 数字输入的占位符 | string | undefined |
-| value <Tag color="cyan">v-model</Tag> | 当前值；传入即受控（`null` 表示空值），不传时组件自持（可用 `defaultValue` 指定初值） | number &#124; null | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 当前值；传入即受控（`null` 表示空值），不传时组件自持（可用 `defaultValue` 指定初值） | number &#124; null | undefined |
 | defaultValue | 非受控初始值，未绑 `v-model:value` 时生效，`null` 表示空值；与 `value` 同样按 `precision` / `formatter` 展示 | number &#124; null | undefined |
 
 ## Slots

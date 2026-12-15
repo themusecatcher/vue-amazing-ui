@@ -66,20 +66,20 @@ onUnmounted(() => {
 
 ## 基本使用
 
-<Descriptions title="addEventListener's options isSupported" bordered :column="{ sm: 2, xs: 2 }">
-  <DescriptionsItem label="capture">
-    <Tag :color="captureSupported ? 'success' : 'error'">{{ captureSupported }}</Tag>
-  </DescriptionsItem>
-  <DescriptionsItem label="once">
-    <Tag :color="onceSupported ? 'success' : 'error'">{{ onceSupported }}</Tag>
-  </DescriptionsItem>
-  <DescriptionsItem label="passive">
-    <Tag :color="passiveSupported ? 'success' : 'error'">{{ passiveSupported }}</Tag>
-  </DescriptionsItem>
-  <DescriptionsItem label="signal">
-    <Tag :color="signalSupported ? 'success' : 'error'">{{ signalSupported }}</Tag>
-  </DescriptionsItem>
-</Descriptions>
+<va-descriptions title="addEventListener's options isSupported" bordered :column="{ sm: 2, xs: 2 }">
+  <va-descriptions-item label="capture">
+    <va-tag :color="captureSupported ? 'success' : 'error'">{{ captureSupported }}</va-tag>
+  </va-descriptions-item>
+  <va-descriptions-item label="once">
+    <va-tag :color="onceSupported ? 'success' : 'error'">{{ onceSupported }}</va-tag>
+  </va-descriptions-item>
+  <va-descriptions-item label="passive">
+    <va-tag :color="passiveSupported ? 'success' : 'error'">{{ passiveSupported }}</va-tag>
+  </va-descriptions-item>
+  <va-descriptions-item label="signal">
+    <va-tag :color="signalSupported ? 'success' : 'error'">{{ signalSupported }}</va-tag>
+  </va-descriptions-item>
+</va-descriptions>
 
 ```vue
 <script setup lang="ts">
