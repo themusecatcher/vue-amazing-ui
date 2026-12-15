@@ -57,7 +57,7 @@ import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 ```
 
-- 组件可直接在 `main.ts` 中 `app.use(Button).use(Tag)` 全局注册（注册名为 `VaButton` / `VaTag`，模板统一写 `<va-button>` / `<va-tag>`），也可在 `SFC` 中局部引入后按导出名 `Button` 直接作为模板标签使用（`<script setup>` 的局部导入与全局注册名无关，不需要 `Va` 前缀）；
+- 组件可直接在 `main.ts` 中全局注册（如 `import { Button as VaButton } from 'vue-amazing-ui'` 后 `app.use(VaButton)`，注册名为 `VaButton`，模板统一写 `<va-button>`；导出名仍是 `Button`），也可在 `SFC` 中局部引入后按导出名 `Button` 直接作为模板标签使用（`<script setup>` 的局部导入与全局注册名无关，不需要 `Va` 前缀）；
 - 更省心的是[自动按需引入](./import-on-demand.md#自动按需引入-强烈推荐)：`unplugin-vue-components` 自动解析模板中用到的组件，并连同样式一起导入，无需手写 `import`（默认识别 `Va` 前缀标签，如 `<va-button>`，可通过 resolver 的 `prefix` 选项自定义标签前缀）。
 
 ## 使用类型

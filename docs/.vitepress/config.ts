@@ -255,6 +255,10 @@ export default defineConfig({
               link: '/guide/customize-theme'
             },
             {
+              text: '命名空间迁移',
+              link: '/guide/namespace-migration'
+            },
+            {
               text: '更新日志',
               link: '/guide/changelog'
             }

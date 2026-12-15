@@ -33,17 +33,17 @@ import 'vue-amazing-ui/es/tag/style'
 // main.ts
 import { createApp } from 'vue'
 import App from './App.vue'
-import { Button, Tag } from 'vue-amazing-ui'
+import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
 // 每个组件一个样式入口（推荐写法）：内含全局默认样式 + 组件自身样式 + 其依赖组件样式
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 
 const app = createApp(App)
-app.use(Button).use(Tag)
+app.use(VaButton).use(VaTag)
 app.mount('#app')
 ```
 
-> `app.use(Button)` 注册的全局名为 `VaButton`（模板统一写 `<va-button>`），`app.use(Tag)` 注册 `VaTag`；不再注册旧名 `Button` / `Tag`。
+> `app.use(VaButton)` 注册的全局名为 `VaButton`（模板统一写 `<va-button>`），`app.use(VaTag)` 注册 `VaTag`；组件导出名仍是 `Button` / `Tag`，导入时起别名只是为了与全局注册名保持一致，不再提供 `Button` / `Tag` 的全局名。
 >
 > 样式入口也支持（更显式的）文件写法 `import 'vue-amazing-ui/es/button/style/index.js'`。
 
