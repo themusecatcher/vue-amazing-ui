@@ -343,7 +343,7 @@ onBeforeUnmount(clearDelayTimer)
           /* 静态亮度梯度：与动画首帧一致，供「动画被禁用」（系统减弱动态效果）时兜底 */
           opacity: calc(1 - var(--spin-points-fade-step) * (var(--spin-point-index) - 1));
           /* 单一波形 + 逐点负延迟相移：一个 keyframes 取代 N 组各自成文的波形 */
-          animation: spinTrace var(--spin-speed) linear infinite;
+          animation: va-spin-trace var(--spin-speed) linear infinite;
           animation-delay: calc(-1 * var(--spin-speed) * var(--spin-points-phase) * (var(--spin-point-index) - 1));
         }
         &.va-spin-points-dot {
@@ -351,13 +351,13 @@ onBeforeUnmount(clearDelayTimer)
           --spin-points-radius: calc((var(--spin-dot-box) - var(--spin-dot-size)) * 0.7071);
           width: var(--spin-dot-box);
           height: var(--spin-dot-box);
-          animation: spinDotRotate 1.2s linear infinite;
+          animation: va-spin-dot-rotate 1.2s linear infinite;
           .va-spin-point {
             width: var(--spin-dot-size);
             height: var(--spin-dot-size);
             border-radius: 50%;
             opacity: 0.3;
-            animation: spinDotFade 1s linear infinite alternate;
+            animation: va-spin-dot-fade 1s linear infinite alternate;
             animation-delay: calc((var(--spin-point-index) - 1) * 0.4s);
           }
         }
@@ -365,7 +365,7 @@ onBeforeUnmount(clearDelayTimer)
           --spin-points-angle: -45deg;
           --spin-points-phase: 0.125;
           --spin-points-radius: calc((var(--spin-points-box) - var(--spin-points-size)) * 0.7071);
-          --spin-points-fade-step: 0.0875; // (1 - 0.3) / 8：与 spinTrace 的落差按点均分
+          --spin-points-fade-step: 0.0875; // (1 - 0.3) / 8：与 va-spin-trace 的落差按点均分
           .va-spin-point {
             width: var(--spin-points-size);
             height: var(--spin-points-size);
@@ -443,7 +443,7 @@ onBeforeUnmount(clearDelayTimer)
           transform: rotate(360deg);
         }
       }
-      @keyframes spinTrace {
+      @keyframes va-spin-trace {
         0% {
           opacity: 1;
         }
@@ -451,12 +451,12 @@ onBeforeUnmount(clearDelayTimer)
           opacity: 0.3;
         }
       }
-      @keyframes spinDotRotate {
+      @keyframes va-spin-dot-rotate {
         100% {
           transform: rotate(360deg);
         }
       }
-      @keyframes spinDotFade {
+      @keyframes va-spin-dot-fade {
         100% {
           opacity: 1;
         }
@@ -467,8 +467,8 @@ onBeforeUnmount(clearDelayTimer)
         width: var(--spin-magic-size);
         height: var(--spin-magic-size);
         transform: rotate(45deg);
-        animation: spinMagicRingRotate var(--spin-magic-rotate-duration) linear infinite;
-        @keyframes spinMagicRingRotate {
+        animation: va-spin-magic-ring-rotate var(--spin-magic-rotate-duration) linear infinite;
+        @keyframes va-spin-magic-ring-rotate {
           100% {
             transform: rotate(405deg);
           }
@@ -483,7 +483,7 @@ onBeforeUnmount(clearDelayTimer)
           border-width: var(--spin-magic-border-width);
           border-radius: 50%;
           transform: translateX(-50%);
-          animation: spinMagicRingFlip var(--spin-speed) linear infinite;
+          animation: va-spin-magic-ring-flip var(--spin-speed) linear infinite;
         }
         .va-spin-outer-ring {
           top: 0;
@@ -497,7 +497,7 @@ onBeforeUnmount(clearDelayTimer)
           border-color: var(--spin-magic-ring-color);
           animation-delay: calc(var(--spin-speed) / -8);
         }
-        @keyframes spinMagicRingFlip {
+        @keyframes va-spin-magic-ring-flip {
           0% {
             width: var(--spin-magic-full-width);
             animation-timing-function: ease-in;

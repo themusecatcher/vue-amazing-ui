@@ -943,18 +943,18 @@ defineExpose({ focus, blur })
   animation-fill-mode: both;
 }
 .va-datepicker-zoom-enter-active {
-  animation-name: datepickerZoomIn;
+  animation-name: va-datepicker-zoom-in;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 .va-datepicker-zoom-leave-active {
-  animation-name: datepickerZoomOut;
+  animation-name: va-datepicker-zoom-out;
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
 }
 .va-datepicker-zoom-enter-from,
 .va-datepicker-zoom-leave-to {
   opacity: 0;
 }
-@keyframes datepickerZoomIn {
+@keyframes va-datepicker-zoom-in {
   0% {
     opacity: 0;
     transform: scaleY(0.8);
@@ -964,7 +964,7 @@ defineExpose({ focus, blur })
     transform: scaleY(1);
   }
 }
-@keyframes datepickerZoomOut {
+@keyframes va-datepicker-zoom-out {
   0% {
     opacity: 1;
     transform: scaleY(1);

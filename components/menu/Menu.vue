@@ -984,14 +984,14 @@ provide<MenuContext>(menuContextKey, {
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
 .va-menu-zoom-fast-enter-active {
-  animation-name: menu-zoom-in;
+  animation-name: va-menu-zoom-in;
   animation-play-state: running;
 }
 .va-menu-zoom-fast-leave {
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
 .va-menu-zoom-fast-leave-active {
-  animation-name: menu-zoom-out;
+  animation-name: va-menu-zoom-out;
   animation-play-state: running;
 }
 .va-menu-slide-enter,
@@ -1006,17 +1006,17 @@ provide<MenuContext>(menuContextKey, {
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 .va-menu-slide-enter-active {
-  animation-name: menu-slide-in;
+  animation-name: va-menu-slide-in;
   animation-play-state: running;
 }
 .va-menu-slide-leave {
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
 }
 .va-menu-slide-leave-active {
-  animation-name: menu-slide-out;
+  animation-name: va-menu-slide-out;
   animation-play-state: running;
 }
-@keyframes menu-slide-in {
+@keyframes va-menu-slide-in {
   0% {
     scale: 1 0.8;
     opacity: 0;
@@ -1026,7 +1026,7 @@ provide<MenuContext>(menuContextKey, {
     opacity: 1;
   }
 }
-@keyframes menu-slide-out {
+@keyframes va-menu-slide-out {
   0% {
     scale: 1;
     opacity: 1;
@@ -1042,17 +1042,17 @@ provide<MenuContext>(menuContextKey, {
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
 .va-menu-zoom-enter-active {
-  animation-name: menu-zoom-in;
+  animation-name: va-menu-zoom-in;
   animation-play-state: running;
 }
 .va-menu-zoom-leave {
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
 .va-menu-zoom-leave-active {
-  animation-name: menu-zoom-out;
+  animation-name: va-menu-zoom-out;
   animation-play-state: running;
 }
-@keyframes menu-zoom-in {
+@keyframes va-menu-zoom-in {
   0% {
     scale: 0.8;
     opacity: 0;
@@ -1062,7 +1062,7 @@ provide<MenuContext>(menuContextKey, {
     opacity: 1;
   }
 }
-@keyframes menu-zoom-out {
+@keyframes va-menu-zoom-out {
   0% {
     scale: 1;
     opacity: 1;

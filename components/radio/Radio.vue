@@ -329,9 +329,9 @@ defineExpose({ focus, blur })
     .va-radio-wave-active {
       visibility: hidden;
       border: 1px solid var(--va-cp-radio-primary-color, var(--va-primary-color));
-      animation-name: antRadioEffect;
+      animation-name: va-radio-effect;
       animation-fill-mode: both;
-      @keyframes antRadioEffect {
+      @keyframes va-radio-effect {
         from {
           transform: scale(1);
           opacity: 0.5;

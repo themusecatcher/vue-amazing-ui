@@ -2049,7 +2049,7 @@ defineExpose({
       transform: rotate(180deg);
     }
     .va-select-loading-svg svg {
-      animation: select-loading-spin 1s linear infinite;
+      animation: va-select-loading-spin 1s linear infinite;
     }
     .va-select-clear-svg {
       z-index: 1;
@@ -2366,7 +2366,7 @@ defineExpose({
     }
   }
 }
-@keyframes select-loading-spin {
+@keyframes va-select-loading-spin {
   to {
     transform: rotate(360deg);
   }
@@ -2399,7 +2399,7 @@ defineExpose({
   animation-play-state: paused;
 }
 .va-select-slide-enter-active {
-  animation-name: selectSlideIn;
+  animation-name: va-select-slide-in;
   animation-play-state: running;
 }
 .va-select-slide-leave {
@@ -2409,10 +2409,10 @@ defineExpose({
   animation-play-state: paused;
 }
 .va-select-slide-leave-active {
-  animation-name: selectSlideOut;
+  animation-name: va-select-slide-out;
   animation-play-state: running;
 }
-@keyframes selectSlideIn {
+@keyframes va-select-slide-in {
   0% {
     scale: 1 0.8;
     opacity: 0;
@@ -2422,7 +2422,7 @@ defineExpose({
     opacity: 1;
   }
 }
-@keyframes selectSlideOut {
+@keyframes va-select-slide-out {
   0% {
     scale: 1;
     opacity: 1;

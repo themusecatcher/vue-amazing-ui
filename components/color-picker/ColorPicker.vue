@@ -1480,18 +1480,18 @@ function onClear() {
   animation-fill-mode: both;
 }
 .va-color-picker-zoom-enter-active {
-  animation-name: colorPickerZoomIn;
+  animation-name: va-color-picker-zoom-in;
   animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 .va-color-picker-zoom-leave-active {
-  animation-name: colorPickerZoomOut;
+  animation-name: va-color-picker-zoom-out;
   animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
 .va-color-picker-zoom-enter-from,
 .va-color-picker-zoom-leave-to {
   opacity: 0;
 }
-@keyframes colorPickerZoomIn {
+@keyframes va-color-picker-zoom-in {
   0% {
     opacity: 0;
     transform: scale(0.9);
@@ -1501,7 +1501,7 @@ function onClear() {
     transform: scale(1);
   }
 }
-@keyframes colorPickerZoomOut {
+@keyframes va-color-picker-zoom-out {
   0% {
     opacity: 1;
     transform: scale(1);

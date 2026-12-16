@@ -914,17 +914,17 @@ defineExpose({
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
 .va-tooltip-zoom-enter-active {
-  animation-name: tooltip-zoom-in;
+  animation-name: va-tooltip-zoom-in;
   animation-play-state: running;
 }
 .va-tooltip-zoom-leave {
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
 .va-tooltip-zoom-leave-active {
-  animation-name: tooltip-zoom-out;
+  animation-name: va-tooltip-zoom-out;
   animation-play-state: running;
 }
-@keyframes tooltip-zoom-in {
+@keyframes va-tooltip-zoom-in {
   0% {
     scale: 0.8;
     opacity: 0;
@@ -934,7 +934,7 @@ defineExpose({
     opacity: 1;
   }
 }
-@keyframes tooltip-zoom-out {
+@keyframes va-tooltip-zoom-out {
   0% {
     scale: 1;
     opacity: 1;

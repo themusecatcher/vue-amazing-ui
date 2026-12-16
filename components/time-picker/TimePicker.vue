@@ -742,11 +742,11 @@ defineExpose({ focus, blur })
   animation-fill-mode: both;
 }
 .va-timepicker-zoom-enter-active {
-  animation-name: timepickerZoomIn;
+  animation-name: va-timepicker-zoom-in;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 .va-timepicker-zoom-leave-active {
-  animation-name: timepickerZoomOut;
+  animation-name: va-timepicker-zoom-out;
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
 }
 .va-timepicker-zoom-enter-from,
@@ -754,7 +754,7 @@ defineExpose({ focus, blur })
   opacity: 0;
 }
 /* 关键帧只驱动 transform 与 opacity：缩放原点由 <Popup> 按方位写在面板元素上 */
-@keyframes timepickerZoomIn {
+@keyframes va-timepicker-zoom-in {
   0% {
     opacity: 0;
     transform: scaleY(0.8);
@@ -764,7 +764,7 @@ defineExpose({ focus, blur })
     transform: scaleY(1);
   }
 }
-@keyframes timepickerZoomOut {
+@keyframes va-timepicker-zoom-out {
   0% {
     opacity: 1;
     transform: scaleY(1);

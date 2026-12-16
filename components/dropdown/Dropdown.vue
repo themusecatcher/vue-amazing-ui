@@ -585,7 +585,7 @@ onBeforeUnmount(clearTimers)
       width: 1em;
       height: 1em;
       font-size: 14px;
-      animation: dropdown-spin 1s linear infinite;
+      animation: va-dropdown-spin 1s linear infinite;
     }
   }
   .va-dropdown-menu-item-arrow {
@@ -623,7 +623,7 @@ onBeforeUnmount(clearTimers)
   border-radius: 8px;
   box-shadow: var(--va-popup-shadow);
 }
-@keyframes dropdown-spin {
+@keyframes va-dropdown-spin {
   100% {
     transform: rotate(360deg);
   }
@@ -640,17 +640,17 @@ onBeforeUnmount(clearTimers)
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 .va-dropdown-slide-enter-active {
-  animation-name: dropdown-slide-in;
+  animation-name: va-dropdown-slide-in;
   animation-play-state: running;
 }
 .va-dropdown-slide-leave {
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
 }
 .va-dropdown-slide-leave-active {
-  animation-name: dropdown-slide-out;
+  animation-name: va-dropdown-slide-out;
   animation-play-state: running;
 }
-@keyframes dropdown-slide-in {
+@keyframes va-dropdown-slide-in {
   0% {
     scale: 1 0.8;
     opacity: 0;
@@ -660,7 +660,7 @@ onBeforeUnmount(clearTimers)
     opacity: 1;
   }
 }
-@keyframes dropdown-slide-out {
+@keyframes va-dropdown-slide-out {
   0% {
     scale: 1;
     opacity: 1;
@@ -682,17 +682,17 @@ onBeforeUnmount(clearTimers)
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
 .va-dropdown-zoom-enter-active {
-  animation-name: dropdown-zoom-in;
+  animation-name: va-dropdown-zoom-in;
   animation-play-state: running;
 }
 .va-dropdown-zoom-leave {
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
 .va-dropdown-zoom-leave-active {
-  animation-name: dropdown-zoom-out;
+  animation-name: va-dropdown-zoom-out;
   animation-play-state: running;
 }
-@keyframes dropdown-zoom-in {
+@keyframes va-dropdown-zoom-in {
   0% {
     scale: 0.8;
     opacity: 0;
@@ -702,7 +702,7 @@ onBeforeUnmount(clearTimers)
     opacity: 1;
   }
 }
-@keyframes dropdown-zoom-out {
+@keyframes va-dropdown-zoom-out {
   0% {
     scale: 1;
     opacity: 1;

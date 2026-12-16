@@ -2358,12 +2358,12 @@ defineExpose({
 }
 /* 面板内的自持容器：选项皮肤挂在这一层，以 .va-cascader-panel-body 收口；
    面板根（.va-cascader-panel-container）的几何单独声明 */
-@keyframes cascader-loading-spin {
+@keyframes va-cascader-loading-spin {
   to {
     transform: rotate(360deg);
   }
 }
-@keyframes cascader-checkbox-wave {
+@keyframes va-cascader-checkbox-wave {
   0% {
     opacity: 0.5;
     transform: scale(1);
@@ -2531,7 +2531,7 @@ defineExpose({
       z-index: 1;
       visibility: hidden;
       border: 2px solid var(--cascader-primary-color);
-      animation-name: cascader-checkbox-wave;
+      animation-name: va-cascader-checkbox-wave;
       animation-fill-mode: backwards;
     }
   }
@@ -2584,7 +2584,7 @@ defineExpose({
     margin-inline-start: 4px;
     color: var(--va-text-color-3);
     font-size: 12px;
-    animation: cascader-loading-spin 1s linear infinite;
+    animation: va-cascader-loading-spin 1s linear infinite;
   }
   .va-cascader-option-keyword {
     color: var(--va-error-color);
@@ -2641,7 +2641,7 @@ defineExpose({
   animation-play-state: paused;
 }
 .va-cascader-slide-enter-active {
-  animation-name: cascaderSlideIn;
+  animation-name: va-cascader-slide-in;
   animation-play-state: running;
 }
 .va-cascader-slide-leave {
@@ -2651,10 +2651,10 @@ defineExpose({
   animation-play-state: paused;
 }
 .va-cascader-slide-leave-active {
-  animation-name: cascaderSlideOut;
+  animation-name: va-cascader-slide-out;
   animation-play-state: running;
 }
-@keyframes cascaderSlideIn {
+@keyframes va-cascader-slide-in {
   0% {
     scale: 1 0.8;
     opacity: 0;
@@ -2664,7 +2664,7 @@ defineExpose({
     opacity: 1;
   }
 }
-@keyframes cascaderSlideOut {
+@keyframes va-cascader-slide-out {
   0% {
     scale: 1;
     opacity: 1;

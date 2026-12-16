@@ -294,9 +294,9 @@ defineExpose({ focus, blur })
       /* 默认不可见：环由选中态驱动，程序化选中时鼠标未必在项上 */
       visibility: hidden;
       border: 2px solid var(--va-cp-checkbox-primary-color, var(--va-primary-color));
-      animation-name: antCheckboxEffect;
+      animation-name: va-checkbox-effect;
       animation-fill-mode: backwards;
-      @keyframes antCheckboxEffect {
+      @keyframes va-checkbox-effect {
         from {
           transform: scale(1);
           opacity: 0.5;

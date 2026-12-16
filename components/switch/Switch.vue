@@ -169,9 +169,9 @@ function onSwitch(): void {
       margin: auto;
       width: 14px;
       height: 14px;
-      animation: loadingRotate 2s linear infinite;
-      -webkit-animation: loadingRotate 2s linear infinite;
-      @keyframes loadingRotate {
+      animation: va-switch-loading-rotate 2s linear infinite;
+      -webkit-animation: va-switch-loading-rotate 2s linear infinite;
+      @keyframes va-switch-loading-rotate {
         100% {
           transform: rotate(360deg);
         }
