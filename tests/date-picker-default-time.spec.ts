@@ -44,21 +44,21 @@ function mountPicker(props: Partial<DatePickerProps> = {}) {
 
 /** 按 title（`yyyy-MM-dd`）定位日期格 */
 function findCell(dateText: string): HTMLElement | undefined {
-  return Array.from(document.querySelectorAll<HTMLElement>('.picker-panel-cell')).find(
+  return Array.from(document.querySelectorAll<HTMLElement>('.va-picker-panel-cell')).find(
     (cell) => cell.getAttribute('title') === dateText
   )
 }
 
 /** 时间列当前预选的刻度文本（年 / 月 / 日三列，24 小时制按列序取） */
 function selectedTimeLabels(): string[] {
-  return Array.from(document.querySelectorAll('.picker-time-column')).map(
-    (column) => column.querySelector('.picker-time-cell-selected .picker-time-cell-inner')?.textContent ?? ''
+  return Array.from(document.querySelectorAll('.va-picker-time-column')).map(
+    (column) => column.querySelector('.va-picker-time-cell-selected .va-picker-time-cell-inner')?.textContent ?? ''
   )
 }
 
 /** 触发器两段输入框（范围形态） */
 function rangeInputs(): HTMLInputElement[] {
-  return Array.from(document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner'))
+  return Array.from(document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner'))
 }
 
 /** 激活终点段（该段为空时面板以另一端为锚点，正是双链需要分离的场景） */
@@ -69,7 +69,7 @@ async function activateEndSide(): Promise<void> {
 
 /** 点击面板底部的「确定」 */
 function clickOk(): void {
-  document.querySelector<HTMLElement>('.picker-panel-ok .btn-wrap')?.click()
+  document.querySelector<HTMLElement>('.va-picker-panel-ok .va-btn-wrap')?.click()
 }
 
 describe('按段指定默认时分秒', () => {
@@ -142,7 +142,7 @@ describe('空草稿的时间列不预选', () => {
 
     // 激活段为空的终点段：不预选（既不取自身默认时刻 16:20:30，也不取起点的 09:00:00）
     expect(selectedTimeLabels()).toEqual(['', '', ''])
-    expect(document.querySelector('.picker-time-panel-view')?.textContent?.trim()).toBe('')
+    expect(document.querySelector('.va-picker-time-panel-view')?.textContent?.trim()).toBe('')
   })
 
   it('单选形态空值同样不预选', async () => {
@@ -212,8 +212,8 @@ describe('空草稿的落值', () => {
     await activateEndSide()
     // 终点段为空：点时间格落值在另一端（起点）那一日，而不是默认时刻所在的那一日
     document
-      .querySelectorAll<HTMLElement>('.picker-time-column')[0]
-      ?.querySelectorAll<HTMLElement>('.picker-time-cell')[10]
+      .querySelectorAll<HTMLElement>('.va-picker-time-column')[0]
+      ?.querySelectorAll<HTMLElement>('.va-picker-time-cell')[10]
       ?.click()
     await flush()
 

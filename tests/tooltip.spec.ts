@@ -36,7 +36,7 @@ async function flush(): Promise<void> {
 
 /** 当前实例的面板：用例统一用 `to: false` 就地渲染，按组件根节点收敛查询，避免跨用例残留节点干扰 */
 function panelOf(target: ReturnType<typeof mount>): HTMLElement | null {
-  return target.element.querySelector('.tooltip-card-container')
+  return target.element.querySelector('.va-tooltip-card-container')
 }
 
 /**
@@ -82,7 +82,7 @@ describe('Tooltip 行为回归', () => {
     await flush()
 
     // 若误走 showDelay，5s 内不会有任何显示
-    expect(document.querySelector('.tooltip-card-container')).not.toBeNull()
+    expect(document.querySelector('.va-tooltip-card-container')).not.toBeNull()
     // 受控：显隐由属性驱动，属性变化不再回传 update:open / openChange（只有内部触发才上报）
     expect(wrapper.emitted('openChange')).toBeUndefined()
     expect(wrapper.emitted('update:open')).toBeUndefined()
@@ -94,7 +94,7 @@ describe('Tooltip 行为回归', () => {
       props: { tooltip: 'hi', trigger: 'click', open: true, to: false }
     })
     await flush()
-    const trigger = wrapper.find('.tooltip-content').element
+    const trigger = wrapper.find('.va-tooltip-content').element
     const panel = (): HTMLElement | null => panelOf(wrapper!)
 
     trigger.dispatchEvent(new MouseEvent('click', { bubbles: true }))
@@ -116,8 +116,8 @@ describe('Tooltip 行为回归', () => {
     })
     await flush()
 
-    const card = document.querySelector('.tooltip-card') as HTMLElement | null
-    const trigger = wrapper.find('.tooltip-content').element
+    const card = document.querySelector('.va-tooltip-card') as HTMLElement | null
+    const trigger = wrapper.find('.va-tooltip-content').element
     expect(card).not.toBeNull()
     expect(card?.getAttribute('role')).toBe('tooltip')
 
@@ -133,7 +133,7 @@ describe('Tooltip 行为回归', () => {
     })
     await flush()
 
-    const card = document.querySelector('.tooltip-card') as HTMLElement | null
+    const card = document.querySelector('.va-tooltip-card') as HTMLElement | null
     expect(card?.getAttribute('role')).toBe('dialog')
     expect(card?.getAttribute('aria-labelledby')).toBe('va-panel-title')
   })
@@ -145,8 +145,8 @@ describe('Tooltip 行为回归', () => {
     })
     await flush()
 
-    const card = document.querySelector('.tooltip-card') as HTMLElement | null
-    const trigger = wrapper.find('.tooltip-content').element
+    const card = document.querySelector('.va-tooltip-card') as HTMLElement | null
+    const trigger = wrapper.find('.va-tooltip-content').element
     // 面板仍然可见、仍有 id，只是不再回指为触发器的描述
     expect(card?.getAttribute('id')).toBeTruthy()
     expect(trigger.hasAttribute('aria-describedby')).toBe(false)
@@ -159,8 +159,8 @@ describe('Tooltip 行为回归', () => {
     })
     await flush()
 
-    const container = document.querySelector('.tooltip-card-container') as HTMLElement
-    const card = document.querySelector('.tooltip-card') as HTMLElement
+    const container = document.querySelector('.va-tooltip-card-container') as HTMLElement
+    const card = document.querySelector('.va-tooltip-card') as HTMLElement
     expect(container).not.toBeNull()
 
     // 子节点（嵌套动画）冒泡上来的 animationend 不应触发组件事件
@@ -183,12 +183,12 @@ describe('Tooltip · 面板的公开覆盖入口（tooltipClass / popupClassName
     })
     await flush()
 
-    const panel = document.querySelector('.tooltip-card-container') as HTMLElement
+    const panel = document.querySelector('.va-tooltip-card-container') as HTMLElement
     // 面板层（此前无公开 prop 可及）经 popupClassName 可定制，且组件自有类名不被覆盖
     expect(panel.classList.contains('my-panel')).toBe(true)
-    expect(panel.classList.contains('tooltip-card-container')).toBe(true)
+    expect(panel.classList.contains('va-tooltip-card-container')).toBe(true)
     // 气泡卡片层仍走既有 tooltipClass
-    expect(panel.querySelector('.tooltip-card')?.classList.contains('my-card')).toBe(true)
+    expect(panel.querySelector('.va-tooltip-card')?.classList.contains('my-card')).toBe(true)
   })
 
   it('popupStyle 在皮肤变量与动画原点之后合并，可覆盖面板样式但不接管层级', async () => {
@@ -197,7 +197,7 @@ describe('Tooltip · 面板的公开覆盖入口（tooltipClass / popupClassName
       props: { tooltip: 'hi', open: true, popupStyle: { filter: 'blur(1px)', zIndex: 9999 } }
     })
     await flush()
-    const panel = document.querySelector('.tooltip-card-container') as HTMLElement
+    const panel = document.querySelector('.va-tooltip-card-container') as HTMLElement
     expect(panel.style.filter).toBe('blur(1px)')
     // 皮肤变量仍在（popupStyle 是追加合并，不是替换）
     expect(panel.style.getPropertyValue('--tooltip-max-width')).toBe('240px')
@@ -211,7 +211,7 @@ describe('Tooltip · 面板的公开覆盖入口（tooltipClass / popupClassName
       props: { tooltip: 'hi', open: true, zIndex: 1200 }
     })
     await flush()
-    const panel = document.querySelector('.tooltip-card-container') as HTMLElement
+    const panel = document.querySelector('.va-tooltip-card-container') as HTMLElement
     expect(Number(panel.style.zIndex)).toBe(1200)
   })
 })
@@ -256,13 +256,13 @@ describe('Tooltip · destroyOnHide（透传给浮层宿主）', () => {
     expect(wrapper.element.querySelector('.va-popup-container')?.contains(recreated as Node)).toBe(true)
     expect(recreated?.classList.contains('va-popup-panel')).toBe(true)
     expect(recreated?.classList.toString()).toContain('va-popup-placement-')
-    expect(recreated?.querySelector('.tooltip-arrow')).not.toBeNull()
+    expect(recreated?.querySelector('.va-tooltip-arrow')).not.toBeNull()
     // `role="tooltip"` 落在皮肤层的卡片上（面板壳属宿主），重建后卡片与内容一并重渲染
-    const card = recreated?.querySelector('.tooltip-card')
+    const card = recreated?.querySelector('.va-tooltip-card')
     expect(card?.getAttribute('role')).toBe('tooltip')
     expect(card?.textContent).toBe('hi')
     // 无障碍链路在重建后仍成立：触发器重新关联到新卡片的 id
-    const trigger = wrapper.find('.tooltip-content').element
+    const trigger = wrapper.find('.va-tooltip-content').element
     expect(card?.getAttribute('id')).toBeTruthy()
     expect(trigger.getAttribute('aria-describedby')).toBe(card?.getAttribute('id'))
   })
@@ -275,7 +275,7 @@ describe('Tooltip · keyboard 的 enter 切换', () => {
       props: { tooltip: 'hi', trigger: 'click', keyboard: true, to: false }
     })
     await flush()
-    const trigger = wrapper.find('.tooltip-content').element
+    const trigger = wrapper.find('.va-tooltip-content').element
 
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     // 键盘激活可聚焦子元素时，浏览器会在 keydown 之后补发一次 click（同一操作，不应再切换一次）
@@ -294,7 +294,7 @@ describe('Tooltip · keyboard 的 enter 切换', () => {
  * 多根默认插槽的触发范围
  *
  * 定位锚点取插槽内容的**首个元素**（同一元素兼作宿主的「外点排除」范围），而显式切换的落点是
- * 整个 `.tooltip-content` 包裹层 —— 两者不一致的区域（首个元素之外、包裹层之内）依赖一个隐性约束
+ * 整个 `.va-tooltip-content` 包裹层 —— 两者不一致的区域（首个元素之外、包裹层之内）依赖一个隐性约束
  * 才不会「先判外点关掉、再由 toggle 打开」：外点关闭必须是**异步**的（走 `onHide` 的 delay 0 定时器），
  * 且 toggle 先 `clearTimers()` 再落定。若把外部点击改成同步收起，本用例会立刻变红。
  */

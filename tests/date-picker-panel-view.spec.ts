@@ -28,14 +28,14 @@ async function flush(): Promise<void> {
 
 /** 面板头部的展示月份文本（范围形态为两个面板，单选形态为一个） */
 function viewHeaders(): string[] {
-  return Array.from(document.querySelectorAll('.picker-panel-view')).map((el) => el.textContent?.trim() ?? '')
+  return Array.from(document.querySelectorAll('.va-picker-panel-view')).map((el) => el.textContent?.trim() ?? '')
 }
 
 /** 点击面板的「下一」（范围形态取右面板那颗：左面板的「下一」隐去不可点） */
 function clickNextPanel(panelIndex: number): void {
-  const panels = document.querySelectorAll('.picker-range-panel')
+  const panels = document.querySelectorAll('.va-picker-range-panel')
   const scope = panels[panelIndex] ?? document
-  scope.querySelector<HTMLElement>('.picker-panel-next')?.click()
+  scope.querySelector<HTMLElement>('.va-picker-panel-next')?.click()
 }
 
 describe('面板展示月份的跟随', () => {
@@ -91,7 +91,7 @@ describe('面板展示月份的跟随', () => {
     await flush()
     expect(viewHeaders()[0]).toContain('2026年9月')
 
-    document.querySelector<HTMLElement>('.picker-panel-next')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-next')?.click()
     await flush()
     expect(viewHeaders()[0]).toContain('2026年10月')
 

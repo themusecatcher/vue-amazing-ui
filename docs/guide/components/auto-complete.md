@@ -990,7 +990,7 @@ const options4 = ref<{ value: string }[]>([
 </template>
 
 <style lang="less">
-/* 面板经 Teleport 挂载到 body，scoped 样式无法命中，故用 popupClassName 下发类名 + 全局样式；
+/* 面板经 Teleport 挂载到 body，组件样式为全局命名空间方案，故用 popupClassName 下发类名 + 全局样式；
    面板类名重复一次以提升特异性，覆盖组件内置的面板皮肤规则。
  */
 @demo-primary: #ff6900;
@@ -999,12 +999,12 @@ const options4 = ref<{ value: string }[]>([
    底色用 backgroundImage 叠加而非 background / backgroundColor —— 后者会覆盖组件按明暗主题给的底板色。
    这里只放面板内部元素（选项）的皮肤：内联样式选不中后代，选项配色才需要 popupClassName 下发类名 */
 .custom-ac-panel.custom-ac-panel {
-  .auto-complete-options .auto-complete-option {
+  .va-auto-complete-options .va-auto-complete-option {
     color: @demo-primary;
     font-weight: 500;
   }
 
-  .auto-complete-options .auto-complete-option.option-hover {
+  .va-auto-complete-options .va-auto-complete-option.va-auto-complete-option-hover {
     background: fade(@demo-primary, 12%);
   }
 }
@@ -1491,12 +1491,12 @@ const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
    底色用 backgroundImage 叠加而非 background / backgroundColor —— 后者会覆盖组件按明暗主题给的底板色。
    这里只放面板内部元素（选项）的皮肤：内联样式选不中后代，选项配色才需要 popupClassName 下发类名 */
 .custom-ac-panel.custom-ac-panel {
-  .auto-complete-options .auto-complete-option {
+  .va-auto-complete-options .va-auto-complete-option {
     color: @demo-primary;
     font-weight: 500;
   }
 
-  .auto-complete-options .auto-complete-option.option-hover {
+  .va-auto-complete-options .va-auto-complete-option.va-auto-complete-option-hover {
     background: fade(@demo-primary, 12%);
   }
 }

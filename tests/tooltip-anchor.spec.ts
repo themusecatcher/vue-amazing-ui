@@ -8,12 +8,12 @@ import Tooltip from 'components/tooltip'
  * Tooltip 锚点模式与展示前动态判定守护
  *
  * 契约（供 Ellipsis 等「已经有元素」的消费者复用）：
- * - 传入 `anchor` 后不渲染 `.tooltip-wrap` / `.tooltip-content` 两层包裹，触发监听、`tabindex` 与
+ * - 传入 `anchor` 后不渲染 `.va-tooltip-wrap` / `.va-tooltip-content` 两层包裹，触发监听、`tabindex` 与
  *   `aria-describedby` 全部写到锚点元素上，故使用方 DOM 结构不随提示显隐变化；
  * - `getDisabled` 在每次展示前求值（`onShow` 唯一入口），返回 true 时不展示、不产生可见面板；
- * - 包裹层模式（不传 `anchor`）行为保持不变，`$attrs` 仍落 `.tooltip-wrap`。
+ * - 包裹层模式（不传 `anchor`）行为保持不变，`$attrs` 仍落 `.va-tooltip-wrap`。
  *
- * 注：用例统一用 `to: false` 就地渲染浮层，按 `.tooltip-card-container` 收敛查询；
+ * 注：用例统一用 `to: false` 就地渲染浮层，按 `.va-tooltip-card-container` 收敛查询；
  * 离开过渡在无 CSS 环境由「双 rAF + 事件等待」收尾，故用 `waitHidden` 轮询落定。
  */
 const mountOptions = {
@@ -36,7 +36,7 @@ async function waitHidden(): Promise<void> {
   }
 }
 function panelEl(): HTMLElement | null {
-  return document.body.querySelector('.tooltip-card-container')
+  return document.body.querySelector('.va-tooltip-card-container')
 }
 /** 已显示（存在且未 display:none） */
 function panelVisible(): boolean {
@@ -96,8 +96,8 @@ describe('Tooltip 锚点模式', () => {
   it('不渲染触发包裹层，锚点元素保持原样', async () => {
     const host = mountWithAnchor({})
     await flush()
-    expect(host.wrapper.find('.tooltip-wrap').exists()).toBe(false)
-    expect(host.wrapper.find('.tooltip-content').exists()).toBe(false)
+    expect(host.wrapper.find('.va-tooltip-wrap').exists()).toBe(false)
+    expect(host.wrapper.find('.va-tooltip-content').exists()).toBe(false)
     expect(host.anchor().className).toBe('anchor-node')
     expect(host.anchor().textContent).toBe('触发文本')
   })
@@ -168,17 +168,17 @@ describe('Tooltip 锚点模式', () => {
 })
 
 describe('Tooltip 包裹层模式（回归）', () => {
-  it('$attrs 仍落 .tooltip-wrap，结构与既有口径一致', async () => {
+  it('$attrs 仍落 .va-tooltip-wrap，结构与既有口径一致', async () => {
     wrapper = mount(Tooltip, {
       ...mountOptions,
       attrs: { class: 'ext-cls', 'data-mark': 'a' },
       slots: { default: () => '触发文本', tooltip: () => '提示内容' }
     }) as VueWrapper
     await flush()
-    const wrap = wrapper.find('.tooltip-wrap')
+    const wrap = wrapper.find('.va-tooltip-wrap')
     expect(wrap.exists()).toBe(true)
     expect(wrap.classes()).toContain('ext-cls')
     expect(wrap.attributes('data-mark')).toBe('a')
-    expect(wrapper.find('.tooltip-content').exists()).toBe(true)
+    expect(wrapper.find('.va-tooltip-content').exists()).toBe(true)
   })
 })

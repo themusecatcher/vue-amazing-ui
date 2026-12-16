@@ -4,7 +4,7 @@
 let cascaderIdSeed = 0
 function nextCascaderId(): string {
   cascaderIdSeed += 1
-  return `vui-cascader-${cascaderIdSeed}`
+  return `va-cascader-${cascaderIdSeed}`
 }
 /** 多选回填策略：父级下全部子项选中时只回填父级路径 */
 export const SHOW_PARENT = 'SHOW_PARENT'
@@ -269,16 +269,16 @@ const resolvedTo = shallowRef<string | MountElement | false | undefined>(
   typeof props.to === 'function' ? undefined : props.to
 )
 const panelTransitionProps: TransitionProps = {
-  name: 'cascader-slide',
-  enterFromClass: 'cascader-slide-enter',
-  enterActiveClass: 'cascader-slide-enter',
-  enterToClass: 'cascader-slide-enter cascader-slide-enter-active',
-  leaveFromClass: 'cascader-slide-leave',
-  leaveActiveClass: 'cascader-slide-leave cascader-slide-leave-active',
-  leaveToClass: 'cascader-slide-leave cascader-slide-leave-active'
+  name: 'va-cascader-slide',
+  enterFromClass: 'va-cascader-slide-enter',
+  enterActiveClass: 'va-cascader-slide-enter',
+  enterToClass: 'va-cascader-slide-enter va-cascader-slide-enter-active',
+  leaveFromClass: 'va-cascader-slide-leave',
+  leaveActiveClass: 'va-cascader-slide-leave va-cascader-slide-leave-active',
+  leaveToClass: 'va-cascader-slide-leave va-cascader-slide-leave-active'
 }
 // 面板类名：宿主基础皮肤类 + 使用者的 popupClassName（皮肤类作前缀保名，与 Select 同一范式）
-const mergedPanelClass = computed(() => ['cascader-panel-container', props.popupClassName].filter(Boolean).join(' '))
+const mergedPanelClass = computed(() => ['va-cascader-panel-container', props.popupClassName].filter(Boolean).join(' '))
 // 面板挂载在 Teleport 目标下（可能是 body），拿不到组件根上的 CSS 变量，故面板用到的变量在此重复声明
 const cascaderPanelStyle = computed<CSSProperties>(() => ({
   ...props.dropdownMenuStyle,
@@ -481,9 +481,9 @@ const tagItems = computed<TagRenderParams[]>(() => {
     }
   })
 })
-const TAG_GAP = 4 // 默认 tag 的右外边距（与 .cascader-selection-item 的 margin-right 一致），用于 responsive 宽度累计
-const SEARCH_GAP = 4 // 多选输入框的左外边距（与 .cascader-search 的 margin-left 一致）
-const SEARCH_MIN_WIDTH = 4 // 多选输入框可压缩到的最小宽度（与 .cascader-search 的 min-width 一致）
+const TAG_GAP = 4 // 默认 tag 的右外边距（与 .va-cascader-selection-item 的 margin-right 一致），用于 responsive 宽度累计
+const SEARCH_GAP = 4 // 多选输入框的左外边距（与 .va-cascader-search 的 margin-left 一致）
+const SEARCH_MIN_WIDTH = 4 // 多选输入框可压缩到的最小宽度（与 .va-cascader-search 的 min-width 一致）
 const responsiveTagCount = ref<number>(0) // 'responsive' 时按容器宽度算出的可见 tag 数
 const responsiveMeasured = ref<boolean>(false) // 是否已按容器宽度量取过（量取前先全量渲染，避免无布局环境下 tag 全被折叠）
 // 可见 tag 数：number 直接截断，'responsive' 用实测值，未设置时全量展示
@@ -523,7 +523,7 @@ function isActiveOption(option: Option, columnIndex: number): boolean {
   return value !== undefined && activeCells.value[columnIndex] === value
 }
 // 虚拟滚动：列内只渲染可视区的选项，未渲染区用等高占位撑出，滚动条长度与全量渲染等价
-const DEFAULT_OPTION_HEIGHT = 32 // 默认行高（与 .cascader-option 的 min-height 一致）
+const DEFAULT_OPTION_HEIGHT = 32 // 默认行高（与 .va-cascader-option 的 min-height 一致）
 const VIRTUAL_OVERSCAN = 1 // 可视区上下各多渲染的行数，快速滚动时不留空隙
 const rowHeight = computed(() => (props.optionHeight > 0 ? props.optionHeight : DEFAULT_OPTION_HEIGHT))
 const columnScrollTops = ref<Record<number, number>>({}) // 各列滚动位置（列下标 → scrollTop）
@@ -565,8 +565,8 @@ function columnPadding(columnIndex: number, length: number): { top: number; bott
 // 故虚拟列按「整列最宽行」锁定宽度：先渲染一层隐藏测量层量出宽度，再作为该列的最小宽度
 const columnMinWidths = ref<Record<number, number>>({}) // 列下标 → 锁定宽度（px）
 const measuringColumns = ref(false) // 是否处于测量渲染态
-const MENU_H_PADDING = 8 // .cascader-menu 左右内边距，测量层量到的是内容宽，需补齐
-const MIN_COLUMN_WIDTH = 111 // 列的最小宽度（与 .cascader-menu 的 min-width 保持一致）
+const MENU_H_PADDING = 8 // .va-cascader-menu 左右内边距，测量层量到的是内容宽，需补齐
+const MIN_COLUMN_WIDTH = 111 // 列的最小宽度（与 .va-cascader-menu 的 min-width 保持一致）
 /** 该列是否需要锁宽：窗口化生效且没有自定义 option 插槽（插槽内容无法按文本预量） */
 function canLockColumnWidth(length: number): boolean {
   return isColumnVirtualActive(length) && !slots.option
@@ -590,7 +590,7 @@ async function measureColumnWidths(): Promise<void> {
     const widths: Record<number, number> = {}
     columns.value.forEach((column, columnIndex) => {
       if (!isColumnVirtualActive(column.length)) return
-      const layer = columnMenuEls.value[columnIndex]?.querySelector<HTMLElement>('.cascader-menu-measure')
+      const layer = columnMenuEls.value[columnIndex]?.querySelector<HTMLElement>('.va-cascader-menu-measure')
       // 取亚像素宽度再向上取整：offsetWidth 会先四舍五入，锁定值比真实需要窄 0.5px 时会挤掉文本
       const width = layer?.getBoundingClientRect().width ?? 0
       if (width > 0) widths[columnIndex] = Math.max(Math.ceil(width) + MENU_H_PADDING, MIN_COLUMN_WIDTH)
@@ -731,7 +731,7 @@ function scrollColumnOptionIntoView(columnIndex: number, optionIndex: number): v
     }
   } else {
     // 行已在 DOM 中：按真实几何滚动，行高随内容变化时也不会算偏
-    const row = container.querySelector('.cascader-menu-list')?.children[optionIndex] as HTMLElement | undefined
+    const row = container.querySelector('.va-cascader-menu-list')?.children[optionIndex] as HTMLElement | undefined
     if (!row) return
     const rowRect = row.getBoundingClientRect()
     const boxRect = container.getBoundingClientRect()
@@ -1495,9 +1495,9 @@ function measureResponsiveTagCount(): void {
   if (!container || props.maxTagCount !== 'responsive') return
   const total = tagItems.value.length
   const tagNodes = Array.from(
-    container.querySelectorAll<HTMLElement>('.cascader-selection-item:not(.cascader-selection-item-rest)')
+    container.querySelectorAll<HTMLElement>('.va-cascader-selection-item:not(.va-cascader-selection-item-rest)')
   )
-  const restNode = container.querySelector<HTMLElement>('.cascader-selection-item-rest')
+  const restNode = container.querySelector<HTMLElement>('.va-cascader-selection-item-rest')
   const restWidth = restNode ? restNode.offsetWidth + TAG_GAP : 0
   const containerStyle = getComputedStyle(container)
   const paddingLeft = parseFloat(containerStyle.paddingLeft) || 0
@@ -1585,51 +1585,51 @@ defineExpose({
 <template>
   <div
     ref="wrapRef"
-    class="cascader-wrap"
+    class="va-cascader-wrap"
     :class="{
-      'cascader-focused': focused,
-      'cascader-open': openModel,
-      'cascader-small': size === 'small',
-      'cascader-large': size === 'large',
-      'cascader-disabled': disabled,
-      'cascader-borderless': !bordered,
-      'cascader-status-error': status === 'error',
-      'cascader-status-warning': status === 'warning',
-      'cascader-allow-clear': allowClear,
-      'search-cascader': mergedShowSearch,
-      'cascader-custom': hasCustomTrigger,
-      'cascader-multiple': isMultiple
+      'va-cascader-focused': focused,
+      'va-cascader-open': openModel,
+      'va-cascader-small': size === 'small',
+      'va-cascader-large': size === 'large',
+      'va-cascader-disabled': disabled,
+      'va-cascader-borderless': !bordered,
+      'va-cascader-status-error': status === 'error',
+      'va-cascader-status-warning': status === 'warning',
+      'va-cascader-allow-clear': allowClear,
+      'va-search-cascader': mergedShowSearch,
+      'va-cascader-custom': hasCustomTrigger,
+      'va-cascader-multiple': isMultiple
     }"
     :style="`--cascader-width: ${cascaderWidth}; --cascader-height: ${cascaderHeight};`"
     @mousedown="onMousedown"
     @click="togglePanel"
   >
     <!-- 屏幕阅读器播报：面板关闭时聚合已选内容 -->
-    <span v-if="screenReaderText" class="cascader-sr-only" aria-live="polite">{{ screenReaderText }}</span>
+    <span v-if="screenReaderText" class="va-cascader-sr-only" aria-live="polite">{{ screenReaderText }}</span>
     <!-- 自定义触发器：默认插槽整体替换选择框内容，仅保留点击开合与面板锚点 -->
-    <div v-if="hasCustomTrigger" ref="contentRef" class="cascader-custom-trigger">
+    <div v-if="hasCustomTrigger" ref="contentRef" class="va-cascader-custom-trigger">
       <slot />
     </div>
-    <div v-else ref="contentRef" class="cascader-content-container">
+    <div v-else ref="contentRef" class="va-cascader-content-container">
       <!-- 多选：tag 列表；超出 maxTagCount 的部分折叠为提示 -->
       <template v-if="isMultiple">
         <span
           v-for="(item, index) in tagItems"
           :key="index"
-          class="cascader-selection-item"
+          class="va-cascader-selection-item"
           :class="{
-            'cascader-selection-item-disabled': item.disabled,
-            'cascader-selection-item-custom': slots.tagRender,
-            'cascader-tag-hidden': index >= visibleTagCount
+            'va-cascader-selection-item-disabled': item.disabled,
+            'va-cascader-selection-item-custom': slots.tagRender,
+            'va-cascader-tag-hidden': index >= visibleTagCount
           }"
           :title="item.label"
         >
           <slot v-if="slots.tagRender" name="tagRender" v-bind="item" />
           <template v-else>
-            <span class="cascader-selection-item-content">{{ item.label }}</span>
+            <span class="va-cascader-selection-item-content">{{ item.label }}</span>
             <span
               v-if="item.closable"
-              class="cascader-selection-item-remove"
+              class="va-cascader-selection-item-remove"
               @mousedown.stop.prevent
               @click.stop="item.onClose($event)"
             >
@@ -1652,26 +1652,26 @@ defineExpose({
             </span>
           </template>
         </span>
-        <span v-if="omittedTagItems.length" class="cascader-selection-item cascader-selection-item-rest">
+        <span v-if="omittedTagItems.length" class="va-cascader-selection-item va-cascader-selection-item-rest">
           <slot v-if="slots.maxTagPlaceholder" name="maxTagPlaceholder" v-bind="omittedPlaceholderParams" />
           <component :is="customMaxTagPlaceholder" v-else-if="customMaxTagPlaceholder" />
           <template v-else>{{ omittedText }}</template>
         </span>
       </template>
       <!-- 单选：回填内容；有输入文本时隐藏，避免与输入内容重叠 -->
-      <span v-if="!isMultiple && !showPlaceholder && !hasTextInput" class="cascader-item" :title="displayText">
+      <span v-if="!isMultiple && !showPlaceholder && !hasTextInput" class="va-cascader-item" :title="displayText">
         <slot v-if="slots.displayRender" name="displayRender" v-bind="displayParams" />
         <component :is="customDisplayRender" v-else-if="customDisplayRender" />
         <template v-else>{{ displayText }}</template>
       </span>
       <!-- 占位文本与回填内容并列判定（多选也要显示）：多选下由样式绝对定位到底层 -->
-      <span v-if="showPlaceholder" class="cascader-item cascader-placeholder">{{ placeholder }}</span>
+      <span v-if="showPlaceholder" class="va-cascader-item va-cascader-placeholder">{{ placeholder }}</span>
       <!-- 输入框排在回填内容之后：多选时 tag 占满前段，光标紧随末尾 tag -->
-      <span class="cascader-search">
+      <span class="va-cascader-search">
         <input
           ref="inputRef"
-          class="search-input"
-          :class="{ 'caret-show': focused }"
+          class="va-cascader-search-input"
+          :class="{ 'va-cascader-caret-show': focused }"
           type="text"
           autocomplete="off"
           role="combobox"
@@ -1694,15 +1694,15 @@ defineExpose({
       </span>
       <!-- 后缀图标：多选不显示（与多选无展开箭头一致）；自定义后缀整体接管，否则按「搜索态 ⇄ 箭头」切换 -->
       <template v-if="!isMultiple">
-        <span v-if="customSuffixIcon" class="icon-svg cascader-suffix show-svg">
+        <span v-if="customSuffixIcon" class="va-cascader-icon-svg va-cascader-suffix va-cascader-show-svg">
           <component :is="customSuffixIcon" />
         </span>
-        <!-- 箭头与搜索图标常驻 DOM，只切换 .show-svg 控制透明度：互换用 v-if 会直接卸载 / 挂载元素，
+        <!-- 箭头与搜索图标常驻 DOM，只切换 .va-cascader-show-svg 控制透明度：互换用 v-if 会直接卸载 / 挂载元素，
              开关面板时「箭头 ⇄ 搜索图标」就没有交叉淡入淡出的过渡效果 -->
         <template v-else>
           <svg
-            class="icon-svg arrow-svg"
-            :class="{ 'show-svg': !showSearchIcon }"
+            class="va-cascader-icon-svg va-cascader-arrow-svg"
+            :class="{ 'va-cascader-show-svg': !showSearchIcon }"
             focusable="false"
             data-icon="down"
             width="1em"
@@ -1716,8 +1716,8 @@ defineExpose({
             ></path>
           </svg>
           <svg
-            class="icon-svg search-svg"
-            :class="{ 'show-svg': showSearchIcon }"
+            class="va-cascader-icon-svg va-cascader-search-svg"
+            :class="{ 'va-cascader-show-svg': showSearchIcon }"
             focusable="false"
             data-icon="search"
             width="1em"
@@ -1735,24 +1735,24 @@ defineExpose({
       <!-- 清除图标：满足清除条件时渲染，hover 触发器时显示（覆盖在箭头之上） -->
       <span
         v-if="slotsExist.clearIcon"
-        class="icon-svg clear-svg"
-        :class="{ 'show-svg': canClear }"
+        class="va-cascader-icon-svg va-cascader-clear-svg"
+        :class="{ 'va-cascader-show-svg': canClear }"
         @click.stop="onClear"
       >
         <slot name="clearIcon" :clear="onClear" />
       </span>
       <span
         v-else-if="customClearIcon"
-        class="icon-svg clear-svg"
-        :class="{ 'show-svg': canClear }"
+        class="va-cascader-icon-svg va-cascader-clear-svg"
+        :class="{ 'va-cascader-show-svg': canClear }"
         @click.stop="onClear"
       >
         <component :is="customClearIcon" />
       </span>
       <svg
         v-else
-        class="icon-svg clear-svg"
-        :class="{ 'show-svg': canClear }"
+        class="va-cascader-icon-svg va-cascader-clear-svg"
+        :class="{ 'va-cascader-show-svg': canClear }"
         focusable="false"
         data-icon="close-circle"
         width="1em"
@@ -1789,23 +1789,23 @@ defineExpose({
       @focusout="onBlur"
       @click.stop
     >
-      <div class="cascader-panel-body">
-        <div class="cascader-panel-menus">
+      <div class="va-cascader-panel-body">
+        <div class="va-cascader-panel-menus">
           <!-- 搜索结果：单列展示完整路径，命中片段高亮 -->
-          <div v-if="showSearchPanel" class="cascader-menu cascader-menu-search">
+          <div v-if="showSearchPanel" class="va-cascader-menu va-cascader-menu-search">
             <Scrollbar
-              class="cascader-menu-scroll"
+              class="va-cascader-menu-scroll"
               :style="{ '--scrollbar-rail-vertical-right': '2px 0 2px auto' }"
               v-bind="scrollbarProps"
             >
-              <ul class="cascader-menu-list" role="listbox" :id="listboxId">
+              <ul class="va-cascader-menu-list" role="listbox" :id="listboxId">
                 <li
                   v-for="(item, index) in searchItems"
                   :key="item.key"
-                  class="cascader-option"
+                  class="va-cascader-option"
                   :class="{
-                    'option-hover': index === searchHoverIndex && !item.disabled,
-                    'option-disabled': item.disabled
+                    'va-cascader-option-hover': index === searchHoverIndex && !item.disabled,
+                    'va-cascader-option-disabled': item.disabled
                   }"
                   role="option"
                   :aria-selected="index === searchHoverIndex"
@@ -1814,7 +1814,7 @@ defineExpose({
                   @mouseenter="onSearchItemHover(index)"
                   @click.stop="onSearchItemClick(item.path)"
                 >
-                  <span class="cascader-option-content">
+                  <span class="va-cascader-option-content">
                     <slot
                       v-if="slots.showSearchRender"
                       name="showSearchRender"
@@ -1830,7 +1830,7 @@ defineExpose({
                         <span
                           v-for="(segment, segmentIndex) in level"
                           :key="segmentIndex"
-                          :class="{ 'cascader-option-keyword': segment.hit }"
+                          :class="{ 'va-cascader-option-keyword': segment.hit }"
                           >{{ segment.text }}</span
                         >
                       </template>
@@ -1846,46 +1846,46 @@ defineExpose({
               v-for="(column, columnIndex) in columns"
               :key="columnIndex"
               :ref="(el) => setColumnMenuRef(el, columnIndex)"
-              class="cascader-menu"
+              class="va-cascader-menu"
               :style="[dropdownMenuColumnStyle, columnLockStyle(columnIndex, column.length)]"
             >
               <!-- 锁宽测量层：整列全量渲染一次（不可见、不占位），量出最宽行宽后由 columnLockStyle 锁定 -->
               <div
                 v-if="measuringColumns && canLockColumnWidth(column.length)"
-                class="cascader-menu-measure"
+                class="va-cascader-menu-measure"
                 aria-hidden="true"
               >
-                <div v-for="(option, optionIndex) in column" :key="optionIndex" class="cascader-option">
-                  <span v-if="isMultiple" class="cascader-option-checkbox"></span>
-                  <span class="cascader-option-content">{{ getOptionLabelText(option) }}</span>
-                  <span v-if="!isLeafOption(option)" class="cascader-option-expand-icon"></span>
+                <div v-for="(option, optionIndex) in column" :key="optionIndex" class="va-cascader-option">
+                  <span v-if="isMultiple" class="va-cascader-option-checkbox"></span>
+                  <span class="va-cascader-option-content">{{ getOptionLabelText(option) }}</span>
+                  <span v-if="!isLeafOption(option)" class="va-cascader-option-expand-icon"></span>
                 </div>
               </div>
               <Scrollbar
                 :ref="(el) => setColumnScrollbarRef(el, columnIndex)"
-                class="cascader-menu-scroll"
+                class="va-cascader-menu-scroll"
                 :style="{ '--scrollbar-rail-vertical-right': '2px 0 2px auto' }"
                 v-bind="scrollbarProps"
               >
                 <ul
-                  class="cascader-menu-list"
+                  class="va-cascader-menu-list"
                   role="listbox"
                   :aria-multiselectable="isMultiple"
                   :id="columnIndex === 0 ? listboxId : undefined"
                 >
                   <li
                     v-if="columnPadding(columnIndex, column.length).top > 0"
-                    class="cascader-virtual-placeholder"
+                    class="va-cascader-virtual-placeholder"
                     :style="{ height: `${columnPadding(columnIndex, column.length).top}px` }"
                     aria-hidden="true"
                   ></li>
                   <li
                     v-for="option in visibleColumnOptions(column, columnIndex)"
                     :key="pathKey(pathOfOption(option, columnIndex))"
-                    class="cascader-option"
+                    class="va-cascader-option"
                     :class="{
-                      'option-active': isActiveOption(option, columnIndex),
-                      'option-disabled': option.disabled
+                      'va-cascader-option-active': isActiveOption(option, columnIndex),
+                      'va-cascader-option-disabled': option.disabled
                     }"
                     role="option"
                     :aria-selected="isActiveOption(option, columnIndex)"
@@ -1899,10 +1899,10 @@ defineExpose({
                   >
                     <span
                       v-if="isMultiple"
-                      class="cascader-option-checkbox"
+                      class="va-cascader-option-checkbox"
                       :class="{
-                        'checkbox-checked': getCheckState(option, columnIndex) === 'checked',
-                        'checkbox-half': getCheckState(option, columnIndex) === 'half'
+                        'va-cascader-checkbox-checked': getCheckState(option, columnIndex) === 'checked',
+                        'va-cascader-checkbox-half': getCheckState(option, columnIndex) === 'half'
                       }"
                       role="checkbox"
                       :aria-checked="
@@ -1915,16 +1915,16 @@ defineExpose({
                     >
                       <span
                         v-if="!option.disabled"
-                        class="checkbox-wave"
-                        :class="{ 'wave-active': getCheckState(option, columnIndex) === 'checked' }"
+                        class="va-cascader-checkbox-wave"
+                        :class="{ 'va-cascader-wave-active': getCheckState(option, columnIndex) === 'checked' }"
                       ></span>
                     </span>
-                    <span class="cascader-option-content">
+                    <span class="va-cascader-option-content">
                       <slot v-if="slots.option" name="option" v-bind="option" />
                       <template v-else>{{ getOptionLabelText(option) }}</template>
                     </span>
                     <!-- 子项加载中：显示加载图标替代展开箭头 -->
-                    <span v-if="isLoadingOption(option, columnIndex)" class="cascader-option-loading-icon">
+                    <span v-if="isLoadingOption(option, columnIndex)" class="va-cascader-option-loading-icon">
                       <slot v-if="slotsExist.loadingIcon" name="loadingIcon" />
                       <component :is="customLoadingIcon" v-else-if="customLoadingIcon" />
                       <svg
@@ -1942,7 +1942,7 @@ defineExpose({
                         ></path>
                       </svg>
                     </span>
-                    <span v-else-if="!isLeafOption(option)" class="cascader-option-expand-icon">
+                    <span v-else-if="!isLeafOption(option)" class="va-cascader-option-expand-icon">
                       <slot v-if="slotsExist.expandIcon" name="expandIcon" />
                       <component :is="customExpandIcon" v-else-if="customExpandIcon" />
                       <svg
@@ -1963,7 +1963,7 @@ defineExpose({
                   </li>
                   <li
                     v-if="columnPadding(columnIndex, column.length).bottom > 0"
-                    class="cascader-virtual-placeholder"
+                    class="va-cascader-virtual-placeholder"
                     :style="{ height: `${columnPadding(columnIndex, column.length).bottom}px` }"
                     aria-hidden="true"
                   ></li>
@@ -1972,22 +1972,22 @@ defineExpose({
             </div>
           </template>
           <!-- 空数据：与选项区同高，避免面板高度跳动 -->
-          <div v-if="showEmptyPanel" class="cascader-panel-empty">
+          <div v-if="showEmptyPanel" class="va-cascader-panel-empty">
             <slot v-if="slotsExist.notFoundContent" name="notFoundContent" />
             <component :is="customNotFoundContent" v-else-if="customNotFoundContent" />
             <Empty v-else image="outlined" />
           </div>
         </div>
         <!-- 底部操作区：与选项区分割，供自定义「确定 / 重置」等操作 -->
-        <div v-if="slotsExist.action" class="cascader-panel-footer">
+        <div v-if="slotsExist.action" class="va-cascader-panel-footer">
           <slot name="action" />
         </div>
       </div>
     </Popup>
   </div>
 </template>
-<style lang="less" scoped>
-.cascader-sr-only {
+<style lang="less">
+.va-cascader-sr-only {
   position: absolute;
   width: 0;
   height: 0;
@@ -1995,16 +1995,16 @@ defineExpose({
   opacity: 0;
 }
 /* 自定义触发器：尺寸由插槽内容决定，不再套用选择框的宽高与皮肤 */
-.cascader-custom {
+.va-cascader-custom {
   width: auto;
   height: auto;
-  .cascader-custom-trigger {
+  .va-cascader-custom-trigger {
     display: inline-flex;
     align-items: center;
     line-height: 1.5714285714285714;
   }
 }
-.cascader-wrap {
+.va-cascader-wrap {
   position: relative;
   display: inline-block;
   width: var(--cascader-width);
@@ -2015,12 +2015,12 @@ defineExpose({
   outline: none;
   cursor: pointer;
   transition: all 0.3s;
-  &:not(.cascader-disabled):hover {
-    .cascader-content-container {
+  &:not(.va-cascader-disabled):hover {
+    .va-cascader-content-container {
       border-color: var(--va-cp-cascader-primary-color-hover, var(--va-primary-color-hover));
     }
   }
-  .cascader-content-container {
+  .va-cascader-content-container {
     position: relative;
     display: flex;
     box-sizing: border-box;
@@ -2040,13 +2040,13 @@ defineExpose({
       line-height: calc(var(--cascader-height) - 2px);
       transition: line-height 0.3s;
     }
-    .cascader-search {
+    .va-cascader-search {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 11px;
       right: 11px;
-      .search-input {
+      .va-cascader-search-input {
         margin: 0;
         padding: 0;
         width: 100%;
@@ -2064,11 +2064,11 @@ defineExpose({
           -webkit-appearance: none;
         }
       }
-      .caret-show {
+      .va-cascader-caret-show {
         caret-color: auto;
       }
     }
-    .cascader-item {
+    .va-cascader-item {
       position: relative;
       flex: 1;
       line-height: calc(var(--cascader-height) - 2px);
@@ -2082,12 +2082,12 @@ defineExpose({
         line-height 0.3s,
         padding 0.3s;
     }
-    .cascader-placeholder {
+    .va-cascader-placeholder {
       color: var(--va-text-color-disabled);
       transition: none;
       pointer-events: none;
     }
-    .icon-svg {
+    .va-cascader-icon-svg {
       position: absolute;
       top: 0;
       bottom: 0;
@@ -2105,15 +2105,15 @@ defineExpose({
       opacity: 0;
       transition: opacity 0.3s;
     }
-    .show-svg {
+    .va-cascader-show-svg {
       opacity: 1;
     }
-    .arrow-svg {
+    .va-cascader-arrow-svg {
       transition:
         transform 0.3s,
         opacity 0.3s;
     }
-    .clear-svg {
+    .va-cascader-clear-svg {
       z-index: 1;
       opacity: 0;
       background: var(--va-bg-container-color);
@@ -2125,33 +2125,33 @@ defineExpose({
         color: var(--va-text-color-3);
       }
     }
-    .clear-svg.show-svg {
+    .va-cascader-clear-svg.va-cascader-show-svg {
       opacity: 0;
     }
   }
-  &:hover .clear-svg.show-svg {
+  &:hover .va-cascader-clear-svg.va-cascader-show-svg {
     opacity: 1;
     pointer-events: auto;
   }
 }
-.cascader-open:not(.cascader-disabled) {
-  .cascader-item {
+.va-cascader-open:not(.va-cascader-disabled) {
+  .va-cascader-item {
     color: var(--va-text-color-disabled);
   }
-  .arrow-svg {
+  .va-cascader-arrow-svg {
     transform: rotate(180deg);
   }
 }
-.cascader-focused:not(.cascader-disabled) {
-  .cascader-content-container {
+.va-cascader-focused:not(.va-cascader-disabled) {
+  .va-cascader-content-container {
     border-color: var(--va-cp-cascader-primary-color-hover, var(--va-primary-color-hover));
     box-shadow: var(--va-cp-cascader-focus-shadow, var(--va-focus-shadow));
   }
 }
-.search-cascader {
-  .cascader-content-container {
+.va-search-cascader {
+  .va-cascader-content-container {
     cursor: text;
-    .cascader-search .search-input {
+    .va-cascader-search .va-cascader-search-input {
       cursor: auto;
       color: inherit;
       opacity: 1;
@@ -2160,39 +2160,39 @@ defineExpose({
 }
 /* 单选带后缀图标（箭头 / 搜索图标）：回填与占位文本为其让位，避免省略号压到图标上
    （多选不渲染后缀图标，回填内容由 tag 承担，无需让位） */
-.cascader-wrap:not(.cascader-multiple) .cascader-item {
+.va-cascader-wrap:not(.va-cascader-multiple) .va-cascader-item {
   padding-right: 18px;
 }
-.cascader-wrap.cascader-small:not(.cascader-multiple) .cascader-item {
+.va-cascader-wrap.va-cascader-small:not(.va-cascader-multiple) .va-cascader-item {
   padding-right: 21px;
 }
-.cascader-wrap.cascader-large:not(.cascader-multiple) .cascader-item {
+.va-cascader-wrap.va-cascader-large:not(.va-cascader-multiple) .va-cascader-item {
   padding-right: 20px;
 }
-.cascader-small {
+.va-cascader-small {
   font-size: 14px;
-  .cascader-content-container {
+  .va-cascader-content-container {
     padding: 0 7px;
     border-radius: 4px;
-    .cascader-search {
+    .va-cascader-search {
       left: 7px;
       right: 28px;
     }
   }
 }
-.cascader-large {
+.va-cascader-large {
   font-size: 16px;
-  .cascader-content-container {
+  .va-cascader-content-container {
     padding: 0 11px;
     border-radius: 8px;
   }
 }
 /* 多选：触发器高度随 tag 换行增长，搜索框回归行内流 */
-.cascader-wrap.cascader-multiple {
+.va-cascader-wrap.va-cascader-multiple {
   height: auto;
   min-height: var(--cascader-height);
   --cascader-tag-height: calc(var(--cascader-height) - 8px);
-  .cascader-content-container {
+  .va-cascader-content-container {
     min-height: var(--cascader-height);
     flex-wrap: wrap;
     align-items: center;
@@ -2202,10 +2202,10 @@ defineExpose({
       content: none;
     }
   }
-  &.cascader-allow-clear .cascader-content-container {
+  &.va-cascader-allow-clear .va-cascader-content-container {
     padding-right: 24px;
   }
-  .cascader-content-container .cascader-search {
+  .va-cascader-content-container .va-cascader-search {
     position: relative;
     top: auto;
     right: auto;
@@ -2216,7 +2216,7 @@ defineExpose({
     margin-left: 4px;
     min-width: 4px;
     max-width: 100%;
-    .search-input {
+    .va-cascader-search-input {
       width: 100%;
       height: var(--cascader-tag-height);
       line-height: calc(var(--cascader-tag-height) - 2px);
@@ -2226,7 +2226,7 @@ defineExpose({
       caret-color: auto;
     }
   }
-  .cascader-content-container .cascader-placeholder {
+  .va-cascader-content-container .va-cascader-placeholder {
     position: absolute;
     top: 50%;
     right: 11px;
@@ -2235,7 +2235,7 @@ defineExpose({
     line-height: 1.5714285714285714;
   }
 }
-.cascader-selection-item {
+.va-cascader-selection-item {
   display: flex;
   flex: none;
   align-items: center;
@@ -2258,20 +2258,20 @@ defineExpose({
     line-height 0.3s;
 }
 /* 自定义 tag（#tagRender）：皮肤由使用者接管，包裹层只负责布局与换行度量 */
-.cascader-selection-item-custom {
+.va-cascader-selection-item-custom {
   height: auto;
   padding: 0;
   border: none;
   background: transparent;
 }
-.cascader-selection-item-content {
+.va-cascader-selection-item-content {
   display: inline-block;
   margin-right: 4px;
   overflow: hidden;
   white-space: pre;
   text-overflow: ellipsis;
 }
-.cascader-selection-item-remove {
+.va-cascader-selection-item-remove {
   display: inline-flex;
   align-items: center;
   color: var(--va-text-color-3);
@@ -2287,77 +2287,77 @@ defineExpose({
     vertical-align: -0.2em;
   }
 }
-.cascader-tag-hidden {
+.va-cascader-tag-hidden {
   position: absolute;
   top: 0;
   left: 0;
   visibility: hidden;
   pointer-events: none;
 }
-.cascader-selection-item-disabled {
+.va-cascader-selection-item-disabled {
   border-color: var(--va-border-color);
   color: var(--va-text-color-disabled);
   cursor: not-allowed;
 }
 /* 折叠提示沿用普通 tag 皮肤，仅左右内边距对称（无 remove 图标） */
-.cascader-selection-item-rest {
+.va-cascader-selection-item-rest {
   padding: 0 8px;
 }
-.cascader-borderless {
-  &.cascader-wrap .cascader-content-container {
+.va-cascader-borderless {
+  &.va-cascader-wrap .va-cascader-content-container {
     border-color: transparent;
     background-color: transparent;
   }
-  &:not(.cascader-disabled) {
-    &:hover .cascader-content-container {
+  &:not(.va-cascader-disabled) {
+    &:hover .va-cascader-content-container {
       border-color: transparent;
     }
-    &.cascader-focused .cascader-content-container {
+    &.va-cascader-focused .va-cascader-content-container {
       border-color: transparent;
       box-shadow: none;
     }
   }
 }
-.cascader-disabled {
-  .cascader-content-container {
+.va-cascader-disabled {
+  .va-cascader-content-container {
     color: var(--va-text-color-disabled);
     background: var(--va-fill-color-1);
     user-select: none;
     cursor: not-allowed;
-    .cascader-search .search-input {
+    .va-cascader-search .va-cascader-search-input {
       cursor: not-allowed;
     }
   }
-  .cascader-item {
+  .va-cascader-item {
     color: var(--va-text-color-disabled);
   }
 }
-.cascader-status-error:not(.cascader-disabled) {
-  .cascader-content-container {
+.va-cascader-status-error:not(.va-cascader-disabled) {
+  .va-cascader-content-container {
     border-color: var(--va-error-color);
   }
-  &:hover .cascader-content-container {
+  &:hover .va-cascader-content-container {
     border-color: var(--va-error-color);
   }
-  &.cascader-focused .cascader-content-container {
+  &.va-cascader-focused .va-cascader-content-container {
     border-color: var(--va-error-color);
     box-shadow: 0 0 0 2px var(--va-error-bg-color);
   }
 }
-.cascader-status-warning:not(.cascader-disabled) {
-  .cascader-content-container {
+.va-cascader-status-warning:not(.va-cascader-disabled) {
+  .va-cascader-content-container {
     border-color: var(--va-warning-color);
   }
-  &:hover .cascader-content-container {
+  &:hover .va-cascader-content-container {
     border-color: var(--va-warning-color);
   }
-  &.cascader-focused .cascader-content-container {
+  &.va-cascader-focused .va-cascader-content-container {
     border-color: var(--va-warning-color);
     box-shadow: 0 0 0 2px var(--va-warning-bg-color);
   }
 }
-/* 面板内的自持容器：选项皮肤挂在这一层，靠它（本组件渲染，带 scope id）保住 scoped 作用域；
-   面板根（.cascader-panel-container）的几何归全局块 */
+/* 面板内的自持容器：选项皮肤挂在这一层，以 .va-cascader-panel-body 收口；
+   面板根（.va-cascader-panel-container）的几何单独声明 */
 @keyframes cascader-loading-spin {
   to {
     transform: rotate(360deg);
@@ -2373,28 +2373,28 @@ defineExpose({
     transform: scale(1.6);
   }
 }
-.cascader-panel-body {
+.va-cascader-panel-body {
   display: flex;
   flex-direction: column;
-  .cascader-panel-menus {
+  .va-cascader-panel-menus {
     display: flex;
     flex-wrap: nowrap;
     align-items: flex-start;
   }
   /* 虚拟滚动占位：只承担高度，不带选项行的任何盒模型 */
-  .cascader-virtual-placeholder {
+  .va-cascader-virtual-placeholder {
     min-height: 0;
     padding: 0;
     list-style: none;
   }
-  .cascader-panel-footer {
+  .va-cascader-panel-footer {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
     padding: 8px;
     border-top: 1px solid var(--va-border-split-color);
   }
-  .cascader-menu {
+  .va-cascader-menu {
     position: relative;
     box-sizing: border-box;
     flex: 1 0 auto;
@@ -2409,39 +2409,39 @@ defineExpose({
     overflow: hidden;
   }
   /* 锁宽测量层：绝对定位 + 内容宽，脱离列的宽度约束；visibility 隐藏但仍参与布局，才能量到真实宽度 */
-  .cascader-menu-measure {
+  .va-cascader-menu-measure {
     position: absolute;
     top: 0;
     left: 0;
     width: max-content;
     visibility: hidden;
     pointer-events: none;
-    .cascader-option {
+    .va-cascader-option {
       width: max-content;
       /* 按加粗形态量宽：激活项加粗后不会超过锁定宽度 */
       font-weight: 600;
     }
-    .cascader-option-expand-icon {
+    .va-cascader-option-expand-icon {
       width: 12px;
     }
   }
-  .cascader-menu-search {
+  .va-cascader-menu-search {
     flex: auto;
     max-width: 360px;
   }
-  .cascader-menu-scroll {
+  .va-cascader-menu-scroll {
     height: 100%;
   }
-  :deep(.scrollbar-container) {
+  .va-scrollbar-container {
     overscroll-behavior: none;
     overflow-anchor: none;
   }
-  .cascader-menu-list {
+  .va-cascader-menu-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .cascader-option {
+  .va-cascader-option {
     position: relative;
     box-sizing: border-box;
     display: flex;
@@ -2461,7 +2461,7 @@ defineExpose({
     &:hover {
       background: var(--va-fill-color-1);
     }
-    .cascader-option-content {
+    .va-cascader-option-content {
       flex: auto;
       /* min-width: 0 才能让内容在固定列宽内收缩：否则 flex item 的 min-width: auto
          会以文本宽度为下限，把已锁定的列宽重新撑开（表现为点击选中后面板又宽了 1px） */
@@ -2470,7 +2470,7 @@ defineExpose({
       white-space: nowrap;
       text-overflow: ellipsis;
     }
-    .cascader-option-expand-icon {
+    .va-cascader-option-expand-icon {
       flex: none;
       margin-inline-start: 4px;
       color: var(--va-text-color-3);
@@ -2478,11 +2478,11 @@ defineExpose({
       line-height: 1;
     }
   }
-  .cascader-option.option-hover {
+  .va-cascader-option.va-cascader-option-hover {
     background: var(--va-fill-color-1);
   }
   /* 多选复选按钮：与复选框组件同款皮肤 —— 对勾与半选都由 ::after 边框绘制，扩散环改由独立节点承担 */
-  .cascader-option-checkbox {
+  .va-cascader-option-checkbox {
     position: relative;
     flex: none;
     box-sizing: border-box;
@@ -2512,7 +2512,7 @@ defineExpose({
         opacity 0.1s;
     }
     /* 选中扩散外环：1.6 倍外扩的描边环，扩散同时淡出 */
-    .checkbox-wave {
+    .va-cascader-checkbox-wave {
       position: absolute;
       top: -1px;
       right: -1px;
@@ -2527,7 +2527,7 @@ defineExpose({
       transition: all 0.3s;
     }
     /* 默认不可见：环由选中态驱动，程序化选中时鼠标未必在项上 */
-    .wave-active {
+    .va-cascader-wave-active {
       z-index: 1;
       visibility: hidden;
       border: 2px solid var(--cascader-primary-color);
@@ -2535,14 +2535,14 @@ defineExpose({
       animation-fill-mode: backwards;
     }
   }
-  .cascader-option:not(.option-disabled) .cascader-option-checkbox:hover {
+  .va-cascader-option:not(.va-cascader-option-disabled) .va-cascader-option-checkbox:hover {
     border-color: var(--cascader-primary-color);
-    .checkbox-wave.wave-active {
+    .va-cascader-checkbox-wave.va-cascader-wave-active {
       visibility: visible;
       border-color: var(--cascader-primary-color-hover);
     }
   }
-  .cascader-option-checkbox.checkbox-checked {
+  .va-cascader-option-checkbox.va-cascader-checkbox-checked {
     border-color: var(--cascader-primary-color);
     background: var(--cascader-primary-color);
     &::after {
@@ -2551,12 +2551,13 @@ defineExpose({
       transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
     }
   }
-  .cascader-option:not(.option-disabled) .cascader-option-checkbox.checkbox-checked:hover {
+  .va-cascader-option:not(.va-cascader-option-disabled)
+    .va-cascader-option-checkbox.va-cascader-checkbox-checked:hover {
     border-color: transparent;
     background: var(--cascader-primary-color-hover);
   }
   /* 半选：保持容器底与默认描边，::after 退化为居中的主色实心方块 */
-  .cascader-option-checkbox.checkbox-half::after {
+  .va-cascader-option-checkbox.va-cascader-checkbox-half::after {
     top: 50%;
     left: 50%;
     width: 8px;
@@ -2566,18 +2567,18 @@ defineExpose({
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
-  .cascader-option.option-disabled .cascader-option-checkbox {
+  .va-cascader-option.va-cascader-option-disabled .va-cascader-option-checkbox {
     border-color: var(--va-border-color);
     background: var(--va-fill-color-1);
     &::after {
       border-color: var(--va-text-color-disabled);
     }
-    &.checkbox-half::after {
+    &.va-cascader-checkbox-half::after {
       border: 0;
       background: var(--va-text-color-disabled);
     }
   }
-  .cascader-option-loading-icon {
+  .va-cascader-option-loading-icon {
     flex: none;
     display: inline-flex;
     margin-inline-start: 4px;
@@ -2585,44 +2586,42 @@ defineExpose({
     font-size: 12px;
     animation: cascader-loading-spin 1s linear infinite;
   }
-  .cascader-option-keyword {
+  .va-cascader-option-keyword {
     color: var(--va-error-color);
   }
-  .cascader-option.option-active:not(.option-disabled) {
+  .va-cascader-option.va-cascader-option-active:not(.va-cascader-option-disabled) {
     font-weight: 600;
     background: var(--cascader-item-bg-active);
   }
-  .cascader-option.option-disabled {
+  .va-cascader-option.va-cascader-option-disabled {
     color: var(--va-text-color-disabled);
     cursor: not-allowed;
     &:hover {
       background: transparent;
     }
-    .cascader-option-expand-icon {
+    .va-cascader-option-expand-icon {
       color: var(--va-text-color-disabled);
     }
   }
-  .cascader-panel-empty {
+  .va-cascader-panel-empty {
     box-sizing: border-box;
     flex: auto;
     padding: 9px 8px;
     min-width: 111px;
-    :deep(.empty-wrap) {
+    .va-empty-wrap {
       margin-block: 8px;
-      :deep(.empty-image-wrap) {
+      .va-empty-image-wrap {
         height: 35px;
       }
     }
   }
 }
-</style>
-<style lang="less">
-/* 面板根皮肤与动画必须留在全局：它们作用于 <Popup> 宿主编译出的面板节点（scope id 属宿主），
-   且宿主把面板 Teleport 到 body 后不在本组件 DOM 子树内，scoped 与 :deep() 均选不中。
-   收口口径：① 面板几何以 .cascader-panel-container 收口（定位 / 指针事件 / 层级由宿主基类与内联样式承担）；
-   ② 动画类与关键帧统一加 `cascader-slide-` 前缀，避免与宿主页面及其它浮层撞名；
+
+/* 面板根皮肤与动画：面板由 <Popup> 渲染并 Teleport 到 body，样式按命名空间收口，避免外溢到宿主页面。
+   收口口径：① 面板几何以 .va-cascader-panel-container 收口（定位 / 指针事件 / 层级由宿主基类与内联样式承担）；
+   ② 动画类统一加 `va-cascader-slide-` 前缀，避免与宿主页面及其它浮层撞名；
    ③ 缩放只改独立变换属性 scale：定位由宿主内核写在独立属性 translate 上（复合链最外层，不受缩放影响） */
-.cascader-panel-container {
+.va-cascader-panel-container {
   padding: 0;
   border-radius: 8px;
   background-color: var(--va-bg-elevated-color);
@@ -2633,7 +2632,7 @@ defineExpose({
   box-shadow: var(--va-popup-shadow);
   overflow: hidden;
 }
-.cascader-slide-enter {
+.va-cascader-slide-enter {
   scale: 0;
   opacity: 0;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
@@ -2641,17 +2640,17 @@ defineExpose({
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.cascader-slide-enter-active {
+.va-cascader-slide-enter-active {
   animation-name: cascaderSlideIn;
   animation-play-state: running;
 }
-.cascader-slide-leave {
+.va-cascader-slide-leave {
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.cascader-slide-leave-active {
+.va-cascader-slide-leave-active {
   animation-name: cascaderSlideOut;
   animation-play-state: running;
 }

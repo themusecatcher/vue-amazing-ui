@@ -29,15 +29,15 @@ async function flush(): Promise<void> {
 
 /** 各时间列的候选文本（按列顺序） */
 function columnTexts(index: number): string[] {
-  const columns = document.querySelectorAll('.picker-time-column')
-  return Array.from(columns[index]?.querySelectorAll('.picker-time-cell-inner') ?? []).map(
+  const columns = document.querySelectorAll('.va-picker-time-column')
+  return Array.from(columns[index]?.querySelectorAll('.va-picker-time-cell-inner') ?? []).map(
     (el) => el.textContent?.trim() ?? ''
   )
 }
 
 /** 面板中的候选格（按列顺序铺平） */
 function cells(): HTMLElement[] {
-  return Array.from(document.querySelectorAll<HTMLElement>('.picker-time-cell'))
+  return Array.from(document.querySelectorAll<HTMLElement>('.va-picker-time-cell'))
 }
 
 describe('时间面板结构', () => {
@@ -49,11 +49,11 @@ describe('时间面板结构', () => {
     })
     await flush()
 
-    expect(document.querySelectorAll('.picker-time-column').length).toBe(3)
+    expect(document.querySelectorAll('.va-picker-time-column').length).toBe(3)
     // 面板由内核面板容器承载：底色 / 圆角 / 阴影 / 页脚分隔线都由它提供（面板透明即此处丢失）
-    expect(document.querySelector('.picker-panel.timepicker-panel')).not.toBeNull()
+    expect(document.querySelector('.va-picker-panel.va-timepicker-panel')).not.toBeNull()
     // 头部文本行只在日期时间形态下出现，独立形态由 hideHeader 隐藏
-    expect(document.querySelector('.picker-time-panel-header')).toBeNull()
+    expect(document.querySelector('.va-picker-time-panel-header')).toBeNull()
     expect(columnTexts(0)[0]).toBe('00')
     expect(columnTexts(1)[0]).toBe('00')
     expect(columnTexts(2)[0]).toBe('00')
@@ -67,7 +67,7 @@ describe('时间面板结构', () => {
     })
     await flush()
 
-    expect(document.querySelectorAll('.picker-time-column').length).toBe(2)
+    expect(document.querySelectorAll('.va-picker-time-column').length).toBe(2)
   })
 
   it('use12Hours 追加 AM / PM 列，小时列取 0-11 且 0 展示为 12', async () => {
@@ -78,7 +78,7 @@ describe('时间面板结构', () => {
     })
     await flush()
 
-    const columns = document.querySelectorAll('.picker-time-column')
+    const columns = document.querySelectorAll('.va-picker-time-column')
     expect(columns.length).toBe(4)
     expect(columnTexts(3)).toEqual(['AM', 'PM'])
     expect(columnTexts(0).length).toBe(12)
@@ -95,10 +95,10 @@ describe('时间面板结构', () => {
 
     // 小时列列的是上午半天的刻度，上下午列随之落在上午（两列不能自相矛盾）
     expect(columnTexts(0)[0]).toBe('12')
-    const selected = document.querySelector('.picker-time-column:nth-child(4) .picker-time-cell-selected')
+    const selected = document.querySelector('.va-picker-time-column:nth-child(4) .va-picker-time-cell-selected')
     expect(selected?.textContent?.trim()).toBe('AM')
     // 空值只承诺上下午，时 / 分 / 秒三列仍不预选
-    expect(document.querySelectorAll('.picker-time-cell-selected').length).toBe(1)
+    expect(document.querySelectorAll('.va-picker-time-cell-selected').length).toBe(1)
   })
 })
 
@@ -118,7 +118,7 @@ describe('确认制提交', () => {
     expect(wrapper.emitted('change')).toBeUndefined()
     expect(wrapper.emitted('update:value')).toBeUndefined()
     // 草稿已写入：展示文本随草稿更新
-    expect((document.querySelector('.picker-trigger-input-inner') as HTMLInputElement).value).toBe('10:30:45')
+    expect((document.querySelector('.va-picker-trigger-input-inner') as HTMLInputElement).value).toBe('10:30:45')
   })
 
   it('点「确定」提交双轨值、派发 change 与 ok 并请求收起', async () => {
@@ -131,7 +131,7 @@ describe('确认制提交', () => {
 
     cells()[10].click()
     await flush()
-    ;(document.querySelector('.timepicker-panel-ok .btn-wrap') as HTMLElement).click()
+    ;(document.querySelector('.va-timepicker-panel-ok .va-btn-wrap') as HTMLElement).click()
     await flush()
 
     const changed = wrapper.emitted('change')
@@ -151,7 +151,7 @@ describe('确认制提交', () => {
       props: { open: true, value: new Date(2026, 9, 15, 8, 33, 47).getTime(), minuteStep: 15, secondStep: 15 }
     })
     await flush()
-    ;(document.querySelector('.timepicker-panel-now-btn') as HTMLElement).click()
+    ;(document.querySelector('.va-timepicker-panel-now-btn') as HTMLElement).click()
     await flush()
 
     const changed = wrapper.emitted('change')
@@ -172,8 +172,8 @@ describe('确认制提交', () => {
     })
     await flush()
 
-    expect(document.querySelector('.timepicker-panel-now')).toBeNull()
-    ;(document.querySelector('.timepicker-panel-ok .btn-wrap') as HTMLElement).click()
+    expect(document.querySelector('.va-timepicker-panel-now')).toBeNull()
+    ;(document.querySelector('.va-timepicker-panel-ok .va-btn-wrap') as HTMLElement).click()
     await flush()
 
     expect(wrapper.emitted('change')).toBeUndefined()
@@ -191,25 +191,25 @@ describe('草稿与清空', () => {
     await flush()
 
     // 展开面板并写入草稿
-    ;(document.querySelector('.picker-trigger') as HTMLElement).dispatchEvent(
+    ;(document.querySelector('.va-picker-trigger') as HTMLElement).dispatchEvent(
       new MouseEvent('click', { bubbles: true })
     )
     await flush()
     cells()[11].click()
     await flush()
-    expect((document.querySelector('.picker-trigger-input-inner') as HTMLInputElement).value).toBe('11:30:45')
+    expect((document.querySelector('.va-picker-trigger-input-inner') as HTMLInputElement).value).toBe('11:30:45')
 
     // Esc 收起后再展开：草稿未提交，展示回到已提交值
     document
-      .querySelector('.picker-trigger')
+      .querySelector('.va-picker-trigger')
       ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await flush()
-    ;(document.querySelector('.picker-trigger') as HTMLElement).dispatchEvent(
+    ;(document.querySelector('.va-picker-trigger') as HTMLElement).dispatchEvent(
       new MouseEvent('click', { bubbles: true })
     )
     await flush()
 
-    expect((document.querySelector('.picker-trigger-input-inner') as HTMLInputElement).value).toBe(BASE_TEXT)
+    expect((document.querySelector('.va-picker-trigger-input-inner') as HTMLInputElement).value).toBe(BASE_TEXT)
   })
 
   it('清除按钮落空值并收起', async () => {
@@ -219,7 +219,7 @@ describe('草稿与清空', () => {
       props: { open: true, value: BASE }
     })
     await flush()
-    ;(document.querySelector('.picker-trigger-clear') as HTMLElement).click()
+    ;(document.querySelector('.va-picker-trigger-clear') as HTMLElement).click()
     await flush()
 
     const changed = wrapper.emitted('change')
@@ -236,7 +236,7 @@ describe('草稿与清空', () => {
     })
     await flush()
 
-    const input = document.querySelector('.picker-trigger-input-inner') as HTMLInputElement
+    const input = document.querySelector('.va-picker-trigger-input-inner') as HTMLInputElement
     input.value = '07:08:09'
     input.dispatchEvent(new Event('input', { bubbles: true }))
     await nextTick()
@@ -262,7 +262,7 @@ describe('触发器文本与估宽', () => {
     await flush()
 
     // 面板的小时列标签与头部时间文本都是两位口径，展示文本须与之一致
-    expect((document.querySelector('.picker-trigger-input-inner') as HTMLInputElement).value).toBe('09:05:03 AM')
+    expect((document.querySelector('.va-picker-trigger-input-inner') as HTMLInputElement).value).toBe('09:05:03 AM')
   })
 
   it('输入框按时间形态下限估宽：8 字符格式取 10', async () => {
@@ -273,7 +273,9 @@ describe('触发器文本与估宽', () => {
     await flush()
 
     // 下限沿用日期形态的 10 会让触发器凭空宽出约 14px（时间格式短于日期格式）
-    expect((document.querySelector('.picker-trigger-input-inner') as HTMLInputElement).getAttribute('size')).toBe('10')
+    expect((document.querySelector('.va-picker-trigger-input-inner') as HTMLInputElement).getAttribute('size')).toBe(
+      '10'
+    )
   })
 })
 
@@ -283,7 +285,7 @@ describe('范围形态', () => {
   /** 触发器的两段输入框 */
   function sideInputs(): HTMLInputElement[] {
     return Array.from(
-      document.querySelectorAll<HTMLInputElement>('.picker-trigger-range-item .picker-trigger-input-inner')
+      document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-range-item .va-picker-trigger-input-inner')
     )
   }
   /** 聚焦某一段：范围形态下即把激活段切过去（面板展示值与「确定」随之作用于该段） */
@@ -293,7 +295,7 @@ describe('范围形态', () => {
   }
   /** 点面板底部的「确定」（无值可提交时按钮处于禁用态） */
   async function confirm(): Promise<void> {
-    ;(document.querySelector('.timepicker-panel-ok .btn-wrap') as HTMLElement).click()
+    ;(document.querySelector('.va-timepicker-panel-ok .va-btn-wrap') as HTMLElement).click()
     await flush()
   }
 
@@ -320,9 +322,9 @@ describe('范围形态', () => {
     await flush()
 
     // 范围形态的提交落在单段上，无「此刻」可落值
-    expect(document.querySelector('.timepicker-panel-now')).toBeNull()
-    expect(document.querySelector('.timepicker-panel-ok')).not.toBeNull()
-    expect(document.querySelectorAll('.picker-time-column').length).toBe(3)
+    expect(document.querySelector('.va-timepicker-panel-now')).toBeNull()
+    expect(document.querySelector('.va-timepicker-panel-ok')).not.toBeNull()
+    expect(document.querySelectorAll('.va-picker-time-column').length).toBe(3)
   })
 
   it('「确定」提交激活段并切到另一端：两段都选过后才收起', async () => {
@@ -347,8 +349,8 @@ describe('范围形态', () => {
     expect(wrapper.emitted('ok')?.length).toBe(1)
     // 终点段本次展开中尚未激活 → 继续编辑另一端，不收起
     expect(wrapper.emitted('update:open')).toBeUndefined()
-    const items = document.querySelectorAll('.picker-trigger-range-item')
-    expect(items[1].classList.contains('picker-trigger-range-item-active')).toBe(true)
+    const items = document.querySelectorAll('.va-picker-trigger-range-item')
+    expect(items[1].classList.contains('va-picker-trigger-range-item-active')).toBe(true)
 
     await confirm()
     expect(wrapper.emitted('update:open')?.pop()).toEqual([false])
@@ -411,7 +413,7 @@ describe('范围形态', () => {
       props: { type: 'timerange', value: [START, END], open: true }
     })
     await flush()
-    ;(document.querySelector('.picker-trigger-clear') as HTMLElement).click()
+    ;(document.querySelector('.va-picker-trigger-clear') as HTMLElement).click()
     await flush()
 
     const changed = wrapper.emitted('change')
@@ -426,7 +428,7 @@ describe('范围形态', () => {
       props: { type: 'timerange', value: [START, END], open: true }
     })
     await flush()
-    expect(document.querySelector('.timepicker-range-arrow')).not.toBeNull()
+    expect(document.querySelector('.va-timepicker-range-arrow')).not.toBeNull()
 
     wrapper.unmount()
     document.querySelectorAll('.va-popup-container').forEach((el) => el.remove())
@@ -436,7 +438,7 @@ describe('范围形态', () => {
       props: { type: 'timerange', value: [START, END], open: true, showArrow: false }
     })
     await flush()
-    expect(document.querySelector('.timepicker-range-arrow')).toBeNull()
+    expect(document.querySelector('.va-timepicker-range-arrow')).toBeNull()
   })
 
   it('字符串轨道为元组时以它为准', async () => {
@@ -475,10 +477,10 @@ describe('进阶能力', () => {
     })
     await flush()
 
-    const extra = document.querySelector('.picker-panel-footer-extra')
+    const extra = document.querySelector('.va-picker-panel-footer-extra')
     expect(extra?.querySelector('.extra-footer')).not.toBeNull()
     // 额外页脚落在操作行之前：页脚容器内，紧邻「确定」所在的操作行
-    expect(extra?.nextElementSibling?.querySelector('.timepicker-panel-ok')).not.toBeNull()
+    expect(extra?.nextElementSibling?.querySelector('.va-timepicker-panel-ok')).not.toBeNull()
   })
 })
 
@@ -492,13 +494,14 @@ describe('键盘操作的目标列标记', () => {
   /** 派发一次按键：面板键盘入口挂在触发器包裹层上（真实场景里事件自输入框冒泡上来） */
   async function press(key: string): Promise<void> {
     const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
-    document.querySelector<HTMLElement>('.timepicker-wrap')?.dispatchEvent(event)
+    document.querySelector<HTMLElement>('.va-timepicker-wrap')?.dispatchEvent(event)
     await flush()
   }
   /** 带目标列标记的列下标 */
   function activeColumns(): number[] {
-    return Array.from(document.querySelectorAll('.picker-time-column')).reduce<number[]>(
-      (result, column, index) => (column.classList.contains('picker-time-column-active') ? [...result, index] : result),
+    return Array.from(document.querySelectorAll('.va-picker-time-column')).reduce<number[]>(
+      (result, column, index) =>
+        column.classList.contains('va-picker-time-column-active') ? [...result, index] : result,
       []
     )
   }

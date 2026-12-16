@@ -32,8 +32,8 @@ function panelDisplay(): string | undefined {
 }
 
 const CASES: Array<{ name: string; component: Component; panelClass: string }> = [
-  { name: 'DatePicker', component: DatePicker, panelClass: '.datepicker-panel-container' },
-  { name: 'TimePicker', component: TimePicker, panelClass: '.timepicker-panel-container' }
+  { name: 'DatePicker', component: DatePicker, panelClass: '.va-datepicker-panel-container' },
+  { name: 'TimePicker', component: TimePicker, panelClass: '.va-timepicker-panel-container' }
 ]
 
 describe('禁用即收起', () => {
@@ -66,7 +66,7 @@ describe('禁用即收起', () => {
       await settle()
       expect(panelDisplay()).toBe('none')
       expect(openChanges).toEqual([false])
-      expect(document.querySelector('.picker-trigger-focused')).toBeNull()
+      expect(document.querySelector('.va-picker-trigger-focused')).toBeNull()
 
       // 解除禁用：面板不会自行展开（状态已收起，不是仅被 `!disabled` 遮蔽）
       disabled.value = false
@@ -82,7 +82,7 @@ describe('禁用即收起', () => {
       await settle()
 
       // 点触发器展开
-      ;(document.querySelector('.picker-trigger') as HTMLElement).dispatchEvent(
+      ;(document.querySelector('.va-picker-trigger') as HTMLElement).dispatchEvent(
         new MouseEvent('click', { bubbles: true })
       )
       await settle()
@@ -99,7 +99,7 @@ describe('禁用即收起', () => {
       expect(panelDisplay()).toBe('none')
 
       // 解除禁用后仍可正常再次展开
-      ;(document.querySelector('.picker-trigger') as HTMLElement).dispatchEvent(
+      ;(document.querySelector('.va-picker-trigger') as HTMLElement).dispatchEvent(
         new MouseEvent('click', { bubbles: true })
       )
       await settle()

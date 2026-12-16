@@ -89,50 +89,50 @@ describe('Select 触发焦点保护', () => {
       props: { value: undefined, options: SELECT_OPTIONS, allowClear: true }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
   }
 
   it('输入框自身的 mousedown 不被阻止（保留原生聚焦与光标定位）', async () => {
     await openSelect()
-    expect(mousedown('.search-input').defaultPrevented).toBe(false)
+    expect(mousedown('.va-select-search-input').defaultPrevented).toBe(false)
   })
 
   it('触发器上的非输入区域 mousedown 被阻止（文本 / 箭头 / 清除图标）', async () => {
     await openSelect()
-    expect(mousedown('.select-item').defaultPrevented).toBe(true)
-    expect(mousedown('.arrow-svg').defaultPrevented).toBe(true)
-    expect(mousedown('.clear-svg').defaultPrevented).toBe(true)
+    expect(mousedown('.va-select-item').defaultPrevented).toBe(true)
+    expect(mousedown('.va-select-arrow-svg').defaultPrevented).toBe(true)
+    expect(mousedown('.va-select-clear-svg').defaultPrevented).toBe(true)
   })
 
   it('面板容器（选项 / 内边距）的 mousedown 被阻止', async () => {
     await openSelect()
-    expect(mousedown('.select-panel-container').defaultPrevented).toBe(true)
-    expect(mousedown('.select-options-panel').defaultPrevented).toBe(true)
-    expect(mousedown('.select-option').defaultPrevented).toBe(true)
+    expect(mousedown('.va-select-panel-container').defaultPrevented).toBe(true)
+    expect(mousedown('.va-select-options-panel').defaultPrevented).toBe(true)
+    expect(mousedown('.va-select-option').defaultPrevented).toBe(true)
   })
 
   it('输入框失焦即关闭面板，与指针悬浮在哪无关', async () => {
     await openSelect()
-    await blurInput('.search-input')
+    await blurInput('.va-select-search-input')
     await flush()
-    expect(panelHidden('.select-panel-container')).toBe(true)
+    expect(panelHidden('.va-select-panel-container')).toBe(true)
   })
 
   it('悬浮可选项后失焦仍关闭面板', async () => {
     await openSelect()
-    hoverOption('.select-option', 0)
-    await blurInput('.search-input')
+    hoverOption('.va-select-option', 0)
+    await blurInput('.va-select-search-input')
     await flush()
-    expect(panelHidden('.select-panel-container')).toBe(true)
+    expect(panelHidden('.va-select-panel-container')).toBe(true)
   })
 
   it('悬浮禁用项后失焦同样关闭面板（旧实现此处会悬空不关）', async () => {
     await openSelect()
-    hoverOption('.select-option', 1)
-    await blurInput('.search-input')
+    hoverOption('.va-select-option', 1)
+    await blurInput('.va-select-search-input')
     await flush()
-    expect(panelHidden('.select-panel-container')).toBe(true)
+    expect(panelHidden('.va-select-panel-container')).toBe(true)
   })
 })
 
@@ -148,7 +148,7 @@ describe('AutoComplete 触发焦点保护', () => {
 
   it('输入框自身的 mousedown 不被阻止（保留原生聚焦与光标定位）', async () => {
     await openAutoComplete()
-    expect(mousedown('.auto-complete-input').defaultPrevented).toBe(false)
+    expect(mousedown('.va-auto-complete-input').defaultPrevented).toBe(false)
   })
 
   it('自定义输入插槽内的 input / textarea 同样放行，插槽空白区仍阻止', async () => {
@@ -160,42 +160,42 @@ describe('AutoComplete 触发焦点保护', () => {
     })
     await flush()
     expect(mousedown('.custom-slot-input').defaultPrevented).toBe(false)
-    expect(mousedown('.auto-complete-custom-input').defaultPrevented).toBe(true)
+    expect(mousedown('.va-auto-complete-custom-input').defaultPrevented).toBe(true)
   })
 
   it('触发器上的非输入区域 mousedown 被阻止（内容区 / 清除图标）', async () => {
     await openAutoComplete()
-    expect(mousedown('.auto-complete-content').defaultPrevented).toBe(true)
-    expect(mousedown('.clear-svg').defaultPrevented).toBe(true)
+    expect(mousedown('.va-auto-complete-content').defaultPrevented).toBe(true)
+    expect(mousedown('.va-auto-complete-clear-svg').defaultPrevented).toBe(true)
   })
 
   it('面板容器（选项 / 空白区）的 mousedown 被阻止', async () => {
     await openAutoComplete()
-    expect(mousedown('.auto-complete-panel').defaultPrevented).toBe(true)
-    expect(mousedown('.auto-complete-options').defaultPrevented).toBe(true)
-    expect(mousedown('.auto-complete-option').defaultPrevented).toBe(true)
+    expect(mousedown('.va-auto-complete-panel').defaultPrevented).toBe(true)
+    expect(mousedown('.va-auto-complete-options').defaultPrevented).toBe(true)
+    expect(mousedown('.va-auto-complete-option').defaultPrevented).toBe(true)
   })
 
   it('输入框失焦即关闭面板，与指针悬浮在哪无关', async () => {
     await openAutoComplete()
-    await blurInput('.auto-complete-input')
+    await blurInput('.va-auto-complete-input')
     await flush()
-    expect(panelHidden('.auto-complete-panel')).toBe(true)
+    expect(panelHidden('.va-auto-complete-panel')).toBe(true)
   })
 
   it('悬浮可选项后失焦仍关闭面板', async () => {
     await openAutoComplete()
-    hoverOption('.auto-complete-option', 0)
-    await blurInput('.auto-complete-input')
+    hoverOption('.va-auto-complete-option', 0)
+    await blurInput('.va-auto-complete-input')
     await flush()
-    expect(panelHidden('.auto-complete-panel')).toBe(true)
+    expect(panelHidden('.va-auto-complete-panel')).toBe(true)
   })
 
   it('悬浮禁用项后失焦同样关闭面板（旧实现此处会悬空不关）', async () => {
     await openAutoComplete()
-    hoverOption('.auto-complete-option', 1)
-    await blurInput('.auto-complete-input')
+    hoverOption('.va-auto-complete-option', 1)
+    await blurInput('.va-auto-complete-input')
     await flush()
-    expect(panelHidden('.auto-complete-panel')).toBe(true)
+    expect(panelHidden('.va-auto-complete-panel')).toBe(true)
   })
 })

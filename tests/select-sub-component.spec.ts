@@ -61,7 +61,7 @@ async function flush(): Promise<void> {
 
 /** 面板内「分组标题 + 选项」的文本顺序 */
 function panelTexts(): string[] {
-  return [...document.querySelectorAll('.select-option-group, .select-option')].map(
+  return [...document.querySelectorAll('.va-select-option-group, .va-select-option')].map(
     (el) => el.textContent?.trim() ?? ''
   )
 }
@@ -86,7 +86,7 @@ function groupNode(label: string | undefined, children: VNode[], labelSlot?: () 
 
 /** 点击面板中的第 index 个选项 */
 async function clickOption(index: number): Promise<void> {
-  const optionEl = document.querySelectorAll('.select-option')[index] as HTMLElement
+  const optionEl = document.querySelectorAll('.va-select-option')[index] as HTMLElement
   optionEl.click()
   await flush()
 }
@@ -139,12 +139,12 @@ describe('Select 子组件式选项（default 插槽）', () => {
     await flush()
 
     // 渲染通道：面板保留富内容
-    const optionEl = document.querySelector('.select-option') as HTMLElement
+    const optionEl = document.querySelector('.va-select-option') as HTMLElement
     expect(optionEl.querySelector('.fake-icon')).not.toBeNull()
     // 文本通道：title 取 label 属性
     expect(optionEl.getAttribute('title')).toBe('LabelProp')
     // 回填：渲染源仍是插槽（富内容），title 取文本
-    const trigger = document.querySelector('.select-item') as HTMLElement
+    const trigger = document.querySelector('.va-select-item') as HTMLElement
     expect(trigger.querySelector('.fake-icon')).not.toBeNull()
     expect(trigger.getAttribute('title')).toBe('LabelProp')
 
@@ -173,8 +173,8 @@ describe('Select 子组件式选项（default 插槽）', () => {
     })
     await flush()
 
-    expect(document.querySelector('.select-option')?.getAttribute('title')).toBe('Jack')
-    expect(document.querySelector('.select-item')?.getAttribute('title')).toBe('Jack')
+    expect(document.querySelector('.va-select-option')?.getAttribute('title')).toBe('Jack')
+    expect(document.querySelector('.va-select-item')?.getAttribute('title')).toBe('Jack')
   })
 
   it('label 属性首尾空白不影响文本通道：全空白视为未提供，其余裁剪后使用', async () => {
@@ -191,7 +191,7 @@ describe('Select 子组件式选项（default 插槽）', () => {
     })
     await flush()
 
-    const optionEls = [...document.querySelectorAll('.select-option')]
+    const optionEls = [...document.querySelectorAll('.va-select-option')]
     expect(optionEls[0].getAttribute('title')).toBe('Jack')
     expect(optionEls[1].getAttribute('title')).toBe('Lucy')
   })
@@ -217,7 +217,7 @@ describe('Select 子组件式选项（default 插槽）', () => {
     await flush()
 
     // 过滤命中（文本通道取 label 属性）；图标仍在
-    const optionEls = [...document.querySelectorAll('.select-option')]
+    const optionEls = [...document.querySelectorAll('.va-select-option')]
     expect(optionEls).toHaveLength(1)
     expect(optionEls[0].querySelector('.fake-icon')).not.toBeNull()
     expect(optionEls[0].getAttribute('title')).toBe('Jack')
@@ -240,11 +240,11 @@ describe('Select 子组件式选项（default 插槽）', () => {
     })
     await flush()
 
-    const trigger = document.querySelector('.select-item') as HTMLElement
+    const trigger = document.querySelector('.va-select-item') as HTMLElement
     expect(trigger.querySelector('.fake-icon')).toBeNull()
     expect(trigger.textContent?.trim()).toBe('JackText')
     // 面板不受 optionLabelProp 影响
-    expect(document.querySelector('.select-option .fake-icon')).not.toBeNull()
+    expect(document.querySelector('.va-select-option .fake-icon')).not.toBeNull()
   })
 
   it('labelInValue：label 取文本通道，originLabel 保留渲染源', async () => {
@@ -297,7 +297,7 @@ describe('Select 子组件式选项（default 插槽）', () => {
     })
     await flush()
 
-    expect(document.querySelectorAll('.select-option.option-disabled')).toHaveLength(1)
+    expect(document.querySelectorAll('.va-select-option.va-select-option-disabled')).toHaveLength(1)
     await clickOption(0)
     expect(wrapper.emitted('update:value')).toBeUndefined()
   })
@@ -319,7 +319,7 @@ describe('Select 子组件式选项（default 插槽）', () => {
     })
     await flush()
 
-    expect(document.querySelector('.select-option .fake-icon')).not.toBeNull()
+    expect(document.querySelector('.va-select-option .fake-icon')).not.toBeNull()
     expect(panelTexts()).toEqual(['Jack'])
   })
 
@@ -352,7 +352,7 @@ describe('Select 子组件式选项（default 插槽）', () => {
     })
     await flush()
 
-    const tag = document.querySelector('.select-selection-item-content')
+    const tag = document.querySelector('.va-select-selection-item-content')
     expect(tag?.querySelector('.fake-icon')).not.toBeNull()
     expect(tag?.textContent?.trim()).toBe('Jack')
   })
@@ -369,7 +369,7 @@ describe('Select 子组件式选项（default 插槽）', () => {
     await clickOption(0)
     expect(wrapper.emitted('update:value')?.at(-1)).toEqual([['jack']])
     // 多选选中后面板保持展开（约定）
-    expect(document.querySelectorAll('.select-option').length).toBe(2)
+    expect(document.querySelectorAll('.va-select-option').length).toBe(2)
   })
 })
 
@@ -389,8 +389,8 @@ describe('Select 子组件式分组（SelectOptGroup）', () => {
     await flush()
 
     expect(panelTexts()).toEqual(['Manager', 'Jack', 'Lucy', 'Engineer', 'yiminghe'])
-    expect(document.querySelectorAll('.select-option.option-grouped')).toHaveLength(3)
-    expect(document.querySelector('.select-option-group.option-grouped')).toBeNull()
+    expect(document.querySelectorAll('.va-select-option.va-select-option-grouped')).toHaveLength(3)
+    expect(document.querySelector('.va-select-option-group.va-select-option-grouped')).toBeNull()
   })
 
   it('组内选项按扁平顺序参与选中（跨组不重复渲染标题）', async () => {
@@ -426,7 +426,7 @@ describe('Select 子组件式分组（SelectOptGroup）', () => {
     })
     await flush()
 
-    const groupEl = document.querySelector('.select-option-group')
+    const groupEl = document.querySelector('.va-select-option-group')
     expect(groupEl?.querySelector('.fake-group-icon')).not.toBeNull()
     expect(groupEl?.textContent?.trim()).toBe('Manager')
   })
@@ -440,7 +440,7 @@ describe('Select 子组件式分组（SelectOptGroup）', () => {
     })
     await flush()
 
-    expect(document.querySelector('.select-option-group')?.textContent?.trim()).toBe('Manager')
+    expect(document.querySelector('.va-select-option-group')?.textContent?.trim()).toBe('Manager')
   })
 
   it('label 属性与 #label 插槽同时提供时：#label 插槽仍负责渲染，label 属性只覆盖文本', async () => {
@@ -456,7 +456,7 @@ describe('Select 子组件式分组（SelectOptGroup）', () => {
     })
     await flush()
 
-    const groupEl = document.querySelector('.select-option-group')
+    const groupEl = document.querySelector('.va-select-option-group')
     // 渲染通道：图标仍在（label 属性不再清空 #label 插槽）
     expect(groupEl?.querySelector('.fake-group-icon')).not.toBeNull()
     expect(groupEl?.textContent?.trim()).toBe('')

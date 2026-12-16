@@ -50,7 +50,7 @@ async function flush(): Promise<void> {
   await nextTick()
 }
 
-const queryPanel = (): HTMLElement | null => document.querySelector('.select-panel-container')
+const queryPanel = (): HTMLElement | null => document.querySelector('.va-select-panel-container')
 
 // 已注册的 ResizeObserver 回调（`useResizeObserver` 会为观察目标各建一个实例）
 let resizeCallbacks: ResizeObserverCallback[] = []
@@ -84,8 +84,8 @@ beforeEach(() => {
   )
   originalGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect
   HTMLElement.prototype.getBoundingClientRect = function getBoundingClientRect(): DOMRect {
-    if (this.classList?.contains('select-content-container')) return anchorRect
-    if (this.classList?.contains('select-panel-container')) return domRect(0, 0, panelSize.width, panelSize.height)
+    if (this.classList?.contains('va-select-content-container')) return anchorRect
+    if (this.classList?.contains('va-select-panel-container')) return domRect(0, 0, panelSize.width, panelSize.height)
     return viewportRect
   }
   originalOffsetWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth')
@@ -93,13 +93,13 @@ beforeEach(() => {
   Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
     configurable: true,
     get(this: HTMLElement): number {
-      return this.classList?.contains('select-panel-container') ? panelSize.width : 0
+      return this.classList?.contains('va-select-panel-container') ? panelSize.width : 0
     }
   })
   Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
     configurable: true,
     get(this: HTMLElement): number {
-      return this.classList?.contains('select-panel-container') ? panelSize.height : 0
+      return this.classList?.contains('va-select-panel-container') ? panelSize.height : 0
     }
   })
 })
@@ -134,7 +134,7 @@ async function mountAndOpen(): Promise<void> {
     }
   })
   await flush()
-  await wrapper.find('.select-wrap').trigger('click')
+  await wrapper.find('.va-select-wrap').trigger('click')
   await flush()
 }
 
@@ -166,7 +166,7 @@ describe('Select 触发器尺寸变化后的面板重算', () => {
     expect(panel.style.top).toBe('344px')
 
     // 关闭面板（元素保留，仅 v-show 隐藏）
-    await wrapper?.find('.select-wrap').trigger('click')
+    await wrapper?.find('.va-select-wrap').trigger('click')
     await flush()
     expect(panel.style.display).toBe('none')
 

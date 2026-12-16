@@ -46,25 +46,25 @@ afterEach(() => {
 describe('Menu - 渲染与结构', () => {
   it('根节点为 {组件名}-wrap 体系，并带模式与主题类名', () => {
     wrapper = mount(Menu, { props: { items } })
-    expect(wrapper.classes()).toContain('menu-wrap')
-    expect(wrapper.classes()).toContain('menu-root')
-    expect(wrapper.classes()).toContain('menu-vertical')
-    expect(wrapper.classes()).toContain('menu-light')
+    expect(wrapper.classes()).toContain('va-menu-wrap')
+    expect(wrapper.classes()).toContain('va-menu-root')
+    expect(wrapper.classes()).toContain('va-menu-vertical')
+    expect(wrapper.classes()).toContain('va-menu-light')
   })
 
   it('按配置渲染菜单项、子菜单、分组与分割线', () => {
     wrapper = mount(Menu, { props: { items, mode: 'inline' } })
-    expect(wrapper.findAll('.menu-item')).toHaveLength(6)
-    expect(wrapper.findAll('.menu-submenu')).toHaveLength(1)
-    expect(wrapper.findAll('.menu-submenu-list')).toHaveLength(1)
-    expect(wrapper.findAll('.menu-item-group')).toHaveLength(1)
-    expect(wrapper.find('.menu-item-divider').classes()).toContain('menu-item-divider-dashed')
+    expect(wrapper.findAll('.va-menu-item')).toHaveLength(6)
+    expect(wrapper.findAll('.va-menu-submenu')).toHaveLength(1)
+    expect(wrapper.findAll('.va-menu-submenu-list')).toHaveLength(1)
+    expect(wrapper.findAll('.va-menu-item-group')).toHaveLength(1)
+    expect(wrapper.find('.va-menu-item-divider').classes()).toContain('va-menu-item-divider-dashed')
   })
 
   it('禁用项渲染禁用类名且点击不生效', async () => {
     wrapper = mount(Menu, { props: { items, mode: 'inline' } })
     const disabled = wrapper.find('[data-menu-id="disabled"]')
-    expect(disabled.classes()).toContain('menu-item-disabled')
+    expect(disabled.classes()).toContain('va-menu-item-disabled')
     await disabled.trigger('click')
     expect(wrapper.emitted('select')).toBeUndefined()
   })
@@ -86,7 +86,7 @@ describe('Menu - 选中与展开', () => {
     expect(selectPayload.key).toBe('mail')
     expect(selectPayload.selectedKeys).toEqual(['mail'])
     expect(wrapper.emitted('update:selectedKeys')?.[0]?.[0]).toEqual(['mail'])
-    expect(wrapper.find('[data-menu-id="mail"]').classes()).toContain('menu-item-selected')
+    expect(wrapper.find('[data-menu-id="mail"]').classes()).toContain('va-menu-item-selected')
   })
 
   it('多选模式下重复点击同一项触发 deselect', async () => {
@@ -122,7 +122,7 @@ describe('Menu - 选中与展开', () => {
       })
     )
     await wrapper.find('[data-menu-id="mail"]').trigger('click')
-    expect(wrapper.find('[data-menu-id="mail"]').classes()).toContain('menu-item-selected')
+    expect(wrapper.find('[data-menu-id="mail"]').classes()).toContain('va-menu-item-selected')
   })
 
   it('inline 模式点击子菜单标题切换展开，并回传 openChange', async () => {
@@ -131,13 +131,13 @@ describe('Menu - 选中与展开', () => {
     expect(wrapper.emitted('openChange')?.[0]?.[0]).toEqual(['sub1'])
     // 受控为假，需外部回填后才会呈现展开态
     await wrapper.setProps({ openKeys: ['sub1'] })
-    expect(wrapper.find('.menu-submenu').classes()).toContain('menu-submenu-open')
+    expect(wrapper.find('.va-menu-submenu').classes()).toContain('va-menu-submenu-open')
   })
 
   it('选中项使所在子菜单整链高亮', () => {
     wrapper = mount(Menu, { props: { items, mode: 'inline', openKeys: ['sub1'], selectedKeys: ['opt2'] } })
-    expect(wrapper.find('.menu-item-selected').text()).toContain('Option 2')
-    expect(wrapper.find('.menu-submenu').classes()).toContain('menu-submenu-selected')
+    expect(wrapper.find('.va-menu-item-selected').text()).toContain('Option 2')
+    expect(wrapper.find('.va-menu-submenu').classes()).toContain('va-menu-submenu-selected')
   })
 
   it('点击菜单项后收起浮层型子菜单（多选除外）', async () => {
@@ -156,19 +156,19 @@ describe('Menu - 选中与展开', () => {
 describe('Menu - 模式与收起', () => {
   it('inline 收起后降级为 vertical 并带收起类名', () => {
     wrapper = mount(Menu, { props: { items, mode: 'inline', inlineCollapsed: true } })
-    expect(wrapper.classes()).toContain('menu-vertical')
-    expect(wrapper.classes()).toContain('menu-inline-collapsed')
+    expect(wrapper.classes()).toContain('va-menu-vertical')
+    expect(wrapper.classes()).toContain('va-menu-inline-collapsed')
   })
 
   it('收起态无图标的菜单项以标题首字兜底', () => {
     wrapper = mount(Menu, { props: { items, mode: 'inline', inlineCollapsed: true } })
-    expect(wrapper.find('.menu-inline-collapsed-noicon').text()).toBe('N')
+    expect(wrapper.find('.va-menu-inline-collapsed-noicon').text()).toBe('N')
   })
 
   it('horizontal 模式下 inlineCollapsed 不生效', () => {
     wrapper = mount(Menu, { props: { items, mode: 'horizontal', inlineCollapsed: true } })
-    expect(wrapper.classes()).toContain('menu-horizontal')
-    expect(wrapper.classes()).not.toContain('menu-inline-collapsed')
+    expect(wrapper.classes()).toContain('va-menu-horizontal')
+    expect(wrapper.classes()).not.toContain('va-menu-inline-collapsed')
   })
 
   it('inline 收起时清空展开集合，恢复内嵌后还原缓存', async () => {
@@ -177,7 +177,7 @@ describe('Menu - 模式与收起', () => {
     expect(wrapper.emitted('openChange')?.at(-1)?.[0]).toEqual([])
     await wrapper.setProps({ inlineCollapsed: false })
     // 还原走内部缓存，不再回传 openChange；以渲染结果断言
-    expect(wrapper.find('.menu-submenu').classes()).toContain('menu-submenu-open')
+    expect(wrapper.find('.va-menu-submenu').classes()).toContain('va-menu-submenu-open')
   })
 })
 
@@ -214,9 +214,9 @@ describe('Menu - 水平溢出切分', () => {
 
   it('量不到容器宽度时不切分（jsdom / SSR 下按平铺渲染）', () => {
     wrapper = mount(Menu, { props: { items, mode: 'horizontal' } })
-    expect(wrapper.find(`.menu-submenu[data-menu-id="${MENU_OVERFLOW_KEY}"]`).exists()).toBe(false)
+    expect(wrapper.find(`.va-menu-submenu[data-menu-id="${MENU_OVERFLOW_KEY}"]`).exists()).toBe(false)
     // 探针始终参与渲染，宽度量不到时按 0 处理，不影响平铺结果
-    expect(wrapper.findAll('.menu-overflow-probe').length).toBeGreaterThan(0)
+    expect(wrapper.findAll('.va-menu-overflow-probe').length).toBeGreaterThan(0)
   })
 })
 
@@ -228,13 +228,13 @@ describe('Menu - 自定义展开图标', () => {
     })
     const custom = wrapper.find('.custom-arrow')
     expect(custom.exists()).toBe(true)
-    expect(custom.classes()).toContain('menu-submenu-expand-icon')
-    expect(wrapper.find('.menu-submenu-arrow').exists()).toBe(false)
+    expect(custom.classes()).toContain('va-menu-submenu-expand-icon')
+    expect(wrapper.find('.va-menu-submenu-arrow').exists()).toBe(false)
   })
 
   it('未提供 expandIcon 时渲染内置箭头', () => {
     wrapper = mount(Menu, { props: { items, mode: 'inline' } })
-    expect(wrapper.find('.menu-submenu-arrow').exists()).toBe(true)
+    expect(wrapper.find('.va-menu-submenu-arrow').exists()).toBe(true)
   })
 })
 
@@ -255,7 +255,7 @@ describe('Menu - 事件参数', () => {
         mode: 'inline'
       }
     })
-    await wrapper.find('.menu-submenu-title').trigger('click')
+    await wrapper.find('.va-menu-submenu-title').trigger('click')
     expect(onTitleClick).toHaveBeenCalledTimes(1)
   })
 })
@@ -293,14 +293,14 @@ describe('Menu - 组件式写法（default 插槽）', () => {
 
   it('四类子组件转换为配置树，渲染出与配置式等价的结构', () => {
     wrapper = mount(Menu, { props: { mode: 'inline' }, slots: componentSlots() })
-    expect(wrapper.classes()).toContain('menu-wrap')
-    expect(wrapper.findAll('.menu-item')).toHaveLength(3)
-    expect(wrapper.findAll('.menu-submenu')).toHaveLength(1)
-    expect(wrapper.findAll('.menu-item-group')).toHaveLength(1)
-    expect(wrapper.find('.menu-item-divider').classes()).toContain('menu-item-divider-dashed')
+    expect(wrapper.classes()).toContain('va-menu-wrap')
+    expect(wrapper.findAll('.va-menu-item')).toHaveLength(3)
+    expect(wrapper.findAll('.va-menu-submenu')).toHaveLength(1)
+    expect(wrapper.findAll('.va-menu-item-group')).toHaveLength(1)
+    expect(wrapper.find('.va-menu-item-divider').classes()).toContain('va-menu-item-divider-dashed')
     expect(wrapper.find('[data-menu-id="mail"]').text()).toContain('Navigation One')
     // 图标与分组标题插槽渲染出的节点带上组件约定的类名
-    expect(wrapper.find('.custom-icon').classes()).toContain('menu-item-icon')
+    expect(wrapper.find('.custom-icon').classes()).toContain('va-menu-item-icon')
     expect(wrapper.find('.group-title').text()).toBe('Group')
   })
 
@@ -315,7 +315,7 @@ describe('Menu - 组件式写法（default 插槽）', () => {
       props: { mode: 'inline' },
       slots: { default: () => [h(MenuItem, null, { default: () => 'A' }), h(MenuItem, null, { default: () => 'B' })] }
     })
-    const ids = wrapper.findAll('.menu-item').map((item) => item.attributes('data-menu-id'))
+    const ids = wrapper.findAll('.va-menu-item').map((item) => item.attributes('data-menu-id'))
     expect(ids).toEqual(['menu-item-0', 'menu-item-1'])
   })
 
@@ -331,7 +331,7 @@ describe('Menu - 组件式写法（default 插槽）', () => {
         ]
       }
     })
-    expect(wrapper.findAll('.menu-item')).toHaveLength(2)
+    expect(wrapper.findAll('.va-menu-item')).toHaveLength(2)
   })
 
   it('点击组件式菜单项触发选中与 select 事件', async () => {
@@ -359,7 +359,7 @@ describe('Menu - 组件式写法（default 插槽）', () => {
         ]
       }
     })
-    expect(wrapper.find('.item-level-arrow').classes()).toContain('menu-submenu-expand-icon')
+    expect(wrapper.find('.item-level-arrow').classes()).toContain('va-menu-submenu-expand-icon')
     expect(wrapper.find('.menu-level-arrow').exists()).toBe(false)
   })
 
@@ -379,7 +379,7 @@ describe('Menu - 组件式写法（default 插槽）', () => {
         ]
       }
     })
-    await wrapper.find('.menu-submenu-title').trigger('click')
+    await wrapper.find('.va-menu-submenu-title').trigger('click')
     expect(onTitleClick).toHaveBeenCalledTimes(1)
     const info = onTitleClick.mock.calls[0][0] as { key: MenuKey; domEvent: MouseEvent }
     expect(info.key).toBe('sub1')
@@ -397,7 +397,7 @@ describe('Menu - 组件式写法（default 插槽）', () => {
         ]
       }
     })
-    expect(wrapper.find('[data-menu-id="plain"] .menu-inline-collapsed-noicon').text()).toBe('P')
+    expect(wrapper.find('[data-menu-id="plain"] .va-menu-inline-collapsed-noicon').text()).toBe('P')
     expect(wrapper.find('.rich-label').exists()).toBe(true)
   })
 
@@ -421,31 +421,31 @@ describe('Menu - 激活路径（悬浮 / 焦点）', () => {
     wrapper = mount(Menu, { props: { items, mode: 'inline', openKeys: ['sub1'] } })
     await nextTick()
     const item = wrapper.find('[data-menu-id="opt1"]')
-    const submenu = wrapper.find('.menu-submenu')
-    expect(item.classes()).not.toContain('menu-item-active')
+    const submenu = wrapper.find('.va-menu-submenu')
+    expect(item.classes()).not.toContain('va-menu-item-active')
 
     await item.trigger('mouseenter')
-    expect(item.classes()).toContain('menu-item-active')
+    expect(item.classes()).toContain('va-menu-item-active')
     // 祖先一并激活：浮层经 Teleport 脱离 DOM 树，纯 `:hover` 覆盖不到这条链路
-    expect(submenu.classes()).toContain('menu-submenu-active')
+    expect(submenu.classes()).toContain('va-menu-submenu-active')
 
     await item.trigger('mouseleave')
-    expect(item.classes()).not.toContain('menu-item-active')
-    expect(submenu.classes()).not.toContain('menu-submenu-active')
+    expect(item.classes()).not.toContain('va-menu-item-active')
+    expect(submenu.classes()).not.toContain('va-menu-submenu-active')
   })
 
   it('焦点进入激活路径（辅助工具编程聚焦时的视觉反馈）', async () => {
     wrapper = mount(Menu, { props: { items } })
     const item = wrapper.find('[data-menu-id="mail"]')
     await item.trigger('focus')
-    expect(item.classes()).toContain('menu-item-active')
+    expect(item.classes()).toContain('va-menu-item-active')
   })
 
   it('禁用项既不进入激活路径，也不响应 Enter', async () => {
     wrapper = mount(Menu, { props: { items } })
     const item = wrapper.find('[data-menu-id="disabled"]')
     await item.trigger('mouseenter')
-    expect(item.classes()).not.toContain('menu-item-active')
+    expect(item.classes()).not.toContain('va-menu-item-active')
 
     await item.trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('select')).toBeUndefined()
@@ -487,14 +487,14 @@ describe('Menu - forceSubMenuRender', () => {
     wrapper = mount(Menu, { props: { items, mode: 'vertical' } })
     await nextTick()
     await nextTick()
-    expect(document.querySelectorAll('.menu-submenu-popup')).toHaveLength(0)
+    expect(document.querySelectorAll('.va-menu-submenu-popup')).toHaveLength(0)
 
     wrapper.unmount()
     document.body.innerHTML = ''
     wrapper = mount(Menu, { props: { items, mode: 'vertical', forceSubMenuRender: true } })
     await nextTick()
     await nextTick()
-    expect(document.querySelectorAll('.menu-submenu-popup')).toHaveLength(1)
+    expect(document.querySelectorAll('.va-menu-submenu-popup')).toHaveLength(1)
   })
 })
 
@@ -508,30 +508,30 @@ describe('Menu - 收起态标题提示的显隐延时', () => {
 
       // 延时未到：提示不出现（光标扫过菜单时不逐项闪烁）
       await item.trigger('mouseenter')
-      expect(document.querySelectorAll('.menu-tooltip-popup')).toHaveLength(0)
+      expect(document.querySelectorAll('.va-menu-tooltip-popup')).toHaveLength(0)
 
       // 延时未到即移出：待显示的计时被取消，提示始终不出现
       await item.trigger('mouseleave')
       vi.advanceTimersByTime(200)
       await nextTick()
-      expect(document.querySelectorAll('.menu-tooltip-popup')).toHaveLength(0)
+      expect(document.querySelectorAll('.va-menu-tooltip-popup')).toHaveLength(0)
 
       // 停留满一档延时：提示出现
       await item.trigger('mouseenter')
       vi.advanceTimersByTime(100)
       await nextTick()
       await nextTick()
-      const shown = document.querySelector('.menu-tooltip-popup') as HTMLElement | null
+      const shown = document.querySelector('.va-menu-tooltip-popup') as HTMLElement | null
       expect(shown).not.toBeNull()
       expect(shown?.style.display).not.toBe('none')
 
       // 移出后延时内仍显示，满一档延时才隐藏
       await item.trigger('mouseleave')
       await nextTick()
-      expect((document.querySelector('.menu-tooltip-popup') as HTMLElement).style.display).not.toBe('none')
+      expect((document.querySelector('.va-menu-tooltip-popup') as HTMLElement).style.display).not.toBe('none')
       vi.advanceTimersByTime(100)
       await nextTick()
-      expect((document.querySelector('.menu-tooltip-popup') as HTMLElement).style.display).toBe('none')
+      expect((document.querySelector('.va-menu-tooltip-popup') as HTMLElement).style.display).toBe('none')
     } finally {
       vi.useRealTimers()
     }

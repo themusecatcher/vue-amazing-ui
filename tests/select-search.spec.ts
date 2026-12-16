@@ -20,7 +20,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 describe('Select 搜索模式的输入法（IME）合成', () => {
   it('合成期间不筛选，合成结束后按最终输入筛选', async () => {
     const fetchOptionTexts = () =>
-      [...document.querySelectorAll('.select-option')].map((el) => el.textContent?.trim() ?? '')
+      [...document.querySelectorAll('.va-select-option')].map((el) => el.textContent?.trim() ?? '')
     const wrapper = mount(Select, {
       attachTo: document.body,
       props: {
@@ -34,12 +34,12 @@ describe('Select 搜索模式的输入法（IME）合成', () => {
     })
     try {
       await sleep(10)
-      await wrapper.find('.select-wrap').trigger('click')
+      await wrapper.find('.va-select-wrap').trigger('click')
       await sleep(10)
       expect(fetchOptionTexts()).toEqual(['北京市', '上海市'])
 
       // 合成中：input.value 已带上候选文字，但不触发筛选
-      const input = wrapper.find('.search-input').element as HTMLInputElement
+      const input = wrapper.find('.va-select-search-input').element as HTMLInputElement
       input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
       input.value = '北'
       input.dispatchEvent(new Event('input', { bubbles: true }))
@@ -78,9 +78,9 @@ describe('Select 搜索模式的输入法（IME）合成', () => {
     })
     try {
       await sleep(10)
-      await wrapper.find('.select-wrap').trigger('click')
+      await wrapper.find('.va-select-wrap').trigger('click')
       await sleep(10)
-      const input = wrapper.find('.search-input').element as HTMLInputElement
+      const input = wrapper.find('.va-select-search-input').element as HTMLInputElement
 
       // 合成中：回车确认输入法 → 不得选中默认高亮项
       input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
@@ -130,19 +130,21 @@ describe('Select 搜索模式的关闭复位', () => {
     })
     try {
       await sleep(10)
-      await wrapper.find('.select-wrap').trigger('click')
+      await wrapper.find('.va-select-wrap').trigger('click')
       await sleep(10)
-      await wrapper.find('.search-input').setValue('北')
+      await wrapper.find('.va-select-search-input').setValue('北')
       await sleep(10)
-      expect([...document.querySelectorAll('.select-option')].map((el) => el.textContent?.trim())).toEqual(['北京市'])
+      expect([...document.querySelectorAll('.va-select-option')].map((el) => el.textContent?.trim())).toEqual([
+        '北京市'
+      ])
 
       // Esc 关闭面板 → 搜索文本复位，再打开时展示全量选项
-      const input = wrapper.find('.search-input').element as HTMLInputElement
+      const input = wrapper.find('.va-select-search-input').element as HTMLInputElement
       input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       await sleep(10)
-      await wrapper.find('.select-wrap').trigger('click')
+      await wrapper.find('.va-select-wrap').trigger('click')
       await sleep(10)
-      expect([...document.querySelectorAll('.select-option')].map((el) => el.textContent?.trim())).toEqual([
+      expect([...document.querySelectorAll('.va-select-option')].map((el) => el.textContent?.trim())).toEqual([
         '北京市',
         '上海市'
       ])

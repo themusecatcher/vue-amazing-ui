@@ -590,19 +590,19 @@ const panelZIndexValue = ref('')
   </div>
 </template>
 <style lang="less">
-/* 面板经 Teleport 挂载到 body，scoped 样式无法命中，故用 popupClassName 下发类名 + 全局样式；
+/* 面板经 Teleport 挂载到 body，组件样式为全局命名空间方案，故用 popupClassName 下发类名 + 全局样式；
    面板类名重复一次以提升特异性，覆盖组件内置的面板皮肤规则 */
 @demo-primary: #ff6900;
 
 /* 面板本体（底色叠加 / 边框 / 圆角 / 阴影 / 圆角裁剪）全部由 dropdownMenuStyle 控制；
    这里只放面板内部元素（选项）的皮肤：内联样式选不中后代，选项配色才需要 popupClassName 下发类名 */
 .custom-ac-panel.custom-ac-panel {
-  .auto-complete-options .auto-complete-option {
+  .va-auto-complete-options .va-auto-complete-option {
     color: @demo-primary;
     font-weight: 500;
   }
 
-  .auto-complete-options .auto-complete-option.option-hover {
+  .va-auto-complete-options .va-auto-complete-option.va-auto-complete-option-hover {
     background: fade(@demo-primary, 12%);
   }
 }

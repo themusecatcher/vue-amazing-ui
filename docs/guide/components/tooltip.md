@@ -901,7 +901,7 @@ const destroyOpen = ref(false)
 | to | 弹出框挂载的容器节点：显式传入时按此挂载（元素标签名 (例如 `'body'`) 或元素本身，`false` 会待在原地）；**不传时优先挂到最近的承载层内容容器**（`Modal` / `Drawer` / `Dialog` 卡片或上层浮层面板），无承载层时为 `body` | string &#124; HTMLElement &#124; false | undefined |
 | zIndex | 浮层层级，优先级最高（覆盖默认层级与 `ConfigProvider` 的 `baseZIndex` 自动分配） | number | undefined |
 | transitionDuration | 文字提示动画的过渡持续时间，单位 `ms` | number | 100 |
-| tooltipRole | 气泡卡片的 `role`，落在 `.tooltip-card`（与 `tooltipStyle` 同节点）；对话框类皮肤（见 [弹出确认 Popconfirm](./popconfirm.md)）改为 `alertdialog` | string | 'tooltip' |
+| tooltipRole | 气泡卡片的 `role`，落在 `.va-tooltip-card`（与 `tooltipStyle` 同节点）；对话框类皮肤（见 [弹出确认 Popconfirm](./popconfirm.md)）改为 `alertdialog` | string | 'tooltip' |
 | tooltipLabelledby | 气泡卡片可访问名称的来源元素 `id`：`role` 为 `dialog` / `alertdialog` 时必需，普通提示无需设置 | string | undefined |
 | describedBy | 是否把气泡卡片的 `id` 关联到触发器的 `aria-describedby`；对话框类面板应关闭，否则整块内容会被当作触发器的描述朗读 | boolean | true |
 

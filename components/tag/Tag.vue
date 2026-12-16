@@ -127,7 +127,7 @@ const itemBordered = (item: Item) => item.bordered ?? props.bordered
 const itemDisabled = (item: Item) => item.disabled ?? props.disabled
 const itemPresetClass = (item: Item) => {
   const color = itemColor(item)
-  return !isColorObject(color) && isPresetColor(color) ? `tag-${color}` : ''
+  return !isColorObject(color) && isPresetColor(color) ? `va-tag-${color}` : ''
 }
 const closeIconNode = computed(() => (props.closeIcon === undefined ? null : renderContentToVNode(props.closeIcon)))
 function onClick(e: MouseEvent) {
@@ -217,32 +217,32 @@ function onKeyboard(e: KeyboardEvent) {
 <template>
   <span
     v-if="!dynamic"
-    class="tag-wrap"
+    class="va-tag-wrap"
     :class="[
-      `tag-${size}`,
-      isPresetColor(typeof color === 'string' ? color : undefined) ? `tag-${color}` : '',
+      `va-tag-${size}`,
+      isPresetColor(typeof color === 'string' ? color : undefined) ? `va-tag-${color}` : '',
       {
-        'tag-borderless': !bordered,
-        'tag-round': round,
-        'tag-disabled': disabled,
-        'tag-has-color': isCustomColor(color),
-        'tag-hidden': hidden
+        'va-tag-borderless': !bordered,
+        'va-tag-round': round,
+        'va-tag-disabled': disabled,
+        'va-tag-has-color': isCustomColor(color),
+        'va-tag-hidden': hidden
       }
     ]"
     :style="customStyle(color)"
     @click="onClick"
   >
-    <span v-if="showIcon" class="tag-icon">
+    <span v-if="showIcon" class="va-tag-icon">
       <slot name="icon" :icon="icon">
         <component :is="renderContentToVNode(icon)" v-if="icon !== undefined" />
       </slot>
     </span>
-    <span class="tag-label">
+    <span class="va-tag-label">
       <slot></slot>
     </span>
     <span
       v-if="closable"
-      class="tag-close"
+      class="va-tag-close"
       role="button"
       aria-label="关闭标签"
       :tabindex="disabled ? -1 : 0"
@@ -250,11 +250,11 @@ function onKeyboard(e: KeyboardEvent) {
       @keydown="onCloseKeydown"
     >
       <slot name="closeIcon">
-        <component :is="closeIconNode" v-if="closeIconNode" class="close-svg" />
+        <component :is="closeIconNode" v-if="closeIconNode" class="va-tag-close-svg" />
         <svg
           v-else
           focusable="false"
-          class="close-svg"
+          class="va-tag-close-svg"
           data-icon="close"
           width="1em"
           height="1em"
@@ -273,33 +273,33 @@ function onKeyboard(e: KeyboardEvent) {
     <span
       v-for="(item, index) in tagItems"
       :key="index"
-      class="tag-wrap"
+      class="va-tag-wrap"
       :class="[
-        `tag-${item.size || size}`,
+        `va-tag-${item.size || size}`,
         itemPresetClass(item),
         {
-          'tag-borderless': !itemBordered(item),
-          'tag-round': round,
-          'tag-disabled': itemDisabled(item),
-          'tag-has-color': isCustomColor(itemColor(item))
+          'va-tag-borderless': !itemBordered(item),
+          'va-tag-round': round,
+          'va-tag-disabled': itemDisabled(item),
+          'va-tag-has-color': isCustomColor(itemColor(item))
         }
       ]"
       :style="customStyle(itemColor(item))"
       @click="onItemClick($event, item)"
     >
       <!-- 按「插槽已提供」而非「插槽有内容」判断：插槽内容可能依赖 item / index，
-           setup 期的空对象探测拿不到真实结果，无内容的容器由 .tag-icon:empty 隐藏 -->
-      <span v-if="slots.icon || item.icon !== undefined" class="tag-icon">
+           setup 期的空对象探测拿不到真实结果，无内容的容器由 .va-tag-icon:empty 隐藏 -->
+      <span v-if="slots.icon || item.icon !== undefined" class="va-tag-icon">
         <slot name="icon" :item="item" :icon="item.icon ?? icon" :index="index">
           <component :is="renderContentToVNode(item.icon)" v-if="item.icon !== undefined" />
         </slot>
       </span>
-      <span class="tag-label">
+      <span class="va-tag-label">
         <slot name="label" :item="item" :label="item.label" :index="index">{{ item.label }}</slot>
       </span>
       <span
         v-if="item.closable ?? closable"
-        class="tag-close"
+        class="va-tag-close"
         role="button"
         :aria-label="closeLabel(item)"
         :tabindex="itemDisabled(item) ? -1 : 0"
@@ -307,11 +307,11 @@ function onKeyboard(e: KeyboardEvent) {
         @keydown="onCloseTagsKeydown"
       >
         <slot name="closeIcon" :item="item" :index="index">
-          <component :is="closeIconNode" v-if="closeIconNode" class="close-svg" />
+          <component :is="closeIconNode" v-if="closeIconNode" class="va-tag-close-svg" />
           <svg
             v-else
             focusable="false"
-            class="close-svg"
+            class="va-tag-close-svg"
             data-icon="close"
             width="1em"
             height="1em"
@@ -328,8 +328,8 @@ function onKeyboard(e: KeyboardEvent) {
     </span>
     <span
       v-if="!showInput"
-      class="tag-wrap tag-plus"
-      :class="[`tag-${size}`, { 'tag-disabled': disabled }]"
+      class="va-tag-wrap va-tag-plus"
+      :class="[`va-tag-${size}`, { 'va-tag-disabled': disabled }]"
       role="button"
       aria-label="新增标签"
       :aria-disabled="disabled ? 'true' : undefined"
@@ -339,7 +339,7 @@ function onKeyboard(e: KeyboardEvent) {
     >
       <svg
         focusable="false"
-        class="plus-svg"
+        class="va-tag-plus-svg"
         data-icon="plus"
         width="1em"
         height="1em"
@@ -354,8 +354,8 @@ function onKeyboard(e: KeyboardEvent) {
     <input
       v-if="showInput"
       ref="inputRef"
-      class="tag-input"
-      :class="`input-${size}`"
+      class="va-tag-input"
+      :class="`va-tag-input-${size}`"
       type="text"
       aria-label="新增标签内容"
       v-model="inputValue"
@@ -365,18 +365,18 @@ function onKeyboard(e: KeyboardEvent) {
     />
   </Space>
 </template>
-<style lang="less" scoped>
+<style lang="less">
 /* `-inverse` 变体：色板色反相为深色底 + 白字，底色取色板第 6 档 */
 .tag-inverse(@bg) {
   color: var(--va-text-color-solid);
   background: @bg;
   border-color: @bg;
-  :deep(svg) {
+  svg {
     color: inherit;
     fill: currentColor;
   }
 }
-.tag-wrap {
+.va-tag-wrap {
   display: inline-flex;
   align-items: center;
   height: 22px;
@@ -390,19 +390,17 @@ function onKeyboard(e: KeyboardEvent) {
   border-radius: 4px;
   transition: all 0.2s;
   text-align: start;
-  /* 标签内的链接跟随标签文本色，而不是页面链接色； */
-  /* 此处刻意穿透：使用者常把链接包进自己的组件，只有 :deep 能覆盖到组件内部 */
-  /* （:slotted(a) 只覆盖插槽顶层与使用者组件根元素，进不到内部） */
-  :deep(a),
-  :deep(a:hover) {
+  /* 标签内的链接跟随标签文本色，而不是页面链接色；使用者常把链接包进自己的组件，后代选择器可覆盖到组件内部 */
+  a,
+  a:hover {
     color: inherit;
   }
-  .tag-icon {
+  .va-tag-icon {
     margin-inline-end: 5px;
     height: 100%;
     display: inline-flex;
     align-items: center;
-    :deep(svg) {
+    svg {
       fill: currentColor;
     }
     /* 插槽按条件渲染时可能产出空容器，此时不再占用间距 */
@@ -410,12 +408,12 @@ function onKeyboard(e: KeyboardEvent) {
       display: none;
     }
   }
-  .tag-label {
+  .va-tag-label {
     height: 100%;
     display: inline-flex;
     align-items: center;
   }
-  .plus-svg {
+  .va-tag-plus-svg {
     display: inline-flex;
     align-items: center;
     font-size: 12px;
@@ -425,7 +423,7 @@ function onKeyboard(e: KeyboardEvent) {
     text-align: center;
     transition: color 0.2s;
   }
-  .tag-close {
+  .va-tag-close {
     margin-inline-start: 3px;
     display: inline-flex;
     align-items: center;
@@ -450,7 +448,7 @@ function onKeyboard(e: KeyboardEvent) {
         pointer-events: none;
       }
     }
-    .close-svg {
+    .va-tag-close-svg {
       display: inline-block;
       font-size: 10px;
       color: inherit;
@@ -462,44 +460,44 @@ function onKeyboard(e: KeyboardEvent) {
     }
   }
 }
-.tag-small {
+.va-tag-small {
   height: 20px;
   font-size: 12px;
   line-height: 18px;
   border-radius: 4px;
-  .plus-svg {
+  .va-tag-plus-svg {
     font-size: 10px;
   }
 }
-.tag-large {
+.va-tag-large {
   height: 28px;
   font-size: 14px;
   line-height: 26px;
   border-radius: 6px;
-  .plus-svg {
+  .va-tag-plus-svg {
     font-size: 14px;
   }
-  .tag-close {
-    .close-svg {
+  .va-tag-close {
+    .va-tag-close-svg {
       font-size: 12px;
     }
   }
 }
-.tag-plus {
+.va-tag-plus {
   background: var(--va-bg-container-color);
   border-style: dashed;
   padding-inline: 10px;
   text-align: center;
   cursor: pointer;
   /* 禁用态不给出可点击的悬停反馈 */
-  &:not(.tag-disabled):hover {
+  &:not(.va-tag-disabled):hover {
     border-color: var(--va-cp-tag-primary-color, var(--va-primary-color));
-    .plus-svg {
+    .va-tag-plus-svg {
       color: var(--va-cp-tag-primary-color, var(--va-primary-color));
     }
   }
 }
-.tag-input {
+.va-tag-input {
   width: 86px;
   color: var(--va-text-color-1);
   height: 22px;
@@ -521,7 +519,7 @@ function onKeyboard(e: KeyboardEvent) {
     outline: 0;
   }
 }
-.input-small {
+.va-tag-input-small {
   width: 78px;
   height: 20px;
   font-size: 12px;
@@ -529,7 +527,7 @@ function onKeyboard(e: KeyboardEvent) {
   padding: 0 6px;
   border-radius: 4px;
 }
-.input-large {
+.va-tag-input-large {
   width: 90px;
   height: 28px;
   font-size: 14px;
@@ -537,223 +535,222 @@ function onKeyboard(e: KeyboardEvent) {
   border-radius: 6px;
 }
 /* 无边框标签的背景比默认深一档；声明在配色类之前，预设色/状态色才能保留各自的浅色底 */
-.tag-borderless {
+.va-tag-borderless {
   background: var(--va-fill-color-1);
 }
 /* 放在尺寸类之后，才能盖过各档位的圆角 */
-.tag-round {
+.va-tag-round {
   border-radius: 999px;
 }
-.tag-disabled {
+.va-tag-disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
-.tag-success {
+.va-tag-success {
   color: var(--va-success-color);
   background: var(--va-success-bg-color);
   border-color: var(--va-success-border-color);
-  :deep(svg) {
+  svg {
     color: inherit;
     fill: currentColor;
   }
 }
-.tag-processing {
+.va-tag-processing {
   color: var(--va-cp-tag-primary-color, var(--va-primary-color));
   background: var(--va-cp-tag-primary-bg-color, var(--va-primary-bg-color));
   border-color: var(--va-cp-tag-primary-border-color, var(--va-primary-border-color));
-  :deep(svg) {
+  svg {
     color: inherit;
     fill: currentColor;
   }
 }
-.tag-error {
+.va-tag-error {
   color: var(--va-error-color);
   background: var(--va-error-bg-color);
   border-color: var(--va-error-border-color);
-  :deep(svg) {
+  svg {
     color: inherit;
     fill: currentColor;
   }
 }
-.tag-warning {
+.va-tag-warning {
   color: var(--va-warning-color);
   background: var(--va-warning-bg-color);
   border-color: var(--va-warning-border-color);
-  :deep(svg) {
+  svg {
     color: inherit;
     fill: currentColor;
   }
 }
-.tag-pink {
+.va-tag-pink {
   color: var(--tag-pink-text);
   background: var(--tag-pink-bg);
   border-color: var(--tag-pink-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-pink-text);
     fill: currentColor;
   }
 }
-.tag-red {
+.va-tag-red {
   color: var(--tag-red-text);
   background: var(--tag-red-bg);
   border-color: var(--tag-red-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-red-text);
     fill: currentColor;
   }
 }
-.tag-yellow {
+.va-tag-yellow {
   color: var(--tag-yellow-text);
   background: var(--tag-yellow-bg);
   border-color: var(--tag-yellow-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-yellow-text);
     fill: currentColor;
   }
 }
-.tag-orange {
+.va-tag-orange {
   color: var(--tag-orange-text);
   background: var(--tag-orange-bg);
   border-color: var(--tag-orange-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-orange-text);
     fill: currentColor;
   }
 }
-.tag-green {
+.va-tag-green {
   color: var(--tag-green-text);
   background: var(--tag-green-bg);
   border-color: var(--tag-green-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-green-text);
     fill: currentColor;
   }
 }
-.tag-cyan {
+.va-tag-cyan {
   color: var(--tag-cyan-text);
   background: var(--tag-cyan-bg);
   border-color: var(--tag-cyan-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-cyan-text);
     fill: currentColor;
   }
 }
-.tag-blue {
+.va-tag-blue {
   color: var(--tag-blue-text);
   background: var(--tag-blue-bg);
   border-color: var(--tag-blue-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-blue-text);
     fill: currentColor;
   }
 }
-.tag-purple {
+.va-tag-purple {
   color: var(--tag-purple-text);
   background: var(--tag-purple-bg);
   border-color: var(--tag-purple-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-purple-text);
     fill: currentColor;
   }
 }
-.tag-geekblue {
+.va-tag-geekblue {
   color: var(--tag-geekblue-text);
   background: var(--tag-geekblue-bg);
   border-color: var(--tag-geekblue-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-geekblue-text);
     fill: currentColor;
   }
 }
-.tag-magenta {
+.va-tag-magenta {
   color: var(--tag-magenta-text);
   background: var(--tag-magenta-bg);
   border-color: var(--tag-magenta-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-magenta-text);
     fill: currentColor;
   }
 }
-.tag-volcano {
+.va-tag-volcano {
   color: var(--tag-volcano-text);
   background: var(--tag-volcano-bg);
   border-color: var(--tag-volcano-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-volcano-text);
     fill: currentColor;
   }
 }
-.tag-gold {
+.va-tag-gold {
   color: var(--tag-gold-text);
   background: var(--tag-gold-bg);
   border-color: var(--tag-gold-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-gold-text);
     fill: currentColor;
   }
 }
-.tag-lime {
+.va-tag-lime {
   color: var(--tag-lime-text);
   background: var(--tag-lime-bg);
   border-color: var(--tag-lime-border);
-  :deep(svg) {
+  svg {
     color: var(--tag-lime-text);
     fill: currentColor;
   }
 }
-.tag-pink-inverse {
+.va-tag-pink-inverse {
   .tag-inverse(var(--tag-pink-inverse-bg));
 }
-.tag-red-inverse {
+.va-tag-red-inverse {
   .tag-inverse(var(--tag-red-inverse-bg));
 }
-.tag-yellow-inverse {
+.va-tag-yellow-inverse {
   .tag-inverse(var(--tag-yellow-inverse-bg));
 }
-.tag-orange-inverse {
+.va-tag-orange-inverse {
   .tag-inverse(var(--tag-orange-inverse-bg));
 }
-.tag-cyan-inverse {
+.va-tag-cyan-inverse {
   .tag-inverse(var(--tag-cyan-inverse-bg));
 }
-.tag-green-inverse {
+.va-tag-green-inverse {
   .tag-inverse(var(--tag-green-inverse-bg));
 }
-.tag-blue-inverse {
+.va-tag-blue-inverse {
   .tag-inverse(var(--tag-blue-inverse-bg));
 }
-.tag-purple-inverse {
+.va-tag-purple-inverse {
   .tag-inverse(var(--tag-purple-inverse-bg));
 }
-.tag-geekblue-inverse {
+.va-tag-geekblue-inverse {
   .tag-inverse(var(--tag-geekblue-inverse-bg));
 }
-.tag-magenta-inverse {
+.va-tag-magenta-inverse {
   .tag-inverse(var(--tag-magenta-inverse-bg));
 }
-.tag-volcano-inverse {
+.va-tag-volcano-inverse {
   .tag-inverse(var(--tag-volcano-inverse-bg));
 }
-.tag-gold-inverse {
+.va-tag-gold-inverse {
   .tag-inverse(var(--tag-gold-inverse-bg));
 }
-.tag-lime-inverse {
+.va-tag-lime-inverse {
   .tag-inverse(var(--tag-lime-inverse-bg));
 }
-.tag-has-color {
+.va-tag-has-color {
   /* 文字色经 `--tag-custom-text` 下发，配置对象里的 textColor 才能同时作用于文本与关闭图标 */
   color: var(--tag-custom-text, var(--va-text-color-solid));
   border-color: transparent;
 }
 /* 必须放在全部配色规则之后：无边框对所有配色形态统一去掉边框，配色自带的底色保持不变 */
-.tag-wrap.tag-borderless {
+.va-tag-wrap.va-tag-borderless {
   border-color: transparent;
 }
-.tag-hidden {
+.va-tag-hidden {
   display: none;
 }
-</style>
-<style lang="less">
+
 /**
  * 预设色板变量（组件自有色彩资产，不属于 `--va-*` 公开契约）
  *

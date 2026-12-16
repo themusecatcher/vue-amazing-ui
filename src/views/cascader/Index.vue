@@ -607,6 +607,14 @@ function onReadCheckedData() {
           show-search
           @change="onChange"
         />
+        <a-cascader
+          v-model:value="controlledSearchValue"
+          v-model:search-value="controlledKeyword"
+          placeholder="请选择"
+          :options="options"
+          show-search
+          @change="onChange"
+        />
         <va-button @click="controlledKeyword = 'hang'">设为 hang</va-button>
         <va-button @click="controlledKeyword = ''">清空关键词</va-button>
       </va-space>

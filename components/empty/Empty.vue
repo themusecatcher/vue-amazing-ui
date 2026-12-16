@@ -33,12 +33,12 @@ const showFooter = computed(() => {
 })
 </script>
 <template>
-  <div class="empty-wrap" :class="{ 'empty-image-outlined': image === 'outlined' }">
-    <div class="empty-image-wrap" :style="imageStyle">
+  <div class="va-empty-wrap" :class="{ 'va-empty-image-outlined': image === 'outlined' }">
+    <div class="va-empty-image-wrap" :style="imageStyle">
       <slot v-if="slotsExist.default"></slot>
       <svg
         v-else-if="image === 'filled'"
-        class="empty-filled"
+        class="va-empty-filled"
         :style="imageStyle"
         viewBox="0 0 184 152"
         xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +84,7 @@ const showFooter = computed(() => {
       </svg>
       <svg
         v-else-if="image === 'outlined'"
-        class="empty-outlined"
+        class="va-empty-outlined"
         :style="imageStyle"
         viewBox="0 0 64 41"
         xmlns="http://www.w3.org/2000/svg"
@@ -102,25 +102,25 @@ const showFooter = computed(() => {
           </g>
         </g>
       </svg>
-      <img v-else-if="image" class="empty-image" :src="image" alt="empty" />
+      <img v-else-if="image" class="va-empty-image" :src="image" alt="empty" />
     </div>
-    <p v-if="showDescription" class="empty-description" :style="descriptionStyle">
+    <p v-if="showDescription" class="va-empty-description" :style="descriptionStyle">
       <slot name="description">{{ description }}</slot>
     </p>
-    <div v-if="showFooter" class="empty-footer">
+    <div v-if="showFooter" class="va-empty-footer">
       <slot name="footer">{{ footer }}</slot>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.empty-wrap {
+<style lang="less">
+.va-empty-wrap {
   margin-inline: 8px;
   text-align: center;
-  .empty-image-wrap {
+  .va-empty-image-wrap {
     height: 100px;
     margin-bottom: 8px;
     opacity: 1;
-    .empty-filled {
+    .va-empty-filled {
       --empty-image-bg: #f5f5f7;
       --empty-image-border: #aeb8c2;
       --empty-image-fill: #dce0e6;
@@ -131,39 +131,38 @@ const showFooter = computed(() => {
       width: 184px;
       height: 100px;
     }
-    .empty-outlined {
+    .va-empty-outlined {
       display: inline-block;
       vertical-align: bottom;
       width: 64px;
       height: 40px;
     }
-    .empty-image {
+    .va-empty-image {
       display: inline-block;
       height: 100%;
       vertical-align: middle;
     }
   }
-  .empty-description {
+  .va-empty-description {
     font-size: 14px;
     color: var(--va-text-color-1);
     line-height: 1.5714285714285714;
   }
-  .empty-footer {
+  .va-empty-footer {
     margin-top: 16px;
   }
 }
-.empty-image-outlined {
+.va-empty-image-outlined {
   margin-block: 32px;
-  .empty-image-wrap {
+  .va-empty-image-wrap {
     height: 40px;
   }
-  .empty-description {
+  .va-empty-description {
     color: var(--va-text-color-disabled);
   }
 }
-</style>
-<style lang="less">
-[data-va-mode='dark'] .empty-filled {
+
+[data-va-mode='dark'] .va-empty-filled {
   opacity: 0.65;
 }
 </style>

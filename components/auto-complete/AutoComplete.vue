@@ -226,7 +226,7 @@ const matchTriggerWidth = computed<'width' | 'minWidth' | number>(() => {
   return props.dropdownMatchSelectWidth ? 'width' : 'minWidth'
 })
 // 面板类名：宿主基础皮肤类 + 使用者的 popupClassName（与 ColorPicker 同一范式：皮肤类作前缀保名）
-const mergedPanelClass = computed(() => ['auto-complete-panel', props.popupClassName].filter(Boolean).join(' '))
+const mergedPanelClass = computed(() => ['va-auto-complete-panel', props.popupClassName].filter(Boolean).join(' '))
 // 面板内联样式：使用者自定义样式 + 面板内主题变量（定位 / 缩放原点 / 层级全部由宿主接管）
 // 合并顺序：自定义样式可覆盖定位，但主题变量始终由组件接管
 const autoCompletePanelStyle = computed<CSSProperties>(() => ({
@@ -235,19 +235,19 @@ const autoCompletePanelStyle = computed<CSSProperties>(() => ({
 }))
 // 过渡配置：面板根的进入 / 离开类与关键帧属皮肤层，故由本组件传入（宿主只负责在离开期加 va-popup-leaving）
 const panelTransitionProps: TransitionProps = {
-  name: 'auto-complete-slide',
-  enterFromClass: 'auto-complete-slide-enter',
-  enterActiveClass: 'auto-complete-slide-enter',
-  enterToClass: 'auto-complete-slide-enter auto-complete-slide-enter-active',
-  leaveFromClass: 'auto-complete-slide-leave',
-  leaveActiveClass: 'auto-complete-slide-leave auto-complete-slide-leave-active',
-  leaveToClass: 'auto-complete-slide-leave auto-complete-slide-leave-active'
+  name: 'va-auto-complete-slide',
+  enterFromClass: 'va-auto-complete-slide-enter',
+  enterActiveClass: 'va-auto-complete-slide-enter',
+  enterToClass: 'va-auto-complete-slide-enter va-auto-complete-slide-enter-active',
+  leaveFromClass: 'va-auto-complete-slide-leave',
+  leaveActiveClass: 'va-auto-complete-slide-leave va-auto-complete-slide-leave-active',
+  leaveToClass: 'va-auto-complete-slide-leave va-auto-complete-slide-leave-active'
 }
 // 承载层（Modal / Drawer / Dialog / 外层浮层面板）关闭时收起面板并归位聚焦态：容器不卸载内容，
 // 本面板也不会随容器消失 —— ① 面板：停留在打开态会让它占着层级槽位，被「后出现者在上」重新打开的
 // 容器反超（落到遮罩之下），同时无谓抬高后续分配点；② 聚焦态：容器关闭不派发 blur
 // （focusTriggerAfterClose 归还焦点时也未必落到本 input 上），故须在此显式归位，
-// 否则容器重开时 `.auto-complete-focused` 的描边与阴影仍在。
+// 否则容器重开时 `.va-auto-complete-focused` 的描边与阴影仍在。
 // 开合状态的订阅收敛在 useContainerClose（Popup 只提供状态，不自订阅）
 useContainerClose(() => {
   setPanelOpen(false)
@@ -512,16 +512,16 @@ defineExpose({
 </script>
 <template>
   <div
-    class="auto-complete-wrap"
+    class="va-auto-complete-wrap"
     :class="{
-      'auto-complete-focused': focused,
-      'auto-complete-small': size === 'small',
-      'auto-complete-large': size === 'large',
-      'auto-complete-disabled': disabled,
-      'auto-complete-borderless': !bordered,
-      'auto-complete-custom': slotsExist.default,
-      'auto-complete-status-error': status === 'error',
-      'auto-complete-status-warning': status === 'warning'
+      'va-auto-complete-focused': focused,
+      'va-auto-complete-small': size === 'small',
+      'va-auto-complete-large': size === 'large',
+      'va-auto-complete-disabled': disabled,
+      'va-auto-complete-borderless': !bordered,
+      'va-auto-complete-custom': slotsExist.default,
+      'va-auto-complete-status-error': status === 'error',
+      'va-auto-complete-status-warning': status === 'warning'
     }"
     :style="`
       --auto-complete-width: ${autoCompleteWidth};
@@ -529,11 +529,11 @@ defineExpose({
     `"
     @mousedown="onMousedown"
   >
-    <div ref="contentRef" class="auto-complete-content">
+    <div ref="contentRef" class="va-auto-complete-content">
       <div
         v-if="slotsExist.default"
         ref="customInputRef"
-        class="auto-complete-custom-input"
+        class="va-auto-complete-custom-input"
         @input="onInput"
         @compositionstart="onCompositionStart"
         @compositionend="onCompositionEnd"
@@ -547,7 +547,7 @@ defineExpose({
       <input
         v-else
         ref="inputRef"
-        class="auto-complete-input"
+        class="va-auto-complete-input"
         type="text"
         autocomplete="off"
         :disabled="disabled"
@@ -561,13 +561,18 @@ defineExpose({
         @focus="!disabled ? onFocus($event) : () => false"
         @click="onClick"
       />
-      <span v-if="slotsExist.clearIcon" class="clear-svg" :class="{ 'show-svg': showClear }" @click.stop="onClear">
+      <span
+        v-if="slotsExist.clearIcon"
+        class="va-auto-complete-clear-svg"
+        :class="{ 'va-auto-complete-show-svg': showClear }"
+        @click.stop="onClear"
+      >
         <slot name="clearIcon" :clear-icon="onClear" />
       </span>
       <svg
         v-else
-        class="clear-svg"
-        :class="{ 'show-svg': showClear }"
+        class="va-auto-complete-clear-svg"
+        :class="{ 'va-auto-complete-show-svg': showClear }"
         focusable="false"
         data-icon="close-circle"
         width="1em"
@@ -605,7 +610,7 @@ defineExpose({
     >
       <Scrollbar
         :style="{ ...optionsStyle, '--scrollbar-rail-vertical-right': '2px 0 2px auto' }"
-        class="auto-complete-options"
+        class="va-auto-complete-options"
         @click.stop="inputFocus"
       >
         <!-- 选项上按下鼠标时阻止默认行为：否则 mousedown 会让 input 失焦触发 blur 关闭面板，
@@ -613,7 +618,7 @@ defineExpose({
              随后的 mouseup / click 便落不到选项上 —— 表现为「真实鼠标点击选项无任何反应」 -->
         <template v-for="(item, index) in displayData" :key="index">
           <template v-if="isGroup(item)">
-            <p class="auto-complete-group-title">
+            <p class="va-auto-complete-group-title">
               <slot v-if="slots.option" name="option" v-bind="item" />
               <template v-else>{{ item.label ?? item.value }}</template>
             </p>
@@ -621,11 +626,11 @@ defineExpose({
               v-for="(child, childIndex) in item.options"
               :key="`${index}-${childIndex}`"
               :class="[
-                'auto-complete-option',
-                'option-grouped',
+                'va-auto-complete-option',
+                'va-auto-complete-option-grouped',
                 {
-                  'option-hover': !isDisabled(child) && getValue(child) === hoverValue,
-                  'option-disabled': isDisabled(child)
+                  'va-auto-complete-option-hover': !isDisabled(child) && getValue(child) === hoverValue,
+                  'va-auto-complete-option-disabled': isDisabled(child)
                 }
               ]"
               :title="getLabel(child)"
@@ -640,10 +645,10 @@ defineExpose({
           <p
             v-else
             :class="[
-              'auto-complete-option',
+              'va-auto-complete-option',
               {
-                'option-hover': !isDisabled(item) && getValue(item) === hoverValue,
-                'option-disabled': isDisabled(item)
+                'va-auto-complete-option-hover': !isDisabled(item) && getValue(item) === hoverValue,
+                'va-auto-complete-option-disabled': isDisabled(item)
               }
             ]"
             :title="getLabel(item)"
@@ -659,8 +664,8 @@ defineExpose({
     </Popup>
   </div>
 </template>
-<style lang="less" scoped>
-.auto-complete-wrap {
+<style lang="less">
+.va-auto-complete-wrap {
   position: relative;
   display: inline-block;
   width: var(--auto-complete-width);
@@ -670,12 +675,12 @@ defineExpose({
   outline: none;
   cursor: pointer;
   transition: all 0.3s;
-  &:not(.auto-complete-disabled):hover {
-    .auto-complete-content {
+  &:not(.va-auto-complete-disabled):hover {
+    .va-auto-complete-content {
       border-color: var(--va-cp-auto-complete-primary-color-hover, var(--va-primary-color-hover));
     }
   }
-  .auto-complete-content {
+  .va-auto-complete-content {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -689,7 +694,7 @@ defineExpose({
     outline: none;
     cursor: text;
     transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
-    .auto-complete-input {
+    .va-auto-complete-input {
       margin: 0;
       padding: 0;
       width: 100%;
@@ -704,7 +709,7 @@ defineExpose({
         color: var(--va-text-color-disabled);
       }
     }
-    .clear-svg {
+    .va-auto-complete-clear-svg {
       position: absolute;
       top: 0;
       bottom: 0;
@@ -730,121 +735,119 @@ defineExpose({
         color: var(--va-text-color-3);
       }
       /* 自定义 clearIcon 插槽内的图标统一约束尺寸，避免默认图标组件尺寸过大或垂直错位 */
-      :deep(svg) {
+      svg {
         display: block;
         width: 1em;
         height: 1em;
         fill: currentColor;
       }
     }
-    .show-svg {
+    .va-auto-complete-show-svg {
       opacity: 1;
       pointer-events: auto;
     }
   }
 }
-.auto-complete-focused:not(.auto-complete-disabled) {
-  .auto-complete-content {
+.va-auto-complete-focused:not(.va-auto-complete-disabled) {
+  .va-auto-complete-content {
     /* 聚焦态：边框取悬停档主色（与 hover 同色），阴影取焦点环 */
     border-color: var(--va-cp-auto-complete-primary-color-hover, var(--va-primary-color-hover));
     box-shadow: var(--va-cp-auto-complete-focus-shadow, var(--va-focus-shadow));
   }
 }
-.auto-complete-small {
-  .auto-complete-content {
+.va-auto-complete-small {
+  .va-auto-complete-content {
     padding: 0 7px;
     border-radius: 4px;
-    .clear-svg {
+    .va-auto-complete-clear-svg {
       right: 7px;
     }
   }
 }
-.auto-complete-large {
+.va-auto-complete-large {
   font-size: 16px;
-  .auto-complete-content {
+  .va-auto-complete-content {
     border-radius: 8px;
   }
 }
-.auto-complete-borderless:not(.auto-complete-disabled) {
-  .auto-complete-content {
+.va-auto-complete-borderless:not(.va-auto-complete-disabled) {
+  .va-auto-complete-content {
     border-color: transparent;
   }
-  &:hover .auto-complete-content {
+  &:hover .va-auto-complete-content {
     border-color: transparent;
     background-color: var(--va-fill-color-1);
   }
-  &.auto-complete-focused .auto-complete-content {
+  &.va-auto-complete-focused .va-auto-complete-content {
     border-color: transparent;
     background-color: var(--va-fill-color-1);
     box-shadow: none;
   }
 }
-.auto-complete-status-error:not(.auto-complete-disabled) {
-  .auto-complete-content {
+.va-auto-complete-status-error:not(.va-auto-complete-disabled) {
+  .va-auto-complete-content {
     border-color: var(--va-error-color);
   }
-  &:hover .auto-complete-content {
+  &:hover .va-auto-complete-content {
     border-color: var(--va-error-color);
   }
-  &.auto-complete-focused .auto-complete-content {
+  &.va-auto-complete-focused .va-auto-complete-content {
     border-color: var(--va-error-color);
     box-shadow: 0 0 0 2px var(--va-error-bg-color);
   }
 }
-.auto-complete-status-warning:not(.auto-complete-disabled) {
-  .auto-complete-content {
+.va-auto-complete-status-warning:not(.va-auto-complete-disabled) {
+  .va-auto-complete-content {
     border-color: var(--va-warning-color);
   }
-  &:hover .auto-complete-content {
+  &:hover .va-auto-complete-content {
     border-color: var(--va-warning-color);
   }
-  &.auto-complete-focused .auto-complete-content {
+  &.va-auto-complete-focused .va-auto-complete-content {
     border-color: var(--va-warning-color);
     box-shadow: 0 0 0 2px var(--va-warning-bg-color);
   }
 }
-.auto-complete-custom {
-  .auto-complete-content {
+.va-auto-complete-custom {
+  .va-auto-complete-content {
     min-width: 0;
     padding: 0;
     border: none;
     background: transparent;
     height: auto;
   }
-  .auto-complete-custom-input {
+  .va-auto-complete-custom-input {
     width: 100%;
   }
   /* 自定义输入组件模式下，边框与聚焦阴影由内部输入组件(如 InputSearch)自行渲染，外层不再叠加，避免阴影覆盖搜索按钮等附加内容 */
-  &:not(.auto-complete-disabled):hover .auto-complete-content,
-  &.auto-complete-focused .auto-complete-content {
+  &:not(.va-auto-complete-disabled):hover .va-auto-complete-content,
+  &.va-auto-complete-focused .va-auto-complete-content {
     border-color: transparent;
     box-shadow: none;
   }
 }
-.auto-complete-disabled {
-  .auto-complete-content {
+.va-auto-complete-disabled {
+  .va-auto-complete-content {
     color: var(--va-text-color-disabled);
     background: var(--va-fill-color-1);
     user-select: none;
     cursor: not-allowed;
-    .auto-complete-input {
+    .va-auto-complete-input {
       cursor: not-allowed;
     }
   }
 }
-</style>
-<style lang="less">
-/* 面板皮肤与动画必须留在全局：它们作用于 <Popup> 宿主编译出的面板节点（scope id 属宿主），
-   且宿主把面板 Teleport 到 body 后不在本组件 DOM 子树内，scoped 与 :deep() 均选不中。
-   收口口径：① 面板几何以 .auto-complete-panel 收口（定位 / 指针事件 / 层级由宿主基类与内联样式承担）；
-   ② 动画类与关键帧统一加 `auto-complete-slide-` 前缀，避免与宿主页面及其它浮层撞名。
+
+/* 面板皮肤与动画：面板由 <Popup> 渲染并 Teleport 到 body，样式按命名空间收口，避免外溢到宿主页面。
+   收口口径：① 面板几何以 .va-auto-complete-panel 收口（定位 / 指针事件 / 层级由宿主基类与内联样式承担）；
+   ② 动画类统一加 `va-auto-complete-slide-` 前缀，避免与宿主页面及其它浮层撞名。
    裁剪口径：不声明 overflow —— 面板内元素均按 4px 内缩 + 8px 圆角排布（滚动条滑轨再内缩 4px），
    无元素触到裁切区；迁移为 Popup 基座后面板带 data-va-floating-mount，option 插槽内的浮层会挂进面板，
    该声明只剩「把内嵌浮层裁掉」的负面作用（与 Select 面板同一处理）。
    缩放只改独立变换属性 scale：定位由宿主内核写在独立属性 `translate` 上（复合链最外层，不受缩放影响）；
    keyframes 若改写 `transform` 会覆盖使用者经 `dropdownMenuStyle` 等样式 prop 传入的内联 transform
    （CSS 动画优先级高于内联样式，且 animation-fill-mode: both 在过渡类移除前一直生效） */
-.auto-complete-panel {
+.va-auto-complete-panel {
   padding: 4px;
   border-radius: 8px;
   background-color: var(--va-bg-elevated-color);
@@ -852,21 +855,21 @@ defineExpose({
   outline: none;
   cursor: auto;
   box-shadow: var(--va-popup-shadow);
-  .auto-complete-options {
+  .va-auto-complete-options {
     /* 关闭滚动越界回弹与滚动链：否则触控板惯性滚动会带着列表冲出滚动区，面板底部露出空白
        （与 Select 面板同一处理；⚠️ 必须是 none 而非 contain —— contain 只切断向父级的滚动链，
        元素自身的弹性回弹照旧发生） */
-    .scrollbar-container {
+    .va-scrollbar-container {
       overscroll-behavior: none;
     }
-    .auto-complete-group-title {
+    .va-auto-complete-group-title {
       padding: 5px 12px;
       color: var(--va-text-color-3);
       font-size: 12px;
       line-height: 22px;
       cursor: default;
     }
-    .auto-complete-option {
+    .va-auto-complete-option {
       min-height: 32px;
       display: block;
       padding: 5px 12px;
@@ -881,7 +884,7 @@ defineExpose({
       text-overflow: ellipsis;
       transition: background 0.3s ease;
       /* 分组内选项相对分组标题额外缩进 12px */
-      &.option-grouped {
+      &.va-auto-complete-option-grouped {
         padding-left: 24px;
       }
       /* 自定义选项内容为 flex 布局时，允许子项收缩并对超宽文本省略号截断 */
@@ -895,16 +898,16 @@ defineExpose({
         }
       }
     }
-    .option-hover {
+    .va-auto-complete-option-hover {
       background: var(--va-fill-color-1);
     }
-    .option-disabled {
+    .va-auto-complete-option-disabled {
       color: var(--va-text-color-disabled);
       cursor: not-allowed;
     }
   }
 }
-.auto-complete-slide-enter {
+.va-auto-complete-slide-enter {
   scale: 0;
   opacity: 0;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
@@ -912,17 +915,17 @@ defineExpose({
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.auto-complete-slide-enter-active {
+.va-auto-complete-slide-enter-active {
   animation-name: autoCompleteSlideIn;
   animation-play-state: running;
 }
-.auto-complete-slide-leave {
+.va-auto-complete-slide-leave {
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.auto-complete-slide-leave-active {
+.va-auto-complete-slide-leave-active {
   animation-name: autoCompleteSlideOut;
   animation-play-state: running;
 }

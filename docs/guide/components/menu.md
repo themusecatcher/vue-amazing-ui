@@ -1455,7 +1455,7 @@ const overflowItems: ItemType[] = [
 
 ## 子菜单预渲染
 
-_开启 `forceSubMenuRender` 后，子菜单面板在首次展开前就已渲染进 `DOM`（保持不可见），首次展开因此无需等待挂载；可用开发者工具查看未展开的子菜单下是否已存在 `.menu-submenu-popup` 面板_
+_开启 `forceSubMenuRender` 后，子菜单面板在首次展开前就已渲染进 `DOM`（保持不可见），首次展开因此无需等待挂载；可用开发者工具查看未展开的子菜单下是否已存在 `.va-menu-submenu-popup` 面板_
 
 <br/>
 

@@ -70,9 +70,9 @@ function onMenuClick(key: Key | undefined, option: MenuOption): void {
 }
 </script>
 <template>
-  <div class="dropdown-button-wrap" :class="{ 'dropdown-button-loading': loading }">
+  <div class="va-dropdown-button-wrap" :class="{ 'va-dropdown-button-loading': loading }">
     <Button
-      class="dropdown-button-left"
+      class="va-dropdown-button-left"
       :type="type"
       :size="size"
       :disabled="disabled"
@@ -103,7 +103,7 @@ function onMenuClick(key: Key | undefined, option: MenuOption): void {
       <template v-if="$slots.label" #label="{ option }">
         <slot name="label" :option="option"></slot>
       </template>
-      <Button class="dropdown-button-right" :type="type" :size="size" :disabled="disabled">
+      <Button class="va-dropdown-button-right" :type="type" :size="size" :disabled="disabled">
         <!-- 放进 icon 插槽：Button 据此识别为图标按钮（icon-only 正方形） -->
         <template #icon>
           <slot name="icon">
@@ -128,13 +128,13 @@ function onMenuClick(key: Key | undefined, option: MenuOption): void {
     </Dropdown>
   </div>
 </template>
-<style lang="less" scoped>
-.dropdown-button-wrap {
+<style lang="less">
+.va-dropdown-button-wrap {
   display: inline-flex;
   align-items: stretch;
   /* hover / focus 时提升层级，避免相邻按钮共享的那条边框被覆盖 */
-  :deep(.dropdown-button-left),
-  :deep(.dropdown-button-right) {
+  .va-dropdown-button-left,
+  .va-dropdown-button-right {
     position: relative;
     z-index: 1;
     &:hover,
@@ -142,37 +142,37 @@ function onMenuClick(key: Key | undefined, option: MenuOption): void {
     &:active {
       z-index: 2;
     }
-    &.btn-disabled {
+    &.va-btn-disabled {
       z-index: 0;
     }
   }
-  :deep(.dropdown-button-left) {
+  .va-dropdown-button-left {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
     /* 共享边用 hover 色，使两个实心按钮之间呈现可见的分隔线 */
-    &.btn-primary:not(.btn-disabled) {
+    &.va-btn-primary:not(.va-btn-disabled) {
       border-right-color: var(--va-button-primary-color-hover, var(--va-primary-color-hover));
     }
-    &.btn-danger:not(.btn-disabled) {
+    &.va-btn-danger:not(.va-btn-disabled) {
       border-right-color: var(--va-button-danger-color-hover, var(--va-button-danger-color, var(--va-error-color)));
     }
   }
   /* 左按钮 loading 时，右按钮同步变淡且不可交互 */
-  &.dropdown-button-loading {
-    :deep(.dropdown-button-right) {
+  &.va-dropdown-button-loading {
+    .va-dropdown-button-right {
       opacity: 0.65;
       cursor: default;
       pointer-events: none;
     }
   }
-  :deep(.dropdown-button-right) {
+  .va-dropdown-button-right {
     margin-left: -1px;
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
-    &.btn-primary:not(.btn-disabled) {
+    &.va-btn-primary:not(.va-btn-disabled) {
       border-left-color: var(--va-button-primary-color-hover, var(--va-primary-color-hover));
     }
-    &.btn-danger:not(.btn-disabled) {
+    &.va-btn-danger:not(.va-btn-disabled) {
       border-left-color: var(--va-button-danger-color-hover, var(--va-button-danger-color, var(--va-error-color)));
     }
   }

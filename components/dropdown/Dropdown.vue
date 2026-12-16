@@ -164,7 +164,7 @@ const panelStyle = computed<CSSProperties>(() => ({
 }))
 // 面板类名：方向类由宿主落在面板上，箭头 / 菜单皮肤以方向类 + 父子嵌套表达，无需解析方向字符串
 const panelClass = computed<string>(() => {
-  return ['dropdown-overlay', showArrow.value ? 'dropdown-has-arrow' : '', props.overlayClassName]
+  return ['va-dropdown-overlay', showArrow.value ? 'va-dropdown-has-arrow' : '', props.overlayClassName]
     .filter(Boolean)
     .join(' ')
 })
@@ -174,16 +174,15 @@ const matchTriggerWidth = computed<'minWidth' | false>(() => {
   return useContextMenu.value ? false : 'minWidth'
 })
 // 过渡动画配置：宿主不含皮肤，动画名 / 各阶段类名由本组件提供（关键帧见下方全局样式）。
-// 类名与关键帧名统一带 `dropdown-` 前缀：面板由宿主编译（scope id 属宿主），这些规则只能落在全局
-// 样式块，用通用名会随库一起污染宿主页面。
+// 过渡类名统一带 `va-dropdown-` 前缀，避免全局裸名与宿主页面 / animate.css 撞名。
 const panelTransitionProps: TransitionProps = {
-  name: 'dropdown-slide',
-  enterFromClass: 'dropdown-slide-enter',
-  enterActiveClass: 'dropdown-slide-enter',
-  enterToClass: 'dropdown-slide-enter dropdown-slide-enter-active',
-  leaveFromClass: 'dropdown-slide-leave',
-  leaveActiveClass: 'dropdown-slide-leave dropdown-slide-leave-active',
-  leaveToClass: 'dropdown-slide-leave dropdown-slide-leave-active'
+  name: 'va-dropdown-slide',
+  enterFromClass: 'va-dropdown-slide-enter',
+  enterActiveClass: 'va-dropdown-slide-enter',
+  enterToClass: 'va-dropdown-slide-enter va-dropdown-slide-enter-active',
+  leaveFromClass: 'va-dropdown-slide-leave',
+  leaveActiveClass: 'va-dropdown-slide-leave va-dropdown-slide-leave-active',
+  leaveToClass: 'va-dropdown-slide-leave va-dropdown-slide-leave-active'
 }
 /** label 插槽透传给菜单渲染模块（菜单为渲染函数实现，无法在模板内直接消费插槽） */
 function renderLabel(option: MenuOption): VNode[] | undefined {
@@ -352,11 +351,11 @@ onBeforeUnmount(clearTimers)
 <template>
   <!-- 触发器与浮层为**兄弟节点**：浮层在 to: false 就地渲染时会落进根容器内，
        若与触发器同体，浮层内的点击会冒泡到触发器的 click 监听而误触发「切换展开态」 -->
-  <div class="dropdown-wrap">
+  <div class="va-dropdown-wrap">
     <span
       ref="triggerRef"
-      class="dropdown-trigger"
-      :class="{ 'dropdown-trigger-disabled': disabled }"
+      class="va-dropdown-trigger"
+      :class="{ 'va-dropdown-trigger-disabled': disabled }"
       @mouseenter="onTriggerEnter"
       @mouseleave="onTriggerLeave"
       @click="onTriggerClick"
@@ -380,7 +379,7 @@ onBeforeUnmount(clearTimers)
       :offset="4"
       :match-trigger-width="matchTriggerWidth"
       :arrow="showArrow"
-      arrow-class="dropdown-arrow"
+      arrow-class="va-dropdown-arrow"
       :panel-class="panelClass"
       :panel-style="panelStyle"
       :z-index="zIndex"
@@ -393,7 +392,7 @@ onBeforeUnmount(clearTimers)
       @outside-click="closeFromOutside"
     >
       <!-- 菜单皮肤承载层：面板只做定位盒与箭头槽位，皮肤（背景 / 圆角 / 阴影 / 内边距）落在此层 -->
-      <div class="dropdown-content">
+      <div class="va-dropdown-content">
         <slot name="overlay">
           <DropdownMenu :options="menus" />
         </slot>
@@ -401,57 +400,56 @@ onBeforeUnmount(clearTimers)
     </Popup>
   </div>
 </template>
-<style lang="less" scoped>
+<style lang="less">
 /* 触发器：包裹用户内容并作为浮层锚点，尺寸不额外增加 */
-.dropdown-trigger {
+.va-dropdown-trigger {
   display: inline-block;
 }
-.dropdown-wrap {
+.va-dropdown-wrap {
   position: relative;
   display: inline-block;
   font-size: 14px;
 }
-.dropdown-trigger-disabled {
+.va-dropdown-trigger-disabled {
   cursor: not-allowed;
   /* 按钮触发器：改用禁用配色，不再叠加整体透明度 */
-  :deep(.btn-wrap) {
+  .va-btn-wrap {
     color: var(--va-text-color-disabled);
     border-color: var(--va-border-color);
     background-color: var(--va-fill-color-1);
   }
   /* 其他触发器（链接 / 文本等）：降低整体不透明度示意禁用 */
-  > :deep(*:not(.btn-wrap)) {
+  > *:not(.va-btn-wrap) {
     opacity: 0.65;
   }
-  :deep(*) {
+  * {
     pointer-events: none;
   }
 }
-</style>
-<style lang="less">
-/* 仅「面板壳 + 箭头 + 菜单内容 + 动画」必须留在全局：面板与箭头由 <Popup> 宿主编译（scope id 属宿主），
-   菜单内容由 DropdownMenu.ts 的渲染函数生成（VNode 不带本组件 scope id），Teleport 到 body 后也不在
-   本组件 DOM 子树内（`:deep()` 同样选不中）。收口口径分三类，缺一即外溢到宿主页面：
-   ① 面板 / 箭头几何 —— 一律以 .dropdown-overlay 收口；
-   ② 菜单内容 —— 一律以 .dropdown-overlay 收口（子菜单面板含同类名，故自动命中）；
-   ③ 动画类与关键帧 —— 类名由 <Transition> 落在面板上，无法用①②收口，故类名与关键帧名统一加
-      `dropdown-` 前缀，避免全局裸名与宿主页面 / animate.css 撞名 */
-.dropdown-overlay {
+
+/* 「面板壳 + 箭头 + 菜单内容 + 动画」的样式按命名空间收口，避免外溢到宿主页面。
+   面板与箭头由 <Popup> 渲染并 Teleport 到 body，菜单内容由 DropdownMenu.ts 的渲染函数生成。
+   收口口径分三类，缺一即外溢到宿主页面：
+   ① 面板 / 箭头几何 —— 一律以 .va-dropdown-overlay 收口；
+   ② 菜单内容 —— 一律以 .va-dropdown-overlay 收口（子菜单面板含同类名，故自动命中）；
+   ③ 动画类 —— 类名由 <Transition> 落在面板上，无法用①②收口，故类名统一加 `va-dropdown-` 前缀，
+      避免全局裸名与宿主页面 / animate.css 撞名 */
+.va-dropdown-overlay {
   width: max-content;
   outline: none;
   font-size: 14px;
   --dropdown-arrow-edge: 6px;
-  &.dropdown-has-arrow.va-popup-placement-top,
-  &.dropdown-has-arrow.va-popup-placement-topLeft,
-  &.dropdown-has-arrow.va-popup-placement-topRight {
+  &.va-dropdown-has-arrow.va-popup-placement-top,
+  &.va-dropdown-has-arrow.va-popup-placement-topLeft,
+  &.va-dropdown-has-arrow.va-popup-placement-topRight {
     padding-bottom: 12px;
   }
-  &.dropdown-has-arrow.va-popup-placement-bottom,
-  &.dropdown-has-arrow.va-popup-placement-bottomLeft,
-  &.dropdown-has-arrow.va-popup-placement-bottomRight {
+  &.va-dropdown-has-arrow.va-popup-placement-bottom,
+  &.va-dropdown-has-arrow.va-popup-placement-bottomLeft,
+  &.va-dropdown-has-arrow.va-popup-placement-bottomRight {
     padding-top: 12px;
   }
-  .dropdown-content {
+  .va-dropdown-content {
     padding: 4px;
     color: var(--va-text-color-1);
     background-color: var(--va-bg-elevated-color);
@@ -460,7 +458,7 @@ onBeforeUnmount(clearTimers)
     cursor: auto;
     box-shadow: var(--va-popup-shadow);
   }
-  .dropdown-arrow {
+  .va-dropdown-arrow {
     position: absolute;
     z-index: 9;
     display: block;
@@ -496,61 +494,61 @@ onBeforeUnmount(clearTimers)
       content: '';
     }
   }
-  &.va-popup-placement-top .dropdown-arrow,
-  &.va-popup-placement-topLeft .dropdown-arrow,
-  &.va-popup-placement-topRight .dropdown-arrow {
+  &.va-popup-placement-top .va-dropdown-arrow,
+  &.va-popup-placement-topLeft .va-dropdown-arrow,
+  &.va-popup-placement-topRight .va-dropdown-arrow {
     bottom: 12px;
     transform: translateY(100%) rotate(180deg);
   }
-  &.va-popup-placement-bottom .dropdown-arrow,
-  &.va-popup-placement-bottomLeft .dropdown-arrow,
-  &.va-popup-placement-bottomRight .dropdown-arrow {
+  &.va-popup-placement-bottom .va-dropdown-arrow,
+  &.va-popup-placement-bottomLeft .va-dropdown-arrow,
+  &.va-popup-placement-bottomRight .va-dropdown-arrow {
     top: 12px;
     transform: translateY(-100%);
   }
-  &.va-popup-placement-top .dropdown-arrow,
-  &.va-popup-placement-bottom .dropdown-arrow {
+  &.va-popup-placement-top .va-dropdown-arrow,
+  &.va-popup-placement-bottom .va-dropdown-arrow {
     left: 50%;
   }
-  &.va-popup-placement-top .dropdown-arrow {
+  &.va-popup-placement-top .va-dropdown-arrow {
     transform: translateX(-50%) translateY(100%) rotate(180deg);
   }
-  &.va-popup-placement-bottom .dropdown-arrow {
+  &.va-popup-placement-bottom .va-dropdown-arrow {
     transform: translateX(-50%) translateY(-100%);
   }
-  &.va-popup-placement-topLeft .dropdown-arrow,
-  &.va-popup-placement-bottomLeft .dropdown-arrow {
+  &.va-popup-placement-topLeft .va-dropdown-arrow,
+  &.va-popup-placement-bottomLeft .va-dropdown-arrow {
     left: var(--dropdown-arrow-edge);
   }
-  &.va-popup-placement-topRight .dropdown-arrow,
-  &.va-popup-placement-bottomRight .dropdown-arrow {
+  &.va-popup-placement-topRight .va-dropdown-arrow,
+  &.va-popup-placement-bottomRight .va-dropdown-arrow {
     right: var(--dropdown-arrow-edge);
   }
-  .dropdown-menu {
+  .va-dropdown-menu {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dropdown-menu-divider {
+  .va-dropdown-menu-divider {
     height: 1px;
     margin: 4px 0;
     overflow: hidden;
     line-height: 0;
     background-color: var(--va-border-split-color);
   }
-  .dropdown-menu-group-title {
+  .va-dropdown-menu-group-title {
     padding: 5px 12px;
     color: var(--va-text-color-3);
     font-size: 14px;
     line-height: 22px;
     transition: all 0.3s;
   }
-  .dropdown-menu-group-list {
+  .va-dropdown-menu-group-list {
     margin: 0 8px;
     padding: 0;
     list-style: none;
   }
-  .dropdown-menu-item {
+  .va-dropdown-menu-item {
     position: relative;
     color: var(--va-text-color-1);
     font-size: 14px;
@@ -558,11 +556,11 @@ onBeforeUnmount(clearTimers)
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.3s;
-    &:not(.dropdown-menu-item-disabled):hover {
+    &:not(.va-dropdown-menu-item-disabled):hover {
       background-color: var(--va-fill-color-1);
     }
   }
-  .dropdown-menu-item-content {
+  .va-dropdown-menu-item-content {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -570,17 +568,17 @@ onBeforeUnmount(clearTimers)
     color: inherit;
     text-decoration: none;
   }
-  .dropdown-menu-item-label {
+  .va-dropdown-menu-item-label {
     flex: 1;
     white-space: nowrap;
   }
-  .dropdown-menu-item-icon {
+  .va-dropdown-menu-item-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: 14px;
     font-size: 14px;
-    .dropdown-menu-item-loading {
+    .va-dropdown-menu-item-loading {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -590,7 +588,7 @@ onBeforeUnmount(clearTimers)
       animation: dropdown-spin 1s linear infinite;
     }
   }
-  .dropdown-menu-item-arrow {
+  .va-dropdown-menu-item-arrow {
     position: absolute;
     top: 50%;
     right: 8px;
@@ -600,25 +598,25 @@ onBeforeUnmount(clearTimers)
     font-size: 12px;
     transform: translateY(-50%);
   }
-  .dropdown-menu-item-disabled {
+  .va-dropdown-menu-item-disabled {
     color: var(--va-text-color-disabled);
     cursor: not-allowed;
-    .dropdown-menu-item-content {
+    .va-dropdown-menu-item-content {
       pointer-events: none;
     }
   }
-  .dropdown-menu-item-danger {
+  .va-dropdown-menu-item-danger {
     color: var(--va-error-color);
-    &:not(.dropdown-menu-item-disabled):hover {
+    &:not(.va-dropdown-menu-item-disabled):hover {
       color: var(--va-text-color-solid);
       background-color: var(--va-error-color);
     }
   }
-  .dropdown-menu-item-submenu > .dropdown-menu-item-content {
+  .va-dropdown-menu-item-submenu > .va-dropdown-menu-item-content {
     padding-right: 24px;
   }
 }
-.dropdown-submenu-overlay {
+.va-dropdown-submenu-overlay {
   padding: 4px;
   background-color: var(--va-bg-elevated-color);
   background-clip: padding-box;
@@ -630,25 +628,25 @@ onBeforeUnmount(clearTimers)
     transform: rotate(360deg);
   }
 }
-.dropdown-slide-enter,
-.dropdown-slide-leave {
+.va-dropdown-slide-enter,
+.va-dropdown-slide-leave {
   animation-duration: var(--dropdown-transition-duration);
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.dropdown-slide-enter {
+.va-dropdown-slide-enter {
   scale: none;
   opacity: 0;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
-.dropdown-slide-enter-active {
+.va-dropdown-slide-enter-active {
   animation-name: dropdown-slide-in;
   animation-play-state: running;
 }
-.dropdown-slide-leave {
+.va-dropdown-slide-leave {
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
 }
-.dropdown-slide-leave-active {
+.va-dropdown-slide-leave-active {
   animation-name: dropdown-slide-out;
   animation-play-state: running;
 }
@@ -672,25 +670,25 @@ onBeforeUnmount(clearTimers)
     opacity: 0;
   }
 }
-.dropdown-zoom-enter,
-.dropdown-zoom-leave {
+.va-dropdown-zoom-enter,
+.va-dropdown-zoom-leave {
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.dropdown-zoom-enter {
+.va-dropdown-zoom-enter {
   scale: 0.8;
   opacity: 0;
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
-.dropdown-zoom-enter-active {
+.va-dropdown-zoom-enter-active {
   animation-name: dropdown-zoom-in;
   animation-play-state: running;
 }
-.dropdown-zoom-leave {
+.va-dropdown-zoom-leave {
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.dropdown-zoom-leave-active {
+.va-dropdown-zoom-leave-active {
   animation-name: dropdown-zoom-out;
   animation-play-state: running;
 }

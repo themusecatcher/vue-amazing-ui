@@ -33,18 +33,18 @@ async function flush(): Promise<void> {
 /** 范围形态的两段输入框 */
 function sideInputs(): HTMLInputElement[] {
   return Array.from(
-    document.querySelectorAll<HTMLInputElement>('.picker-trigger-range-item .picker-trigger-input-inner')
+    document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-range-item .va-picker-trigger-input-inner')
   )
 }
 
 /** 单段输入框 */
 function singleInput(): HTMLInputElement {
-  return document.querySelector('.picker-trigger-input-inner') as HTMLInputElement
+  return document.querySelector('.va-picker-trigger-input-inner') as HTMLInputElement
 }
 
 /** 触发器的输入区容器：悬浮预览的提示色类名装在它身上 */
 function triggerBox(): HTMLElement | null {
-  return document.querySelector<HTMLElement>('.picker-trigger-input')
+  return document.querySelector<HTMLElement>('.va-picker-trigger-input')
 }
 
 /** 往输入框里键入并回车 */
@@ -58,7 +58,9 @@ async function typeInto(input: HTMLInputElement, text: string): Promise<void> {
 
 /** 面板底部的「确定」（日期时间面板与时间选择器各有一套页脚类名） */
 function clickOk(): void {
-  ;(document.querySelector('.picker-panel-ok .btn-wrap, .timepicker-panel-ok .btn-wrap') as HTMLElement)?.click()
+  ;(
+    document.querySelector('.va-picker-panel-ok .va-btn-wrap, .va-timepicker-panel-ok .va-btn-wrap') as HTMLElement
+  )?.click()
 }
 
 describe('手输文本的回滚与禁用日期', () => {
@@ -187,7 +189,7 @@ describe('与已提交值相同的选择不重复派发 change', () => {
     await flush()
 
     // 起点段改到 10 点，再连点两次「确定」（第二次值未变）
-    document.querySelectorAll<HTMLElement>('.picker-time-cell')[10].click()
+    document.querySelectorAll<HTMLElement>('.va-picker-time-cell')[10].click()
     await flush()
     clickOk()
     await flush()
@@ -216,7 +218,7 @@ describe('逐格禁用判定的缓存', () => {
 
     disabledDate.mockClear()
     // 首个面板第 3 格（2014，早于起点，预览区间有序 → 会真正触发重渲染）
-    const cell = document.querySelectorAll<HTMLElement>('.picker-panel-year-content .picker-panel-cell')[2]
+    const cell = document.querySelectorAll<HTMLElement>('.va-picker-panel-year-content .va-picker-panel-cell')[2]
     cell.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
 
@@ -239,7 +241,7 @@ describe('逐格禁用判定的缓存', () => {
     })
     await flush()
 
-    const cellDates = Array.from(document.querySelectorAll('.picker-panel-date-content .picker-panel-cell')).map(
+    const cellDates = Array.from(document.querySelectorAll('.va-picker-panel-date-content .va-picker-panel-cell')).map(
       (cell) => cell.getAttribute('title') ?? ''
     )
     const countByDate = callDates.reduce<Record<string, number>>((acc, key) => {
@@ -267,7 +269,7 @@ describe('空值态的提示色只作用于预览文本', () => {
 
     expect(singleInput().value).toBe('')
     expect(singleInput().placeholder).toBe('请选择日期')
-    expect(triggerBox()?.classList.contains('picker-trigger-input-placeholder')).toBe(false)
+    expect(triggerBox()?.classList.contains('va-picker-trigger-input-placeholder')).toBe(false)
   })
 
   it('时间选择器无值：提示文字走原生 placeholder，不套提示色类名', async () => {
@@ -280,6 +282,6 @@ describe('空值态的提示色只作用于预览文本', () => {
 
     expect(singleInput().value).toBe('')
     expect(singleInput().placeholder).toBe('请选择时间')
-    expect(triggerBox()?.classList.contains('picker-trigger-input-placeholder')).toBe(false)
+    expect(triggerBox()?.classList.contains('va-picker-trigger-input-placeholder')).toBe(false)
   })
 })

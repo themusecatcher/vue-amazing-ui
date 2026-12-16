@@ -4,7 +4,7 @@
 let selectIdSeed = 0
 function nextSelectId(): string {
   selectIdSeed += 1
-  return `vui-select-${selectIdSeed}`
+  return `va-select-${selectIdSeed}`
 }
 </script>
 
@@ -611,7 +611,7 @@ const itemTitle = computed(() => {
   return typeof text === 'string' || typeof text === 'number' ? String(text) : undefined
 })
 // 多选 / 标签
-const TAG_GAP = 4 // 默认标签的右外边距（与 .select-selection-item 的 margin-right 一致），用于 responsive 宽度累计
+const TAG_GAP = 4 // 默认标签的右外边距（与 .va-select-selection-item 的 margin-right 一致），用于 responsive 宽度累计
 // tagRender 接管后外层不再提供外边距、标签间距由自定义内容承担，量宽时不再额外累加间距
 const tagGap = computed(() => (slots.tagRender ? 0 : TAG_GAP))
 // 已选项列表（多选）：按 value 顺序映射，查不到时回落缓存 / value 兜底选项
@@ -697,9 +697,9 @@ function measureResponsiveTagCount(): void {
   if (!container || props.maxTagCount !== 'responsive') return
   const total = selectedOptions.value.length
   const tagNodes = Array.from(
-    container.querySelectorAll<HTMLElement>('.select-selection-item:not(.select-selection-item-rest)')
+    container.querySelectorAll<HTMLElement>('.va-select-selection-item:not(.va-select-selection-item-rest)')
   )
-  const restNode = container.querySelector<HTMLElement>('.select-selection-item-rest')
+  const restNode = container.querySelector<HTMLElement>('.va-select-selection-item-rest')
   const restWidth = restNode ? restNode.offsetWidth + tagGap.value : 0
   const containerStyle = getComputedStyle(container)
   const available =
@@ -779,7 +779,7 @@ const displayOptions = computed<Option[]>(() => {
   return [...searchFilledOptions.value].sort((optionA, optionB) => filterSort(optionA, optionB))
 })
 // 虚拟滚动（大数据量只渲染可视区）
-// 选项行高：与 .select-option / .select-option-group 的实际行高一致（默认 32px），
+// 选项行高：与 .va-select-option / .va-select-option-group 的实际行高一致（默认 32px），
 // 既是渲染窗口的换算基准，也是上下占位区高度的换算基准
 const DEFAULT_ROW_HEIGHT = 32
 // 可视区上下各多渲染 1 行：快速滚动时内容不落在窗口空隙里
@@ -921,7 +921,7 @@ useResizeObserver(selectContentRef, () => {
   }
 })
 // 面板类名：宿主基础皮肤类 + 使用者的 popupClassName（皮肤类作前缀保名，与 ColorPicker 同一范式）
-const mergedPanelClass = computed(() => ['select-panel-container', props.popupClassName].filter(Boolean).join(' '))
+const mergedPanelClass = computed(() => ['va-select-panel-container', props.popupClassName].filter(Boolean).join(' '))
 // 面板内联样式：使用者自定义样式 + 面板内主题变量（定位 / 缩放原点 / 层级全部由宿主接管）
 // 顺序与 AutoComplete 一致：dropdownMenuStyle 可覆盖定位，但主题变量始终由组件接管
 // 面板挂载在 Teleport 目标下（可能是 body），拿不到组件根上的 CSS 变量，故面板用到的变量在此重复声明
@@ -932,13 +932,13 @@ const selectPanelStyle = computed<CSSProperties>(() => ({
 }))
 // 过渡配置：面板根的进入 / 离开类与关键帧属皮肤层，故由本组件传入（宿主只负责在离开期加 va-popup-leaving）
 const panelTransitionProps: TransitionProps = {
-  name: 'select-slide',
-  enterFromClass: 'select-slide-enter',
-  enterActiveClass: 'select-slide-enter',
-  enterToClass: 'select-slide-enter select-slide-enter-active',
-  leaveFromClass: 'select-slide-leave',
-  leaveActiveClass: 'select-slide-leave select-slide-leave-active',
-  leaveToClass: 'select-slide-leave select-slide-leave-active'
+  name: 'va-select-slide',
+  enterFromClass: 'va-select-slide-enter',
+  enterActiveClass: 'va-select-slide-enter',
+  enterToClass: 'va-select-slide-enter va-select-slide-enter-active',
+  leaveFromClass: 'va-select-slide-leave',
+  leaveActiveClass: 'va-select-slide-leave va-select-slide-leave-active',
+  leaveToClass: 'va-select-slide-leave va-select-slide-leave-active'
 }
 
 /*
@@ -1498,7 +1498,7 @@ function renderCheckIcon(): VNode {
   return h(
     'svg',
     {
-      class: 'select-option-check',
+      class: 'va-select-option-check',
       focusable: 'false',
       'data-icon': 'check',
       width: '1em',
@@ -1531,7 +1531,7 @@ function renderOptionState(option: Option): VNode | null {
     : typeof icon === 'function'
       ? (icon as () => VNode)()
       : (icon ?? renderCheckIcon())
-  return h('span', { class: 'select-option-state' }, stateNode as VNode[])
+  return h('span', { class: 'va-select-option-state' }, stateNode as VNode[])
 }
 /**
  * 条目可见内容：渲染通道优先（子组件式写法挂载了标签插槽函数时取插槽渲染结果，支持图标等富内容），
@@ -1546,7 +1546,7 @@ function renderItemContent(option: Option, fallback?: unknown): string | VNode[]
 /**
  * 选项节点渲染：默认菜单与 dropdownRender 共用同一实现，避免两处重复
  * key 必传：虚拟滚动下窗口滑动时，缺 key 会让 Vue 按下标复用 DOM 节点 ——
- * 同一节点被换上别的选项的类名，配合 .select-option 的 background 过渡即表现为「已选项蓝色标记闪动」
+ * 同一节点被换上别的选项的类名，配合 .va-select-option 的 background 过渡即表现为「已选项蓝色标记闪动」
  * （按 key 渲染：窗口滑动只增删两端的行，既有行节点原地保留）
  */
 function renderOptionNode(option: Option, index: number, key: string): VNode {
@@ -1559,13 +1559,13 @@ function renderOptionNode(option: Option, index: number, key: string): VNode {
     {
       key,
       class: [
-        'select-option',
+        'va-select-option',
         {
-          'option-hover': !option.disabled && value === hoverValue.value,
-          'option-selected': selected,
-          'option-disabled': option.disabled,
+          'va-select-option-hover': !option.disabled && value === hoverValue.value,
+          'va-select-option-selected': selected,
+          'va-select-option-disabled': option.disabled,
           // 分组子选项：左缩进一级
-          'option-grouped': optionGroups.value.has(String(value))
+          'va-select-option-grouped': optionGroups.value.has(String(value))
         }
       ],
       // 可访问性：选项角色 + 可被 aria-activedescendant 指向的 id + 选中态
@@ -1590,7 +1590,11 @@ function renderOptionNode(option: Option, index: number, key: string): VNode {
     },
     [
       // 内容单独包一层：选项为 flex 容器（容纳选中图标），裸文本节点无法直接应用省略号截断
-      h('span', { class: 'select-option-content' }, optionSlot ? optionSlot(option) : renderItemContent(option, value)),
+      h(
+        'span',
+        { class: 'va-select-option-content' },
+        optionSlot ? optionSlot(option) : renderItemContent(option, value)
+      ),
       renderOptionState(option)
     ]
   )
@@ -1605,7 +1609,7 @@ const menuNode: SelectMenuNode = () => {
       // 纯布局占位：对读屏隐藏，避免 listbox 内出现无角色的空节点
       h('div', {
         key: 'placeholder-top',
-        class: 'select-options-placeholder',
+        class: 'va-select-options-placeholder',
         style: { height: `${virtualTopHeight.value}px` },
         'aria-hidden': 'true'
       })
@@ -1615,7 +1619,7 @@ const menuNode: SelectMenuNode = () => {
     if (row.group) {
       // key 取自渲染行（同一分组的标题行键稳定），窗口滑动时节点原地保留而非按下标改内容
       optionNodes.push(
-        h('p', { key: row.key, class: 'select-option-group', role: 'presentation' }, renderItemContent(row.group))
+        h('p', { key: row.key, class: 'va-select-option-group', role: 'presentation' }, renderItemContent(row.group))
       )
       return
     }
@@ -1627,7 +1631,7 @@ const menuNode: SelectMenuNode = () => {
     optionNodes.push(
       h('div', {
         key: 'placeholder-bottom',
-        class: 'select-options-placeholder',
+        class: 'va-select-options-placeholder',
         style: { height: `${virtualBottomHeight.value}px` },
         'aria-hidden': 'true'
       })
@@ -1638,7 +1642,7 @@ const menuNode: SelectMenuNode = () => {
     Scrollbar,
     {
       ref: optionsScrollbarRef,
-      class: 'select-options-panel',
+      class: 'va-select-options-panel',
       style: { ...optionsStyle.value, '--scrollbar-rail-vertical-right': '2px 0 2px auto' },
       onScroll: onPopupScroll,
       onClick: (e: MouseEvent) => {
@@ -1648,12 +1652,12 @@ const menuNode: SelectMenuNode = () => {
       ...props.scrollbarProps
     },
     // listbox 容器：角色与 id 落在直接包裹选项行的元素上，与 aria-activedescendant 的 `${id}_list_${index}` 同源
-    () => [h('div', { class: 'select-options-list', role: 'listbox', id: listboxId.value }, optionNodes)]
+    () => [h('div', { class: 'va-select-options-list', role: 'listbox', id: listboxId.value }, optionNodes)]
   )
   const emptyNode = h(
     'div',
     {
-      class: 'select-options-panel options-panel-empty',
+      class: 'va-select-options-panel va-select-options-panel-empty',
       onClick: (e: MouseEvent) => {
         e.stopPropagation()
         selectFocus()
@@ -1694,21 +1698,21 @@ defineExpose({
 <template>
   <div
     ref="selectWrapRef"
-    class="select-wrap"
+    class="va-select-wrap"
     :class="{
-      'select-focused': focused,
-      'select-open': openModel,
-      'select-small': size === 'small',
-      'select-large': size === 'large',
-      'select-disabled': disabled,
-      'select-borderless': !bordered,
-      'select-status-error': status === 'error',
-      'select-status-warning': status === 'warning',
-      'select-show-arrow': mergedShowArrow,
-      'select-allow-clear': allowClear,
-      'search-select': mergedShowSearch,
-      'select-multiple': isMultiple,
-      'select-tags': isTagsMode
+      'va-select-focused': focused,
+      'va-select-open': openModel,
+      'va-select-small': size === 'small',
+      'va-select-large': size === 'large',
+      'va-select-disabled': disabled,
+      'va-select-borderless': !bordered,
+      'va-select-status-error': status === 'error',
+      'va-select-status-warning': status === 'warning',
+      'va-select-show-arrow': mergedShowArrow,
+      'va-select-allow-clear': allowClear,
+      'va-search-select': mergedShowSearch,
+      'va-select-multiple': isMultiple,
+      'va-select-tags': isTagsMode
     }"
     :style="`
       --select-width: ${selectWidth};
@@ -1720,32 +1724,32 @@ defineExpose({
     @click="toggleSelect"
   >
     <!-- 屏幕阅读器播报：面板关闭时聚合已选内容（隐藏 aria-live 节点），视觉上不可见 -->
-    <span v-if="screenReaderText" class="select-sr-only" aria-live="polite">{{ screenReaderText }}</span>
-    <div ref="selectContentRef" class="select-content-container">
+    <span v-if="screenReaderText" class="va-select-sr-only" aria-live="polite">{{ screenReaderText }}</span>
+    <div ref="selectContentRef" class="va-select-content-container">
       <!-- 多选 / 标签：标签列表。被折叠的 tag 仍渲染在 DOM 中（以绝对定位隐藏），供 responsive 量取真实宽度 -->
       <template v-if="isMultiple">
         <!-- tagRender 接管渲染时外层不再提供标签视觉（背景 / 边框 / 内边距 / 固定高度），否则与自定义内容叠成双层标签 -->
         <span
           v-for="item in tagItems"
           :key="String(item.value)"
-          class="select-selection-item"
+          class="va-select-selection-item"
           :class="{
-            'select-tag-render': Boolean(slots.tagRender),
-            'select-selection-item-disabled': item.disabled,
-            'select-tag-hidden': item.hidden
+            'va-select-tag-render': Boolean(slots.tagRender),
+            'va-select-selection-item-disabled': item.disabled,
+            'va-select-tag-hidden': item.hidden
           }"
           :title="getTagTitle(item.label)"
         >
           <!-- 插槽存在即接管 tag 渲染：以内容探测判定会误伤「渲染结果取决于选项字段」的插槽，故直接看插槽是否提供 -->
           <slot v-if="slots.tagRender" name="tagRender" v-bind="item.params" />
           <template v-else>
-            <span class="select-selection-item-content">
+            <span class="va-select-selection-item-content">
               <component :is="item.labelContent" v-if="item.labelContent" />
               <template v-else>{{ item.label }}</template>
             </span>
             <span
               v-if="item.closable"
-              class="select-selection-item-remove"
+              class="va-select-selection-item-remove"
               @mousedown.stop.prevent
               @click.stop="item.params.onClose($event)"
             >
@@ -1769,16 +1773,16 @@ defineExpose({
           </template>
         </span>
         <!-- 折叠提示：插槽 > prop > 默认文案（+ N ...），插槽作用域为 { omittedValues } -->
-        <span v-if="omittedOptions.length" class="select-selection-item select-selection-item-rest">
+        <span v-if="omittedOptions.length" class="va-select-selection-item va-select-selection-item-rest">
           <slot v-if="slots.maxTagPlaceholder" name="maxTagPlaceholder" :omitted-values="omittedOptions" />
           <template v-else>{{ omittedContent }}</template>
         </span>
       </template>
-      <span class="select-search" :class="{ 'select-search-inline': isMultiple }">
+      <span class="va-select-search" :class="{ 'va-select-search-inline': isMultiple }">
         <input
           ref="inputRef"
-          class="search-input"
-          :class="{ 'caret-show': openModel }"
+          class="va-select-search-input"
+          :class="{ 'va-select-caret-show': openModel }"
           type="text"
           autocomplete="off"
           role="combobox"
@@ -1801,7 +1805,7 @@ defineExpose({
         />
       </span>
       <!-- 回填内容（单选）：搜索框有输入文本时隐藏，避免与输入内容重叠 -->
-      <span v-if="!isMultiple && !showPlaceholder && !hasTextInput" class="select-item" :title="itemTitle">
+      <span v-if="!isMultiple && !showPlaceholder && !hasTextInput" class="va-select-item" :title="itemTitle">
         <!-- 插槽存在即接管回填渲染：以内容探测判定会误伤「选项字段为空」的自定义插槽（渲染结果为空文本），故直接看插槽是否提供 -->
         <slot v-if="slots.optionLabel" name="optionLabel" v-bind="selectedOption ?? {}" />
         <component v-else-if="displayLabelContent" :is="displayLabelContent" />
@@ -1810,17 +1814,17 @@ defineExpose({
       <!-- 占位文本：单选下有输入文本时保留占位（避免布局跳动）但不可见；多选下无已选值且输入为空时展示 -->
       <span
         v-else-if="showPlaceholder"
-        class="select-item select-placeholder"
-        :class="{ 'select-item-hidden': !isMultiple && hasTextInput }"
+        class="va-select-item va-select-placeholder"
+        :class="{ 'va-select-item-hidden': !isMultiple && hasTextInput }"
       >
         <slot v-if="slotsExist.placeholder" name="placeholder" />
         <template v-else>{{ placeholder }}</template>
       </span>
       <!-- 后缀图标：自定义 > 加载中 > 打开且可搜索（搜索图标）> 默认箭头 -->
-      <span v-if="customSuffixIcon" class="icon-svg select-suffix show-svg">
+      <span v-if="customSuffixIcon" class="va-select-icon-svg va-select-suffix va-select-show-svg">
         <component :is="customSuffixIcon" />
       </span>
-      <span v-else-if="loading" class="icon-svg select-suffix show-svg loading-svg">
+      <span v-else-if="loading" class="va-select-icon-svg va-select-suffix va-select-show-svg va-select-loading-svg">
         <svg focusable="false" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="0 0 1024 1024">
           <path
             d="M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 0 0-94.3-139.9 437.71 437.71 0 0 0-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z"
@@ -1828,11 +1832,11 @@ defineExpose({
         </svg>
       </span>
       <template v-else-if="mergedShowArrow">
-        <!-- 箭头与搜索图标常驻 DOM，只切换 .show-svg 控制透明度：互换用 v-if 会直接卸载 / 挂载元素，
+        <!-- 箭头与搜索图标常驻 DOM，只切换 .va-select-show-svg 控制透明度：互换用 v-if 会直接卸载 / 挂载元素，
              开关面板时「箭头 ⇄ 搜索图标」就没有交叉淡入淡出的过渡效果 -->
         <svg
-          class="icon-svg arrow-svg"
-          :class="{ 'show-svg': !showSearchIcon, 'arrow-rotate': openModel }"
+          class="va-select-icon-svg va-select-arrow-svg"
+          :class="{ 'va-select-show-svg': !showSearchIcon, 'va-select-arrow-rotate': openModel }"
           focusable="false"
           data-icon="down"
           width="1em"
@@ -1846,8 +1850,8 @@ defineExpose({
           ></path>
         </svg>
         <svg
-          class="icon-svg search-svg"
-          :class="{ 'show-svg': showSearchIcon }"
+          class="va-select-icon-svg va-select-search-svg"
+          :class="{ 'va-select-show-svg': showSearchIcon }"
           focusable="false"
           data-icon="search"
           width="1em"
@@ -1864,16 +1868,16 @@ defineExpose({
       <!-- 清除图标：满足清除条件时渲染，hover 触发器时显示（覆盖在箭头之上） -->
       <span
         v-if="slotsExist.clearIcon"
-        class="icon-svg clear-svg"
-        :class="{ 'show-svg': canClear }"
+        class="va-select-icon-svg va-select-clear-svg"
+        :class="{ 'va-select-show-svg': canClear }"
         @click.stop="onClear"
       >
         <slot name="clearIcon" :clear="onClear" />
       </span>
       <svg
         v-else
-        class="icon-svg clear-svg"
-        :class="{ 'show-svg': canClear }"
+        class="va-select-icon-svg va-select-clear-svg"
+        :class="{ 'va-select-show-svg': canClear }"
         focusable="false"
         data-icon="close-circle"
         width="1em"
@@ -1891,8 +1895,7 @@ defineExpose({
     </div>
     <!-- 浮层宿主承担 Teleport / 定位 / 翻转自适应 / 层级 / 过渡 / 字体承接与主题转发；
          面板级监听（mousedown / focusout / click 阻断）经宿主的 $attrs 落到面板根上。
-         面板内再包一层自持容器：选项皮肤（含 :deep 穿透 Scrollbar 内部）必须落在本组件渲染的
-         元素上才能保住 scoped 作用域，面板根的元素由宿主渲染，选不中 -->
+         面板内再包一层自持容器：选项皮肤收口在 .va-select-panel-body 下，面板根元素由宿主渲染 -->
     <Popup
       ref="popupRef"
       :show="panelVisible"
@@ -1913,21 +1916,21 @@ defineExpose({
       @focusout="onBlur"
       @click.stop
     >
-      <div class="select-panel-body">
+      <div class="va-select-panel-body">
         <component :is="panelContent" />
       </div>
     </Popup>
   </div>
 </template>
-<style lang="less" scoped>
-.select-sr-only {
+<style lang="less">
+.va-select-sr-only {
   position: absolute;
   width: 0;
   height: 0;
   overflow: hidden;
   opacity: 0;
 }
-.select-wrap {
+.va-select-wrap {
   position: relative;
   display: inline-block;
   width: var(--select-width);
@@ -1942,12 +1945,12 @@ defineExpose({
     height 0.2s,
     min-height 0.2s,
     font-size 0.2s;
-  &:not(.select-disabled):hover {
-    .select-content-container {
+  &:not(.va-select-disabled):hover {
+    .va-select-content-container {
       border-color: var(--va-cp-select-primary-color-hover, var(--va-primary-color-hover));
     }
   }
-  .select-content-container {
+  .va-select-content-container {
     position: relative;
     display: flex;
     padding: 0 11px;
@@ -1965,13 +1968,13 @@ defineExpose({
       content: '\a0';
       line-height: calc(var(--select-height) - 2px);
     }
-    .select-search {
+    .va-select-search {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 11px;
       right: 11px;
-      .search-input {
+      .va-select-search-input {
         margin: 0;
         padding: 0;
         width: 100%;
@@ -1989,11 +1992,11 @@ defineExpose({
           -webkit-appearance: none;
         }
       }
-      .caret-show {
+      .va-select-caret-show {
         caret-color: auto;
       }
     }
-    .select-item {
+    .va-select-item {
       position: relative;
       flex: 1;
       line-height: calc(var(--select-height) - 2px);
@@ -2006,17 +2009,17 @@ defineExpose({
         line-height 0.2s,
         padding-right 0.2s;
     }
-    .select-placeholder {
+    .va-select-placeholder {
       color: var(--va-text-color-disabled);
       transition:
         line-height 0.2s,
         padding-right 0.2s;
       pointer-events: none;
     }
-    .select-item-hidden {
+    .va-select-item-hidden {
       visibility: hidden;
     }
-    .icon-svg {
+    .va-select-icon-svg {
       position: absolute;
       top: 0;
       bottom: 0;
@@ -2034,21 +2037,21 @@ defineExpose({
       opacity: 0;
       transition: opacity 0.3s;
     }
-    .show-svg {
+    .va-select-show-svg {
       opacity: 1;
     }
-    .arrow-svg {
+    .va-select-arrow-svg {
       transition:
         transform 0.3s,
         opacity 0.3s;
     }
-    .arrow-rotate {
+    .va-select-arrow-rotate {
       transform: rotate(180deg);
     }
-    .loading-svg svg {
+    .va-select-loading-svg svg {
       animation: select-loading-spin 1s linear infinite;
     }
-    .clear-svg {
+    .va-select-clear-svg {
       z-index: 1;
       opacity: 0;
       background: var(--va-bg-container-color);
@@ -2060,31 +2063,31 @@ defineExpose({
         color: var(--va-text-color-3);
       }
     }
-    .clear-svg.show-svg {
+    .va-select-clear-svg.va-select-show-svg {
       opacity: 0;
     }
   }
-  &:hover .clear-svg.show-svg {
+  &:hover .va-select-clear-svg.va-select-show-svg {
     opacity: 1;
     pointer-events: auto;
   }
 }
-.select-open:not(.select-disabled) {
-  .select-item {
+.va-select-open:not(.va-select-disabled) {
+  .va-select-item {
     color: var(--va-text-color-disabled);
   }
 }
-.select-focused:not(.select-disabled) {
-  .select-content-container {
+.va-select-focused:not(.va-select-disabled) {
+  .va-select-content-container {
     border-color: var(--va-cp-select-primary-color-hover, var(--va-primary-color-hover));
     box-shadow: var(--va-cp-select-focus-shadow, var(--va-focus-shadow));
   }
 }
-.search-select {
-  .select-content-container {
+.va-search-select {
+  .va-select-content-container {
     cursor: text;
-    .select-search {
-      .search-input {
+    .va-select-search {
+      .va-select-search-input {
         cursor: auto;
         color: inherit;
         opacity: 1;
@@ -2092,99 +2095,99 @@ defineExpose({
     }
   }
 }
-.select-show-arrow {
-  .select-item {
+.va-select-show-arrow {
+  .va-select-item {
     padding-right: 18px;
   }
 }
-.select-small {
+.va-select-small {
   font-size: 14px;
-  .select-content-container {
+  .va-select-content-container {
     padding: 0 7px;
     border-radius: 4px;
-    .select-search {
+    .va-select-search {
       left: 7px;
       right: 28px;
     }
   }
-  &.select-show-arrow {
-    .select-item {
+  &.va-select-show-arrow {
+    .va-select-item {
       padding-right: 21px;
     }
   }
 }
-.select-large {
+.va-select-large {
   font-size: 16px;
-  .select-content-container {
+  .va-select-content-container {
     padding: 0 11px;
     border-radius: 8px;
-    .select-item {
+    .va-select-item {
       padding-right: 20px;
     }
   }
 }
-.select-borderless {
-  &.select-wrap .select-content-container {
+.va-select-borderless {
+  &.va-select-wrap .va-select-content-container {
     border-color: transparent;
     background-color: transparent;
   }
-  .clear-svg {
+  .va-select-clear-svg {
     background: transparent;
   }
-  &:not(.select-disabled) {
-    &:hover .select-content-container {
+  &:not(.va-select-disabled) {
+    &:hover .va-select-content-container {
       border-color: transparent;
     }
-    &.select-focused .select-content-container {
+    &.va-select-focused .va-select-content-container {
       border-color: transparent;
       box-shadow: none;
     }
   }
 }
-.select-disabled {
-  .select-content-container {
+.va-select-disabled {
+  .va-select-content-container {
     color: var(--va-text-color-disabled);
     background: var(--va-fill-color-1);
     user-select: none;
     cursor: not-allowed;
-    .select-search .search-input {
+    .va-select-search .va-select-search-input {
       cursor: not-allowed;
     }
   }
-  .select-item {
+  .va-select-item {
     color: var(--va-text-color-disabled);
   }
 }
-.select-status-error:not(.select-disabled) {
-  .select-content-container {
+.va-select-status-error:not(.va-select-disabled) {
+  .va-select-content-container {
     border-color: var(--va-error-color);
   }
-  &:hover .select-content-container {
+  &:hover .va-select-content-container {
     border-color: var(--va-error-color);
   }
-  &.select-focused .select-content-container {
+  &.va-select-focused .va-select-content-container {
     border-color: var(--va-error-color);
     box-shadow: 0 0 0 2px var(--va-error-bg-color);
   }
 }
-.select-status-warning:not(.select-disabled) {
-  .select-content-container {
+.va-select-status-warning:not(.va-select-disabled) {
+  .va-select-content-container {
     border-color: var(--va-warning-color);
   }
-  &:hover .select-content-container {
+  &:hover .va-select-content-container {
     border-color: var(--va-warning-color);
   }
-  &.select-focused .select-content-container {
+  &.va-select-focused .va-select-content-container {
     border-color: var(--va-warning-color);
     box-shadow: 0 0 0 2px var(--va-warning-bg-color);
   }
 }
 /* 多选 / 标签 */
-.select-wrap.select-multiple {
+.va-select-wrap.va-select-multiple {
   height: auto;
   min-height: var(--select-height);
   --select-tag-height: calc(var(--select-height) - 8px);
-  .select-content-container {
+  .va-select-content-container {
     min-height: var(--select-height);
     flex-wrap: wrap;
     align-items: center;
@@ -2194,11 +2197,11 @@ defineExpose({
       content: none;
     }
   }
-  &.select-show-arrow .select-content-container,
-  &.select-allow-clear .select-content-container {
+  &.va-select-show-arrow .va-select-content-container,
+  &.va-select-allow-clear .va-select-content-container {
     padding-right: 24px;
   }
-  .select-content-container .select-search {
+  .va-select-content-container .va-select-search {
     position: relative;
     top: auto;
     right: auto;
@@ -2209,7 +2212,7 @@ defineExpose({
     margin-left: 8px;
     min-width: 4px;
     max-width: 100%;
-    .search-input {
+    .va-select-search-input {
       width: 100%;
       height: var(--select-tag-height);
       line-height: calc(var(--select-tag-height) - 2px);
@@ -2219,10 +2222,10 @@ defineExpose({
       caret-color: auto;
     }
   }
-  .select-content-container .select-search:not(:first-child) {
+  .va-select-content-container .va-select-search:not(:first-child) {
     margin-left: 0;
   }
-  .select-content-container .select-placeholder {
+  .va-select-content-container .va-select-placeholder {
     position: absolute;
     top: 50%;
     right: 11px;
@@ -2231,7 +2234,7 @@ defineExpose({
     line-height: 1.5714285714285714;
   }
 }
-.select-selection-item {
+.va-select-selection-item {
   display: flex;
   flex: none;
   align-items: center;
@@ -2250,21 +2253,21 @@ defineExpose({
   cursor: default;
   user-select: none;
 }
-.select-selection-item.select-tag-render {
+.va-select-selection-item.va-select-tag-render {
   height: auto;
   margin: 0;
   padding: 0;
   border: none;
   background: none;
 }
-.select-selection-item-content {
+.va-select-selection-item-content {
   display: inline-block;
   margin-right: 4px;
   overflow: hidden;
   white-space: pre;
   text-overflow: ellipsis;
 }
-.select-selection-item-remove {
+.va-select-selection-item-remove {
   display: inline-flex;
   align-items: center;
   color: var(--va-text-color-3);
@@ -2280,27 +2283,27 @@ defineExpose({
     vertical-align: -0.2em;
   }
 }
-.select-selection-item-disabled {
+.va-select-selection-item-disabled {
   border-color: var(--va-border-color);
   color: var(--va-text-color-disabled);
   cursor: not-allowed;
 }
-.select-tag-hidden {
+.va-select-tag-hidden {
   position: absolute;
   top: 0;
   left: 0;
   visibility: hidden;
   pointer-events: none;
 }
-/* 面板内的自持容器：选项皮肤挂在这一层，靠它（本组件渲染，带 scope id）保住 scoped 作用域；
-   面板根（.select-panel-container）的几何归全局块。本层不设盒模型，尺寸链保持透明 */
-.select-panel-body {
-  :deep(.select-options-panel) {
-    .scrollbar-container {
+/* 面板内的自持容器：选项皮肤挂在这一层，以 .va-select-panel-body 收口；
+   面板根（.va-select-panel-container）的几何单独声明。本层不设盒模型，尺寸链保持透明 */
+.va-select-panel-body {
+  .va-select-options-panel {
+    .va-scrollbar-container {
       overscroll-behavior: none;
       overflow-anchor: none;
     }
-    .select-option-group {
+    .va-select-option-group {
       min-height: 32px;
       padding: 5px 12px;
       color: var(--va-text-color-3);
@@ -2308,10 +2311,10 @@ defineExpose({
       line-height: 1.5714285714285714;
       cursor: default;
     }
-    .select-option.option-grouped {
+    .va-select-option.va-select-option-grouped {
       padding-inline-start: 24px;
     }
-    .select-option {
+    .va-select-option {
       position: relative;
       min-height: 32px;
       display: flex;
@@ -2325,39 +2328,39 @@ defineExpose({
       cursor: pointer;
       overflow: hidden;
       transition: background 0.3s ease;
-      .select-option-content {
+      .va-select-option-content {
         flex: auto;
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
       }
-      .select-option-state {
+      .va-select-option-state {
         flex: none;
       }
     }
-    .option-hover {
+    .va-select-option-hover {
       background: var(--va-fill-color-1);
     }
-    .option-selected {
+    .va-select-option-selected {
       font-weight: 600;
       background: var(--select-option-bg-color-active);
-      .select-option-state {
+      .va-select-option-state {
         color: var(--va-cp-select-primary-color, var(--va-primary-color));
       }
     }
-    .option-selected.option-disabled {
+    .va-select-option-selected.va-select-option-disabled {
       background: var(--va-fill-color-1);
     }
-    .option-disabled {
+    .va-select-option-disabled {
       color: var(--va-text-color-disabled);
       cursor: not-allowed;
     }
   }
-  :deep(.options-panel-empty) {
+  .va-select-options-panel-empty {
     padding: 9px 8px;
-    .empty-wrap {
+    .va-empty-wrap {
       margin-block: 8px;
-      .empty-image-wrap {
+      .va-empty-image-wrap {
         height: 35px;
       }
     }
@@ -2368,18 +2371,16 @@ defineExpose({
     transform: rotate(360deg);
   }
 }
-</style>
-<style lang="less">
-/* 面板根皮肤与动画必须留在全局：它们作用于 <Popup> 宿主编译出的面板节点（scope id 属宿主），
-   且宿主把面板 Teleport 到 body 后不在本组件 DOM 子树内，scoped 与 :deep() 均选不中。
-   收口口径：① 面板几何以 .select-panel-container 收口（定位 / 指针事件 / 层级由宿主基类与内联样式承担）；
-   ② 动画类与关键帧统一加 `select-slide-` 前缀，避免与宿主页面及其它浮层撞名。
+
+/* 面板根皮肤与动画：面板由 <Popup> 渲染并 Teleport 到 body，样式按命名空间收口，避免外溢到宿主页面。
+   收口口径：① 面板几何以 .va-select-panel-container 收口（定位 / 指针事件 / 层级由宿主基类与内联样式承担）；
+   ② 动画类统一加 `va-select-slide-` 前缀，避免与宿主页面及其它浮层撞名。
    裁剪口径：不声明 overflow —— 面板内元素均按 4px 内缩 + 8px 圆角排布，无元素触到裁切区，
    该声明只剩「裁掉面板内嵌浮层」的负面作用（详见重构文档 §9.1），圆角处背景改由 background-clip 自理。
    缩放只改独立变换属性 scale：定位由宿主内核写在独立属性 `translate` 上（复合链最外层，不受缩放影响）；
    keyframes 若改写 `transform` 会覆盖使用者经 dropdownMenuStyle 等样式 prop 传入的内联 transform
    （CSS 动画优先级高于内联样式，且 animation-fill-mode: both 在过渡类移除前一直生效） */
-.select-panel-container {
+.va-select-panel-container {
   padding: 4px;
   border-radius: 8px;
   background-color: var(--va-bg-elevated-color);
@@ -2389,7 +2390,7 @@ defineExpose({
   cursor: auto;
   box-shadow: var(--va-popup-shadow);
 }
-.select-slide-enter {
+.va-select-slide-enter {
   scale: 0;
   opacity: 0;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
@@ -2397,17 +2398,17 @@ defineExpose({
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.select-slide-enter-active {
+.va-select-slide-enter-active {
   animation-name: selectSlideIn;
   animation-play-state: running;
 }
-.select-slide-leave {
+.va-select-slide-leave {
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.select-slide-leave-active {
+.va-select-slide-leave-active {
   animation-name: selectSlideOut;
   animation-play-state: running;
 }

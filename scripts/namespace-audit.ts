@@ -98,7 +98,7 @@ function extractStyleClasses(styleBody: string): string[] {
     .replace(/url\([^)]*\)/g, '')
     .replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g, '')
   const classes: string[] = []
-  for (const matched of cleaned.matchAll(/(?<![\w/-])\.([a-zA-Z][\w-]*)/g)) {
+  for (const matched of cleaned.matchAll(/\.([a-zA-Z][\w-]*)/g)) {
     const end = (matched.index ?? 0) + matched[0].length
     if (cleaned[end] === '(') {
       // `.mixin(@x)` 属 Less mixin 定义 / 调用，不是 CSS 类选择器

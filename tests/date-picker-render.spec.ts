@@ -26,7 +26,7 @@ async function flush(): Promise<void> {
 
 /** 日期格内层的内容文本集合 */
 function cellTexts(): string[] {
-  return Array.from(document.querySelectorAll('.picker-panel-cell-inner')).map((el) => el.textContent?.trim() ?? '')
+  return Array.from(document.querySelectorAll('.va-picker-panel-cell-inner')).map((el) => el.textContent?.trim() ?? '')
 }
 
 describe('日期单元格内容定制（dateRender）', () => {
@@ -44,12 +44,12 @@ describe('日期单元格内容定制（dateRender）', () => {
     await flush()
 
     // 6 周 × 7 天全量替换，日号不再出现
-    expect(document.querySelectorAll('.picker-panel-cell-inner .custom-day').length).toBe(42)
+    expect(document.querySelectorAll('.va-picker-panel-cell-inner .custom-day').length).toBe(42)
     expect(cellTexts().every((text) => text.endsWith('#number'))).toBe(true)
     // 内层容器本身仍是组件的（选中 / 悬浮 / 区间底色挂在它身上）
-    expect(document.querySelector('.picker-panel-cell-selected .picker-panel-cell-inner')?.textContent?.trim()).toBe(
-      '15#number'
-    )
+    expect(
+      document.querySelector('.va-picker-panel-cell-selected .va-picker-panel-cell-inner')?.textContent?.trim()
+    ).toBe('15#number')
   })
 
   it('同名插槽优先于 prop', async () => {
@@ -84,7 +84,7 @@ describe('日期单元格内容定制（dateRender）', () => {
     })
     await flush()
 
-    const panels = document.querySelectorAll('.picker-range-panel')
+    const panels = document.querySelectorAll('.va-picker-range-panel')
     expect(panels.length).toBe(2)
     expect(panels[0].querySelectorAll('.custom-day').length).toBeGreaterThan(0)
     expect(panels[1].querySelectorAll('.custom-day').length).toBeGreaterThan(0)
@@ -104,13 +104,13 @@ describe('面板底部额外页脚（renderExtraFooter）', () => {
     })
     await flush()
 
-    const footer = document.querySelector('.picker-panel-footer')
+    const footer = document.querySelector('.va-picker-panel-footer')
     expect(footer).not.toBeNull()
-    const extra = footer?.querySelector('.picker-panel-footer-extra')
+    const extra = footer?.querySelector('.va-picker-panel-footer-extra')
     expect(extra?.textContent?.trim()).toBe('extra footer')
     // 额外页脚是页脚容器的第一个子元素 ⇒ 排在「今天」之上
     expect(footer?.firstElementChild).toBe(extra)
-    expect(footer?.querySelector('.picker-panel-today-btn')).not.toBeNull()
+    expect(footer?.querySelector('.va-picker-panel-today-btn')).not.toBeNull()
   })
 
   it('无操作行的形态（月面板）只展示额外页脚', async () => {
@@ -126,9 +126,9 @@ describe('面板底部额外页脚（renderExtraFooter）', () => {
     })
     await flush()
 
-    const footer = document.querySelector('.picker-panel-footer')
-    expect(footer?.querySelector('.picker-panel-footer-extra')?.textContent?.trim()).toBe('month extra')
-    expect(footer?.querySelector('.picker-panel-today-btn')).toBeNull()
+    const footer = document.querySelector('.va-picker-panel-footer')
+    expect(footer?.querySelector('.va-picker-panel-footer-extra')?.textContent?.trim()).toBe('month extra')
+    expect(footer?.querySelector('.va-picker-panel-today-btn')).toBeNull()
   })
 
   it('日期时间范围：额外页脚与「确定」同处一个页脚，且排在它之上', async () => {
@@ -144,10 +144,10 @@ describe('面板底部额外页脚（renderExtraFooter）', () => {
     })
     await flush()
 
-    const footer = document.querySelector('.picker-panel-footer')
+    const footer = document.querySelector('.va-picker-panel-footer')
     expect(footer).not.toBeNull()
     expect(footer?.firstElementChild?.querySelector('.extra-footer')?.textContent?.trim()).toBe('range extra')
-    expect(footer?.querySelector('.picker-panel-ok')).not.toBeNull()
+    expect(footer?.querySelector('.va-picker-panel-ok')).not.toBeNull()
   })
 
   it('同名插槽优先于 prop', async () => {
@@ -165,7 +165,7 @@ describe('面板底部额外页脚（renderExtraFooter）', () => {
     })
     await flush()
 
-    expect(document.querySelector('.picker-panel-footer-extra .slot-extra')?.textContent).toBe('slot')
+    expect(document.querySelector('.va-picker-panel-footer-extra .slot-extra')?.textContent).toBe('slot')
     expect(document.querySelectorAll('.extra-footer').length).toBe(0)
   })
 })

@@ -20,8 +20,8 @@ import { flushTransition } from './helpers'
  * 视觉侧仍需目视：首 / 末项圆角、滚动条滑轨右下角、内嵌浮层不被裁、虚拟滚动无残影。
  */
 const PANEL_CASES = [
-  { file: 'select/Select.vue', panelSelector: '.select-panel-container {' },
-  { file: 'auto-complete/AutoComplete.vue', panelSelector: '.auto-complete-panel {' }
+  { file: 'select/Select.vue', panelSelector: '.va-select-panel-container {' },
+  { file: 'auto-complete/AutoComplete.vue', panelSelector: '.va-auto-complete-panel {' }
 ]
 
 const OPTIONS = [
@@ -82,11 +82,11 @@ describe('AutoComplete 面板内嵌浮层的挂载位置', () => {
     })
     await settle()
 
-    const panel = document.querySelector<HTMLElement>('.auto-complete-panel')
+    const panel = document.querySelector<HTMLElement>('.va-auto-complete-panel')
     expect(panel).not.toBeNull()
     // 面板内的浮层容器：不含 AutoComplete 面板自身的那个 .va-popup-container
     const container = [...document.querySelectorAll<HTMLElement>('.va-popup-container')].find(
-      (el) => !el.querySelector('.auto-complete-panel')
+      (el) => !el.querySelector('.va-auto-complete-panel')
     )
     expect(container).toBeDefined()
     expect(container?.parentElement).toBe(panel)

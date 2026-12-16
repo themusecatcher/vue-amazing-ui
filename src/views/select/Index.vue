@@ -619,12 +619,12 @@ const emptyOptions: SelectOption[] = []
     <va-space>
       <va-select :options="suffixOptions" v-model:value="suffixValue" :width="120">
         <template #suffixIcon>
-          <SmileOutlined class="select-suffix" />
+          <SmileOutlined class="va-select-suffix" />
         </template>
       </va-select>
       <va-select :options="suffixOptions" v-model:value="suffixValue" :width="120" disabled>
         <template #suffixIcon>
-          <MehOutlined class="select-suffix" />
+          <MehOutlined class="va-select-suffix" />
         </template>
       </va-select>
     </va-space>
@@ -819,29 +819,29 @@ const emptyOptions: SelectOption[] = []
   </div>
 </template>
 <style lang="less">
-/* 面板经 Teleport 挂载到 body，scoped 样式无法命中，故用 popupClassName 下发类名 + 全局样式。
-   组件内置的选项皮肤由 `.select-panel-body[data-v-*]` 前缀限定（特异性 0,4,0），
-   故用 body 前缀 + 重复一次面板类名把特异性提到 0,4,1，保证自定义规则生效 */
+/* 面板经 Teleport 挂载到 body，组件样式为全局命名空间方案，故用 popupClassName 下发类名 + 全局样式。
+   组件内置的选项皮肤由 `.va-select-panel-body` 前缀限定（特异性 0,3,0），
+   故重复一次面板类名把特异性提到 0,4,0，保证自定义规则生效 */
 @demo-primary: #ff6900;
 
 /* 面板本体（底色叠加 / 边框 / 圆角 / 阴影 / 圆角裁剪）全部由 dropdownMenuStyle 控制；
    这里只放面板内部元素（选项）的皮肤：内联样式选不中后代，选项配色才需要 popupClassName 下发类名 */
-body .custom-select-panel.custom-select-panel {
-  .select-options-panel .select-option {
+.custom-select-panel.custom-select-panel {
+  .va-select-options-panel .va-select-option {
     color: @demo-primary;
     font-weight: 500;
   }
 
-  .select-options-panel .select-option.option-hover {
+  .va-select-options-panel .va-select-option.va-select-option-hover {
     background: fade(@demo-primary, 12%);
   }
 
-  .select-options-panel .select-option.option-selected {
+  .va-select-options-panel .va-select-option.va-select-option-selected {
     background: fade(@demo-primary, 18%);
   }
 }
 
-/* Spin 的根容器（.spin-wrap）是「绝对定位 + height: 100%」，为覆盖被包裹内容而设计；
+/* Spin 的根容器（.va-spin-wrap）是「绝对定位 + height: 100%」，为覆盖被包裹内容而设计；
    独立用作面板空态时必须由外层显式给高度，否则高度塌陷为 0、指示器不可见 */
 .select-loading {
   display: inline-block;

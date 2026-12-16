@@ -630,7 +630,7 @@ const forceRenderItems: ItemType[] = [
     <h2 class="mt30 mb10">子菜单预渲染</h2>
     <p class="mb10">
       开启 <code>forceSubMenuRender</code> 后，子菜单面板在首次展开前就已渲染进 DOM（保持不可见），首次展开因此
-      无需等待挂载；可用开发者工具查看未展开的子菜单下是否已存在 <code>.menu-submenu-popup</code> 面板
+      无需等待挂载；可用开发者工具查看未展开的子菜单下是否已存在 <code>.va-menu-submenu-popup</code> 面板
     </p>
     <va-space vertical>
       <va-switch v-model:value="forceRenderEnabled" checked="On" unchecked="Off" />
