@@ -799,6 +799,7 @@ function onSwitchRight(): void {
         }
         .va-image-mask-pre {
           display: inline-block;
+          margin: 0;
           color: var(--va-text-color-solid);
         }
       }
@@ -860,6 +861,7 @@ function onSwitchRight(): void {
         .va-image-preview-progress {
           position: absolute;
           left: 50%;
+          margin: 0;
           transform: translateX(-50%);
           font-size: 14px;
           color: var(--va-text-color-solid);

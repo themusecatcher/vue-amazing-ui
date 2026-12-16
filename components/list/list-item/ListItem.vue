@@ -107,7 +107,7 @@ const showExtra = computed(() => {
         width: 0;
         color: var(--va-text-color-1);
         .va-list-item-title {
-          margin-bottom: 4px;
+          margin: 0 0 4px;
           color: var(--va-text-color-1);
           font-size: 14px;
           font-weight: 700;

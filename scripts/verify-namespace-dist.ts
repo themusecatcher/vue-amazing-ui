@@ -9,8 +9,6 @@
  * 为什么单独拆成产物级脚本：`pnpm check` 先于 `build` 运行，产物断言若放进 `check:static`，
  * 干净检出会因为缺少 `dist/style.css` 直接失败；故源码断言归 `verify:namespace`，
  * 产物断言归 `verify:namespace:dist`（挂在 `verify:artifacts`）。
- *
- * B3 之前（N1～B2）为 allowlist 放行期：命中只提示、不阻断，避免在全局 reset 收窄前卡住构建。
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -18,9 +16,6 @@ import { fileURLToPath } from 'node:url'
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const cssFile = resolve(rootDir, 'dist/style.css')
-
-/** B3 起启用全部产物断言（见 NAMESPACE-PLAN §6 B3）；启用后命中即失败 */
-const ENFORCE_BASELINE = false
 
 interface TopLevelRule {
   selector: string
@@ -157,16 +152,11 @@ function main(): void {
     return
   }
 
-  const label = ENFORCE_BASELINE ? '失败' : '[allowlist 放行]'
-  console.log(`[verify:namespace:dist] ${violations.size} 项 B3 待收紧规则：`)
+  console.log(`[verify:namespace:dist] 失败：${violations.size} 项全局级联残留：`)
   for (const violation of violations) {
-    console.log(`  - ${label} ${violation}`)
+    console.log(`  - ${violation}`)
   }
-  if (ENFORCE_BASELINE) {
-    process.exitCode = 1
-    return
-  }
-  console.log('[verify:namespace:dist] 当前为 B3 前 allowlist 放行期，仅提示不阻断')
+  process.exitCode = 1
 }
 
 main()

@@ -863,6 +863,7 @@ defineExpose({
       overscroll-behavior: none;
     }
     .va-auto-complete-group-title {
+      margin: 0;
       padding: 5px 12px;
       color: var(--va-text-color-3);
       font-size: 12px;
@@ -872,6 +873,7 @@ defineExpose({
     .va-auto-complete-option {
       min-height: 32px;
       display: block;
+      margin: 0;
       padding: 5px 12px;
       border-radius: 4px;
       color: var(--va-text-color-1);
@@ -916,7 +918,7 @@ defineExpose({
   animation-play-state: paused;
 }
 .va-auto-complete-slide-enter-active {
-  animation-name: autoCompleteSlideIn;
+  animation-name: va-auto-complete-slide-in;
   animation-play-state: running;
 }
 .va-auto-complete-slide-leave {
@@ -926,10 +928,10 @@ defineExpose({
   animation-play-state: paused;
 }
 .va-auto-complete-slide-leave-active {
-  animation-name: autoCompleteSlideOut;
+  animation-name: va-auto-complete-slide-out;
   animation-play-state: running;
 }
-@keyframes autoCompleteSlideIn {
+@keyframes va-auto-complete-slide-in {
   0% {
     scale: 1 0.8;
     opacity: 0;
@@ -939,7 +941,7 @@ defineExpose({
     opacity: 1;
   }
 }
-@keyframes autoCompleteSlideOut {
+@keyframes va-auto-complete-slide-out {
   0% {
     scale: 1;
     opacity: 1;

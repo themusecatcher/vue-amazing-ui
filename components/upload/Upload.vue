@@ -476,7 +476,7 @@ function onRemove(index: number): void {
         color: var(--va-text-color-1);
       }
       .va-upload-tip {
-        margin-top: 8px;
+        margin: 8px 0 0;
         font-size: 14px;
         color: var(--va-text-color-1);
         line-height: 1.5714285714285714;

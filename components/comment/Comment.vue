@@ -155,14 +155,14 @@ const showNested = computed(() => {
       }
       .va-comment-content-detail {
         p {
+          margin: 0;
           margin-bottom: inherit;
           white-space: pre-wrap;
         }
       }
       .va-comment-actions {
-        margin-top: 12px;
-        margin-bottom: 0;
-        padding-left: 0;
+        margin: 12px 0 0;
+        padding: 0;
         > li {
           display: inline-block;
           color: var(--va-text-color-3);

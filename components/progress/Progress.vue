@@ -331,6 +331,7 @@ const showSuccess = computed(() => {
     .va-progress-success-info {
       flex-shrink: 0; // 默认 1，即空间不足时项目将缩小
       min-width: 40px;
+      margin: 0;
       font-size: var(--progress-font-size);
       padding-left: 8px;
       color: var(--va-success-color);
@@ -343,6 +344,7 @@ const showSuccess = computed(() => {
     */
     flex-shrink: 0; // 默认 1，即空间不足时项目将缩小
     min-width: 40px;
+    margin: 0;
     font-size: var(--progress-font-size);
     padding-left: 8px;
     color: var(--va-text-color-1);
@@ -395,6 +397,7 @@ const showSuccess = computed(() => {
     left: 50%;
     transform: translate(-50%, -50%);
     width: 100%;
+    margin: 0;
     font-size: var(--progress-font-size);
     line-height: 1;
     text-align: center;
@@ -406,6 +409,7 @@ const showSuccess = computed(() => {
     left: 50%;
     transform: translate(-50%, -50%);
     width: 100%;
+    margin: 0;
     font-size: var(--progress-font-size);
     line-height: 1;
     text-align: center;
