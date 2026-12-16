@@ -116,6 +116,33 @@ describe('useControlledModel', () => {
 
     expect(probe.emitted('update:open')).toEqual([[true], [true]])
   })
+
+  it('写入 undefined 也要上报（清除场景，不能被初始哨兵吞掉）', async () => {
+    const Probe = defineComponent({
+      props: {
+        value: {
+          type: String,
+          default: undefined
+        }
+      },
+      emits: ['update:value'],
+      setup(_props, { expose }) {
+        const model = useControlledModel<string | undefined>('value', 'init')
+        expose({
+          write: (value: string | undefined) => {
+            model.value = value
+          }
+        })
+        return () => h('div', String(model.value))
+      }
+    })
+    const wrapper = mount(Probe, { props: { value: 'a' } })
+    const api = wrapper.vm as unknown as { write: (value: string | undefined) => void }
+
+    api.write(undefined)
+    await nextTick()
+    expect(wrapper.emitted('update:value')).toEqual([[undefined]])
+  })
 })
 
 describe('useIsControlled', () => {
