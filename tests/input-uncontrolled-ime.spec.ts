@@ -25,13 +25,13 @@ afterEach(() => {
 
 type Wrapper = VueWrapper
 
-const field = (w: Wrapper) => w.find('input.input-item')
+const field = (w: Wrapper) => w.find('input.va-input-item')
 const domValue = (w: Wrapper) => (field(w).element as HTMLInputElement).value
 
 /** 与输入无关的一次重渲染：悬浮态变化会改写 class，从而触发补丁 */
 async function rerender(w: Wrapper): Promise<void> {
-  await w.find('.input-container').trigger('mouseenter')
-  await w.find('.input-container').trigger('mouseleave')
+  await w.find('.va-input-container').trigger('mouseenter')
+  await w.find('.va-input-container').trigger('mouseleave')
   await nextTick()
 }
 
@@ -112,23 +112,23 @@ const IME_TARGETS: ImeTarget[] = [
   {
     name: 'Input',
     create: (extra = {}) => mount(Input, { props: { showCount: true, allowClear: true, ...extra } }),
-    field: (w) => w.find('input.input-item'),
-    count: (w) => w.find('.input-count').text(),
-    clear: (w) => w.find('.input-actions').trigger('click')
+    field: (w) => w.find('input.va-input-item'),
+    count: (w) => w.find('.va-input-count').text(),
+    clear: (w) => w.find('.va-input-actions').trigger('click')
   },
   {
     name: 'InputSearch',
     create: (extra = {}) => mount(InputSearch, { props: { showCount: true, allowClear: true, ...extra } }),
-    field: (w) => w.find('input.input-search'),
-    count: (w) => w.find('.input-search-count').text(),
-    clear: (w) => w.find('.input-search-clear').trigger('click')
+    field: (w) => w.find('input.va-input-search'),
+    count: (w) => w.find('.va-input-search-count').text(),
+    clear: (w) => w.find('.va-input-search-clear').trigger('click')
   },
   {
     name: 'Textarea',
     create: (extra = {}) => mount(Textarea, { props: { showCount: true, allowClear: true, ...extra } }),
-    field: (w) => w.find('textarea.textarea-item'),
-    count: (w) => w.find('.textarea-wrap').attributes('data-count') ?? '',
-    clear: (w) => w.find('.clear-svg').trigger('click')
+    field: (w) => w.find('textarea.va-textarea-item'),
+    count: (w) => w.find('.va-textarea-wrap').attributes('data-count') ?? '',
+    clear: (w) => w.find('.va-textarea-clear-svg').trigger('click')
   }
 ]
 
@@ -198,7 +198,7 @@ describe.each(IME_TARGETS)('$name 的字数与镜像双状态', (target) => {
 })
 
 describe('InputNumber 的合成期防护', () => {
-  const numberField = (w: Wrapper) => w.find('input.input-number')
+  const numberField = (w: Wrapper) => w.find('input.va-input-number')
   const numberDom = (w: Wrapper) => (numberField(w).element as HTMLInputElement).value
 
   it('合成期不解析半成品，合成结束把 `。` 纠正为小数点并落到显示上', async () => {

@@ -57,7 +57,7 @@ describe('Checkbox 原生 input 承载', () => {
       attrs: { onClick: () => (clickCount += 1) },
       slots: { default: 'Checkbox' }
     })
-    await wrapper.find('.checkbox-label').trigger('click')
+    await wrapper.find('.va-checkbox-label').trigger('click')
     // label 会把点击转发给原生 input，转发事件若不拦截会在根节点上再冒泡一次
     expect(clickCount).toBe(1)
     expect(wrapper.emitted('change')?.[0]?.[0]).toBe(true)
@@ -126,7 +126,7 @@ describe('CheckboxGroup 下发组级配置与组内受控', () => {
   it('选项缺省 label 时回落到选项值，不渲染 undefined', () => {
     const optionsWithoutLabel = [{ value: 'Pear' }] as unknown as { label: string; value: string }[]
     wrapper = mount(CheckboxGroup, { props: { options: optionsWithoutLabel } })
-    expect(wrapper.find('.checkbox-label').text()).toBe('Pear')
+    expect(wrapper.find('.va-checkbox-label').text()).toBe('Pear')
   })
 
   it('组整组禁用时组内各项一并禁用', () => {
@@ -180,7 +180,7 @@ describe('CheckboxGroup 下发组级配置与组内受控', () => {
 
   it('垂直排列时数组间距取垂直间距，不产出非法 CSS', () => {
     wrapper = mount(CheckboxGroup, { props: { options: OPTIONS, vertical: true, gap: [8, 16] } })
-    expect(wrapper.find('.checkbox-group-wrap').attributes('style')).toContain('--checkbox-group-gap: 16px')
+    expect(wrapper.find('.va-checkbox-group-wrap').attributes('style')).toContain('--checkbox-group-gap: 16px')
   })
 })
 
@@ -205,23 +205,23 @@ describe('Checkbox 实例方法', () => {
     const instance = wrapper.vm as unknown as { focus: () => void; blur: () => void }
     instance.focus()
     await nextTick()
-    expect(wrapper.find('.checkbox-container').classes()).toContain('checkbox-focused')
+    expect(wrapper.find('.va-checkbox-container').classes()).toContain('va-checkbox-focused')
     instance.blur()
     await nextTick()
-    expect(wrapper.find('.checkbox-container').classes()).not.toContain('checkbox-focused')
+    expect(wrapper.find('.va-checkbox-container').classes()).not.toContain('va-checkbox-focused')
   })
 
   it('键盘聚焦显示焦点环、鼠标按下撤销（Tab 聚焦后点鼠标不残留焦点环）', async () => {
     wrapper = mount(Checkbox, { slots: { default: 'Checkbox' } })
-    const label = wrapper.find('label.checkbox-container')
+    const label = wrapper.find('label.va-checkbox-container')
     const input = wrapper.find('input[type="checkbox"]')
     // 键盘聚焦（:focus-visible 命中）：focus 事件当下置位
     vi.spyOn(input.element as HTMLInputElement, 'matches').mockReturnValue(true)
     await input.trigger('focus')
-    expect(label.classes()).toContain('checkbox-focused')
+    expect(label.classes()).toContain('va-checkbox-focused')
     // 鼠标按下：浏览器不再给 :focus-visible，焦点环随之撤销
     await label.trigger('mousedown')
-    expect(label.classes()).not.toContain('checkbox-focused')
+    expect(label.classes()).not.toContain('va-checkbox-focused')
     vi.restoreAllMocks()
   })
 })

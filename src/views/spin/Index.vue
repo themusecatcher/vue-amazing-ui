@@ -384,7 +384,7 @@ const rotate = ref(false)
 }
 /* 叠加组件根类名提高特异性：组件根节点为 width / height 100%，同特异性下会随样式注入顺序反转， */
 /* 提高一级即可稳定覆盖，无需 !important */
-div.spin-wrap.spin-item {
+div.va-spin-wrap.spin-item {
   width: 100px;
   height: 100px;
 }

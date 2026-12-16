@@ -95,8 +95,8 @@ provide(checkboxGroupContextKey, {
 </script>
 <template>
   <div
-    class="checkbox-group-wrap"
-    :class="{ 'checkbox-group-vertical': vertical }"
+    class="va-checkbox-group-wrap"
+    :class="{ 'va-checkbox-group-vertical': vertical }"
     :style="`--checkbox-group-gap: ${gapValue};`"
     v-bind="$attrs"
   >
@@ -117,16 +117,16 @@ provide(checkboxGroupContextKey, {
     <slot v-else></slot>
   </div>
 </template>
-<style lang="less" scoped>
-.checkbox-group-wrap {
+<style lang="less">
+.va-checkbox-group-wrap {
   display: inline-flex;
   flex-wrap: wrap;
   gap: var(--checkbox-group-gap);
-  :deep(> .grid-row-wrap) {
+  > .va-grid-row-wrap {
     flex: 1;
   }
 }
-.checkbox-group-vertical {
+.va-checkbox-group-vertical {
   flex-direction: column;
   flex-wrap: nowrap;
 }

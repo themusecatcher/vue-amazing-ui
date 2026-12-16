@@ -336,8 +336,8 @@ function getWeekRowClasses(weekStart: number): Record<string, boolean> {
   const rangeEnd = props.rangeValue?.[1] ?? null
   if (!props.range) {
     return {
-      'picker-panel-week-row-selected': isSameWeekAs(weekStart, props.value),
-      'picker-panel-week-row-disabled': rowDisabled
+      'va-picker-panel-week-row-selected': isSameWeekAs(weekStart, props.value),
+      'va-picker-panel-week-row-disabled': rowDisabled
     }
   }
   const isRangeStart = rangeStart !== null && isInView(rangeStart) && isSameWeekAs(weekStart, rangeStart)
@@ -356,14 +356,14 @@ function getWeekRowClasses(weekStart: number): Record<string, boolean> {
     compareWeek(weekStart, hoverStart) >= 0 &&
     compareWeek(weekStart, hoverEnd) <= 0
   return {
-    'picker-panel-week-row-disabled': rowDisabled,
-    'picker-panel-week-row-range-start': isRangeStart,
-    'picker-panel-week-row-range-end': isRangeEnd,
-    'picker-panel-week-row-in-range': isInRange && !isRangeStart && !isRangeEnd,
+    'va-picker-panel-week-row-disabled': rowDisabled,
+    'va-picker-panel-week-row-range-start': isRangeStart,
+    'va-picker-panel-week-row-range-end': isRangeEnd,
+    'va-picker-panel-week-row-in-range': isInRange && !isRangeStart && !isRangeEnd,
     // 端点周与区间内的周不再叠悬浮底色：端点已有实心底色，区间内已有静态的加深底色。
     // 端点必须显式排除：区间只有一端时 `isInRange` 为假（它要求两端都存在），
     // 否则正在待选的那一端所在行会被叠上格级浅蓝、盖掉实心底色（渲染成「周序号实心 + 日期格浅蓝」）
-    'picker-panel-week-row-range-hover': isHovered && !isInRange && !isRangeStart && !isRangeEnd
+    'va-picker-panel-week-row-range-hover': isHovered && !isInRange && !isRangeStart && !isRangeEnd
   }
 }
 /* ============================== 十年面板 ============================== */
@@ -634,12 +634,12 @@ function onNext() {
     <template #presets>
       <slot name="presets" />
     </template>
-    <div class="picker-date-panel-body">
+    <div class="va-picker-date-panel-body">
       <!-- 悬浮预览只在日期格内有效：清除挂在**日期格自身**的 mouseleave 上（见下方格上的
            `@mouseleave`），移出该格即取消。挂在面板主体上的话，鼠标停在本面板的内边距
            （或两面板之间的空隙）时仍处于主体内，预览不会撤、输入框会一直显示悬浮日期 -->
       <!-- 键盘操作期间非活动列淡化：透明度由日期列自身承载（其内部节点不在容器组件的样式作用域内） -->
-      <div class="picker-date-panel-main" :class="{ 'picker-date-panel-main-active': panelActive }">
+      <div class="va-picker-date-panel-main" :class="{ 'va-picker-date-panel-main-active': panelActive }">
         <PickerPanelHeader
           :show-single-nav="panelMode === 'date' || panelMode === 'week'"
           :show-prev="showPrevNav"
@@ -651,10 +651,10 @@ function onNext() {
         >
           <template #view>
             <template v-if="panelMode === 'date' || panelMode === 'week'">
-              <button type="button" tabindex="-1" class="picker-panel-year-btn" @click="changePanel('year')"
+              <button type="button" tabindex="-1" class="va-picker-panel-year-btn" @click="changePanel('year')"
                 >{{ viewYear }}年</button
               >
-              <button type="button" tabindex="-1" class="picker-panel-month-btn" @click="changePanel('month')"
+              <button type="button" tabindex="-1" class="va-picker-panel-month-btn" @click="changePanel('month')"
                 >{{ viewMonth }}月</button
               >
             </template>
@@ -662,7 +662,7 @@ function onNext() {
               v-else-if="panelMode === 'month' || panelMode === 'quarter'"
               type="button"
               tabindex="-1"
-              class="picker-panel-year-btn"
+              class="va-picker-panel-year-btn"
               @click="changePanel('year')"
               >{{ viewYear }}年</button
             >
@@ -671,14 +671,14 @@ function onNext() {
               v-else-if="panelMode === 'year'"
               type="button"
               tabindex="-1"
-              class="picker-panel-decade-btn"
+              class="va-picker-panel-decade-btn"
               @click="switchPanel('decade')"
               >{{ decadeYears }}</button
             >
             <span v-else>{{ centuryText }}</span>
           </template>
         </PickerPanelHeader>
-        <div v-if="panelMode === 'date'" class="picker-panel-content picker-panel-date-content">
+        <div v-if="panelMode === 'date'" class="va-picker-panel-content va-picker-panel-date-content">
           <table role="grid">
             <thead>
               <tr>
@@ -690,16 +690,16 @@ function onNext() {
                 <td
                   v-for="(timestamp, cellIndex) in row"
                   :key="cellIndex"
-                  class="picker-panel-cell"
+                  class="va-picker-panel-cell"
                   :class="[
                     {
-                      'picker-panel-cell-in-view': isInView(timestamp),
-                      'picker-panel-cell-today': isToday(timestamp),
+                      'va-picker-panel-cell-in-view': isInView(timestamp),
+                      'va-picker-panel-cell-today': isToday(timestamp),
                       // 月首 / 月末标记：范围预览在跨月边界处据此收边
-                      'picker-panel-cell-start': getDayOfMonth(timestamp) === 1,
-                      'picker-panel-cell-end': isLastDayOfMonthTimestamp(timestamp),
-                      'picker-panel-cell-selected': isSelected(timestamp),
-                      'picker-panel-cell-disabled': isCellDisabled(timestamp)
+                      'va-picker-panel-cell-start': getDayOfMonth(timestamp) === 1,
+                      'va-picker-panel-cell-end': isLastDayOfMonthTimestamp(timestamp),
+                      'va-picker-panel-cell-selected': isSelected(timestamp),
+                      'va-picker-panel-cell-disabled': isCellDisabled(timestamp)
                     },
                     getCellRangeClasses(timestamp)
                   ]"
@@ -710,7 +710,7 @@ function onNext() {
                   @mouseenter="onCellHover(timestamp)"
                   @mouseleave="onCellLeave()"
                 >
-                  <div class="picker-panel-cell-inner">
+                  <div class="va-picker-panel-cell-inner">
                     <component v-for="(node, index) in getDateRenderNodes(timestamp)" :key="index" :is="node" />
                     <template v-if="!dateRender">{{ getDayOfMonth(timestamp) }}</template>
                   </div>
@@ -719,7 +719,7 @@ function onNext() {
             </tbody>
           </table>
         </div>
-        <div v-else-if="panelMode === 'week'" class="picker-panel-content picker-panel-week-content">
+        <div v-else-if="panelMode === 'week'" class="va-picker-panel-content va-picker-panel-week-content">
           <table role="grid">
             <thead>
               <tr>
@@ -732,19 +732,19 @@ function onNext() {
               <tr
                 v-for="(row, rowIndex) in weekPanelRows"
                 :key="rowIndex"
-                class="picker-panel-week-row"
+                class="va-picker-panel-week-row"
                 :class="getWeekRowClasses(row.weekStart)"
                 :aria-selected="isSameWeekAs(row.weekStart, value)"
               >
-                <td class="picker-panel-cell picker-panel-cell-week">{{ row.weekNumber }}</td>
+                <td class="va-picker-panel-cell va-picker-panel-cell-week">{{ row.weekNumber }}</td>
                 <td
                   v-for="(timestamp, cellIndex) in row.days"
                   :key="cellIndex"
-                  class="picker-panel-cell picker-panel-cell-week-day"
+                  class="va-picker-panel-cell va-picker-panel-cell-week-day"
                   :class="{
-                    'picker-panel-cell-in-view': isInView(timestamp),
-                    'picker-panel-cell-today': isToday(timestamp),
-                    'picker-panel-cell-disabled': isCellDisabled(timestamp)
+                    'va-picker-panel-cell-in-view': isInView(timestamp),
+                    'va-picker-panel-cell-today': isToday(timestamp),
+                    'va-picker-panel-cell-disabled': isCellDisabled(timestamp)
                   }"
                   :aria-disabled="isCellDisabled(timestamp)"
                   :title="formatTimestamp(timestamp, 'yyyy-MM-dd')"
@@ -752,7 +752,7 @@ function onNext() {
                   @mouseenter="onCellHover(timestamp)"
                   @mouseleave="onCellLeave()"
                 >
-                  <div class="picker-panel-cell-inner">
+                  <div class="va-picker-panel-cell-inner">
                     <component v-for="(node, index) in getDateRenderNodes(timestamp)" :key="index" :is="node" />
                     <template v-if="!dateRender">{{ getDayOfMonth(timestamp) }}</template>
                   </div>
@@ -761,18 +761,18 @@ function onNext() {
             </tbody>
           </table>
         </div>
-        <div v-else-if="panelMode === 'month'" class="picker-panel-content picker-panel-month-content">
+        <div v-else-if="panelMode === 'month'" class="va-picker-panel-content va-picker-panel-month-content">
           <table role="grid">
             <tbody>
               <tr v-for="(row, rowIndex) in monthRows" :key="rowIndex">
                 <td
                   v-for="(timestamp, cellIndex) in row"
                   :key="cellIndex"
-                  class="picker-panel-cell picker-panel-cell-in-view"
+                  class="va-picker-panel-cell va-picker-panel-cell-in-view"
                   :class="[
                     {
-                      'picker-panel-cell-selected': isSelectedMonth(timestamp),
-                      'picker-panel-cell-disabled': isCellDisabled(timestamp)
+                      'va-picker-panel-cell-selected': isSelectedMonth(timestamp),
+                      'va-picker-panel-cell-disabled': isCellDisabled(timestamp)
                     },
                     getCellRangeClasses(timestamp)
                   ]"
@@ -783,24 +783,24 @@ function onNext() {
                   @mouseenter="onCellHover(timestamp)"
                   @mouseleave="onCellLeave()"
                 >
-                  <div class="picker-panel-cell-inner">{{ getMonthNumber(timestamp) }}月</div>
+                  <div class="va-picker-panel-cell-inner">{{ getMonthNumber(timestamp) }}月</div>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div v-else-if="panelMode === 'quarter'" class="picker-panel-content picker-panel-quarter-content">
+        <div v-else-if="panelMode === 'quarter'" class="va-picker-panel-content va-picker-panel-quarter-content">
           <table role="grid">
             <tbody>
               <tr v-for="(row, rowIndex) in quarterRows" :key="rowIndex">
                 <td
                   v-for="(timestamp, cellIndex) in row"
                   :key="cellIndex"
-                  class="picker-panel-cell picker-panel-cell-in-view"
+                  class="va-picker-panel-cell va-picker-panel-cell-in-view"
                   :class="[
                     {
-                      'picker-panel-cell-selected': isSelectedQuarter(timestamp),
-                      'picker-panel-cell-disabled': isCellDisabled(timestamp)
+                      'va-picker-panel-cell-selected': isSelectedQuarter(timestamp),
+                      'va-picker-panel-cell-disabled': isCellDisabled(timestamp)
                     },
                     getCellRangeClasses(timestamp)
                   ]"
@@ -811,27 +811,27 @@ function onNext() {
                   @mouseenter="onCellHover(timestamp)"
                   @mouseleave="onCellLeave()"
                 >
-                  <div class="picker-panel-cell-inner">Q{{ getQuarterNumber(timestamp) }}</div>
+                  <div class="va-picker-panel-cell-inner">Q{{ getQuarterNumber(timestamp) }}</div>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div v-else-if="panelMode === 'year'" class="picker-panel-content picker-panel-year-content">
+        <div v-else-if="panelMode === 'year'" class="va-picker-panel-content va-picker-panel-year-content">
           <table role="grid">
             <tbody>
               <tr v-for="(row, rowIndex) in yearRows" :key="rowIndex">
                 <td
                   v-for="(timestamp, cellIndex) in row"
                   :key="cellIndex"
-                  class="picker-panel-cell picker-panel-cell-in-view"
+                  class="va-picker-panel-cell va-picker-panel-cell-in-view"
                   :class="[
                     {
                       // 十年区间的首 / 末格：范围预览据此收边，避免虚线溢出到相邻十年
-                      'picker-panel-cell-start': getYearNumber(timestamp) % 10 === 0,
-                      'picker-panel-cell-end': getYearNumber(timestamp) % 10 === 9,
-                      'picker-panel-cell-selected': isSelectedYear(timestamp),
-                      'picker-panel-cell-disabled': isCellDisabled(timestamp)
+                      'va-picker-panel-cell-start': getYearNumber(timestamp) % 10 === 0,
+                      'va-picker-panel-cell-end': getYearNumber(timestamp) % 10 === 9,
+                      'va-picker-panel-cell-selected': isSelectedYear(timestamp),
+                      'va-picker-panel-cell-disabled': isCellDisabled(timestamp)
                     },
                     // 十年代外的年格不参与区间底色：此格的 `-in-view` 恒真（承载选中态与文案色），
                     // 无法像日期格那样靠它在 CSS 层收边，故在类名层直接拦掉
@@ -845,8 +845,8 @@ function onNext() {
                   @mouseleave="onCellLeave()"
                 >
                   <div
-                    class="picker-panel-cell-inner picker-panel-cell-inner-year"
-                    :class="{ 'picker-panel-cell-out-view': !isYearInView(timestamp) }"
+                    class="va-picker-panel-cell-inner va-picker-panel-cell-inner-year"
+                    :class="{ 'va-picker-panel-cell-out-view': !isYearInView(timestamp) }"
                   >
                     {{ getYearNumber(timestamp) }}
                   </div>
@@ -855,17 +855,17 @@ function onNext() {
             </tbody>
           </table>
         </div>
-        <div v-else class="picker-panel-content picker-panel-decade-content">
+        <div v-else class="va-picker-panel-content va-picker-panel-decade-content">
           <table role="grid">
             <tbody>
               <tr v-for="(row, rowIndex) in decadeRows" :key="rowIndex">
                 <td
                   v-for="(timestamp, cellIndex) in row"
                   :key="cellIndex"
-                  class="picker-panel-cell picker-panel-cell-in-view"
+                  class="va-picker-panel-cell va-picker-panel-cell-in-view"
                   :class="{
-                    'picker-panel-cell-selected': isSelectedDecade(timestamp),
-                    'picker-panel-cell-disabled': isCellDisabled(timestamp)
+                    'va-picker-panel-cell-selected': isSelectedDecade(timestamp),
+                    'va-picker-panel-cell-disabled': isCellDisabled(timestamp)
                   }"
                   :aria-selected="isSelectedDecade(timestamp)"
                   :aria-disabled="isCellDisabled(timestamp)"
@@ -873,8 +873,8 @@ function onNext() {
                   @click="onDecadeSelect(timestamp)"
                 >
                   <div
-                    class="picker-panel-cell-inner picker-panel-cell-inner-year"
-                    :class="{ 'picker-panel-cell-out-view': !isDecadeInView(timestamp) }"
+                    class="va-picker-panel-cell-inner va-picker-panel-cell-inner-year"
+                    :class="{ 'va-picker-panel-cell-out-view': !isDecadeInView(timestamp) }"
                   >
                     {{ getDecadeLabel(timestamp) }}
                   </div>
@@ -889,8 +889,8 @@ function onNext() {
     <template #footer>
       <slot name="footer">
         <a
-          class="picker-panel-today-btn"
-          :class="{ 'picker-panel-today-btn-disabled': isTodayDisabled() }"
+          class="va-picker-panel-today-btn"
+          :class="{ 'va-picker-panel-today-btn-disabled': isTodayDisabled() }"
           :aria-disabled="isTodayDisabled()"
           @click="onTodaySelect"
         >
@@ -900,24 +900,24 @@ function onNext() {
     </template>
   </PickerPanel>
 </template>
-<style lang="less" scoped>
-.picker-datetime-panel {
-  .picker-date-panel-body {
+<style lang="less">
+.va-picker-datetime-panel {
+  .va-picker-date-panel-body {
     display: flex;
   }
 }
-.picker-date-panel-main {
+.va-picker-date-panel-main {
   flex: none;
   width: 280px;
   transition: opacity 0.3s;
 }
-.picker-datetime-panel-active .picker-date-panel-main {
+.va-picker-datetime-panel-active .va-picker-date-panel-main {
   opacity: 0.3;
-  &.picker-date-panel-main-active {
+  &.va-picker-date-panel-main-active {
     opacity: 1;
   }
 }
-.picker-panel-content {
+.va-picker-panel-content {
   width: 100%;
   table {
     display: table;
@@ -948,7 +948,7 @@ function onNext() {
     vertical-align: middle;
   }
 }
-.picker-panel-date-content {
+.va-picker-panel-date-content {
   padding: 8px 12px;
   table {
     width: 252px;
@@ -957,22 +957,22 @@ function onNext() {
     width: 36px;
   }
 }
-.picker-panel-week-content {
+.va-picker-panel-week-content {
   padding: 8px 12px;
   table {
     width: 252px;
     border-collapse: separate;
     border-spacing: 0;
   }
-  .picker-panel-cell {
+  .va-picker-panel-cell {
     &::before {
       content: none;
     }
   }
-  .picker-panel-cell-week {
+  .va-picker-panel-cell-week {
     cursor: default;
   }
-  .picker-panel-week-row {
+  .va-picker-panel-week-row {
     td {
       transition: background 0.2s;
       &:first-child {
@@ -982,77 +982,77 @@ function onNext() {
         border-radius: 0 4px 4px 0;
       }
     }
-    &.picker-panel-week-row-range-start:not(.picker-panel-week-row-range-end) td:last-child,
-    &.picker-panel-week-row-range-end:not(.picker-panel-week-row-range-start) td:first-child,
-    &.picker-panel-week-row-in-range td,
-    &.picker-panel-week-row-range-hover td {
+    &.va-picker-panel-week-row-range-start:not(.va-picker-panel-week-row-range-end) td:last-child,
+    &.va-picker-panel-week-row-range-end:not(.va-picker-panel-week-row-range-start) td:first-child,
+    &.va-picker-panel-week-row-in-range td,
+    &.va-picker-panel-week-row-range-hover td {
       border-radius: 0;
     }
-    &:not(.picker-panel-week-row-disabled):not(.picker-panel-week-row-selected):not(
-        .picker-panel-week-row-range-start
-      ):not(.picker-panel-week-row-range-end):not(.picker-panel-week-row-in-range):not(
-        .picker-panel-week-row-range-hover
+    &:not(.va-picker-panel-week-row-disabled):not(.va-picker-panel-week-row-selected):not(
+        .va-picker-panel-week-row-range-start
+      ):not(.va-picker-panel-week-row-range-end):not(.va-picker-panel-week-row-in-range):not(
+        .va-picker-panel-week-row-range-hover
       ):hover
       td {
       background: var(--va-fill-color-1);
     }
-    &.picker-panel-week-row-selected td,
-    &.picker-panel-week-row-range-start td,
-    &.picker-panel-week-row-range-end td {
+    &.va-picker-panel-week-row-selected td,
+    &.va-picker-panel-week-row-range-start td,
+    &.va-picker-panel-week-row-range-end td {
       background: var(--picker-primary-color, var(--va-primary-color));
     }
-    &.picker-panel-week-row-selected .picker-panel-cell-inner,
-    &.picker-panel-week-row-range-start .picker-panel-cell-inner,
-    &.picker-panel-week-row-range-end .picker-panel-cell-inner {
+    &.va-picker-panel-week-row-selected .va-picker-panel-cell-inner,
+    &.va-picker-panel-week-row-range-start .va-picker-panel-cell-inner,
+    &.va-picker-panel-week-row-range-end .va-picker-panel-cell-inner {
       color: var(--va-text-color-solid);
     }
-    &.picker-panel-week-row-selected .picker-panel-cell-week,
-    &.picker-panel-week-row-range-start .picker-panel-cell-week,
-    &.picker-panel-week-row-range-end .picker-panel-cell-week {
+    &.va-picker-panel-week-row-selected .va-picker-panel-cell-week,
+    &.va-picker-panel-week-row-range-start .va-picker-panel-cell-week,
+    &.va-picker-panel-week-row-range-end .va-picker-panel-cell-week {
       color: var(--va-text-color-solid);
     }
-    &.picker-panel-week-row-selected .picker-panel-cell-today .picker-panel-cell-inner::before,
-    &.picker-panel-week-row-range-start .picker-panel-cell-today .picker-panel-cell-inner::before,
-    &.picker-panel-week-row-range-end .picker-panel-cell-today .picker-panel-cell-inner::before {
+    &.va-picker-panel-week-row-selected .va-picker-panel-cell-today .va-picker-panel-cell-inner::before,
+    &.va-picker-panel-week-row-range-start .va-picker-panel-cell-today .va-picker-panel-cell-inner::before,
+    &.va-picker-panel-week-row-range-end .va-picker-panel-cell-today .va-picker-panel-cell-inner::before {
       border-color: var(--va-text-color-solid);
     }
-    &.picker-panel-week-row-in-range .picker-panel-cell-in-view {
+    &.va-picker-panel-week-row-in-range .va-picker-panel-cell-in-view {
       background: var(--picker-primary-color-bg, var(--va-primary-bg-color));
     }
-    &.picker-panel-week-row-range-hover .picker-panel-cell-in-view {
+    &.va-picker-panel-week-row-range-hover .va-picker-panel-cell-in-view {
       background: var(--picker-primary-color-bg, var(--va-primary-bg-color));
     }
-    &.picker-panel-week-row-range-hover:hover td {
+    &.va-picker-panel-week-row-range-hover:hover td {
       background: var(--va-fill-color-1);
     }
   }
 }
-.picker-panel-month-content,
-.picker-panel-year-content {
+.va-picker-panel-month-content,
+.va-picker-panel-year-content {
   padding: 0 8px;
   table {
     height: 264px;
   }
 }
-.picker-panel-decade-content {
+.va-picker-panel-decade-content {
   padding: 0;
   table {
     height: 264px;
   }
-  .picker-panel-cell-inner {
+  .va-picker-panel-cell-inner {
     padding: 0 4px;
   }
-  .picker-panel-cell::before {
+  .va-picker-panel-cell::before {
     content: none;
   }
 }
-.picker-panel-quarter-content {
+.va-picker-panel-quarter-content {
   padding: 0 8px;
   table {
     height: 56px;
   }
 }
-.picker-panel-cell {
+.va-picker-panel-cell {
   padding: 4px 0;
   color: var(--va-text-color-disabled);
   cursor: pointer;
@@ -1067,7 +1067,7 @@ function onNext() {
     transform: translateY(-50%);
     transition: all 0.3s;
   }
-  .picker-panel-cell-inner {
+  .va-picker-panel-cell-inner {
     position: relative;
     z-index: 2;
     display: inline-block;
@@ -1079,17 +1079,19 @@ function onNext() {
       background 0.2s,
       border 0.2s;
   }
-  &:hover:not(.picker-panel-cell-in-view):not(.picker-panel-cell-week-day) .picker-panel-cell-inner,
-  &:hover:not(.picker-panel-cell-selected):not(.picker-panel-cell-range-start):not(.picker-panel-cell-range-end):not(
-      .picker-panel-cell-range-hover-start
-    ):not(.picker-panel-cell-range-hover-end):not(.picker-panel-cell-week-day)
-    .picker-panel-cell-inner {
+  &:hover:not(.va-picker-panel-cell-in-view):not(.va-picker-panel-cell-week-day) .va-picker-panel-cell-inner,
+  &:hover:not(.va-picker-panel-cell-selected):not(.va-picker-panel-cell-range-start):not(
+      .va-picker-panel-cell-range-end
+    ):not(.va-picker-panel-cell-range-hover-start):not(.va-picker-panel-cell-range-hover-end):not(
+      .va-picker-panel-cell-week-day
+    )
+    .va-picker-panel-cell-inner {
     background: var(--va-fill-color-1);
   }
-  &.picker-panel-cell-in-view {
+  &.va-picker-panel-cell-in-view {
     color: var(--va-text-color-1);
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-today .picker-panel-cell-inner::before {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-today .va-picker-panel-cell-inner::before {
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -1097,60 +1099,60 @@ function onNext() {
     border-radius: 4px;
     content: '';
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-selected .picker-panel-cell-inner {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-selected .va-picker-panel-cell-inner {
     color: var(--va-text-color-solid);
     background: var(--picker-primary-color, var(--va-primary-color));
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-in-range::before,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-start:not(.picker-panel-cell-range-start-single)::before,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-end:not(.picker-panel-cell-range-end-single)::before {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-in-range::before,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-start:not(.va-picker-panel-cell-range-start-single)::before,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-end:not(.va-picker-panel-cell-range-end-single)::before {
     background: var(--picker-primary-color-bg, var(--va-primary-bg-color));
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-range-start::before {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-start::before {
     left: 50%;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-range-end::before {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-end::before {
     right: 50%;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-range-start .picker-panel-cell-inner,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-end .picker-panel-cell-inner {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-start .va-picker-panel-cell-inner,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-end .va-picker-panel-cell-inner {
     color: var(--va-text-color-solid);
     background: var(--picker-primary-color, var(--va-primary-color));
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-range-start:not(.picker-panel-cell-range-start-single):not(
-      .picker-panel-cell-range-end
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-start:not(.va-picker-panel-cell-range-start-single):not(
+      .va-picker-panel-cell-range-end
     )
-    .picker-panel-cell-inner {
+    .va-picker-panel-cell-inner {
     border-radius: 4px 0 0 4px;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-range-end:not(.picker-panel-cell-range-end-single):not(
-      .picker-panel-cell-range-start
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-end:not(.va-picker-panel-cell-range-end-single):not(
+      .va-picker-panel-cell-range-start
     )
-    .picker-panel-cell-inner {
+    .va-picker-panel-cell-inner {
     border-radius: 0 4px 4px 0;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-in-range.picker-panel-cell-range-hover::before,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-start.picker-panel-cell-range-hover::before,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-end.picker-panel-cell-range-hover::before,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-start:not(
-      .picker-panel-cell-range-start-single
-    ).picker-panel-cell-range-hover-start::before,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-end:not(
-      .picker-panel-cell-range-end-single
-    ).picker-panel-cell-range-hover-end::before {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-in-range.va-picker-panel-cell-range-hover::before,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-start.va-picker-panel-cell-range-hover::before,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-end.va-picker-panel-cell-range-hover::before,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-start:not(
+      .va-picker-panel-cell-range-start-single
+    ).va-picker-panel-cell-range-hover-start::before,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-end:not(
+      .va-picker-panel-cell-range-end-single
+    ).va-picker-panel-cell-range-hover-end::before {
     background: var(--picker-primary-color-bg-hover, var(--va-primary-bg-color));
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-start:not(.picker-panel-cell-in-range):not(
-      .picker-panel-cell-range-start
-    ):not(.picker-panel-cell-range-end)::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-end:not(.picker-panel-cell-in-range):not(
-      .picker-panel-cell-range-start
-    ):not(.picker-panel-cell-range-end)::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-start.picker-panel-cell-range-start-single::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-start.picker-panel-cell-range-start.picker-panel-cell-range-end.picker-panel-cell-range-end-near-hover::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-end.picker-panel-cell-range-start.picker-panel-cell-range-end.picker-panel-cell-range-start-near-hover::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-end.picker-panel-cell-range-end-single::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover:not(.picker-panel-cell-in-range)::after {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-start:not(.va-picker-panel-cell-in-range):not(
+      .va-picker-panel-cell-range-start
+    ):not(.va-picker-panel-cell-range-end)::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-end:not(.va-picker-panel-cell-in-range):not(
+      .va-picker-panel-cell-range-start
+    ):not(.va-picker-panel-cell-range-end)::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-start.va-picker-panel-cell-range-start-single::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-start.va-picker-panel-cell-range-start.va-picker-panel-cell-range-end.va-picker-panel-cell-range-end-near-hover::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-end.va-picker-panel-cell-range-start.va-picker-panel-cell-range-end.va-picker-panel-cell-range-start-near-hover::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-end.va-picker-panel-cell-range-end-single::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover:not(.va-picker-panel-cell-in-range)::after {
     position: absolute;
     top: 50%;
     z-index: 0;
@@ -1163,50 +1165,50 @@ function onNext() {
       left 0.3s,
       right 0.3s;
   }
-  &.picker-panel-cell-range-hover::after,
-  &.picker-panel-cell-range-hover-start::after,
-  &.picker-panel-cell-range-hover-end::after {
+  &.va-picker-panel-cell-range-hover::after,
+  &.va-picker-panel-cell-range-hover-start::after,
+  &.va-picker-panel-cell-range-hover-end::after {
     right: 0;
     left: 2px;
   }
-  &.picker-panel-cell-range-hover.picker-panel-cell-range-end::after {
+  &.va-picker-panel-cell-range-hover.va-picker-panel-cell-range-end::after {
     left: 50%;
   }
-  &.picker-panel-cell-range-hover.picker-panel-cell-range-start::after {
+  &.va-picker-panel-cell-range-hover.va-picker-panel-cell-range-start::after {
     right: 50%;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-start.picker-panel-cell-range-hover-edge-start.picker-panel-cell-range-hover-edge-start-near-range::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-edge-start:not(
-      .picker-panel-cell-range-hover-edge-start-near-range
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-start.va-picker-panel-cell-range-hover-edge-start.va-picker-panel-cell-range-hover-edge-start-near-range::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-edge-start:not(
+      .va-picker-panel-cell-range-hover-edge-start-near-range
     )::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-start::after {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-start::after {
     left: 6px;
     border-left: 1px dashed var(--picker-hover-border-color, var(--va-primary-border-color));
     border-radius: 4px 0 0 4px;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-start.picker-panel-cell-range-start::after {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-start.va-picker-panel-cell-range-start::after {
     left: 50%;
     border-left: 0;
     border-radius: 0;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-end.picker-panel-cell-range-end::after {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-end.va-picker-panel-cell-range-end::after {
     right: 50%;
     border-right: 0;
     border-radius: 0;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-end.picker-panel-cell-range-hover-edge-end.picker-panel-cell-range-hover-edge-end-near-range::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-edge-end:not(
-      .picker-panel-cell-range-hover-edge-end-near-range
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-end.va-picker-panel-cell-range-hover-edge-end.va-picker-panel-cell-range-hover-edge-end-near-range::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-edge-end:not(
+      .va-picker-panel-cell-range-hover-edge-end-near-range
     )::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-range-hover-end::after {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-end::after {
     right: 6px;
     border-right: 1px dashed var(--picker-hover-border-color, var(--va-primary-border-color));
     border-radius: 0 6px 6px 0;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-in-range.picker-panel-cell-range-hover-start
-    .picker-panel-cell-inner::after,
-  &.picker-panel-cell-in-view.picker-panel-cell-in-range.picker-panel-cell-range-hover-end
-    .picker-panel-cell-inner::after {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-in-range.va-picker-panel-cell-range-hover-start
+    .va-picker-panel-cell-inner::after,
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-in-range.va-picker-panel-cell-range-hover-end
+    .va-picker-panel-cell-inner::after {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -1215,59 +1217,59 @@ function onNext() {
     background: var(--picker-primary-color-bg-hover, var(--va-primary-bg-color));
     transition: all 0.3s;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-in-range.picker-panel-cell-range-hover-start
-    .picker-panel-cell-inner::after {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-in-range.va-picker-panel-cell-range-hover-start
+    .va-picker-panel-cell-inner::after {
     right: -6px;
     left: 0;
   }
-  &.picker-panel-cell-in-view.picker-panel-cell-in-range.picker-panel-cell-range-hover-end
-    .picker-panel-cell-inner::after {
+  &.va-picker-panel-cell-in-view.va-picker-panel-cell-in-range.va-picker-panel-cell-range-hover-end
+    .va-picker-panel-cell-inner::after {
     right: 0;
     left: -6px;
   }
-  &.picker-panel-cell-disabled {
+  &.va-picker-panel-cell-disabled {
     color: var(--va-text-color-disabled);
     pointer-events: none;
-    .picker-panel-cell-inner {
+    .va-picker-panel-cell-inner {
       background: transparent;
     }
     &::before {
       background: var(--va-fill-color-1);
     }
   }
-  &.picker-panel-cell-disabled.picker-panel-cell-today .picker-panel-cell-inner::before {
+  &.va-picker-panel-cell-disabled.va-picker-panel-cell-today .va-picker-panel-cell-inner::before {
     border-color: var(--va-text-color-disabled);
   }
 }
-.picker-panel-month-content,
-.picker-panel-quarter-content,
-.picker-panel-year-content {
-  .picker-panel-cell.picker-panel-cell-in-view.picker-panel-cell-range-hover-start::after {
+.va-picker-panel-month-content,
+.va-picker-panel-quarter-content,
+.va-picker-panel-year-content {
+  .va-picker-panel-cell.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-start::after {
     left: calc(50% - 28px);
   }
-  .picker-panel-cell.picker-panel-cell-in-view.picker-panel-cell-range-hover-end::after {
+  .va-picker-panel-cell.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-end::after {
     right: calc(50% - 28px);
   }
-  .picker-panel-cell.picker-panel-cell-in-view.picker-panel-cell-range-hover-start.picker-panel-cell-range-start::after {
+  .va-picker-panel-cell.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-start.va-picker-panel-cell-range-start::after {
     left: 50%;
   }
-  .picker-panel-cell.picker-panel-cell-in-view.picker-panel-cell-range-hover-end.picker-panel-cell-range-end::after {
+  .va-picker-panel-cell.va-picker-panel-cell-in-view.va-picker-panel-cell-range-hover-end.va-picker-panel-cell-range-end::after {
     right: 50%;
   }
 }
-.picker-panel-month-content .picker-panel-cell .picker-panel-cell-inner,
-.picker-panel-year-content .picker-panel-cell .picker-panel-cell-inner {
+.va-picker-panel-month-content .va-picker-panel-cell .va-picker-panel-cell-inner,
+.va-picker-panel-year-content .va-picker-panel-cell .va-picker-panel-cell-inner {
   width: 60px;
   padding: 0 8px;
 }
-.picker-panel-quarter-content .picker-panel-cell .picker-panel-cell-inner {
+.va-picker-panel-quarter-content .va-picker-panel-cell .va-picker-panel-cell-inner {
   width: 60px;
   padding: 0 8px;
 }
-.picker-panel-cell-inner-year.picker-panel-cell-out-view {
+.va-picker-panel-cell-inner-year.va-picker-panel-cell-out-view {
   color: var(--va-text-color-disabled);
 }
-.picker-panel-today-btn {
+.va-picker-panel-today-btn {
   color: var(--picker-primary-color, var(--va-primary-color));
   font-weight: normal;
   text-decoration: none;
@@ -1275,7 +1277,7 @@ function onNext() {
   &:hover {
     color: var(--picker-primary-color-hover, var(--va-primary-color-hover));
   }
-  &.picker-panel-today-btn-disabled {
+  &.va-picker-panel-today-btn-disabled {
     color: var(--va-text-color-disabled);
     cursor: not-allowed;
   }

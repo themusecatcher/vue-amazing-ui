@@ -314,13 +314,13 @@ function onRemove(index: number): void {
 }
 </script>
 <template>
-  <div class="upload-wrap">
+  <div class="va-upload-wrap">
     <Space gap="small" v-bind="spaceProps">
-      <div class="upload-item-panel" v-for="n of showUpload" :key="n">
+      <div class="va-upload-item-panel" v-for="n of showUpload" :key="n">
         <div
           v-show="!uploading[n - 1] && !uploadedFilesModel[n - 1]"
-          class="upload-item"
-          :class="{ 'upload-disabled': disabled }"
+          class="va-upload-item"
+          :class="{ 'va-upload-disabled': disabled }"
           @dragenter.stop.prevent
           @dragover.stop.prevent
           @drop.stop.prevent="draggable && !disabled ? onDrop($event, n - 1) : () => false"
@@ -338,7 +338,7 @@ function onRemove(index: number): void {
           <div>
             <svg
               focusable="false"
-              class="plus-svg"
+              class="va-upload-plus-svg"
               data-icon="plus"
               width="1em"
               height="1em"
@@ -350,14 +350,14 @@ function onRemove(index: number): void {
               <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z"></path>
               <path d="M176 474h672q8 0 8 8v60q0 8-8 8H176q-8 0-8-8v-60q0-8 8-8z"></path>
             </svg>
-            <p class="upload-tip">
+            <p class="va-upload-tip">
               <slot name="tip">{{ tip }}</slot>
             </p>
           </div>
         </div>
-        <div v-if="uploading[n - 1]" class="file-uploading">
+        <div v-if="uploading[n - 1]" class="va-upload-file-uploading">
           <Spin
-            class="spin-uploading"
+            class="va-upload-spin-uploading"
             tip="uploading"
             size="small"
             indicator="line-wheel"
@@ -365,7 +365,7 @@ function onRemove(index: number): void {
             v-bind="spinProps"
           />
         </div>
-        <div v-else-if="uploadedFilesModel[n - 1]" class="file-preview">
+        <div v-else-if="uploadedFilesModel[n - 1]" class="va-upload-file-preview">
           <Image
             v-if="isImage(uploadedFilesModel[n - 1].url)"
             ref="imageRef"
@@ -379,7 +379,7 @@ function onRemove(index: number): void {
           />
           <svg
             v-else-if="isPDF(uploadedFilesModel[n - 1].url)"
-            class="file-svg"
+            class="va-upload-file-svg"
             focusable="false"
             data-icon="file-pdf"
             width="1em"
@@ -394,7 +394,7 @@ function onRemove(index: number): void {
           </svg>
           <svg
             v-else
-            class="file-svg"
+            class="va-upload-file-svg"
             focusable="false"
             data-icon="file"
             width="1em"
@@ -407,10 +407,10 @@ function onRemove(index: number): void {
               d="M854.6 288.6L639.4 73.4c-6-6-14.1-9.4-22.6-9.4H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V311.3c0-8.5-3.4-16.7-9.4-22.7zM790.2 326H602V137.8L790.2 326zm1.8 562H232V136h302v216a42 42 0 0042 42h216v494z"
             ></path>
           </svg>
-          <div class="file-mask">
-            <a class="file-icon" title="预览" @click="onPreview(n - 1, uploadedFilesModel[n - 1].url)">
+          <div class="va-upload-file-mask">
+            <a class="va-upload-file-icon" title="预览" @click="onPreview(n - 1, uploadedFilesModel[n - 1].url)">
               <svg
-                class="icon-svg"
+                class="va-upload-icon-svg"
                 focusable="false"
                 data-icon="eye"
                 width="1em"
@@ -424,9 +424,9 @@ function onRemove(index: number): void {
                 ></path>
               </svg>
             </a>
-            <a v-show="!disabled" class="file-icon" title="删除" @click.prevent.stop="onRemove(n - 1)">
+            <a v-show="!disabled" class="va-upload-file-icon" title="删除" @click.prevent.stop="onRemove(n - 1)">
               <svg
-                class="icon-svg"
+                class="va-upload-icon-svg"
                 focusable="false"
                 data-icon="delete"
                 width="1em"
@@ -446,16 +446,16 @@ function onRemove(index: number): void {
     </Space>
   </div>
 </template>
-<style lang="less" scoped>
-.upload-wrap {
+<style lang="less">
+.va-upload-wrap {
   display: inline-block;
   width: 100%;
-  .upload-item-panel {
+  .va-upload-item-panel {
     position: relative;
     display: inline-block;
     width: 100px;
     height: 100px;
-    .upload-item {
+    .va-upload-item {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -470,25 +470,25 @@ function onRemove(index: number): void {
       &:hover {
         border-color: var(--va-cp-upload-primary-color, var(--va-primary-color));
       }
-      .plus-svg {
+      .va-upload-plus-svg {
         display: inline-block;
         font-size: 14px;
         color: var(--va-text-color-1);
       }
-      .upload-tip {
+      .va-upload-tip {
         margin-top: 8px;
         font-size: 14px;
         color: var(--va-text-color-1);
         line-height: 1.5714285714285714;
       }
     }
-    .upload-disabled {
+    .va-upload-disabled {
       cursor: not-allowed;
       &:hover {
         border-color: var(--va-border-color);
       }
     }
-    .file-uploading {
+    .va-upload-file-uploading {
       width: 100px;
       height: 100px;
       padding: 8px;
@@ -498,9 +498,9 @@ function onRemove(index: number): void {
       display: flex;
       align-items: center;
       text-align: center;
-      .spin-uploading {
+      .va-upload-spin-uploading {
         display: inline-block;
-        :deep(.spin-tip) {
+        .va-spin-tip {
           max-width: 82px;
           overflow: hidden;
           white-space: nowrap;
@@ -508,7 +508,7 @@ function onRemove(index: number): void {
         }
       }
     }
-    .file-preview {
+    .va-upload-file-preview {
       position: relative;
       padding: 8px;
       width: 100px;
@@ -518,13 +518,13 @@ function onRemove(index: number): void {
       display: flex;
       align-items: center;
       text-align: center;
-      .file-svg {
+      .va-upload-file-svg {
         display: inline-block;
         width: 100%;
         height: 60px;
         color: var(--va-cp-upload-primary-color, var(--va-primary-color));
       }
-      .file-mask {
+      .va-upload-file-mask {
         /* top right bottom left 简写为 inset: 0 */
         /* inset 无论元素的书写模式、行内方向和文本朝向如何，其所定义的都不是逻辑偏移而是实体偏移 */
         position: absolute;
@@ -537,12 +537,12 @@ function onRemove(index: number): void {
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.3s;
-        .file-icon {
+        .va-upload-file-icon {
           display: inline-block;
           height: 16px;
           margin: 0 4px;
           cursor: pointer;
-          .icon-svg {
+          .va-upload-icon-svg {
             display: inline-block;
             font-size: 16px;
             color: rgba(255, 255, 255, 0.65);
@@ -555,7 +555,7 @@ function onRemove(index: number): void {
         }
       }
       &:hover {
-        .file-mask {
+        .va-upload-file-mask {
           opacity: 1;
           pointer-events: auto;
         }

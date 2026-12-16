@@ -23,7 +23,7 @@ afterEach(() => {
   wrapper = null
 })
 
-const field = (w: VueWrapper) => w.find('input.input-number')
+const field = (w: VueWrapper) => w.find('input.va-input-number')
 const domValue = (w: VueWrapper) => (field(w).element as HTMLInputElement).value
 
 /** 模拟浏览器里的清空输入：直接改 DOM 再派发 input，v-model 与组件监听都按原生顺序执行 */
@@ -79,19 +79,19 @@ describe('InputNumber 清空语义', () => {
 describe('InputNumber 空值步进', () => {
   it('受控空值从 0 起算，并按 min 钳制', async () => {
     wrapper = mount(InputNumber, { props: { value: null, min: 2 } })
-    await wrapper.find('.up-arrow').trigger('click')
+    await wrapper.find('.va-input-number-up-arrow').trigger('click')
     expect(wrapper.emitted('update:value')?.at(-1)).toEqual([2])
   })
 
   it('受控空值从 0 起算，并按 max 钳制', async () => {
     wrapper = mount(InputNumber, { props: { value: null, step: 5, max: 3 } })
-    await wrapper.find('.up-arrow').trigger('click')
+    await wrapper.find('.va-input-number-up-arrow').trigger('click')
     expect(wrapper.emitted('update:value')?.at(-1)).toEqual([3])
   })
 
   it('非受控空值步进同样从 0 起算', async () => {
     wrapper = mount(InputNumber, { props: { defaultValue: null } })
-    await wrapper.find('.down-arrow').trigger('click')
+    await wrapper.find('.va-input-number-down-arrow').trigger('click')
     expect(wrapper.emitted('update:value')?.at(-1)).toEqual([-1])
   })
 })

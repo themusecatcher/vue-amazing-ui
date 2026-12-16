@@ -22,52 +22,52 @@ const emits = defineEmits<{
 }>()
 </script>
 <template>
-  <div class="picker-panel-header">
+  <div class="va-picker-panel-header">
     <button
       type="button"
       tabindex="-1"
-      class="picker-panel-super-prev"
-      :class="{ 'picker-panel-nav-hidden': !showPrev }"
+      class="va-picker-panel-super-prev"
+      :class="{ 'va-picker-panel-nav-hidden': !showPrev }"
       @click="emits('superPrev')"
     >
-      <span class="picker-panel-nav-icon picker-panel-nav-icon-super picker-panel-nav-icon-prev" />
+      <span class="va-picker-panel-nav-icon va-picker-panel-nav-icon-super va-picker-panel-nav-icon-prev" />
     </button>
     <button
       v-if="showSingleNav"
       type="button"
       tabindex="-1"
-      class="picker-panel-prev"
-      :class="{ 'picker-panel-nav-hidden': !showPrev }"
+      class="va-picker-panel-prev"
+      :class="{ 'va-picker-panel-nav-hidden': !showPrev }"
       @click="emits('prev')"
     >
-      <span class="picker-panel-nav-icon picker-panel-nav-icon-prev" />
+      <span class="va-picker-panel-nav-icon va-picker-panel-nav-icon-prev" />
     </button>
-    <div class="picker-panel-view">
+    <div class="va-picker-panel-view">
       <slot name="view" />
     </div>
     <button
       v-if="showSingleNav"
       type="button"
       tabindex="-1"
-      class="picker-panel-next"
-      :class="{ 'picker-panel-nav-hidden': !showNext }"
+      class="va-picker-panel-next"
+      :class="{ 'va-picker-panel-nav-hidden': !showNext }"
       @click="emits('next')"
     >
-      <span class="picker-panel-nav-icon picker-panel-nav-icon-next" />
+      <span class="va-picker-panel-nav-icon va-picker-panel-nav-icon-next" />
     </button>
     <button
       type="button"
       tabindex="-1"
-      class="picker-panel-super-next"
-      :class="{ 'picker-panel-nav-hidden': !showNext }"
+      class="va-picker-panel-super-next"
+      :class="{ 'va-picker-panel-nav-hidden': !showNext }"
       @click="emits('superNext')"
     >
-      <span class="picker-panel-nav-icon picker-panel-nav-icon-super picker-panel-nav-icon-next" />
+      <span class="va-picker-panel-nav-icon va-picker-panel-nav-icon-super va-picker-panel-nav-icon-next" />
     </button>
   </div>
 </template>
-<style lang="less" scoped>
-.picker-panel-header {
+<style lang="less">
+.va-picker-panel-header {
   display: flex;
   padding: 0 8px;
   color: var(--va-text-color-1);
@@ -89,10 +89,10 @@ const emits = defineEmits<{
       color: var(--va-text-color-1);
     }
   }
-  .picker-panel-nav-hidden {
+  .va-picker-panel-nav-hidden {
     visibility: hidden;
   }
-  .picker-panel-nav-icon {
+  .va-picker-panel-nav-icon {
     position: relative;
     display: inline-block;
     width: 7px;
@@ -128,14 +128,13 @@ const emits = defineEmits<{
       transform: rotate(135deg);
     }
   }
-  .picker-panel-view {
+  .va-picker-panel-view {
     flex: auto;
     font-size: 13.3333px;
     font-weight: 600;
     line-height: 40px;
-    /* 插槽内容由库内 DatePanel 渲染（一组固定的 button / span），不是使用者自定义结构，故可用 :slotted */
-    /* 使用者自行构造的插槽内容不要照此写法，那类场景靠 :deep 兜底到任意包裹层 */
-    :slotted(button) {
+    /* 插槽内容由库内 DatePanel 渲染（一组固定的 button / span），用后代 button 选择器收口在面板视图内 */
+    button {
       padding: 0;
       font: inherit;
       font-weight: inherit;

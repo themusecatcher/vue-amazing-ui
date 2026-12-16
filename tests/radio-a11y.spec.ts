@@ -52,7 +52,7 @@ describe('Radio 原生 input 承载', () => {
       attrs: { onClick: () => (clickCount += 1) },
       slots: { default: 'Radio' }
     })
-    await wrapper.find('.radio-label').trigger('click')
+    await wrapper.find('.va-radio-label').trigger('click')
     // label 会把点击转发给原生 input，转发事件若不拦截会在根节点上再冒泡一次
     expect(clickCount).toBe(1)
     expect(wrapper.emitted('change')?.[0]?.[0]).toBe(true)
@@ -123,12 +123,12 @@ describe('RadioGroup 下发组级配置', () => {
   it('选项缺省 label 时回落到选项值，不渲染 undefined', () => {
     const optionsWithoutLabel = [{ value: 'Pear' }] as unknown as { label: string; value: string }[]
     wrapper = mount(RadioGroup, { props: { options: optionsWithoutLabel } })
-    expect(wrapper.find('.radio-label').text()).toBe('Pear')
+    expect(wrapper.find('.va-radio-label').text()).toBe('Pear')
   })
 
   it('按钮形态下 size 下发到组内各项', () => {
     wrapper = mount(RadioGroup, { props: { options: OPTIONS, value: 'Apple', button: true, size: 'small' } })
-    expect(wrapper.findAll('.radio-button-small')).toHaveLength(OPTIONS.length)
+    expect(wrapper.findAll('.va-radio-button-small')).toHaveLength(OPTIONS.length)
   })
 
   it('组未指定 size 时，组内各项回落自身尺寸', async () => {
@@ -137,7 +137,7 @@ describe('RadioGroup 下发组级配置', () => {
       slots: { default: () => h(Radio, { value: 'a', size: 'large' }, () => 'A') }
     })
     await nextTick()
-    expect(wrapper.find('.radio-button-large').exists()).toBe(true)
+    expect(wrapper.find('.va-radio-button-large').exists()).toBe(true)
   })
 
   it('组内选中项由组承载，单项不重复上报 change', async () => {
@@ -165,7 +165,7 @@ describe('RadioGroup 下发组级配置', () => {
 
   it('垂直排列时数组间距取垂直间距，不产出非法 CSS', () => {
     wrapper = mount(RadioGroup, { props: { options: OPTIONS, vertical: true, gap: [8, 16] } })
-    expect(wrapper.find('.radio-group-wrap').attributes('style')).toContain('--radio-group-gap: 16px')
+    expect(wrapper.find('.va-radio-group-wrap').attributes('style')).toContain('--radio-group-gap: 16px')
   })
 })
 
@@ -190,10 +190,10 @@ describe('Radio 实例方法', () => {
     const instance = wrapper.vm as unknown as { focus: () => void; blur: () => void }
     instance.focus()
     await nextTick()
-    expect(wrapper.find('.radio-container').classes()).toContain('radio-focused')
+    expect(wrapper.find('.va-radio-container').classes()).toContain('va-radio-focused')
     instance.blur()
     await nextTick()
-    expect(wrapper.find('.radio-container').classes()).not.toContain('radio-focused')
+    expect(wrapper.find('.va-radio-container').classes()).not.toContain('va-radio-focused')
   })
 })
 
@@ -216,11 +216,11 @@ describe('RadioButton 实例方法', () => {
   it('按钮形态的脚本聚焦与键盘聚焦均显示焦点环，鼠标按下撤销', async () => {
     wrapper = mount(RadioButton, { slots: { default: 'Radio Button' } })
     const instance = wrapper.vm as unknown as { focus: () => void; blur: () => void }
-    const label = wrapper.find('label.radio-button-wrap')
+    const label = wrapper.find('label.va-radio-button-wrap')
     const input = wrapper.find('input[type="radio"]')
-    const focusRing = async () => label.classes().includes('radio-focused')
+    const focusRing = async () => label.classes().includes('va-radio-focused')
 
-    // 脚本 focus()：不匹配 :focus-visible，由 .radio-focused 兜底显示焦点环
+    // 脚本 focus()：不匹配 :focus-visible，由 .va-radio-focused 兜底显示焦点环
     instance.focus()
     await nextTick()
     expect(await focusRing()).toBe(true)
@@ -242,11 +242,11 @@ describe('RadioButton 实例方法', () => {
   it('圆点形态的焦点环规则与按钮形态一致', async () => {
     wrapper = mount(Radio, { slots: { default: 'Radio' } })
     const instance = wrapper.vm as unknown as { focus: () => void; blur: () => void }
-    const label = wrapper.find('label.radio-container')
+    const label = wrapper.find('label.va-radio-container')
     instance.focus()
     await nextTick()
-    expect(label.classes()).toContain('radio-focused')
+    expect(label.classes()).toContain('va-radio-focused')
     await label.trigger('mousedown')
-    expect(label.classes()).not.toContain('radio-focused')
+    expect(label.classes()).not.toContain('va-radio-focused')
   })
 })

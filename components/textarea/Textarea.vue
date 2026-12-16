@@ -177,8 +177,8 @@ defineExpose({ focus, blur })
 </script>
 <template>
   <div
-    class="textarea-wrap"
-    :class="{ 'show-count': showCount }"
+    class="va-textarea-wrap"
+    :class="{ 'va-textarea-show-count': showCount }"
     :style="`
       --textarea-width: ${textareaWidth};
     `"
@@ -187,8 +187,8 @@ defineExpose({ focus, blur })
     <textarea
       ref="textareaRef"
       type="hidden"
-      class="textarea-item"
-      :class="{ 'clear-class': showClear, 'textarea-disabled': disabled }"
+      class="va-textarea-item"
+      :class="{ 'va-textarea-clear-class': showClear, 'va-textarea-disabled': disabled }"
       :style="autoSizeStyle"
       :value="innerValue"
       :placeholder="placeholder"
@@ -204,7 +204,7 @@ defineExpose({ focus, blur })
     />
     <svg
       v-if="showClear"
-      class="clear-svg"
+      class="va-textarea-clear-svg"
       @click="onClear"
       focusable="false"
       data-icon="close-circle"
@@ -220,12 +220,12 @@ defineExpose({ focus, blur })
     </svg>
   </div>
 </template>
-<style lang="less" scoped>
-.textarea-wrap {
+<style lang="less">
+.va-textarea-wrap {
   position: relative;
   display: inline-block;
   width: var(--textarea-width);
-  .textarea-item {
+  .va-textarea-item {
     width: 100%;
     min-width: 0;
     min-height: 32px;
@@ -259,15 +259,15 @@ defineExpose({ focus, blur })
       outline: 0;
     }
   }
-  .clear-class {
+  .va-textarea-clear-class {
     padding-right: 24px;
   }
   textarea:disabled {
     color: var(--va-text-color-disabled);
   }
-  .textarea-item:-webkit-autofill,
-  .textarea-item:-webkit-autofill:hover,
-  .textarea-item:-webkit-autofill:focus {
+  .va-textarea-item:-webkit-autofill,
+  .va-textarea-item:-webkit-autofill:hover,
+  .va-textarea-item:-webkit-autofill:focus {
     -webkit-text-fill-color: var(--va-textarea-text-color, var(--va-text-color-1));
     caret-color: var(--va-textarea-text-color, var(--va-text-color-1));
     box-shadow: 0 0 0 1000px var(--va-textarea-bg-color, var(--va-bg-container-color)) inset;
@@ -285,7 +285,7 @@ defineExpose({ focus, blur })
   textarea:-ms-input-placeholder {
     color: var(--va-textarea-placeholder-color, var(--va-text-color-disabled));
   }
-  .clear-svg {
+  .va-textarea-clear-svg {
     position: absolute;
     top: 9px;
     right: 8px;
@@ -300,7 +300,7 @@ defineExpose({ focus, blur })
       color: var(--va-text-color-3);
     }
   }
-  .textarea-disabled {
+  .va-textarea-disabled {
     color: var(--va-text-color-disabled);
     background-color: var(--va-fill-color-1);
     cursor: not-allowed;
@@ -313,7 +313,7 @@ defineExpose({ focus, blur })
     }
   }
 }
-.show-count {
+.va-textarea-show-count {
   &::after {
     font-size: 14px;
     color: var(--va-text-color-3);

@@ -62,42 +62,42 @@ function onSwitch(): void {
 </script>
 <template>
   <div
-    class="switch-wrap"
+    class="va-switch-wrap"
     :class="{
-      'switch-loading': loading,
-      'switch-small': size === 'small',
-      'switch-large': size === 'large',
-      'switch-checked': value === checkedValue,
-      'switch-disabled': disabled
+      'va-switch-loading': loading,
+      'va-switch-small': size === 'small',
+      'va-switch-large': size === 'large',
+      'va-switch-checked': value === checkedValue,
+      'va-switch-disabled': disabled
     }"
     :style="rippleStyle"
     @click="disabled || loading ? () => false : onSwitch()"
   >
-    <div class="switch-inner">
-      <span class="inner-checked">
+    <div class="va-switch-inner">
+      <span class="va-switch-inner-checked">
         <slot name="checked">{{ checked }}</slot>
       </span>
-      <span class="inner-unchecked">
+      <span class="va-switch-inner-unchecked">
         <slot name="unchecked">{{ unchecked }}</slot>
       </span>
     </div>
-    <div class="switch-circle" :style="circleStyle">
-      <svg v-if="loading" class="circular" viewBox="0 0 50 50">
-        <circle class="path" cx="25" cy="25" r="20" fill="none"></circle>
+    <div class="va-switch-circle" :style="circleStyle">
+      <svg v-if="loading" class="va-switch-circular" viewBox="0 0 50 50">
+        <circle class="va-switch-path" cx="25" cy="25" r="20" fill="none"></circle>
       </svg>
       <slot name="node" :checked="value"></slot>
     </div>
     <div
       v-if="!disabled"
       :key="waveKey"
-      class="switch-wave"
-      :class="{ 'wave-active': wave }"
+      class="va-switch-wave"
+      :class="{ 'va-switch-wave-active': wave }"
       @animationend="endWave"
     ></div>
   </div>
 </template>
-<style lang="less" scoped>
-.switch-wrap {
+<style lang="less">
+.va-switch-wrap {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -112,10 +112,10 @@ function onSwitch(): void {
   cursor: pointer;
   transition: all 0.2s;
   user-select: none;
-  &:hover:not(.switch-disabled) {
+  &:hover:not(.va-switch-disabled) {
     background: var(--va-text-color-3);
   }
-  .switch-inner {
+  .va-switch-inner {
     display: block;
     overflow: hidden;
     border-radius: 100px;
@@ -125,7 +125,7 @@ function onSwitch(): void {
     transition:
       padding-left 0.2s ease-in-out,
       padding-right 0.2s ease-in-out;
-    .inner-checked {
+    .va-switch-inner-checked {
       margin-left: calc(-100% + 22px - 48px);
       margin-right: calc(100% - 22px + 48px);
       display: block;
@@ -137,7 +137,7 @@ function onSwitch(): void {
         margin-right 0.2s ease-in-out;
       pointer-events: none;
     }
-    .inner-unchecked {
+    .va-switch-inner-unchecked {
       margin-top: -22px;
       margin-left: 0;
       margin-right: 0;
@@ -151,7 +151,7 @@ function onSwitch(): void {
       pointer-events: none;
     }
   }
-  .switch-circle {
+  .va-switch-circle {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -163,7 +163,7 @@ function onSwitch(): void {
     background: var(--va-text-color-solid);
     border-radius: 100%;
     transition: all 0.2s ease-in-out;
-    .circular {
+    .va-switch-circular {
       position: absolute;
       inset: 0;
       margin: auto;
@@ -176,15 +176,15 @@ function onSwitch(): void {
           transform: rotate(360deg);
         }
       }
-      .path {
+      .va-switch-path {
         stroke-dasharray: 90, 150;
         stroke-dashoffset: 0;
         stroke: var(--va-cp-switch-primary-color, var(--va-primary-color));
         stroke-width: 5;
         stroke-linecap: round;
-        animation: loadingDash 1.5s ease-in-out infinite;
-        -webkit-animation: loadingDash 1.5s ease-in-out infinite;
-        @keyframes loadingDash {
+        animation: va-switch-loading-dash 1.5s ease-in-out infinite;
+        -webkit-animation: va-switch-loading-dash 1.5s ease-in-out infinite;
+        @keyframes va-switch-loading-dash {
           0% {
             stroke-dasharray: 1, 200;
             stroke-dashoffset: 0;
@@ -202,128 +202,128 @@ function onSwitch(): void {
     }
   }
 }
-.switch-loading {
+.va-switch-loading {
   cursor: not-allowed;
   opacity: 0.65;
-  .switch-inner,
-  .switch-circle {
+  .va-switch-inner,
+  .va-switch-circle {
     box-shadow: none;
     cursor: not-allowed;
   }
 }
-.switch-small {
+.va-switch-small {
   min-width: 28px;
   height: 16px;
   line-height: 16px;
-  .switch-inner {
+  .va-switch-inner {
     padding-left: 18px;
     padding-right: 6px;
-    .inner-checked {
+    .va-switch-inner-checked {
       font-size: 12px;
       margin-left: calc(-100% + 16px - 36px);
       margin-right: calc(100% - 16px + 36px);
     }
-    .inner-unchecked {
+    .va-switch-inner-unchecked {
       font-size: 12px;
       margin-top: -16px;
     }
   }
-  .switch-circle {
+  .va-switch-circle {
     width: 12px;
     height: 12px;
-    .circular {
+    .va-switch-circular {
       width: 10px;
       height: 10px;
-      .path {
+      .va-switch-path {
         stroke-width: 4;
       }
     }
   }
 }
-.switch-large {
+.va-switch-large {
   min-width: 60px;
   height: 28px;
   line-height: 28px;
-  .switch-inner {
+  .va-switch-inner {
     padding-left: 30px;
     padding-right: 12px;
-    .inner-checked {
+    .va-switch-inner-checked {
       font-size: 18px;
       margin-left: calc(-100% + 28px - 60px);
       margin-right: calc(100% - 28px + 60px);
     }
-    .inner-unchecked {
+    .va-switch-inner-unchecked {
       font-size: 18px;
       margin-top: -28px;
     }
   }
-  .switch-circle {
+  .va-switch-circle {
     width: 24px;
     height: 24px;
-    .circular {
+    .va-switch-circular {
       width: 20px;
       height: 20px;
-      .path {
+      .va-switch-path {
         stroke-width: 6;
       }
     }
   }
 }
-.switch-checked {
+.va-switch-checked {
   background: var(--va-cp-switch-primary-color, var(--va-primary-color));
-  &:hover:not(.switch-disabled) {
+  &:hover:not(.va-switch-disabled) {
     background: var(--va-cp-switch-primary-color-hover, var(--va-primary-color-hover));
   }
-  .switch-inner {
+  .va-switch-inner {
     padding-left: 9px;
     padding-right: 24px;
-    .inner-checked {
+    .va-switch-inner-checked {
       margin-left: 0;
       margin-right: 0;
     }
-    .inner-unchecked {
+    .va-switch-inner-unchecked {
       margin-left: calc(100% - 22px + 48px);
       margin-right: calc(-100% + 22px - 48px);
     }
   }
-  .switch-circle {
+  .va-switch-circle {
     left: calc(100% - 20px);
   }
 }
-.switch-small.switch-checked {
-  .switch-inner {
+.va-switch-small.va-switch-checked {
+  .va-switch-inner {
     padding-left: 6px;
     padding-right: 18px;
-    .inner-unchecked {
+    .va-switch-inner-unchecked {
       margin-left: calc(100% - 16px + 36px);
       margin-right: calc(-100% + 16px - 36px);
     }
   }
-  .switch-circle {
+  .va-switch-circle {
     left: calc(100% - 14px);
   }
 }
-.switch-large.switch-checked {
-  .switch-inner {
+.va-switch-large.va-switch-checked {
+  .va-switch-inner {
     padding-left: 12px;
     padding-right: 30px;
-    .inner-unchecked {
+    .va-switch-inner-unchecked {
       margin-left: calc(100% - 28px + 60px);
       margin-right: calc(-100% + 28px - 60px);
     }
   }
-  .switch-circle {
+  .va-switch-circle {
     left: calc(100% - 26px);
   }
 }
-.switch-disabled {
+.va-switch-disabled {
   cursor: not-allowed;
   opacity: 0.65;
-  .switch-circle {
+  .va-switch-circle {
     cursor: not-allowed;
   }
 }
-.switch-wave {
+.va-switch-wave {
   position: absolute;
   pointer-events: none;
   top: 0;
@@ -336,10 +336,10 @@ function onSwitch(): void {
   animation-fill-mode: forwards;
   border-radius: inherit;
 }
-.wave-active {
+.va-switch-wave-active {
   z-index: 1;
-  animation-name: waveSpread, waveOpacity;
-  @keyframes waveSpread {
+  animation-name: va-switch-wave-spread, va-switch-wave-opacity;
+  @keyframes va-switch-wave-spread {
     from {
       box-shadow: 0 0 0 0 var(--switch-ripple-color, var(--va-cp-switch-primary-color, var(--va-primary-color)));
     }
@@ -347,7 +347,7 @@ function onSwitch(): void {
       box-shadow: 0 0 0 6px var(--switch-ripple-color, var(--va-cp-switch-primary-color, var(--va-primary-color)));
     }
   }
-  @keyframes waveOpacity {
+  @keyframes va-switch-wave-opacity {
     from {
       opacity: 0.2;
     }

@@ -32,14 +32,18 @@ function onPanelMousedown(event: MouseEvent): void {
 }
 </script>
 <template>
-  <div class="picker-panel" :class="{ 'picker-panel-has-presets': slotsExist.presets }" @mousedown="onPanelMousedown">
-    <div class="picker-panel-body">
+  <div
+    class="va-picker-panel"
+    :class="{ 'va-picker-panel-has-presets': slotsExist.presets }"
+    @mousedown="onPanelMousedown"
+  >
+    <div class="va-picker-panel-body">
       <slot name="presets" />
       <!-- 主体列：内容与页脚同属面板区域，页脚因此不会横跨到侧栏下方 -->
-      <div class="picker-panel-main">
+      <div class="va-picker-panel-main">
         <slot />
-        <div v-if="showFooter || hasExtraFooter" class="picker-panel-footer">
-          <div v-if="hasExtraFooter" class="picker-panel-footer-extra">
+        <div v-if="showFooter || hasExtraFooter" class="va-picker-panel-footer">
+          <div v-if="hasExtraFooter" class="va-picker-panel-footer-extra">
             <ExtraFooter />
           </div>
           <slot v-if="showFooter" name="footer" />
@@ -48,8 +52,8 @@ function onPanelMousedown(event: MouseEvent): void {
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.picker-panel {
+<style lang="less">
+.va-picker-panel {
   display: inline-flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -61,23 +65,23 @@ function onPanelMousedown(event: MouseEvent): void {
   outline: none;
   box-shadow: var(--va-popup-shadow);
   overflow: hidden;
-  .picker-panel-body {
+  .va-picker-panel-body {
     display: flex;
   }
-  .picker-panel-main {
+  .va-picker-panel-main {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
     min-width: 0;
   }
-  .picker-panel-footer {
+  .va-picker-panel-footer {
     width: min-content;
     min-width: 100%;
     line-height: 38px;
     text-align: center;
     border-top: 1px solid var(--va-border-split-color);
   }
-  .picker-panel-footer-extra {
+  .va-picker-panel-footer-extra {
     display: flex;
     align-items: center;
     min-height: 39px;
@@ -88,7 +92,7 @@ function onPanelMousedown(event: MouseEvent): void {
     }
   }
 }
-.picker-panel.picker-panel-has-presets {
+.va-picker-panel.va-picker-panel-has-presets {
   width: auto;
 }
 </style>

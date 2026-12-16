@@ -756,12 +756,12 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
 <template>
   <div
     ref="sliderRef"
-    class="slider-wrap"
+    class="va-slider-wrap"
     :class="{
-      'slider-horizontal': !vertical,
-      'slider-vertical': vertical,
-      'slider-with-marks': Object.keys(marks).length > 0,
-      'slider-disabled': disabled
+      'va-slider-horizontal': !vertical,
+      'va-slider-vertical': vertical,
+      'va-slider-with-marks': Object.keys(marks).length > 0,
+      'va-slider-disabled': disabled
     }"
     :style="[
       sliderStyle,
@@ -778,22 +778,22 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
     ]"
     @pointerdown="disabled ? () => false : onClickSliderPoint($event)"
   >
-    <div class="slider-rail"></div>
-    <div class="slider-track" :style="trackStyle"></div>
+    <div class="va-slider-rail"></div>
+    <div class="va-slider-track" :style="trackStyle"></div>
     <template v-if="Object.keys(marks).length > 0">
-      <div class="slider-dots">
+      <div class="va-slider-dots">
         <span
-          class="slider-dot"
-          :class="{ 'slider-dot-active': isDotActive(markValue) }"
+          class="va-slider-dot"
+          :class="{ 'va-slider-dot-active': isDotActive(markValue) }"
           :style="getDotStyle(markValue)"
           v-for="(markValue, index) in marksDot"
           :key="index"
         ></span>
       </div>
-      <div class="slider-marks">
+      <div class="va-slider-marks">
         <span
-          class="slider-mark"
-          :class="{ 'slider-mark-active': isDotActive(markValue) }"
+          class="va-slider-mark"
+          :class="{ 'va-slider-mark-active': isDotActive(markValue) }"
           :style="getMarkStyle(markValue)"
           v-for="(markValue, index) in marksDot"
           :key="index"
@@ -810,7 +810,7 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
       v-if="range"
       tabindex="0"
       ref="lowHandleRef"
-      class="slider-handle"
+      class="va-slider-handle"
       :style="lowHandleStyle"
       @keydown.left.prevent="disabled ? () => false : handleLowSlide(low, 'low')"
       @keydown.right.prevent="disabled ? () => false : handleHighSlide(low, 'low')"
@@ -823,22 +823,22 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
       <div
         v-if="tooltip"
         ref="lowTooltipRef"
-        class="slider-tooltip"
+        class="va-slider-tooltip"
         :class="[
           tooltipClass,
-          `slider-tooltip-${lowTooltipPlacement}`,
-          { 'slider-tooltip-visible': tooltipOpen || lowTooltipShow }
+          `va-slider-tooltip-${lowTooltipPlacement}`,
+          { 'va-slider-tooltip-visible': tooltipOpen || lowTooltipShow }
         ]"
         :style="lowTooltipStyle"
       >
         <slot name="tooltip" :value="lowTooltipValue">{{ lowTooltipValue }}</slot>
-        <div class="slider-tooltip-arrow"></div>
+        <div class="va-slider-tooltip-arrow"></div>
       </div>
     </div>
     <div
       tabindex="0"
       ref="highHandleRef"
-      class="slider-handle"
+      class="va-slider-handle"
       :style="highHandleStyle"
       @keydown.left.prevent="disabled ? () => false : handleLowSlide(high, 'high')"
       @keydown.right.prevent="disabled ? () => false : handleHighSlide(high, 'high')"
@@ -851,48 +851,48 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
       <div
         v-if="tooltip"
         ref="highTooltipRef"
-        class="slider-tooltip"
+        class="va-slider-tooltip"
         :class="[
           tooltipClass,
-          `slider-tooltip-${highTooltipPlacement}`,
-          { 'slider-tooltip-visible': tooltipOpen || highTooltipShow }
+          `va-slider-tooltip-${highTooltipPlacement}`,
+          { 'va-slider-tooltip-visible': tooltipOpen || highTooltipShow }
         ]"
         :style="highTooltipStyle"
       >
         <slot name="tooltip" :value="highTooltipValue">{{ highTooltipValue }}</slot>
-        <div class="slider-tooltip-arrow"></div>
+        <div class="va-slider-tooltip-arrow"></div>
       </div>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
+<style lang="less">
 .tooltip-visible-state() {
   opacity: 1;
   scale: 1;
 }
-.slider-wrap {
+.va-slider-wrap {
   position: relative;
   cursor: pointer;
   touch-action: none;
-  .slider-rail {
+  .va-slider-rail {
     /* 灰色轨道颜色 */
     position: absolute;
     background-color: var(--va-slider-rail-color, var(--va-fill-color-1));
     border-radius: 2px;
     transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .slider-track {
+  .va-slider-track {
     /* 蓝色轨道颜色 */
     position: absolute;
     background-color: var(--va-slider-track-color, var(--va-primary-border-color));
     border-radius: 2px;
     transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .slider-dots {
+  .va-slider-dots {
     position: absolute;
     background: transparent;
     pointer-events: none;
-    .slider-dot {
+    .va-slider-dot {
       position: absolute;
       width: 8px;
       height: 8px;
@@ -902,14 +902,14 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
       cursor: pointer;
       transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .slider-dot-active {
+    .va-slider-dot-active {
       border-color: var(--va-slider-dot-color-active, var(--va-primary-border-color));
     }
   }
-  .slider-marks {
+  .va-slider-marks {
     position: absolute;
     font-size: 14px;
-    .slider-mark {
+    .va-slider-mark {
       position: absolute;
       display: inline-block;
       color: var(--slider-mark-color);
@@ -918,36 +918,36 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
       cursor: pointer;
       user-select: none;
       /* 仅用于适配 vitepress 文档样式 */
-      :deep(strong) {
+      strong {
         color: inherit;
       }
-      :deep(svg) {
+      svg {
         fill: currentColor;
       }
     }
-    .slider-mark-active {
+    .va-slider-mark-active {
       color: var(--slider-mark-color-active);
     }
   }
   &:hover {
-    .slider-rail {
+    .va-slider-rail {
       /* 灰色轨道悬浮色 */
       background: var(--va-slider-rail-color-hover, var(--va-fill-color-2));
     }
-    .slider-track {
+    .va-slider-track {
       /* 蓝色轨道悬浮色 */
       background: var(--va-slider-track-color-hover, var(--va-primary-color));
     }
-    .slider-dots {
-      .slider-dot {
+    .va-slider-dots {
+      .va-slider-dot {
         border-color: var(--va-slider-dot-border-color-hover, var(--va-fill-color-2));
       }
-      .slider-dot-active {
+      .va-slider-dot-active {
         border-color: var(--va-slider-track-color-hover, var(--va-primary-color));
       }
     }
   }
-  .slider-handle {
+  .va-slider-handle {
     /* 滑块 */
     position: absolute;
     width: 10px;
@@ -998,7 +998,7 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
     }
     /* 手柄气泡：位置由定位内核写内联样式（top / left / translate），无需组件侧几何；
        缩放改用独立变换属性 scale —— 否则 transition / keyframes 里的 transform 会覆盖内联定位 */
-    .slider-tooltip {
+    .va-slider-tooltip {
       position: absolute;
       width: max-content;
       min-width: 32px;
@@ -1020,7 +1020,7 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
       transition:
         scale 0.2s cubic-bezier(0.4, 0, 0.2, 1),
         opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      .slider-tooltip-arrow {
+      .va-slider-tooltip-arrow {
         --slider-arrow-size: 16px;
         position: absolute;
         z-index: 9;
@@ -1057,113 +1057,113 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
           content: '';
         }
       }
-      &.slider-tooltip-top .slider-tooltip-arrow {
+      &.va-slider-tooltip-top .va-slider-tooltip-arrow {
         left: 50%;
         bottom: calc(var(--slider-arrow-size) * -1);
         translate: -50%;
         rotate: 180deg;
       }
-      &.slider-tooltip-bottom .slider-tooltip-arrow {
+      &.va-slider-tooltip-bottom .va-slider-tooltip-arrow {
         left: 50%;
         top: calc(var(--slider-arrow-size) * -1);
         translate: -50%;
         rotate: 0deg;
       }
-      &.slider-tooltip-left .slider-tooltip-arrow {
+      &.va-slider-tooltip-left .va-slider-tooltip-arrow {
         top: 50%;
         right: calc(var(--slider-arrow-size) * -1);
         translate: 0 -50%;
         rotate: 90deg;
       }
-      &.slider-tooltip-right .slider-tooltip-arrow {
+      &.va-slider-tooltip-right .va-slider-tooltip-arrow {
         top: 50%;
         left: calc(var(--slider-arrow-size) * -1);
         translate: 0 -50%;
         rotate: -90deg;
       }
     }
-    .slider-tooltip.slider-tooltip-visible {
+    .va-slider-tooltip.va-slider-tooltip-visible {
       .tooltip-visible-state();
     }
-    &:hover .slider-tooltip {
+    &:hover .va-slider-tooltip {
       .tooltip-visible-state();
     }
   }
 }
-.slider-horizontal {
+.va-slider-horizontal {
   padding-block: 4px;
   height: 12px;
   margin: 10px 5px;
-  .slider-rail {
+  .va-slider-rail {
     height: 4px;
     width: 100%;
   }
-  .slider-track {
+  .va-slider-track {
     height: 4px;
   }
-  .slider-dots {
+  .va-slider-dots {
     left: 0;
     top: 4px;
     width: 100%;
     height: 4px;
-    .slider-dot {
+    .va-slider-dot {
       margin-left: -4px;
       position: absolute;
       top: -2px;
     }
   }
-  .slider-marks {
+  .va-slider-marks {
     left: 0;
     top: 14px;
     width: 100%;
   }
-  .slider-handle {
+  .va-slider-handle {
     top: 50%;
   }
 }
-.slider-horizontal.slider-with-marks {
+.va-slider-horizontal.va-slider-with-marks {
   margin-bottom: 30px;
 }
-.slider-vertical {
+.va-slider-vertical {
   padding-inline: 4px;
   width: 12px;
   margin: 5px 10px;
-  .slider-rail {
+  .va-slider-rail {
     width: 4px;
     height: 100%;
   }
-  .slider-track {
+  .va-slider-track {
     width: 4px;
   }
-  .slider-dots {
+  .va-slider-dots {
     left: 4px;
     top: 0;
     height: 100%;
     width: 4px;
-    .slider-dot {
+    .va-slider-dot {
       margin-bottom: -4px;
       position: absolute;
       left: -2px;
     }
   }
-  .slider-marks {
+  .va-slider-marks {
     left: 18px;
     top: 0;
     height: 100%;
   }
-  .slider-handle {
+  .va-slider-handle {
     left: 50%;
   }
 }
-.slider-disabled {
+.va-slider-disabled {
   cursor: not-allowed;
-  .slider-rail {
+  .va-slider-rail {
     background: var(--slider-rail-color-disabled);
   }
-  .slider-track {
+  .va-slider-track {
     background: var(--slider-track-color-disabled);
   }
-  .slider-handle {
+  .va-slider-handle {
     &::after {
       box-shadow: 0 0 0 2px var(--slider-handle-shadow-color-disabled);
     }
@@ -1177,15 +1177,15 @@ function pixelStepOperation(target: number, operator: '+' | '-' | '*' | '/'): nu
     }
   }
   &:hover {
-    .slider-rail {
+    .va-slider-rail {
       background: var(--slider-rail-color-disabled);
     }
-    .slider-track {
+    .va-slider-track {
       background: var(--slider-track-color-disabled);
     }
   }
 }
-.slider-vertical.slider-with-marks {
+.va-slider-vertical.va-slider-with-marks {
   margin-right: 36px;
 }
 </style>

@@ -281,19 +281,19 @@ defineExpose({ focus, blur })
 </script>
 <template>
   <div
-    class="input-number-wrap"
-    :class="{ 'input-number-disabled': disabled }"
+    class="va-input-number-wrap"
+    :class="{ 'va-input-number-disabled': disabled }"
     :style="`
       --input-number-width: ${inputWidth};
     `"
   >
-    <div class="input-number-container">
-      <span v-if="showPrefix" class="input-prefix">
+    <div class="va-input-number-container">
+      <span v-if="showPrefix" class="va-input-number-input-prefix">
         <slot name="prefix">{{ prefix }}</slot>
       </span>
       <input
         ref="inputRef"
-        class="input-number"
+        class="va-input-number"
         autocomplete="off"
         :disabled="disabled"
         :placeholder="placeholder"
@@ -309,15 +309,15 @@ defineExpose({ focus, blur })
         @keydown.enter.prevent="onEnter"
       />
     </div>
-    <div class="input-number-handler-wrap">
+    <div class="va-input-number-handler-wrap">
       <span
-        class="input-number-arrow up-arrow"
-        :class="{ 'arrow-disabled': currentNumber() >= max }"
+        class="va-input-number-arrow va-input-number-up-arrow"
+        :class="{ 'va-input-number-arrow-disabled': currentNumber() >= max }"
         @mousedown.prevent
         @click="currentNumber() >= max ? () => false : onUp()"
       >
         <svg
-          class="icon-svg"
+          class="va-input-number-icon-svg"
           focusable="false"
           data-icon="up"
           width="1em"
@@ -332,13 +332,13 @@ defineExpose({ focus, blur })
         </svg>
       </span>
       <span
-        class="input-number-arrow down-arrow"
-        :class="{ 'arrow-disabled': currentNumber() <= min }"
+        class="va-input-number-arrow va-input-number-down-arrow"
+        :class="{ 'va-input-number-arrow-disabled': currentNumber() <= min }"
         @mousedown.prevent
         @click="currentNumber() <= min ? () => false : onDown()"
       >
         <svg
-          class="icon-svg"
+          class="va-input-number-icon-svg"
           focusable="false"
           data-icon="down"
           width="1em"
@@ -355,8 +355,8 @@ defineExpose({ focus, blur })
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.input-number-wrap {
+<style lang="less">
+.va-input-number-wrap {
   position: relative;
   display: inline-block;
   width: var(--input-number-width);
@@ -371,7 +371,7 @@ defineExpose({ focus, blur })
   transition: all 0.2s;
   &:hover {
     border-color: var(--va-cp-input-number-primary-color-hover, var(--va-primary-color-hover));
-    .input-number-handler-wrap {
+    .va-input-number-handler-wrap {
       background: var(--va-bg-container-color);
       opacity: 1;
     }
@@ -380,16 +380,16 @@ defineExpose({ focus, blur })
     border-color: var(--va-cp-input-number-primary-color-hover, var(--va-primary-color-hover));
     box-shadow: var(--va-cp-input-number-focus-shadow, var(--va-focus-shadow));
   }
-  .input-number-container {
+  .va-input-number-container {
     height: 100%;
     display: flex;
-    .input-prefix {
+    .va-input-number-input-prefix {
       pointer-events: none;
       margin-right: 4px;
       display: inline-flex;
       align-items: center;
     }
-    .input-number {
+    .va-input-number {
       font-size: 14px;
       color: var(--va-text-color-1);
       width: 100%;
@@ -414,7 +414,7 @@ defineExpose({ focus, blur })
       color: var(--va-text-color-disabled);
     }
   }
-  .input-number-handler-wrap {
+  .va-input-number-handler-wrap {
     position: absolute;
     top: 0;
     right: 0;
@@ -427,7 +427,7 @@ defineExpose({ focus, blur })
     flex-direction: column;
     align-items: stretch; // 默认值，元素被拉伸以适应容器
     transition: all 0.2s linear;
-    .input-number-arrow {
+    .va-input-number-arrow {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -438,30 +438,30 @@ defineExpose({ focus, blur })
       transition: all 0.2s linear;
       &:hover {
         height: 60%;
-        .icon-svg {
+        .va-input-number-icon-svg {
           color: var(--va-cp-input-number-primary-color, var(--va-primary-color));
         }
       }
-      .icon-svg {
+      .va-input-number-icon-svg {
         font-size: 7px;
         color: var(--va-text-color-3);
         user-select: none;
         transition: color 0.2s;
       }
     }
-    .up-arrow {
+    .va-input-number-up-arrow {
       border-top-right-radius: 6px;
     }
-    .down-arrow {
+    .va-input-number-down-arrow {
       border-top: 1px solid var(--va-border-color);
       border-bottom-right-radius: 6px;
     }
-    .arrow-disabled {
+    .va-input-number-arrow-disabled {
       cursor: not-allowed;
     }
   }
 }
-.input-number-disabled {
+.va-input-number-disabled {
   color: var(--va-text-color-disabled);
   background-color: var(--va-fill-color-1);
   border-color: var(--va-border-color);
@@ -475,11 +475,11 @@ defineExpose({ focus, blur })
     border-color: var(--va-border-color);
     box-shadow: none;
   }
-  .input-number-container .input-number {
+  .va-input-number-container .va-input-number {
     color: var(--va-text-color-disabled);
     cursor: not-allowed;
   }
-  .input-number-handler-wrap {
+  .va-input-number-handler-wrap {
     display: none;
   }
 }
