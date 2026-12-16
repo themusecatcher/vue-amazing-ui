@@ -67,8 +67,8 @@ export interface Props {
   content?: ContentType // 内容
   contentClass?: string // 自定义内容类名
   contentStyle?: CSSProperties // 自定义内容样式
-  bodyClass?: string // 自定义弹窗卡片（.dialog-body-wrap）类名，用于定制背景 / 圆角 / 阴影等外观
-  bodyStyle?: CSSProperties // 自定义弹窗卡片（.dialog-body-wrap）样式，用于定制背景 / 圆角 / 阴影等外观
+  bodyClass?: string // 自定义弹窗卡片（.va-dialog-body-wrap）类名，用于定制背景 / 圆角 / 阴影等外观
+  bodyStyle?: CSSProperties // 自定义弹窗卡片（.va-dialog-body-wrap）样式，用于定制背景 / 圆角 / 阴影等外观
   scrollbarProps?: ScrollbarProps // Scrollbar 组件属性配置，用于设置内容滚动条的样式
   cancelText?: string // 取消按钮文字
   cancelProps?: ButtonProps // 取消按钮 props 配置，参考 Button 组件 Props
@@ -93,10 +93,10 @@ export interface Props {
   maskClass?: string // 自定义蒙层类名
   maskStyle?: CSSProperties // 自定义蒙层样式
   zIndex?: number // 对话框层级，遮罩取该值，弹窗取该值 + 10；未传时使用默认层级（遮罩 1000 / 弹窗 1010），或由 ConfigProvider 的 baseZIndex 分配
-  wrapClass?: string // 自定义外层容器（.dialog-wrap）类名，多实例同时打开时以打开中的实例为准
-  wrapStyle?: CSSProperties // 自定义外层容器（.dialog-wrap）样式，多实例同时打开时以打开中的实例为准
-  containerClass?: string // 自定义弹窗定位层（.dialog-container）类名，用于覆盖 width / top / zIndex 等定位表现
-  containerStyle?: CSSProperties // 自定义弹窗定位层（.dialog-container）样式，优先级高于 width / top / zIndex 等内置样式；定制背景 / 圆角 / 阴影等卡片外观请用 bodyClass / bodyStyle
+  wrapClass?: string // 自定义外层容器（.va-dialog-wrap）类名，多实例同时打开时以打开中的实例为准
+  wrapStyle?: CSSProperties // 自定义外层容器（.va-dialog-wrap）样式，多实例同时打开时以打开中的实例为准
+  containerClass?: string // 自定义弹窗定位层（.va-dialog-container）类名，用于覆盖 width / top / zIndex 等定位表现
+  containerStyle?: CSSProperties // 自定义弹窗定位层（.va-dialog-container）样式，优先级高于 width / top / zIndex 等内置样式；定制背景 / 圆角 / 阴影等卡片外观请用 bodyClass / bodyStyle
   focusTriggerAfterClose?: boolean // 关闭后是否将焦点归还给触发元素
   // 打开时自动聚焦的按钮：undefined 聚焦内容容器。必须聚焦到弹窗内，否则焦点在弹窗外时 Esc 不再响应
   autoFocusButton?: 'ok' | 'cancel'
@@ -124,8 +124,8 @@ export interface DialogOptions {
   content?: ContentType
   contentClass?: string
   contentStyle?: CSSProperties
-  bodyClass?: string // 卡片层（.dialog-body-wrap）类名，用于定制背景 / 圆角 / 阴影
-  bodyStyle?: CSSProperties // 卡片层（.dialog-body-wrap）样式，用于定制背景 / 圆角 / 阴影
+  bodyClass?: string // 卡片层（.va-dialog-body-wrap）类名，用于定制背景 / 圆角 / 阴影
+  bodyStyle?: CSSProperties // 卡片层（.va-dialog-body-wrap）样式，用于定制背景 / 圆角 / 阴影
   scrollbarProps?: ScrollbarProps
   cancelText?: string
   cancelProps?: ButtonProps
@@ -150,8 +150,8 @@ export interface DialogOptions {
   zIndex?: number // 单实例层级，遮罩取该值，弹窗取该值 + 10；未传时回退到组件级 zIndex，再回退到默认层级（1000 / 1010）或 ConfigProvider 的 baseZIndex 分配
   wrapClass?: string
   wrapStyle?: CSSProperties
-  containerClass?: string // 定位层（.dialog-container）类名，用于覆盖 width / top / zIndex
-  containerStyle?: CSSProperties // 定位层（.dialog-container）样式；卡片外观请用 bodyClass / bodyStyle
+  containerClass?: string // 定位层（.va-dialog-container）类名，用于覆盖 width / top / zIndex
+  containerStyle?: CSSProperties // 定位层（.va-dialog-container）样式；卡片外观请用 bodyClass / bodyStyle
   focusTriggerAfterClose?: boolean
   autoFocusButton?: 'ok' | 'cancel'
   draggable?: boolean | DialogDraggableOptions
@@ -367,7 +367,7 @@ function itemZIndex(item: DialogItem): number {
 }
 /** 标题元素 id，供 aria-labelledby 关联（无标题时不设置该属性） */
 function titleId(item: DialogItem): string {
-  return `dialog-title-${item.key}`
+  return `va-dialog-title-${item.key}`
 }
 /** 外层容器的类名 / 样式：以「打开中」实例为准（共享表现取最上层实例） */
 function wrapClassOf(): string {
@@ -491,7 +491,7 @@ function dialogBodyStyle(item: DialogItem): CSSProperties {
 }
 /** 拖拽句柄类名：仅开启 draggable 时挂载，供控制器查找 */
 function draggableClass(item: DialogItem): string {
-  return getComputedValue(item, 'draggable') ? 'dialog-draggable' : ''
+  return getComputedValue(item, 'draggable') ? 'va-dialog-draggable' : ''
 }
 /** 从离场/入场元素上取回实例标识 */
 function getKey(el: Element): string {
@@ -679,7 +679,7 @@ function createDragController(target: DragTarget, draggable: boolean | DialogDra
  */
 function resolveAutoFocusTarget(item: DialogItem, container: HTMLElement): HTMLElement | null {
   const autoFocusButton = getComputedValue(item, 'autoFocusButton')
-  const defaultTarget = container.querySelector<HTMLElement>('.dialog-body-wrap') ?? container
+  const defaultTarget = container.querySelector<HTMLElement>('.va-dialog-body-wrap') ?? container
   if (autoFocusButton === undefined) {
     return defaultTarget
   }
@@ -700,7 +700,7 @@ function onAfterEnter(el: Element): void {
   const draggable = getComputedValue(item, 'draggable')
   if (draggable) {
     const controller = createDragController(item, draggable)
-    controller.start(container, container.querySelector<HTMLElement>('.dialog-draggable'))
+    controller.start(container, container.querySelector<HTMLElement>('.va-dialog-draggable'))
     dragControllers.set(item.key, controller)
   }
 }
@@ -1010,18 +1010,18 @@ emits('ready', { open: openDialog, destroyAll })
       v-show="showDialogWrap"
       tabindex="-1"
       ref="dialogWrapRef"
-      class="dialog-wrap"
+      class="va-dialog-wrap"
       :class="wrapClassOf()"
       :style="[wrapStyleOf(), { zIndex: baseZIndex + 10 }, teleportThemeVars]"
       :data-va-mode="teleportThemeMode"
     >
       <template v-for="item in dialogList" :key="item.key">
         <!-- layer 自身 pointer-events: none，click.self 永不触发，遮罩点击统一由 mask 处理 -->
-        <div class="dialog-layer">
-          <Transition name="fade" appear>
+        <div class="va-dialog-layer">
+          <Transition name="va-dialog-fade" appear>
             <div
               v-show="item.open && getComputedValue(item, 'mask')"
-              class="dialog-mask"
+              class="va-dialog-mask"
               aria-hidden="true"
               :class="getComputedValue(item, 'maskClass')"
               :style="[getComputedValue(item, 'maskStyle'), { zIndex: itemZIndex(item) }]"
@@ -1029,14 +1029,14 @@ emits('ready', { open: openDialog, destroyAll })
             ></div>
           </Transition>
           <Transition
-            name="zoom"
+            name="va-dialog-zoom"
             appear
-            enter-from-class="zoom-enter"
-            enter-active-class="zoom-enter"
-            enter-to-class="zoom-enter zoom-enter-active"
-            leave-from-class="zoom-leave"
-            leave-active-class="zoom-leave"
-            leave-to-class="zoom-leave zoom-leave-active"
+            enter-from-class="va-dialog-zoom-enter"
+            enter-active-class="va-dialog-zoom-enter"
+            enter-to-class="va-dialog-zoom-enter va-dialog-zoom-enter-active"
+            leave-from-class="va-dialog-zoom-leave"
+            leave-active-class="va-dialog-zoom-leave"
+            leave-to-class="va-dialog-zoom-leave va-dialog-zoom-leave-active"
             @before-enter="onBeforeEnter"
             @after-enter="onAfterEnter"
             @before-leave="onBeforeLeave"
@@ -1047,16 +1047,19 @@ emits('ready', { open: openDialog, destroyAll })
               :ref="(el: unknown) => setContainerEl(item.key, el)"
               :data-key="item.key"
               data-va-floating-mount=""
-              class="dialog-container"
+              class="va-dialog-container"
               :class="[
-                { 'dialog-with-fullscreen': item.fullscreen, 'is-centered': getComputedValue(item, 'centered') },
+                {
+                  'va-dialog-with-fullscreen': item.fullscreen,
+                  'va-dialog-is-centered': getComputedValue(item, 'centered')
+                },
                 getComputedValue(item, 'containerClass')
               ]"
               :style="[itemStyle(item), getComputedValue(item, 'containerStyle')]"
             >
               <div
                 v-if="shouldRenderBody(item)"
-                class="dialog-body-wrap"
+                class="va-dialog-body-wrap"
                 tabindex="-1"
                 role="dialog"
                 aria-modal="true"
@@ -1069,11 +1072,11 @@ emits('ready', { open: openDialog, destroyAll })
               >
                 <div
                   v-if="hasHeader(item)"
-                  class="dialog-header"
+                  class="va-dialog-header"
                   :class="{
-                    'header-with-switch': getComputedValue(item, 'switchFullscreen'),
-                    'header-with-close': getComputedValue(item, 'closable'),
-                    'dialog-draggable': getComputedValue(item, 'draggable')
+                    'va-dialog-header-with-switch': getComputedValue(item, 'switchFullscreen'),
+                    'va-dialog-header-with-close': getComputedValue(item, 'closable'),
+                    'va-dialog-draggable': getComputedValue(item, 'draggable')
                   }"
                   :style="getComputedValue(item, 'titleStyle')"
                 >
@@ -1086,14 +1089,14 @@ emits('ready', { open: openDialog, destroyAll })
                 <button
                   v-if="getComputedValue(item, 'switchFullscreen')"
                   type="button"
-                  class="fullscreen-action"
-                  :class="{ 'fullscreen-only': !getComputedValue(item, 'closable') }"
+                  class="va-dialog-fullscreen-action"
+                  :class="{ 'va-dialog-fullscreen-only': !getComputedValue(item, 'closable') }"
                   :aria-label="item.fullscreen ? '退出全屏' : '全屏'"
                   @click="onToggleFullscreen(item)"
                 >
                   <svg
                     v-show="!item.fullscreen"
-                    class="icon-svg"
+                    class="va-dialog-icon-svg"
                     focusable="false"
                     data-icon="fullscreen"
                     width="1em"
@@ -1108,7 +1111,7 @@ emits('ready', { open: openDialog, destroyAll })
                   </svg>
                   <svg
                     v-show="item.fullscreen"
-                    class="icon-svg"
+                    class="va-dialog-icon-svg"
                     focusable="false"
                     data-icon="fullscreen-exit"
                     width="1em"
@@ -1125,16 +1128,16 @@ emits('ready', { open: openDialog, destroyAll })
                 <button
                   v-if="getComputedValue(item, 'closable')"
                   type="button"
-                  class="close-action"
+                  class="va-dialog-close-action"
                   :tabindex="getComputedValue(item, 'closeFocusable') ? 0 : -1"
                   aria-label="关闭"
                   @click="onCancel(item.key, $event)"
                 >
                   <slot name="closeIcon">
-                    <component v-if="closeIconNode(item)" :is="closeIconNode(item)" class="icon-svg" />
+                    <component v-if="closeIconNode(item)" :is="closeIconNode(item)" class="va-dialog-icon-svg" />
                     <svg
                       v-else
-                      class="icon-svg"
+                      class="va-dialog-icon-svg"
                       width="1em"
                       height="1em"
                       fill="currentColor"
@@ -1151,7 +1154,7 @@ emits('ready', { open: openDialog, destroyAll })
                 </button>
                 <Scrollbar v-bind="getComputedValue(item, 'scrollbarProps')">
                   <div
-                    class="dialog-content"
+                    class="va-dialog-content"
                     :class="getComputedValue(item, 'contentClass')"
                     :style="getComputedValue(item, 'contentStyle')"
                   >
@@ -1160,11 +1163,11 @@ emits('ready', { open: openDialog, destroyAll })
                     </slot>
                   </div>
                 </Scrollbar>
-                <div v-if="showFooter(item)" class="dialog-footer">
+                <div v-if="showFooter(item)" class="va-dialog-footer">
                   <component v-if="isFooterFn(item)" :is="footerNode(item)" />
                   <slot v-else name="footer">
                     <Button
-                      class="mr8"
+                      class="va-dialog-mr8"
                       :ref="(el: unknown) => setCancelBtnEl(item.key, el)"
                       @click="onCancel(item.key, $event)"
                       v-bind="getComputedValue(item, 'cancelProps')"
@@ -1191,16 +1194,16 @@ emits('ready', { open: openDialog, destroyAll })
     </div>
   </Teleport>
 </template>
-<style lang="less" scoped>
-.fade-enter-active,
-.fade-leave-active {
+<style lang="less">
+.va-dialog-fade-enter-active,
+.va-dialog-fade-leave-active {
   transition: opacity 0.2s linear;
 }
-.fade-enter-from,
-.fade-leave-to {
+.va-dialog-fade-enter-from,
+.va-dialog-fade-leave-to {
   opacity: 0;
 }
-.zoom-enter {
+.va-dialog-zoom-enter {
   transform: none;
   opacity: 0;
   animation-duration: 0.3s;
@@ -1208,10 +1211,10 @@ emits('ready', { open: openDialog, destroyAll })
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
   animation-play-state: paused;
 }
-.zoom-enter-active {
-  animation-name: zoomIn;
+.va-dialog-zoom-enter-active {
+  animation-name: va-dialog-zoom-in;
   animation-play-state: running;
-  @keyframes zoomIn {
+  @keyframes va-dialog-zoom-in {
     0% {
       transform: scale(0.2);
       opacity: 0;
@@ -1222,17 +1225,17 @@ emits('ready', { open: openDialog, destroyAll })
     }
   }
 }
-.zoom-leave {
+.va-dialog-zoom-leave {
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.zoom-leave-active {
-  animation-name: zoomOut;
+.va-dialog-zoom-leave-active {
+  animation-name: va-dialog-zoom-out;
   animation-play-state: running;
   pointer-events: none;
-  @keyframes zoomOut {
+  @keyframes va-dialog-zoom-out {
     0% {
       transform: scale(1);
       opacity: 1;
@@ -1243,14 +1246,14 @@ emits('ready', { open: openDialog, destroyAll })
     }
   }
 }
-.dialog-wrap {
+.va-dialog-wrap {
   position: fixed;
   inset: 0;
   overflow: hidden;
   outline: 0;
   pointer-events: none;
 }
-.dialog-layer {
+.va-dialog-layer {
   position: fixed;
   inset: 0;
   overflow: auto;
@@ -1259,7 +1262,7 @@ emits('ready', { open: openDialog, destroyAll })
   flex-direction: column;
   pointer-events: none;
 }
-.dialog-mask {
+.va-dialog-mask {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -1267,7 +1270,7 @@ emits('ready', { open: openDialog, destroyAll })
   background: var(--va-mask-color);
   pointer-events: auto; // 遮罩可见时接收点击（遮罩关闭 / 阻断背景交互）
 }
-.dialog-container {
+.va-dialog-container {
   position: relative;
   margin: 0 auto;
   color: var(--va-text-color-1);
@@ -1278,12 +1281,12 @@ emits('ready', { open: openDialog, destroyAll })
   padding-bottom: 24px;
   outline: none;
   pointer-events: auto;
-  &.is-centered {
+  &.va-dialog-is-centered {
     margin-top: auto;
     margin-bottom: auto;
     padding-bottom: 0;
   }
-  .dialog-body-wrap {
+  .va-dialog-body-wrap {
     display: flex;
     flex-direction: column;
     position: relative;
@@ -1293,7 +1296,7 @@ emits('ready', { open: openDialog, destroyAll })
     box-shadow: var(--va-popup-shadow);
     padding: 20px 24px;
     max-width: 100%;
-    .dialog-header {
+    .va-dialog-header {
       font-size: 16px;
       color: var(--va-text-color-1);
       font-weight: 600;
@@ -1302,22 +1305,22 @@ emits('ready', { open: openDialog, destroyAll })
       background: transparent;
       border-radius: 8px 8px 0 0;
       margin-bottom: 8px;
-      &.header-with-close {
+      &.va-dialog-header-with-close {
         max-width: calc(100% - 24px);
       }
-      &.header-with-switch {
+      &.va-dialog-header-with-switch {
         max-width: calc(100% - 54px);
       }
       /* 仅有全屏按钮时按单个按钮宽度预留 */
-      &.header-with-switch:not(.header-with-close) {
+      &.va-dialog-header-with-switch:not(.va-dialog-header-with-close) {
         max-width: calc(100% - 24px);
       }
-      &.dialog-draggable {
+      &.va-dialog-draggable {
         cursor: move;
       }
     }
-    .fullscreen-action,
-    .close-action {
+    .va-dialog-fullscreen-action,
+    .va-dialog-close-action {
       position: absolute;
       top: 20px;
       z-index: 1;
@@ -1335,7 +1338,7 @@ emits('ready', { open: openDialog, destroyAll })
       display: flex;
       align-items: center;
       justify-content: center;
-      .icon-svg {
+      .va-dialog-icon-svg {
         font-size: 16px;
         color: var(--va-text-color-3);
         fill: currentColor;
@@ -1343,13 +1346,13 @@ emits('ready', { open: openDialog, destroyAll })
       }
       &:hover {
         background: var(--va-fill-color-2);
-        .icon-svg {
+        .va-dialog-icon-svg {
           color: var(--va-text-color-1);
         }
       }
       &:active {
         background: var(--va-fill-color-3);
-        .icon-svg {
+        .va-dialog-icon-svg {
           color: var(--va-text-color-1);
         }
       }
@@ -1358,35 +1361,35 @@ emits('ready', { open: openDialog, destroyAll })
         outline-offset: 1px;
       }
     }
-    .fullscreen-action {
+    .va-dialog-fullscreen-action {
       right: 48px;
     }
-    .fullscreen-action.fullscreen-only {
+    .va-dialog-fullscreen-action.va-dialog-fullscreen-only {
       right: 18px;
     }
-    .close-action {
+    .va-dialog-close-action {
       right: 18px;
     }
-    .dialog-content {
+    .va-dialog-content {
       font-size: 14px;
       color: var(--va-text-color-1);
       line-height: 1.5714285714285714;
       word-break: break-word;
       transition: all 0.25s;
     }
-    .dialog-footer {
+    .va-dialog-footer {
       text-align: end;
       background: transparent;
       margin-top: 12px;
-      .mr8 {
+      .va-dialog-mr8 {
         margin-right: 8px;
       }
     }
   }
-  &.dialog-with-fullscreen {
+  &.va-dialog-with-fullscreen {
     max-width: 100%;
     padding-bottom: 0;
-    .dialog-body-wrap {
+    .va-dialog-body-wrap {
       border-radius: 0;
     }
   }

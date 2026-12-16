@@ -201,7 +201,7 @@ function onJumperValue(value: string): void {
 async function onJumperBlur(e: FocusEvent): Promise<void> {
   const related = e.relatedTarget as HTMLElement | null
   const isPagerNode = related?.closest?.(
-    '.pagination-item, .pagination-prev, .pagination-next, .pagination-jump-prev, .pagination-jump-next'
+    '.va-pagination-item, .va-pagination-prev, .va-pagination-next, .va-pagination-jump-prev, .va-pagination-jump-next'
   )
   if (isPagerNode) {
     jumpNumber.value = ''
@@ -252,31 +252,31 @@ function onPageSizeChange(pageSize: number): void {
 <template>
   <div
     v-show="showPagination"
-    class="pagination-wrap"
+    class="va-pagination-wrap"
     role="navigation"
     aria-label="分页"
     :class="[
-      `pagination-${placement}`,
+      `va-pagination-${placement}`,
       {
-        'pagination-small': size === 'small',
-        'pagination-middle': size === 'middle',
-        'pagination-disabled': disabled,
-        'pagination-borderless': !bordered
+        'va-pagination-small': size === 'small',
+        'va-pagination-middle': size === 'middle',
+        'va-pagination-disabled': disabled,
+        'va-pagination-borderless': !bordered
       }
     ]"
   >
-    <span class="pagination-total-text" v-if="totalText">{{ totalText }}</span>
+    <span class="va-pagination-total-text" v-if="totalText">{{ totalText }}</span>
     <span
       :tabindex="canPrev ? 0 : -1"
-      class="pagination-prev"
+      class="va-pagination-prev"
       title="上一页"
       :aria-disabled="!canPrev"
-      :class="{ 'pagination-item-disabled': !canPrev }"
+      :class="{ 'va-pagination-item-disabled': !canPrev }"
       @keydown.enter.prevent="onPageChange(currentPage - 1)"
       @click="onPageChange(currentPage - 1)"
     >
       <svg
-        class="arrow-svg"
+        class="va-pagination-arrow-svg"
         viewBox="64 64 896 896"
         data-icon="left"
         width="1em"
@@ -292,7 +292,7 @@ function onPageSizeChange(pageSize: number): void {
     </span>
     <span
       :tabindex="disabled ? -1 : 0"
-      :class="['pagination-item', { 'pagination-item-active': currentPage === 1 }]"
+      :class="['va-pagination-item', { 'va-pagination-item-active': currentPage === 1 }]"
       title="第 1 页"
       :aria-current="currentPage === 1 ? 'page' : undefined"
       @keydown.enter.prevent="onPageChange(1)"
@@ -303,14 +303,14 @@ function onPageSizeChange(pageSize: number): void {
     <span
       v-show="pageWindow.showPrevMore"
       :tabindex="disabled ? -1 : 0"
-      class="pagination-jump-prev"
+      class="va-pagination-jump-prev"
       :title="`向前 ${pageAmount} 页`"
       @keydown.enter.prevent="onJumpPrev()"
       @click="onJumpPrev()"
     >
-      <span class="ellipsis-character">•••</span>
+      <span class="va-pagination-ellipsis-character">•••</span>
       <svg
-        class="icon-svg"
+        class="va-pagination-icon-svg"
         focusable="false"
         data-icon="double-left"
         width="1em"
@@ -329,7 +329,7 @@ function onPageSizeChange(pageSize: number): void {
       ref="pageListRef"
       :key="page"
       :tabindex="disabled ? -1 : 0"
-      :class="['pagination-item', { 'pagination-item-active': currentPage === page }]"
+      :class="['va-pagination-item', { 'va-pagination-item-active': currentPage === page }]"
       :title="`第 ${page} 页`"
       :aria-current="currentPage === page ? 'page' : undefined"
       @keydown.enter.prevent="onPageChange(page, true)"
@@ -340,14 +340,14 @@ function onPageSizeChange(pageSize: number): void {
     <span
       v-show="pageWindow.showNextMore"
       :tabindex="disabled ? -1 : 0"
-      class="pagination-jump-next"
+      class="va-pagination-jump-next"
       :title="`向后 ${pageAmount} 页`"
       @keydown.enter.prevent="onJumpNext()"
       @click="onJumpNext()"
     >
-      <span class="ellipsis-character">•••</span>
+      <span class="va-pagination-ellipsis-character">•••</span>
       <svg
-        class="icon-svg"
+        class="va-pagination-icon-svg"
         focusable="false"
         data-icon="double-right"
         width="1em"
@@ -364,7 +364,7 @@ function onPageSizeChange(pageSize: number): void {
     <span
       v-show="totalPage !== 1"
       :tabindex="disabled ? -1 : 0"
-      :class="['pagination-item', { 'pagination-item-active': currentPage === totalPage }]"
+      :class="['va-pagination-item', { 'va-pagination-item-active': currentPage === totalPage }]"
       :title="`第 ${totalPage} 页`"
       :aria-current="currentPage === totalPage ? 'page' : undefined"
       @keydown.enter.prevent="onPageChange(totalPage)"
@@ -374,15 +374,15 @@ function onPageSizeChange(pageSize: number): void {
     </span>
     <span
       :tabindex="canNext ? 0 : -1"
-      class="pagination-next"
+      class="va-pagination-next"
       title="下一页"
       :aria-disabled="!canNext"
-      :class="{ 'pagination-item-disabled': !canNext }"
+      :class="{ 'va-pagination-item-disabled': !canNext }"
       @keydown.enter.prevent="onPageChange(currentPage + 1)"
       @click="onPageChange(currentPage + 1)"
     >
       <svg
-        class="arrow-svg"
+        class="va-pagination-arrow-svg"
         viewBox="64 64 896 896"
         data-icon="right"
         width="1em"
@@ -396,7 +396,7 @@ function onPageSizeChange(pageSize: number): void {
         ></path>
       </svg>
     </span>
-    <span class="pagination-options" v-if="showPageSizeChanger || showJumper">
+    <span class="va-pagination-options" v-if="showPageSizeChanger || showJumper">
       <Select
         v-if="showPageSizeChanger"
         :size="optionsSize"
@@ -407,7 +407,7 @@ function onPageSizeChange(pageSize: number): void {
         @change="onPageSizeChange"
         v-bind="changerProps"
       />
-      <span class="pagination-jump-page" v-if="showJumper">
+      <span class="va-pagination-jump-page" v-if="showJumper">
         跳至<Input
           :width="50"
           :size="optionsSize"
@@ -420,7 +420,7 @@ function onPageSizeChange(pageSize: number): void {
           v-bind="jumperProps"
         />页<button
           v-if="hasGoButton"
-          class="pagination-jump-button"
+          class="va-pagination-jump-button"
           type="button"
           :disabled="disabled"
           @click="onPageJump"
@@ -431,21 +431,21 @@ function onPageSizeChange(pageSize: number): void {
     </span>
   </div>
 </template>
-<style lang="less" scoped>
-.pagination-wrap {
+<style lang="less">
+.va-pagination-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1.5714285714285714;
-  .pagination-total-text {
+  .va-pagination-total-text {
     display: inline-flex;
     align-items: center;
     height: 32px;
     transition: height 0.2s;
   }
-  .pagination-item {
+  .va-pagination-item {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -473,8 +473,8 @@ function onPageSizeChange(pageSize: number): void {
       outline-offset: 1px;
     }
   }
-  .pagination-prev,
-  .pagination-next {
+  .va-pagination-prev,
+  .va-pagination-next {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -491,7 +491,7 @@ function onPageSizeChange(pageSize: number): void {
       border-color 0.2s,
       min-width 0.2s,
       height 0.2s;
-    .arrow-svg {
+    .va-pagination-arrow-svg {
       display: inline-block;
       font-size: 12px;
       color: var(--va-text-color-2);
@@ -499,16 +499,16 @@ function onPageSizeChange(pageSize: number): void {
     }
     &:hover {
       border-color: var(--va-cp-pagination-primary-color, var(--va-primary-color));
-      .arrow-svg {
+      .va-pagination-arrow-svg {
         color: var(--va-cp-pagination-primary-color, var(--va-primary-color));
       }
     }
-    &:focus-visible:not(.pagination-item-disabled) {
+    &:focus-visible:not(.va-pagination-item-disabled) {
       outline: 2px solid var(--va-cp-pagination-primary-border-color, var(--va-primary-border-color));
       outline-offset: 1px;
     }
   }
-  .pagination-item-active {
+  .va-pagination-item-active {
     color: var(--va-cp-pagination-primary-text-color, var(--va-primary-text-color));
     border-color: var(--va-cp-pagination-primary-color, var(--va-primary-color));
     font-weight: 600; // 选中页码加粗
@@ -517,7 +517,7 @@ function onPageSizeChange(pageSize: number): void {
       border-color: var(--va-cp-pagination-primary-color-hover, var(--va-primary-color-hover));
     }
   }
-  .pagination-item-disabled {
+  .va-pagination-item-disabled {
     color: var(--va-text-color-disabled);
     background: var(--va-bg-container-color);
     border-color: var(--va-border-color);
@@ -525,16 +525,16 @@ function onPageSizeChange(pageSize: number): void {
     &:hover {
       color: var(--va-text-color-disabled);
       border-color: var(--va-border-color);
-      .arrow-svg {
+      .va-pagination-arrow-svg {
         color: var(--va-text-color-disabled);
       }
     }
-    .arrow-svg {
+    .va-pagination-arrow-svg {
       color: var(--va-text-color-disabled);
     }
   }
-  .pagination-jump-prev,
-  .pagination-jump-next {
+  .va-pagination-jump-prev,
+  .va-pagination-jump-next {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -546,7 +546,7 @@ function onPageSizeChange(pageSize: number): void {
     transition:
       min-width 0.2s,
       height 0.2s;
-    .ellipsis-character {
+    .va-pagination-ellipsis-character {
       position: absolute;
       display: block;
       top: 0;
@@ -565,7 +565,7 @@ function onPageSizeChange(pageSize: number): void {
         opacity 0.2s,
         line-height 0.2s;
     }
-    .icon-svg {
+    .va-pagination-icon-svg {
       position: absolute;
       top: 0;
       left: 0;
@@ -581,11 +581,11 @@ function onPageSizeChange(pageSize: number): void {
       transition: opacity 0.2s;
     }
     &:hover {
-      .ellipsis-character {
+      .va-pagination-ellipsis-character {
         opacity: 0;
         pointer-events: none;
       }
-      .icon-svg {
+      .va-pagination-icon-svg {
         opacity: 1;
         pointer-events: auto;
       }
@@ -593,28 +593,32 @@ function onPageSizeChange(pageSize: number): void {
     &:focus-visible {
       outline: 2px solid var(--va-cp-pagination-primary-border-color, var(--va-primary-border-color));
       outline-offset: 1px;
-      .ellipsis-character {
+      .va-pagination-ellipsis-character {
         opacity: 0;
         pointer-events: none;
       }
-      .icon-svg {
+      .va-pagination-icon-svg {
         opacity: 1;
         pointer-events: auto;
       }
     }
   }
-  .pagination-options {
+  .va-pagination-options {
     display: inline-flex;
+    flex-shrink: 0;
     gap: 8px;
     margin-left: 8px;
-    .pagination-jump-page {
+    white-space: nowrap;
+    .va-pagination-jump-page {
       display: inline-flex;
+      flex-shrink: 0;
       gap: 8px;
       align-items: center;
       vertical-align: bottom;
       height: 32px;
+      white-space: nowrap;
       transition: height 0.2s;
-      .pagination-jump-button {
+      .va-pagination-jump-button {
         height: 100%;
         padding: 0 11px;
         border: 1px solid var(--va-border-color);
@@ -651,107 +655,107 @@ function onPageSizeChange(pageSize: number): void {
     }
   }
 }
-.pagination-left {
+.va-pagination-left {
   justify-content: flex-start;
 }
-.pagination-center {
+.va-pagination-center {
   justify-content: center;
 }
-.pagination-right {
+.va-pagination-right {
   justify-content: flex-end;
 }
-.pagination-small {
+.va-pagination-small {
   gap: 4px;
-  .pagination-total-text {
+  .va-pagination-total-text {
     height: 24px;
   }
-  .pagination-item {
+  .va-pagination-item {
     min-width: 24px;
     height: 24px;
   }
-  .pagination-prev,
-  .pagination-next {
+  .va-pagination-prev,
+  .va-pagination-next {
     min-width: 24px;
     height: 24px;
   }
-  .pagination-jump-prev,
-  .pagination-jump-next {
+  .va-pagination-jump-prev,
+  .va-pagination-jump-next {
     min-width: 24px;
     height: 24px;
-    .ellipsis-character {
+    .va-pagination-ellipsis-character {
       line-height: 24px;
     }
   }
-  .pagination-options {
+  .va-pagination-options {
     gap: 4px;
     margin-left: 4px;
-    .pagination-jump-page {
+    .va-pagination-jump-page {
       gap: 4px;
       height: 24px;
-      .pagination-jump-button {
+      .va-pagination-jump-button {
         padding: 0 7px;
       }
     }
   }
 }
-.pagination-middle {
+.va-pagination-middle {
   gap: 6px;
-  .pagination-total-text {
+  .va-pagination-total-text {
     height: 28px;
   }
-  .pagination-item {
+  .va-pagination-item {
     min-width: 28px;
     height: 28px;
   }
-  .pagination-prev,
-  .pagination-next {
+  .va-pagination-prev,
+  .va-pagination-next {
     min-width: 28px;
     height: 28px;
   }
-  .pagination-jump-prev,
-  .pagination-jump-next {
+  .va-pagination-jump-prev,
+  .va-pagination-jump-next {
     min-width: 28px;
     height: 28px;
-    .ellipsis-character {
+    .va-pagination-ellipsis-character {
       line-height: 28px;
     }
   }
-  .pagination-options {
+  .va-pagination-options {
     gap: 6px;
     margin-left: 6px;
-    .pagination-jump-page {
+    .va-pagination-jump-page {
       gap: 6px;
       height: 28px;
-      .pagination-jump-button {
+      .va-pagination-jump-button {
         padding: 0 9px;
       }
-      :deep(.input-wrap) {
-        .input-container {
+      .va-input-wrap {
+        .va-input-container {
           padding: 3px 11px;
         }
       }
     }
   }
 }
-.pagination-disabled {
-  .pagination-prev,
-  .pagination-next {
+.va-pagination-disabled {
+  .va-pagination-prev,
+  .va-pagination-next {
     color: var(--va-text-color-disabled);
     background: var(--va-fill-color-1);
     border-color: var(--va-border-color);
     cursor: not-allowed;
-    .arrow-svg {
+    .va-pagination-arrow-svg {
       color: var(--va-text-color-disabled);
     }
     &:hover {
       background: var(--va-fill-color-1);
       border-color: var(--va-border-color);
-      .arrow-svg {
+      .va-pagination-arrow-svg {
         color: var(--va-text-color-disabled);
       }
     }
   }
-  .pagination-item {
+  .va-pagination-item {
     color: var(--va-text-color-disabled);
     background: var(--va-fill-color-1);
     border-color: var(--va-border-color);
@@ -765,7 +769,7 @@ function onPageSizeChange(pageSize: number): void {
       outline: 0;
     }
   }
-  .pagination-item-active {
+  .va-pagination-item-active {
     color: var(--va-text-color-disabled);
     border-color: var(--va-border-color);
     background-color: var(--va-fill-color-3);
@@ -775,63 +779,63 @@ function onPageSizeChange(pageSize: number): void {
       background-color: var(--va-fill-color-3);
     }
   }
-  .pagination-jump-prev,
-  .pagination-jump-next {
+  .va-pagination-jump-prev,
+  .va-pagination-jump-next {
     color: var(--va-text-color-disabled);
     cursor: not-allowed;
     &:hover {
-      .ellipsis-character {
+      .va-pagination-ellipsis-character {
         opacity: 1;
         pointer-events: none;
       }
-      .icon-svg {
+      .va-pagination-icon-svg {
         opacity: 0;
         pointer-events: none;
       }
     }
     &:focus-visible {
       outline: 0;
-      .ellipsis-character {
+      .va-pagination-ellipsis-character {
         opacity: 1;
         pointer-events: none;
       }
-      .icon-svg {
+      .va-pagination-icon-svg {
         opacity: 0;
         pointer-events: none;
       }
     }
   }
-  .pagination-options {
+  .va-pagination-options {
     color: var(--va-text-color-disabled);
     cursor: not-allowed;
   }
 }
 /* 无边框风格：常态无边框无底色，悬浮出浅底且文字 / 箭头保持默认色，按压再深一档 */
-.pagination-borderless {
-  .pagination-item:not(.pagination-item-active),
-  .pagination-prev,
-  .pagination-next {
+.va-pagination-borderless {
+  .va-pagination-item:not(.va-pagination-item-active),
+  .va-pagination-prev,
+  .va-pagination-next {
     border-color: transparent;
     background: transparent;
-    &:hover:not(.pagination-item-disabled) {
+    &:hover:not(.va-pagination-item-disabled) {
       border-color: transparent;
       background: var(--va-fill-color-2);
       color: var(--va-text-color-1);
-      .arrow-svg {
+      .va-pagination-arrow-svg {
         color: var(--va-text-color-1);
       }
     }
-    &:active:not(.pagination-item-disabled) {
+    &:active:not(.va-pagination-item-disabled) {
       background: var(--va-fill-color-3);
     }
   }
-  .pagination-prev,
-  .pagination-next {
-    &:not(.pagination-item-disabled) .arrow-svg {
+  .va-pagination-prev,
+  .va-pagination-next {
+    &:not(.va-pagination-item-disabled) .va-pagination-arrow-svg {
       color: var(--va-text-color-1);
     }
   }
-  .pagination-item-disabled {
+  .va-pagination-item-disabled {
     border-color: transparent;
     background: transparent;
     &:hover {
@@ -841,10 +845,10 @@ function onPageSizeChange(pageSize: number): void {
   }
 }
 /* 无边框风格禁用态：未选中项保持无边框无底色（仅文字转禁用色），仅选中页保留边框与更深的禁用底色 */
-.pagination-borderless.pagination-disabled {
-  .pagination-item:not(.pagination-item-active),
-  .pagination-prev,
-  .pagination-next {
+.va-pagination-borderless.va-pagination-disabled {
+  .va-pagination-item:not(.va-pagination-item-active),
+  .va-pagination-prev,
+  .va-pagination-next {
     background: transparent;
     border-color: transparent;
     &:hover {
@@ -852,8 +856,8 @@ function onPageSizeChange(pageSize: number): void {
       border-color: transparent;
     }
   }
-  .pagination-item-active,
-  .pagination-item-active:hover {
+  .va-pagination-item-active,
+  .va-pagination-item-active:hover {
     background: var(--va-fill-color-3);
     border-color: var(--va-border-color);
   }

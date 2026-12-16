@@ -10,13 +10,13 @@ afterEach(() => {
 })
 
 /**
- * 取底部内置按钮：Button 根元素为 div.btn-wrap，取消在前、确定在后
+ * 取底部内置按钮：Button 根元素为 div.va-btn-wrap，取消在前、确定在后
  */
 function getCancelButton(): Element | null {
-  return document.body.querySelector('.dialog-footer .btn-wrap')
+  return document.body.querySelector('.va-dialog-footer .va-btn-wrap')
 }
 function getOkButton(): Element | null {
-  const buttons = document.body.querySelectorAll('.dialog-footer .btn-wrap')
+  const buttons = document.body.querySelectorAll('.va-dialog-footer .va-btn-wrap')
   return buttons[buttons.length - 1] ?? null
 }
 
@@ -36,7 +36,7 @@ describe('Dialog', () => {
     const labelledby = dialogEl.getAttribute('aria-labelledby')
     expect(labelledby).toBeTruthy()
     expect(document.getElementById(labelledby as string)).toBeTruthy()
-    const closeBtn = dialogEl.querySelector('button.close-action')
+    const closeBtn = dialogEl.querySelector('button.va-dialog-close-action')
     expect(closeBtn).toBeTruthy()
     expect(closeBtn?.getAttribute('aria-label')).toBe('关闭')
     wrapper.unmount()
@@ -59,7 +59,7 @@ describe('Dialog', () => {
     })
     await wrapper.vm.$nextTick()
     const dialogEl = document.body.querySelector('[role="dialog"]') as HTMLElement
-    expect(dialogEl.querySelector('button.close-action')).toBeNull()
+    expect(dialogEl.querySelector('button.va-dialog-close-action')).toBeNull()
     wrapper.unmount()
   })
 
@@ -105,7 +105,7 @@ describe('Dialog', () => {
     api?.open({ title: '命令式', content: '点击确定后自动关闭' })
     await flushPromises()
 
-    const container = document.body.querySelector('.dialog-container') as HTMLElement
+    const container = document.body.querySelector('.va-dialog-container') as HTMLElement
     expect(container).toBeTruthy()
     expect(container.style.display).not.toBe('none')
 
@@ -132,7 +132,7 @@ describe('Dialog', () => {
     await wrapper.vm.$nextTick()
     api?.open({ title: '首次点击', transformOrigin: 'mouse' })
     await flushPromises()
-    const container = document.body.querySelector('.dialog-container') as HTMLElement
+    const container = document.body.querySelector('.va-dialog-container') as HTMLElement
     const enterOrigin = container.style.transformOrigin
     // 先卸载再断言：断言失败时也不会残留 DOM 污染后续用例
     wrapper.unmount()
@@ -160,7 +160,7 @@ describe('Dialog', () => {
     await wrapper.vm.$nextTick()
     api?.open({ title: '过期窗口', transformOrigin: 'mouse' })
     await flushPromises()
-    const container = document.body.querySelector('.dialog-container') as HTMLElement
+    const container = document.body.querySelector('.va-dialog-container') as HTMLElement
     const origin = container.style.transformOrigin
     wrapper.unmount()
     expect(origin).not.toContain('60px')
@@ -184,7 +184,7 @@ describe('Dialog', () => {
     document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 100, clientY: 120 }))
     api?.open({ title: '离场原点', transformOrigin: 'mouse' })
     await flushPromises()
-    const container = document.body.querySelector('.dialog-container') as HTMLElement
+    const container = document.body.querySelector('.va-dialog-container') as HTMLElement
     const enterOrigin = container.style.transformOrigin
     expect(enterOrigin).toContain('100px')
     expect(enterOrigin).toContain('120px')
@@ -231,7 +231,7 @@ describe('Dialog', () => {
     })
     await wrapper.vm.$nextTick()
     const dialogEl = document.body.querySelector('[role="dialog"]') as HTMLElement
-    expect(dialogEl.querySelector('.dialog-header')).toBeNull()
+    expect(dialogEl.querySelector('.va-dialog-header')).toBeNull()
     wrapper.unmount()
   })
 
@@ -252,11 +252,11 @@ describe('Dialog', () => {
     // 关闭保留实例：它仍滞留在栈中，但不影响其它弹窗各自响应 Esc
     kept.destroy()
     await flushPromises()
-    const aliveEl = document.body.querySelector(`.dialog-container[data-key="${alive.key}"]`) as HTMLElement
+    const aliveEl = document.body.querySelector(`.va-dialog-container[data-key="${alive.key}"]`) as HTMLElement
     expect(aliveEl.style.display).not.toBe('none')
 
     // 从 alive 的弹窗主体派发（等价于焦点在其中）
-    const aliveBody = aliveEl.querySelector('.dialog-body-wrap') as HTMLElement
+    const aliveBody = aliveEl.querySelector('.va-dialog-body-wrap') as HTMLElement
     aliveBody.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await flushPromises()
     expect(aliveEl.style.display).toBe('none')
@@ -266,7 +266,7 @@ describe('Dialog', () => {
   it('焦点不在弹窗内时 Esc 不响应（元素级监听的既有边界）', async () => {
     const wrapper = mount(Dialog, { props: { open: true, title: '标题' } })
     await wrapper.vm.$nextTick()
-    const el = document.body.querySelector('.dialog-container') as HTMLElement
+    const el = document.body.querySelector('.va-dialog-container') as HTMLElement
     expect(el.style.display).not.toBe('none')
 
     // 焦点在弹窗外时 keydown 不经过弹窗主体，Esc 不响应
@@ -289,9 +289,9 @@ describe('Dialog', () => {
     await wrapper.vm.$nextTick()
     const handle = api!.open({ title: 'Esc 被内部消费' })
     await flushPromises()
-    const el = document.body.querySelector(`.dialog-container[data-key="${handle.key}"]`) as HTMLElement
+    const el = document.body.querySelector(`.va-dialog-container[data-key="${handle.key}"]`) as HTMLElement
     // 模拟 Select 之类打开下拉的组件：Esc 应先关下拉而不是关弹窗
-    const inner = el.querySelector('.dialog-content') as HTMLElement
+    const inner = el.querySelector('.va-dialog-content') as HTMLElement
     inner.addEventListener('keydown', (e: KeyboardEvent) => e.stopPropagation())
     inner.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await flushPromises()
@@ -315,10 +315,10 @@ describe('Dialog', () => {
     api!.open({ title: '低层', zIndex: 1000 })
     await flushPromises()
     // DOM 顺序与入栈顺序一致：高层遮罩在前
-    const higherMask = document.querySelectorAll('.dialog-mask')[0]
+    const higherMask = document.querySelectorAll('.va-dialog-mask')[0]
     higherMask.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
-    const higherEl = document.body.querySelector(`.dialog-container[data-key="${higher.key}"]`) as HTMLElement
+    const higherEl = document.body.querySelector(`.va-dialog-container[data-key="${higher.key}"]`) as HTMLElement
     expect(higherEl.style.display).toBe('none')
     wrapper.unmount()
   })
@@ -347,13 +347,13 @@ describe('Dialog', () => {
     await flushPromises()
     const handleB = apiB!.open({ title: 'B' })
     await flushPromises()
-    const elA = document.body.querySelector(`.dialog-container[data-key="${handleA.key}"]`) as HTMLElement
-    const elB = document.body.querySelector(`.dialog-container[data-key="${handleB.key}"]`) as HTMLElement
+    const elA = document.body.querySelector(`.va-dialog-container[data-key="${handleA.key}"]`) as HTMLElement
+    const elB = document.body.querySelector(`.va-dialog-container[data-key="${handleB.key}"]`) as HTMLElement
     expect(elA.style.display).not.toBe('none')
     expect(elB.style.display).not.toBe('none')
 
     // keydown 从 B 的弹窗主体派发（等价于焦点在 B 内）：只有 B 的监听会收到
-    const bodyB = elB.querySelector('.dialog-body-wrap') as HTMLElement
+    const bodyB = elB.querySelector('.va-dialog-body-wrap') as HTMLElement
     bodyB.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await flushPromises()
     expect(elB.style.display).toBe('none')
@@ -367,7 +367,7 @@ describe('Dialog', () => {
       props: { open: true, title: '标题', mask: false }
     })
     await wrapper.vm.$nextTick()
-    const mask = document.body.querySelector('.dialog-mask') as HTMLElement
+    const mask = document.body.querySelector('.va-dialog-mask') as HTMLElement
     expect(mask).toBeTruthy()
     // v-show 保留 DOM 但隐藏，遮罩不接收点击、背景可交互
     expect(mask.style.display).toBe('none')
@@ -385,9 +385,9 @@ describe('Dialog', () => {
       }
     })
     await wrapper.vm.$nextTick()
-    expect(document.body.querySelector('.dialog-mask')?.classList.contains('my-mask')).toBe(true)
-    expect(document.body.querySelector('.dialog-container')?.classList.contains('my-container')).toBe(true)
-    expect(document.body.querySelector('.dialog-wrap')?.classList.contains('my-wrap')).toBe(true)
+    expect(document.body.querySelector('.va-dialog-mask')?.classList.contains('my-mask')).toBe(true)
+    expect(document.body.querySelector('.va-dialog-container')?.classList.contains('my-container')).toBe(true)
+    expect(document.body.querySelector('.va-dialog-wrap')?.classList.contains('my-wrap')).toBe(true)
     wrapper.unmount()
   })
 
@@ -423,7 +423,7 @@ describe('Dialog', () => {
     expect(dialogEl).toBeTruthy()
     expect(dialogEl.textContent).toContain('预渲染内容')
     // 关闭态经 v-show 隐藏：不可见、不接收交互，但不影响已渲染的内容
-    const container = document.body.querySelector('.dialog-container') as HTMLElement
+    const container = document.body.querySelector('.va-dialog-container') as HTMLElement
     expect(container.style.display).toBe('none')
     wrapper.unmount()
   })
@@ -446,7 +446,7 @@ describe('Dialog', () => {
     await wrapper.vm.$nextTick()
     await wrapper.setProps({ open: true })
     await wrapper.vm.$nextTick()
-    const container = document.body.querySelector('.dialog-container') as HTMLElement
+    const container = document.body.querySelector('.va-dialog-container') as HTMLElement
     expect(container).toBeTruthy()
     expect(container.style.display).not.toBe('none')
     wrapper.unmount()
@@ -455,13 +455,13 @@ describe('Dialog', () => {
 
 // 回归守护：根节点是 Teleport 时 Vue 无法自动继承 attrs，会丢弃 class / style 并告警
 describe('Dialog 属性透传', () => {
-  it('class / style 透传到最外层容器 .dialog-wrap', async () => {
+  it('class / style 透传到最外层容器 .va-dialog-wrap', async () => {
     const wrapper = mount(Dialog, {
       props: { open: true, title: '标题' },
       attrs: { class: 'custom-class', style: 'color: red;' }
     })
     await wrapper.vm.$nextTick()
-    const wrap = document.body.querySelector<HTMLElement>('.dialog-wrap')
+    const wrap = document.body.querySelector<HTMLElement>('.va-dialog-wrap')
     expect(wrap?.classList.contains('custom-class')).toBe(true)
     expect(wrap?.getAttribute('style')).toContain('color: red')
     wrapper.unmount()

@@ -503,12 +503,14 @@ function onToNotification() {
       <va-button type="danger" @click="maxCountNotification?.destroyAll()">全部销毁</va-button>
     </va-space>
     <h2 class="mt30 mb10">鼠标移入保持显示</h2>
-    <va-notification-provider :keep-alive-on-hover="true" @ready="hoverNotification = $event" />
-    <va-notification-provider :keep-alive-on-hover="false" @ready="noHoverNotification = $event" />
-    <va-space>
-      <va-button type="primary" @click="onHoverPauseNotification">hover 暂停关闭</va-button>
-      <va-button type="primary" @click="onHoverNoPauseNotification">hover 不暂停关闭</va-button>
-    </va-space>
+    <va-config-provider :base-z-index="1040">
+      <va-notification-provider :keep-alive-on-hover="true" @ready="hoverNotification = $event" />
+      <va-notification-provider :keep-alive-on-hover="false" @ready="noHoverNotification = $event" />
+      <va-space>
+        <va-button type="primary" @click="onHoverPauseNotification">hover 暂停关闭</va-button>
+        <va-button type="primary" @click="onHoverNoPauseNotification">hover 不暂停关闭</va-button>
+      </va-space>
+    </va-config-provider>
     <h2 class="mt30 mb10">自定义挂载容器</h2>
     <div id="notification-to-container" class="teleport-container"></div>
     <va-notification-provider v-if="toReady" to="#notification-to-container" @ready="toNotification = $event" />
@@ -552,7 +554,7 @@ function onToNotification() {
 /* 通知通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式 */
 .custom-notification-class {
   color: #d4380d;
-  .notification-title {
+  .va-notification-title {
     font-weight: 500;
   }
 }

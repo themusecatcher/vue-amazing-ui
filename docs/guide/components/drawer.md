@@ -994,7 +994,7 @@ p {
 | push | 用于设置多层 `Drawer` 的推动行为 | boolean &#124; { distance: string &#124; number } | \{ distance: 180 } |
 | blockScroll | 是否在打开时禁用 `body` 滚动 | boolean | true |
 
-> 组件上的 `class` / `style` 透传到最外层容器 `.drawer-wrap`（等价于 `rootClassName` / `rootStyle`）。
+> 组件上的 `class` / `style` 透传到最外层容器 `.va-drawer-wrap`（等价于 `rootClassName` / `rootStyle`）。
 
 ## Slots
 

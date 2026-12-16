@@ -638,7 +638,7 @@ function onThemeError() {
 
 <br/>
 
-_组件级配置属性：设置在 `<va-loading-bar-provider>` 上，透传给内部 `LoadingBar`；`class` / `style` 作用于其容器 `.loading-bar-wrap`，等价于 `containerClass` / `containerStyle`_
+_组件级配置属性：设置在 `<va-loading-bar-provider>` 上，透传给内部 `LoadingBar`；`class` / `style` 作用于其容器 `.va-loading-bar-wrap`，等价于 `containerClass` / `containerStyle`_
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |

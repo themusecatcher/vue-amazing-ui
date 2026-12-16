@@ -56,7 +56,7 @@ function getTargetUrl(route: Route): string {
 </script>
 <template>
   <div
-    class="breadcrumb-wrap"
+    class="va-breadcrumb-wrap"
     :class="breadcrumbClass"
     :style="[
       `
@@ -71,13 +71,13 @@ function getTargetUrl(route: Route): string {
       breadcrumbStyle
     ]"
   >
-    <div class="breadcrumb-item" v-for="(route, index) in routes" :key="index">
+    <div class="va-breadcrumb-item" v-for="(route, index) in routes" :key="index">
       <component
         :is="route.path ? 'a' : 'span'"
-        class="breadcrumb-link"
+        class="va-breadcrumb-link"
         :class="{
-          'link-hover': route.path,
-          'link-active': index === breadcrumbAmount - 1
+          'va-breadcrumb-link-hover': route.path,
+          'va-breadcrumb-link-active': index === breadcrumbAmount - 1
         }"
         :style="`max-width: ${maxWidth}px;`"
         :href="getTargetUrl(route)"
@@ -86,7 +86,7 @@ function getTargetUrl(route: Route): string {
       >
         {{ route.name }}
       </component>
-      <span v-if="index < breadcrumbAmount - 1" class="breadcrumb-separator" :style="separatorStyle">
+      <span v-if="index < breadcrumbAmount - 1" class="va-breadcrumb-separator" :style="separatorStyle">
         <slot name="separator" :route="route" :index="index">
           <span v-if="separator">{{ separator }}</span>
           <svg
@@ -108,18 +108,18 @@ function getTargetUrl(route: Route): string {
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.breadcrumb-wrap {
+<style lang="less">
+.va-breadcrumb-wrap {
   font-size: 14px;
   color: var(--breadcrumb-color);
   line-height: 1.5714285714285714;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  .breadcrumb-item {
+  .va-breadcrumb-item {
     display: inline-flex;
     align-items: center;
-    .breadcrumb-link {
+    .va-breadcrumb-link {
       display: inline-block;
       color: var(--breadcrumb-color);
       overflow: hidden;
@@ -133,22 +133,22 @@ function getTargetUrl(route: Route): string {
         color 0.2s,
         background-color 0.2s;
     }
-    .link-hover {
+    .va-breadcrumb-link-hover {
       cursor: pointer;
       &:hover {
         background-color: var(--breadcrumb-bg-color-hover);
         color: var(--breadcrumb-color-hover);
       }
     }
-    .link-active {
+    .va-breadcrumb-link-active {
       color: var(--breadcrumb-color-active);
     }
-    .breadcrumb-separator {
+    .va-breadcrumb-separator {
       display: inline-flex;
       align-items: center;
       margin: 0 4px;
       color: var(--breadcrumb-separator-color);
-      :deep(svg) {
+      svg {
         margin-left: -2px;
         margin-right: -2px;
         fill: currentColor;

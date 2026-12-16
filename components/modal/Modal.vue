@@ -62,8 +62,8 @@ export interface Props {
   contentClass?: string // 自定义内容类名
   contentStyle?: CSSProperties // 自定义内容样式
   scrollbarProps?: ScrollbarProps // Scrollbar 组件属性配置，用于设置内容滚动条的样式
-  bodyClass?: string // 自定义弹窗卡片（.modal-body-wrap）类名，用于定制背景 / 圆角 / 阴影等外观
-  bodyStyle?: CSSProperties // 自定义弹窗卡片（.modal-body-wrap）样式，用于定制背景 / 圆角 / 阴影等外观
+  bodyClass?: string // 自定义弹窗卡片（.va-modal-body-wrap）类名，用于定制背景 / 圆角 / 阴影等外观
+  bodyStyle?: CSSProperties // 自定义弹窗卡片（.va-modal-body-wrap）样式，用于定制背景 / 圆角 / 阴影等外观
   cancelText?: string // 取消按钮文字
   cancelProps?: ButtonProps // 取消按钮 props 配置，参考 Button 组件 Props
   okText?: string // 确认按钮文字
@@ -87,10 +87,10 @@ export interface Props {
   maskClosable?: boolean // 点击蒙层是否允许关闭
   maskClass?: string // 自定义蒙层类名
   maskStyle?: CSSProperties // 自定义蒙层样式
-  wrapClass?: string // 自定义外层容器（.modal-wrap）类名，多实例同时打开时以栈顶为准
-  wrapStyle?: CSSProperties // 自定义外层容器（.modal-wrap）样式，多实例同时打开时以栈顶为准
-  containerClass?: string // 自定义弹窗定位层（.modal-container）类名，用于覆盖 width / top / zIndex 等定位表现
-  containerStyle?: CSSProperties // 自定义弹窗定位层（.modal-container）样式，优先级高于 width / top / zIndex 等内置样式；定制背景 / 圆角 / 阴影等卡片外观请用 bodyClass / bodyStyle
+  wrapClass?: string // 自定义外层容器（.va-modal-wrap）类名，多实例同时打开时以栈顶为准
+  wrapStyle?: CSSProperties // 自定义外层容器（.va-modal-wrap）样式，多实例同时打开时以栈顶为准
+  containerClass?: string // 自定义弹窗定位层（.va-modal-container）类名，用于覆盖 width / top / zIndex 等定位表现
+  containerStyle?: CSSProperties // 自定义弹窗定位层（.va-modal-container）样式，优先级高于 width / top / zIndex 等内置样式；定制背景 / 圆角 / 阴影等卡片外观请用 bodyClass / bodyStyle
   zIndex?: number // 模态框层级，遮罩取该值，弹窗取该值 + 10；未传时使用默认层级（遮罩 1000 / 弹窗 1010），或由 ConfigProvider 的 baseZIndex 分配
   autoFocusButton?: 'ok' | 'cancel' // 打开时自动聚焦的按钮。Esc 监听绑定在弹窗主体上，必须聚焦到弹窗内才会响应
   focusTriggerAfterClose?: boolean // 关闭后是否将焦点归还给触发元素
@@ -123,8 +123,8 @@ export interface ModalOptions {
   contentClass?: string // 自定义内容类名
   contentStyle?: CSSProperties // 自定义内容样式
   scrollbarProps?: ScrollbarProps // Scrollbar 组件属性配置，用于设置内容滚动条的样式
-  bodyClass?: string // 自定义弹窗卡片（.modal-body-wrap）类名，用于定制背景 / 圆角 / 阴影等外观
-  bodyStyle?: CSSProperties // 自定义弹窗卡片（.modal-body-wrap）样式，用于定制背景 / 圆角 / 阴影等外观
+  bodyClass?: string // 自定义弹窗卡片（.va-modal-body-wrap）类名，用于定制背景 / 圆角 / 阴影等外观
+  bodyStyle?: CSSProperties // 自定义弹窗卡片（.va-modal-body-wrap）样式，用于定制背景 / 圆角 / 阴影等外观
   showCancel?: boolean // 是否显示取消按钮，仅 confirm / erase 双按钮形态生效，默认 true；其余形态该配置不生效
   cancelText?: string // 取消按钮文字
   cancelProps?: ButtonProps // 取消按钮 props 配置，参考 Button 组件 Props
@@ -147,10 +147,10 @@ export interface ModalOptions {
   maskClosable?: boolean // 点击蒙层是否允许关闭
   maskClass?: string // 自定义蒙层类名
   maskStyle?: CSSProperties // 自定义蒙层样式
-  wrapClass?: string // 自定义外层容器（.modal-wrap）类名，多实例同时打开时以栈顶为准
-  wrapStyle?: CSSProperties // 自定义外层容器（.modal-wrap）样式，多实例同时打开时以栈顶为准
-  containerClass?: string // 自定义弹窗定位层（.modal-container）类名，用于覆盖 width / top / zIndex 等定位表现
-  containerStyle?: CSSProperties // 自定义弹窗定位层（.modal-container）样式，优先级高于 width / top / zIndex 等内置样式；定制背景 / 圆角 / 阴影等卡片外观请用 bodyClass / bodyStyle
+  wrapClass?: string // 自定义外层容器（.va-modal-wrap）类名，多实例同时打开时以栈顶为准
+  wrapStyle?: CSSProperties // 自定义外层容器（.va-modal-wrap）样式，多实例同时打开时以栈顶为准
+  containerClass?: string // 自定义弹窗定位层（.va-modal-container）类名，用于覆盖 width / top / zIndex 等定位表现
+  containerStyle?: CSSProperties // 自定义弹窗定位层（.va-modal-container）样式，优先级高于 width / top / zIndex 等内置样式；定制背景 / 圆角 / 阴影等卡片外观请用 bodyClass / bodyStyle
   zIndex?: number // 单实例层级，遮罩取该值，弹窗取该值 + 10；未传时回退到组件级 zIndex，再回退到默认层级（1000 / 1010）或 ConfigProvider 的 baseZIndex 分配
   autoFocusButton?: 'ok' | 'cancel'
   focusTriggerAfterClose?: boolean // 关闭后是否将焦点归还给触发元素
@@ -367,7 +367,7 @@ function itemStyle(item: ModalItem): CSSProperties {
   return style
 }
 function itemIconClass(item: ModalItem): string {
-  return `icon-${item.mode}`
+  return `va-modal-icon-${item.mode}`
 }
 /** 内置双按钮组形态：仅 confirm / erase 具备；notice 为单按钮形态，custom 无内置按钮组，二者均不参与 */
 function isConfirmMode(item: ModalItem): boolean {
@@ -428,7 +428,7 @@ function contentHeightStyle(item: ModalItem): CSSProperties {
 }
 /** 标题元素 id，供 aria-labelledby 关联（无标题时不设置该属性） */
 function titleId(item: ModalItem): string {
-  return `modal-title-${item.key}`
+  return `va-modal-title-${item.key}`
 }
 /**
  * 内容渲染判定：renderBeforeOpen 为 true 时常驻；destroyOnClose 为 false 时内容常驻（DOM 保留）
@@ -525,7 +525,7 @@ function onAfterEnter(el: Element): void {
     return
   }
   const container = el as HTMLElement
-  const defaultTarget = container.querySelector<HTMLElement>('.modal-body-wrap') ?? modalWrapRef.value ?? container
+  const defaultTarget = container.querySelector<HTMLElement>('.va-modal-body-wrap') ?? modalWrapRef.value ?? container
   const autoFocusButton = getComputedValue(item, 'autoFocusButton')
   if (autoFocusButton === undefined) {
     defaultTarget.focus({ preventScroll: true })
@@ -851,7 +851,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
       v-show="showModalWrap"
       tabindex="-1"
       ref="modalWrapRef"
-      class="modal-wrap"
+      class="va-modal-wrap"
       :class="getComputedValue(topOpenItem, 'wrapClass')"
       :style="[
         getComputedValue(topOpenItem, 'wrapStyle'),
@@ -870,11 +870,11 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
     >
       <template v-for="item in modalList" :key="item.key">
         <!-- layer 自身 pointer-events: none，click.self 永不触发，遮罩点击统一由 mask 处理 -->
-        <div class="modal-layer">
-          <Transition name="fade" appear>
+        <div class="va-modal-layer">
+          <Transition name="va-modal-fade" appear>
             <div
               v-show="item.open && getComputedValue(item, 'mask')"
-              class="modal-mask"
+              class="va-modal-mask"
               aria-hidden="true"
               :class="getComputedValue(item, 'maskClass')"
               :style="[getComputedValue(item, 'maskStyle'), { zIndex: itemZIndex(item) }]"
@@ -882,14 +882,14 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
             ></div>
           </Transition>
           <Transition
-            name="zoom"
+            name="va-modal-zoom"
             appear
-            enter-from-class="zoom-enter"
-            enter-active-class="zoom-enter"
-            enter-to-class="zoom-enter zoom-enter-active"
-            leave-from-class="zoom-leave"
-            leave-active-class="zoom-leave zoom-leave-active"
-            leave-to-class="zoom-leave zoom-leave-active"
+            enter-from-class="va-modal-zoom-enter"
+            enter-active-class="va-modal-zoom-enter"
+            enter-to-class="va-modal-zoom-enter va-modal-zoom-enter-active"
+            leave-from-class="va-modal-zoom-leave"
+            leave-active-class="va-modal-zoom-leave va-modal-zoom-leave-active"
+            leave-to-class="va-modal-zoom-leave va-modal-zoom-leave-active"
             @before-enter="onBeforeEnter"
             @after-enter="onAfterEnter"
             @after-leave="onAfterLeave"
@@ -899,13 +899,16 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
               :ref="(el: unknown) => setContainerEl(item.key, el)"
               :data-key="item.key"
               data-va-floating-mount=""
-              class="modal-container"
-              :class="[getComputedValue(item, 'containerClass'), { 'is-centered': getComputedValue(item, 'centered') }]"
+              class="va-modal-container"
+              :class="[
+                getComputedValue(item, 'containerClass'),
+                { 'va-modal-is-centered': getComputedValue(item, 'centered') }
+              ]"
               :style="[itemStyle(item), getComputedValue(item, 'containerStyle')]"
             >
               <ModalRenderHost v-if="shouldRenderBody(item)" :render="resolveModalRender(item)">
                 <div
-                  class="modal-body-wrap"
+                  class="va-modal-body-wrap"
                   tabindex="-1"
                   role="dialog"
                   aria-modal="true"
@@ -917,16 +920,16 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                   <button
                     v-if="getComputedValue(item, 'closable')"
                     type="button"
-                    class="close-action"
+                    class="va-modal-close-action"
                     :tabindex="getComputedValue(item, 'closeFocusable') ? 0 : -1"
                     aria-label="关闭"
                     @click="onCancel(item.key, $event)"
                   >
                     <slot name="closeIcon">
-                      <component v-if="closeIconNode(item)" :is="closeIconNode(item)" class="icon-svg" />
+                      <component v-if="closeIconNode(item)" :is="closeIconNode(item)" class="va-modal-icon-svg" />
                       <svg
                         v-else
-                        class="icon-svg"
+                        class="va-modal-icon-svg"
                         focusable="false"
                         data-icon="close"
                         width="1em"
@@ -941,16 +944,19 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                       </svg>
                     </slot>
                   </button>
-                  <div class="modal-body">
+                  <div class="va-modal-body">
                     <div
-                      class="modal-header"
-                      :class="[itemIconClass(item), { 'header-with-close': getComputedValue(item, 'closable') }]"
+                      class="va-modal-header"
+                      :class="[
+                        itemIconClass(item),
+                        { 'va-modal-header-with-close': getComputedValue(item, 'closable') }
+                      ]"
                     >
                       <slot name="icon">
-                        <component v-if="iconNode(item)" :is="iconNode(item)" class="icon-svg" />
+                        <component v-if="iconNode(item)" :is="iconNode(item)" class="va-modal-icon-svg" />
                         <svg
                           v-else-if="isConfirmMode(item)"
-                          class="icon-svg"
+                          class="va-modal-icon-svg"
                           focusable="false"
                           data-icon="exclamation-circle"
                           width="1em"
@@ -968,7 +974,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                         </svg>
                         <svg
                           v-else-if="item.mode === 'info'"
-                          class="icon-svg"
+                          class="va-modal-icon-svg"
                           focusable="false"
                           data-icon="info-circle"
                           width="1em"
@@ -983,7 +989,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                         </svg>
                         <svg
                           v-else-if="item.mode === 'success'"
-                          class="icon-svg"
+                          class="va-modal-icon-svg"
                           focusable="false"
                           data-icon="check-circle"
                           width="1em"
@@ -998,7 +1004,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                         </svg>
                         <svg
                           v-else-if="item.mode === 'error'"
-                          class="icon-svg"
+                          class="va-modal-icon-svg"
                           focusable="false"
                           data-icon="close-circle"
                           width="1em"
@@ -1014,7 +1020,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                         </svg>
                         <svg
                           v-else-if="item.mode === 'warning'"
-                          class="icon-svg"
+                          class="va-modal-icon-svg"
                           focusable="false"
                           data-icon="exclamation-circle"
                           width="1em"
@@ -1030,7 +1036,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                       </slot>
                       <div
                         :id="titleId(item)"
-                        class="modal-title"
+                        class="va-modal-title"
                         :class="getComputedValue(item, 'titleClass')"
                         :style="getComputedValue(item, 'titleStyle')"
                       >
@@ -1040,12 +1046,12 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                       </div>
                     </div>
                     <Scrollbar
-                      class="modal-content-scroll"
+                      class="va-modal-content-scroll"
                       :style="contentHeightStyle(item)"
                       v-bind="getComputedValue(item, 'scrollbarProps')"
                     >
                       <div
-                        class="modal-content"
+                        class="va-modal-content"
                         :class="getComputedValue(item, 'contentClass')"
                         :style="getComputedValue(item, 'contentStyle')"
                       >
@@ -1055,13 +1061,13 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
                       </div>
                     </Scrollbar>
                   </div>
-                  <div v-if="showFooter(item)" class="modal-btns">
+                  <div v-if="showFooter(item)" class="va-modal-btns">
                     <component v-if="isFooterFn(item)" :is="footerNode(item)" />
                     <slot v-else name="footer">
                       <template v-if="isConfirmMode(item)">
                         <Button
                           v-if="showCancelBtn(item)"
-                          class="mr8"
+                          class="va-modal-mr8"
                           :ref="(el: unknown) => setCancelBtnEl(item.key, el)"
                           @click="onCancel(item.key, $event)"
                           v-bind="getComputedValue(item, 'cancelProps')"
@@ -1099,16 +1105,16 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
     </div>
   </Teleport>
 </template>
-<style lang="less" scoped>
-.fade-enter-active,
-.fade-leave-active {
+<style lang="less">
+.va-modal-fade-enter-active,
+.va-modal-fade-leave-active {
   transition: opacity 0.2s linear;
 }
-.fade-enter-from,
-.fade-leave-to {
+.va-modal-fade-enter-from,
+.va-modal-fade-leave-to {
   opacity: 0;
 }
-.zoom-enter {
+.va-modal-zoom-enter {
   transform: none;
   opacity: 0;
   animation-duration: 0.3s;
@@ -1116,10 +1122,10 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
   animation-play-state: paused;
 }
-.zoom-enter-active {
-  animation-name: zoomIn;
+.va-modal-zoom-enter-active {
+  animation-name: va-modal-zoom-in;
   animation-play-state: running;
-  @keyframes zoomIn {
+  @keyframes va-modal-zoom-in {
     0% {
       transform: scale(0.2);
       opacity: 0;
@@ -1130,17 +1136,17 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
     }
   }
 }
-.zoom-leave {
+.va-modal-zoom-leave {
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.zoom-leave-active {
-  animation-name: zoomOut;
+.va-modal-zoom-leave-active {
+  animation-name: va-modal-zoom-out;
   animation-play-state: running;
   pointer-events: none;
-  @keyframes zoomOut {
+  @keyframes va-modal-zoom-out {
     0% {
       transform: scale(1);
       opacity: 1;
@@ -1151,7 +1157,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
     }
   }
 }
-.modal-mask {
+.va-modal-mask {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -1159,14 +1165,14 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
   background: var(--va-mask-color);
   pointer-events: auto;
 }
-.modal-wrap {
+.va-modal-wrap {
   position: fixed;
   inset: 0;
   overflow: hidden;
   outline: 0;
   pointer-events: none;
 }
-.modal-layer {
+.va-modal-layer {
   position: fixed;
   inset: 0;
   overflow: auto;
@@ -1174,7 +1180,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
   display: flex;
   flex-direction: column;
   pointer-events: none;
-  .modal-container {
+  .va-modal-container {
     position: relative;
     width: auto;
     max-width: calc(100vw - 32px);
@@ -1185,12 +1191,12 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
     padding-bottom: 24px;
     outline: none;
     pointer-events: auto;
-    &.is-centered {
+    &.va-modal-is-centered {
       margin-top: auto;
       margin-bottom: auto;
       padding-bottom: 0;
     }
-    .modal-body-wrap {
+    .va-modal-body-wrap {
       position: relative;
       outline: none;
       word-break: break-word;
@@ -1199,18 +1205,19 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
       border-radius: 8px;
       max-width: 100%;
       box-shadow: var(--va-popup-shadow);
-      .modal-body {
+      .va-modal-body {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        .modal-header {
+        .va-modal-header {
           display: flex;
           align-items: center;
           /* 显示关闭按钮时为标题预留空间，避免被右上角按钮遮挡 */
-          &.header-with-close {
+          &.va-modal-header-with-close {
             max-width: calc(100% - 24px);
           }
-          :deep(svg) {
+          > svg,
+          > :not(.va-modal-title) svg {
             flex-shrink: 0;
             align-self: flex-start;
             display: inline-block;
@@ -1219,7 +1226,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
             font-size: 22px;
             fill: currentColor;
           }
-          .modal-title {
+          .va-modal-title {
             display: inline-block;
             font-size: 16px;
             color: var(--va-modal-title-color, var(--va-text-color-1));
@@ -1227,36 +1234,36 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
             font-weight: 600;
           }
         }
-        .icon-info {
+        .va-modal-icon-info {
           color: var(--va-cp-modal-primary-color, var(--va-primary-color));
         }
-        .icon-success {
+        .va-modal-icon-success {
           color: var(--va-success-color);
         }
-        .icon-error {
+        .va-modal-icon-error {
           color: var(--va-error-color);
         }
-        .icon-warning {
+        .va-modal-icon-warning {
           color: var(--va-warning-color);
         }
-        .icon-confirm {
+        .va-modal-icon-confirm {
           color: var(--modal-confirm-color);
         }
-        .icon-erase {
+        .va-modal-icon-erase {
           color: var(--modal-erase-color);
         }
-        .modal-content-scroll {
+        .va-modal-content-scroll {
           flex-basis: 100%;
           margin-top: 8px;
           margin-left: 34px;
           max-width: calc(100% - 34px);
         }
-        .modal-content {
+        .va-modal-content {
           font-size: 14px;
           color: var(--va-modal-text-color, var(--va-text-color-1));
         }
       }
-      .close-action {
+      .va-modal-close-action {
         position: absolute;
         top: 20px;
         right: 18px;
@@ -1275,7 +1282,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
         align-items: center;
         justify-content: center;
         transition: background 0.2s;
-        :deep(.icon-svg) {
+        .va-modal-icon-svg {
           font-size: 16px;
           color: var(--va-text-color-3);
           fill: currentColor;
@@ -1286,13 +1293,13 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
         }
         &:hover {
           background: var(--va-fill-color-2);
-          :deep(.icon-svg) {
+          .va-modal-icon-svg {
             color: var(--va-text-color-1);
           }
         }
         &:active {
           background: var(--va-fill-color-3);
-          :deep(.icon-svg) {
+          .va-modal-icon-svg {
             color: var(--va-text-color-1);
           }
         }
@@ -1301,10 +1308,10 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
           outline-offset: 1px;
         }
       }
-      .modal-btns {
+      .va-modal-btns {
         margin-top: 12px;
         text-align: right;
-        .mr8 {
+        .va-modal-mr8 {
           margin-right: 8px;
         }
       }

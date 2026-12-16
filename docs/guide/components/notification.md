@@ -599,7 +599,7 @@ function onIconRenderFn() {
 // 通知通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
 .custom-notification-class {
   color: #d4380d;
-  .notification-title {
+  .va-notification-title {
     font-weight: 500;
   }
 }
@@ -643,7 +643,7 @@ function onStyleCustom() {
 // 通知通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
 .custom-notification-class {
   color: #d4380d;
-  .notification-title {
+  .va-notification-title {
     font-weight: 500;
   }
 }
@@ -1277,13 +1277,17 @@ function onMaxCountNotification() {
 
 ## 鼠标移入保持显示
 
-<va-notification-provider :keep-alive-on-hover="true" @ready="hoverNotification = $event" />
-<va-notification-provider :keep-alive-on-hover="false" @ready="noHoverNotification = $event" />
+_两个局部 Provider 各自独立实例，默认同处 `Notification` 的默认层级 `1040`；未传 `baseZIndex` 时同层按 DOM 顺序叠放，故此处用 `ConfigProvider` 的 `baseZIndex` 开启「后出现者在上」_
 
-<va-space>
-  <va-button type="primary" @click="onHoverPauseNotification">hover 暂停关闭</va-button>
-  <va-button type="primary" @click="onHoverNoPauseNotification">hover 不暂停关闭</va-button>
-</va-space>
+<va-config-provider :base-z-index="1040">
+  <va-notification-provider :keep-alive-on-hover="true" @ready="hoverNotification = $event" />
+  <va-notification-provider :keep-alive-on-hover="false" @ready="noHoverNotification = $event" />
+
+  <va-space>
+    <va-button type="primary" @click="onHoverPauseNotification">hover 暂停关闭</va-button>
+    <va-button type="primary" @click="onHoverNoPauseNotification">hover 不暂停关闭</va-button>
+  </va-space>
+</va-config-provider>
 
 ::: details Show Code
 
@@ -1312,12 +1316,14 @@ function onHoverNoPauseNotification() {
 }
 </script>
 <template>
-  <va-notification-provider :keep-alive-on-hover="true" @ready="hoverNotification = $event" />
-  <va-notification-provider :keep-alive-on-hover="false" @ready="noHoverNotification = $event" />
-  <va-space>
-    <va-button type="primary" @click="onHoverPauseNotification">hover 暂停关闭</va-button>
-    <va-button type="primary" @click="onHoverNoPauseNotification">hover 不暂停关闭</va-button>
-  </va-space>
+  <va-config-provider :base-z-index="1040">
+    <va-notification-provider :keep-alive-on-hover="true" @ready="hoverNotification = $event" />
+    <va-notification-provider :keep-alive-on-hover="false" @ready="noHoverNotification = $event" />
+    <va-space>
+      <va-button type="primary" @click="onHoverPauseNotification">hover 暂停关闭</va-button>
+      <va-button type="primary" @click="onHoverNoPauseNotification">hover 不暂停关闭</va-button>
+    </va-space>
+  </va-config-provider>
 </template>
 ```
 
@@ -1415,7 +1421,7 @@ _每条通知的个性化配置请参考 [NotificationOptions Type](#notificatio
 | scrollable | 通知列表是否可滚动，通知过多超出视口高度时滚动显示 | boolean | true |
 | to | 通知容器挂载的节点，可选：元素标签名（例如 `'body'`）或者元素本身 | string &#124; HTMLElement | 'body' |
 
-> 组件上的 `class` / `style` 透传到通知容器 `.notification-wrap`（容器按弹出位置分组渲染，故类名会应用到**每个位置**的容器）；单条通知的样式请用单条配置项中的 `class` / `style`（落在该条通知自己的容器上）。
+> 组件上的 `class` / `style` 透传到通知容器 `.va-notification-wrap`（容器按弹出位置分组渲染，故类名会应用到**每个位置**的容器）；单条通知的样式请用单条配置项中的 `class` / `style`（落在该条通知自己的容器上）。
 
 ### NotificationOptions Type
 

@@ -29,8 +29,8 @@ describe('LoadingBarProvider', () => {
   })
 
   // 回归守护：根节点是 Teleport 时 Vue 无法自动继承 attrs，会丢弃 class / style 并告警；
-  // Provider 与内部 LoadingBar 均需把 attrs 透传到加载条容器 .loading-bar-wrap
-  it('class / style 经 Provider 透传到加载条容器 .loading-bar-wrap', async () => {
+  // Provider 与内部 LoadingBar 均需把 attrs 透传到加载条容器 .va-loading-bar-wrap
+  it('class / style 经 Provider 透传到加载条容器 .va-loading-bar-wrap', async () => {
     let api: LoadingBarApi | null = null
     const Child = defineComponent({
       setup() {
@@ -48,7 +48,7 @@ describe('LoadingBarProvider', () => {
     await api!.start()
     await wrapper.vm.$nextTick()
 
-    const wrap = document.body.querySelector<HTMLElement>('.loading-bar-wrap')
+    const wrap = document.body.querySelector<HTMLElement>('.va-loading-bar-wrap')
     expect(wrap?.classList.contains('custom-class')).toBe(true)
     expect(wrap?.getAttribute('style')).toContain('color: red')
     wrapper.unmount()
@@ -78,7 +78,7 @@ describe('LoadingBarProvider', () => {
     await run(api!)
     await flushPromises()
     await wrapper.vm.$nextTick()
-    const bar = document.body.querySelector<HTMLElement>('.loading-bar')
+    const bar = document.body.querySelector<HTMLElement>('.va-loading-bar')
     const background = bar?.style.background
     wrapper.unmount()
     return background

@@ -162,12 +162,12 @@ function onBackTop(): void {
 }
 </script>
 <template>
-  <div ref="backTopPlaceholderRef" class="back-top-placeholder" style="display: none">
+  <div ref="backTopPlaceholderRef" class="va-back-top-placeholder" style="display: none">
     <Teleport :to="to">
-      <Transition name="zoom">
+      <Transition name="va-back-top-zoom">
         <div
           v-if="backTopShow"
-          class="back-top"
+          class="va-back-top"
           :style="[
             teleportThemeVars,
             backTopStyle,
@@ -190,9 +190,9 @@ function onBackTop(): void {
             <template v-if="showTooltip" #tooltip>
               <slot name="tooltip">{{ tooltip }}</slot>
             </template>
-            <div class="back-top-wrap" :class="`back-top-${type} back-top-${shape}`">
+            <div class="va-back-top-wrap" :class="`va-back-top-${type} va-back-top-${shape}`">
               <slot>
-                <span class="back-top-icon" :class="{ 'icon-with-description': showDescription }">
+                <span class="va-back-top-icon" :class="{ 'va-back-top-icon-with-description': showDescription }">
                   <slot name="icon">
                     <component v-if="icon" :is="icon" />
                     <svg
@@ -227,7 +227,7 @@ function onBackTop(): void {
                     </svg>
                   </slot>
                 </span>
-                <span v-if="showDescription" class="back-top-description">
+                <span v-if="showDescription" class="va-back-top-description">
                   <slot name="description">{{ description }}</slot>
                 </span>
               </slot>
@@ -238,11 +238,11 @@ function onBackTop(): void {
     </Teleport>
   </div>
 </template>
-<style lang="less" scoped>
-.zoom-enter-active {
+<style lang="less">
+.va-back-top-zoom-enter-active {
   animation: va-back-top-in 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
-.zoom-leave-active {
+.va-back-top-zoom-leave-active {
   animation: va-back-top-out 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
   pointer-events: none;
 }
@@ -266,10 +266,10 @@ function onBackTop(): void {
     transform: scale(0.5);
   }
 }
-.back-top {
+.va-back-top {
   position: fixed;
   z-index: var(--back-top-z-index);
-  .back-top-wrap {
+  .va-back-top-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -278,19 +278,19 @@ function onBackTop(): void {
     min-width: var(--back-top-width);
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    .back-top-icon {
+    .va-back-top-icon {
       display: inline-flex;
       font-size: var(--back-top-icon-size);
-      :deep(svg) {
+      svg {
         pointer-events: none;
         fill: currentColor;
         transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
     }
-    .icon-with-description {
+    .va-back-top-icon-with-description {
       font-size: var(--back-top-icon-with-description-size);
     }
-    .back-top-description {
+    .va-back-top-description {
       display: flex;
       align-items: center;
       font-size: var(--back-top-description-font-size);
@@ -300,46 +300,46 @@ function onBackTop(): void {
       transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
   }
-  .back-top-default {
+  .va-back-top-default {
     color: var(--va-text-color-1);
     background-color: var(--va-bg-container-color);
     box-shadow: var(--va-popup-shadow);
-    .back-top-icon,
-    .back-top-description {
+    .va-back-top-icon,
+    .va-back-top-description {
       color: var(--va-text-color-1);
     }
     &:hover {
       color: var(--va-cp-back-top-primary-color, var(--va-primary-color));
       background-color: var(--va-bg-container-color);
       box-shadow: var(--va-popup-shadow);
-      .back-top-icon,
-      .back-top-description {
+      .va-back-top-icon,
+      .va-back-top-description {
         color: var(--va-cp-back-top-primary-color, var(--va-primary-color));
       }
     }
   }
-  .back-top-primary {
+  .va-back-top-primary {
     color: var(--va-text-color-solid);
     background-color: var(--va-cp-back-top-primary-color, var(--va-primary-color));
     box-shadow: var(--va-popup-shadow);
-    .back-top-icon,
-    .back-top-description {
+    .va-back-top-icon,
+    .va-back-top-description {
       color: var(--va-text-color-solid);
     }
     &:hover {
       color: var(--va-text-color-solid);
       background-color: var(--va-cp-back-top-primary-color-hover, var(--va-primary-color-hover));
       box-shadow: var(--va-popup-shadow);
-      .back-top-icon,
-      .back-top-description {
+      .va-back-top-icon,
+      .va-back-top-description {
         color: var(--va-text-color-solid);
       }
     }
   }
-  .back-top-circle {
+  .va-back-top-circle {
     border-radius: var(--back-top-circle-border-radius);
   }
-  .back-top-square {
+  .va-back-top-square {
     border-radius: var(--back-top-square-border-radius);
   }
 }

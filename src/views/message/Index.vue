@@ -120,8 +120,8 @@ function closeLayerMessage() {
   layerMessage = null
 }
 function onLayerMessage() {
-  // 重复点击时先关闭上一条，避免常驻消息堆积
-  closeLayerMessage()
+  // 已打开时直接返回，避免重复点击销毁重建造成闪烁与常驻消息堆积
+  if (layerMessage) return
   layerMessage = message.info({
     content: () =>
       h('span', { style: 'display: inline-flex; align-items: center; gap: 8px' }, [

@@ -392,7 +392,7 @@ const renderFnIconOpen = ref(false)
 function onCustomClass() {
   modal.info({
     title: '自定义卡片类名（bodyClass）',
-    content: 'bodyClass 挂到卡片层 .modal-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
+    content: 'bodyClass 挂到卡片层 .va-modal-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
     icon: h(FireFilled),
     bodyClass: 'custom-modal-body'
   })
@@ -420,12 +420,12 @@ function onTitleContentStyle() {
     contentStyle: { fontSize: '15px', lineHeight: 1.8, color: '#d4380d' }
   })
 }
-// 定位层与卡片层：containerClass / containerStyle 作用于定位层 .modal-container，用于覆盖 width / top / zIndex；
-// 卡片外观（背景 / 圆角 / 阴影 / 描边）请用作用于 .modal-body-wrap 的 bodyClass / bodyStyle
+// 定位层与卡片层：containerClass / containerStyle 作用于定位层 .va-modal-container，用于覆盖 width / top / zIndex；
+// 卡片外观（背景 / 圆角 / 阴影 / 描边）请用作用于 .va-modal-body-wrap 的 bodyClass / bodyStyle
 function onContainerClass() {
   modal.info({
     title: '自定义定位层类名（containerClass）',
-    content: '类名挂在定位层 .modal-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 480px。',
+    content: '类名挂在定位层 .va-modal-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 480px。',
     containerClass: 'custom-modal-container'
   })
 }
@@ -826,7 +826,7 @@ const vDragModal: Directive<HTMLElement> = {
     let offsetY = 0
     function onMousedown(e: MouseEvent) {
       // 仅按住标题栏才触发拖拽，避免影响文本选择与按钮点击
-      if (!(e.target as HTMLElement).closest('.modal-header')) {
+      if (!(e.target as HTMLElement).closest('.va-modal-header')) {
         return
       }
       e.preventDefault()
@@ -1642,14 +1642,14 @@ const renderFnIconOpen = ref(false)
 
 | 层级 | `DOM` 类名 | 职责 | 对应配置项 |
 | :-- | :-- | :-- | :-- |
-| 外层容器 | `.modal-wrap` | 铺满视口，多实例共享 | `wrapClass` / `wrapStyle` |
-| 蒙层 | `.modal-mask` | 遮罩 | `maskClass` / `maskStyle` |
-| 定位层 | `.modal-container` | 承载 `width` / `top` / `zIndex`，本身无视觉样式 | `containerClass` / `containerStyle` |
-| 卡片层 | `.modal-body-wrap` | 白底 / 圆角 / 阴影所在的弹窗卡片 | `bodyClass` / `bodyStyle` |
-| 标题 | `.modal-title` | 标题文字 | `titleClass` / `titleStyle` |
-| 内容 | `.modal-content` | 正文区 | `contentClass` / `contentStyle` |
+| 外层容器 | `.va-modal-wrap` | 铺满视口，多实例共享 | `wrapClass` / `wrapStyle` |
+| 蒙层 | `.va-modal-mask` | 遮罩 | `maskClass` / `maskStyle` |
+| 定位层 | `.va-modal-container` | 承载 `width` / `top` / `zIndex`，本身无视觉样式 | `containerClass` / `containerStyle` |
+| 卡片层 | `.va-modal-body-wrap` | 白底 / 圆角 / 阴影所在的弹窗卡片 | `bodyClass` / `bodyStyle` |
+| 标题 | `.va-modal-title` | 标题文字 | `titleClass` / `titleStyle` |
+| 内容 | `.va-modal-content` | 正文区 | `contentClass` / `contentStyle` |
 
-> 组件上的 `class` / `style` 透传到最外层容器 `.modal-wrap`（等价于 `wrapClass` / `wrapStyle`）；其余各层请使用上表对应的 `XxxClass` / `XxxStyle`。
+> 组件上的 `class` / `style` 透传到最外层容器 `.va-modal-wrap`（等价于 `wrapClass` / `wrapStyle`）；其余各层请使用上表对应的 `XxxClass` / `XxxStyle`。
 
 <va-space>
   <va-button type="primary" @click="onCustomClass">自定义卡片类名</va-button>
@@ -1661,14 +1661,14 @@ const renderFnIconOpen = ref(false)
 
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
-// bodyClass 演示：类名挂在卡片层 .modal-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层
+// bodyClass 演示：类名挂在卡片层 .va-modal-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层
 .custom-modal-body {
   background: linear-gradient(135deg, #fff7e6 0%, #ffd591 100%) !important;
   border: 2px solid #ff6900 !important;
   border-radius: 16px !important;
   box-shadow: 0 6px 24px rgba(255, 105, 0, 0.18) !important;
 }
-// containerClass 演示：类名挂在定位层 .modal-container 上（透明、本身无视觉），
+// containerClass 演示：类名挂在定位层 .va-modal-container 上（透明、本身无视觉），
 // 类内用 !important 覆盖内置 top / width，即可直观看到「定位被类接管」
 .custom-modal-container {
   top: 200px !important;
@@ -1687,7 +1687,7 @@ const modal = useModal()
 function onCustomClass() {
   modal.info({
     title: '自定义卡片类名（bodyClass）',
-    content: 'bodyClass 挂到卡片层 .modal-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
+    content: 'bodyClass 挂到卡片层 .va-modal-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
     icon: h(FireFilled),
     bodyClass: 'custom-modal-body'
   })
@@ -1715,12 +1715,12 @@ function onTitleContentStyle() {
     contentStyle: { fontSize: '15px', lineHeight: 1.8, color: '#d4380d' }
   })
 }
-// containerClass / containerStyle 作用于定位层 .modal-container，用于覆盖 width / top / zIndex；
-// 卡片外观（背景 / 圆角 / 阴影 / 描边）请用作用于 .modal-body-wrap 的 bodyClass / bodyStyle
+// containerClass / containerStyle 作用于定位层 .va-modal-container，用于覆盖 width / top / zIndex；
+// 卡片外观（背景 / 圆角 / 阴影 / 描边）请用作用于 .va-modal-body-wrap 的 bodyClass / bodyStyle
 function onContainerClass() {
   modal.info({
     title: '自定义定位层类名（containerClass）',
-    content: '类名挂在定位层 .modal-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 480px。',
+    content: '类名挂在定位层 .va-modal-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 480px。',
     containerClass: 'custom-modal-container'
   })
 }
@@ -1744,14 +1744,14 @@ function onContainerStyle() {
 </template>
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
-// bodyClass 演示：类名挂在卡片层 .modal-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层
+// bodyClass 演示：类名挂在卡片层 .va-modal-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层
 .custom-modal-body {
   background: linear-gradient(135deg, #fff7e6 0%, #ffd591 100%) !important;
   border: 2px solid #ff6900 !important;
   border-radius: 16px !important;
   box-shadow: 0 6px 24px rgba(255, 105, 0, 0.18) !important;
 }
-// containerClass 演示：类名挂在定位层 .modal-container 上（透明、本身无视觉），
+// containerClass 演示：类名挂在定位层 .va-modal-container 上（透明、本身无视觉），
 // 类内用 !important 覆盖内置 top / width，即可直观看到「定位被类接管」
 .custom-modal-container {
   top: 200px !important;
@@ -2541,7 +2541,7 @@ _`modalRender` 可拿到默认内容节点 `originVNode`，包一层自定义容
 
 <style lang="less">
 .draggable-modal {
-  .modal-header {
+  .va-modal-header {
     cursor: move;
     user-select: none;
   }
@@ -2565,7 +2565,7 @@ const vDragModal: Directive<HTMLElement> = {
     let offsetY = 0
     function onMousedown(e: MouseEvent) {
       // 仅按住标题栏才触发拖拽，避免影响文本选择与按钮点击
-      if (!(e.target as HTMLElement).closest('.modal-header')) {
+      if (!(e.target as HTMLElement).closest('.va-modal-header')) {
         return
       }
       e.preventDefault()
@@ -2638,7 +2638,7 @@ const VNodeRenderer = defineComponent({
 </template>
 <style lang="less">
 .draggable-modal {
-  .modal-header {
+  .va-modal-header {
     cursor: move;
     user-select: none;
   }
@@ -2738,8 +2738,8 @@ _每次调用的个性化配置请参考 [ModalOptions Type](#modaloptions-type)
 | contentClass | 自定义内容类名 | string | undefined |
 | contentStyle | 自定义内容样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
 | scrollbarProps | 内容滚动条 `Scrollbar` 属性配置 | [ScrollbarProps](./scrollbar.md#scrollbar-props) | {} |
-| bodyClass | 自定义弹窗卡片（`.modal-body-wrap`）类名，用于定制背景 / 圆角 / 阴影等外观 | string | undefined |
-| bodyStyle | 自定义弹窗卡片（`.modal-body-wrap`）样式，用于定制背景 / 圆角 / 阴影等外观 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
+| bodyClass | 自定义弹窗卡片（`.va-modal-body-wrap`）类名，用于定制背景 / 圆角 / 阴影等外观 | string | undefined |
+| bodyStyle | 自定义弹窗卡片（`.va-modal-body-wrap`）样式，用于定制背景 / 圆角 / 阴影等外观 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
 | cancelText | 取消按钮文字 | string | '取消' |
 | cancelProps | 取消按钮 `props` 配置，参考 [Button Props](./button.md#button-props) | [ButtonProps](./button.md#button-props) | {} |
 | okText | 确认按钮文字 | string | '确定' |
@@ -2763,10 +2763,10 @@ _每次调用的个性化配置请参考 [ModalOptions Type](#modaloptions-type)
 | maskClosable | 点击蒙层是否允许关闭 | boolean | true |
 | maskClass | 自定义蒙层类名 | string | undefined |
 | maskStyle | 自定义蒙层样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
-| wrapClass | 自定义外层容器（`.modal-wrap`）类名，多实例同时打开时以栈顶为准 | string | undefined |
-| wrapStyle | 自定义外层容器（`.modal-wrap`）样式，多实例同时打开时以栈顶为准 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
-| containerClass | 自定义弹窗定位层（`.modal-container`）类名，用于覆盖 `width` / `top` / `zIndex` 等定位表现 | string | undefined |
-| containerStyle | 自定义弹窗定位层（`.modal-container`）样式，优先级高于 `width` / `top` / `zIndex` 等内置样式；卡片外观（背景 / 圆角 / 阴影）请用 `bodyClass` / `bodyStyle` | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
+| wrapClass | 自定义外层容器（`.va-modal-wrap`）类名，多实例同时打开时以栈顶为准 | string | undefined |
+| wrapStyle | 自定义外层容器（`.va-modal-wrap`）样式，多实例同时打开时以栈顶为准 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
+| containerClass | 自定义弹窗定位层（`.va-modal-container`）类名，用于覆盖 `width` / `top` / `zIndex` 等定位表现 | string | undefined |
+| containerStyle | 自定义弹窗定位层（`.va-modal-container`）样式，优先级高于 `width` / `top` / `zIndex` 等内置样式；卡片外观（背景 / 圆角 / 阴影）请用 `bodyClass` / `bodyStyle` | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
 | zIndex | 模态框层级，遮罩取该值，弹窗取该值 `+ 10`；未传时使用默认层级（遮罩 `1000` / 弹窗 `1010`），或由 `ConfigProvider` 的 `baseZIndex` 分配 | number | undefined |
 | autoFocusButton | 打开时自动聚焦的按钮；`Esc` 监听绑定在弹窗主体上，需聚焦到弹窗内才响应 | 'ok' &#124; 'cancel' | 'ok' |
 | focusTriggerAfterClose | 关闭后是否将焦点归还给触发元素 | boolean | true |
@@ -2797,8 +2797,8 @@ _调用时传入的 `ModalOptions` 类型（`info` / `success` / `error` / `warn
 | contentClass? | 自定义内容类名 | string |
 | contentStyle? | 自定义内容样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
 | scrollbarProps? | 内容滚动条 `Scrollbar` 属性配置 | [ScrollbarProps](./scrollbar.md#scrollbar-props) |
-| bodyClass? | 自定义弹窗卡片（`.modal-body-wrap`）类名，用于定制背景 / 圆角 / 阴影等外观 | string |
-| bodyStyle? | 自定义弹窗卡片（`.modal-body-wrap`）样式，用于定制背景 / 圆角 / 阴影等外观 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
+| bodyClass? | 自定义弹窗卡片（`.va-modal-body-wrap`）类名，用于定制背景 / 圆角 / 阴影等外观 | string |
+| bodyStyle? | 自定义弹窗卡片（`.va-modal-body-wrap`）样式，用于定制背景 / 圆角 / 阴影等外观 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
 | showCancel? | 是否显示取消按钮，仅 `confirm` &#124; `erase` 双按钮形态生效，默认 `true`；`info` 等单按钮形态与 `create` 完全自定义形态不生效 | boolean |
 | cancelText? | 取消按钮文字 | string |
 | cancelProps? | 取消按钮 `props` 配置，参考 [Button Props](./button.md#button-props) | [ButtonProps](./button.md#button-props) |
@@ -2821,10 +2821,10 @@ _调用时传入的 `ModalOptions` 类型（`info` / `success` / `error` / `warn
 | maskClosable? | 点击蒙层是否允许关闭，命令式调用默认 `false`（避免误触关闭），需要时显式传 `true` | boolean |
 | maskClass? | 自定义蒙层类名 | string |
 | maskStyle? | 自定义蒙层样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
-| wrapClass? | 自定义外层容器（`.modal-wrap`）类名，多实例同时打开时以栈顶为准 | string |
-| wrapStyle? | 自定义外层容器（`.modal-wrap`）样式，多实例同时打开时以栈顶为准 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
-| containerClass? | 自定义弹窗定位层（`.modal-container`）类名，用于覆盖 `width` / `top` / `zIndex` 等定位表现 | string |
-| containerStyle? | 自定义弹窗定位层（`.modal-container`）样式，优先级高于 `width` / `top` / `zIndex` 等内置样式；卡片外观（背景 / 圆角 / 阴影）请用 `bodyClass` / `bodyStyle` | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
+| wrapClass? | 自定义外层容器（`.va-modal-wrap`）类名，多实例同时打开时以栈顶为准 | string |
+| wrapStyle? | 自定义外层容器（`.va-modal-wrap`）样式，多实例同时打开时以栈顶为准 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
+| containerClass? | 自定义弹窗定位层（`.va-modal-container`）类名，用于覆盖 `width` / `top` / `zIndex` 等定位表现 | string |
+| containerStyle? | 自定义弹窗定位层（`.va-modal-container`）样式，优先级高于 `width` / `top` / `zIndex` 等内置样式；卡片外观（背景 / 圆角 / 阴影）请用 `bodyClass` / `bodyStyle` | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
 | zIndex? | 单实例层级，遮罩取该值，弹窗取该值 `+ 10`；未传时回退到组件级 `zIndex`，再回退到默认层级（遮罩 `1000` / 弹窗 `1010`）或由 `ConfigProvider` 的 `baseZIndex` 分配 | number |
 | autoFocusButton? | 打开时自动聚焦的按钮 | 'ok' &#124; 'cancel' |
 | focusTriggerAfterClose? | 关闭后是否将焦点归还给触发元素 | boolean |

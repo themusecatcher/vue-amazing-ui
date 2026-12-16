@@ -346,7 +346,7 @@ function onCustomScrollbar(): void {
 function onCustomClass(): void {
   dialog.open({
     title: '自定义卡片类名（bodyClass）',
-    content: 'bodyClass 挂到卡片层 .dialog-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
+    content: 'bodyClass 挂到卡片层 .va-dialog-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
     bodyClass: 'custom-dialog-body',
     onOk: () => message.success('点击了「确定」')
   })
@@ -374,12 +374,12 @@ function onTitleContentStyle(): void {
     onOk: () => message.success('点击了「确定」')
   })
 }
-// 定位层与卡片层：containerClass / containerStyle 作用于定位层 .dialog-container，用于覆盖 width / top / zIndex；
-// 卡片外观（背景 / 圆角 / 阴影 / 描边）请用作用于 .dialog-body-wrap 的 bodyClass / bodyStyle
+// 定位层与卡片层：containerClass / containerStyle 作用于定位层 .va-dialog-container，用于覆盖 width / top / zIndex；
+// 卡片外观（背景 / 圆角 / 阴影 / 描边）请用作用于 .va-dialog-body-wrap 的 bodyClass / bodyStyle
 function onContainerClass(): void {
   dialog.open({
     title: '自定义定位层类名（containerClass）',
-    content: '类名挂在定位层 .dialog-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 560px。',
+    content: '类名挂在定位层 .va-dialog-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 560px。',
     containerClass: 'custom-dialog-container',
     onOk: () => message.success('点击了「确定」')
   })
@@ -1624,14 +1624,14 @@ const open = ref(false)
 
 | 层级 | `DOM` 类名 | 职责 | 对应配置项 |
 | :-- | :-- | :-- | :-- |
-| 外层容器 | `.dialog-wrap` | 铺满视口，多实例共享 | `wrapClass` / `wrapStyle` |
-| 蒙层 | `.dialog-mask` | 遮罩 | `maskClass` / `maskStyle` |
-| 定位层 | `.dialog-container` | 承载 `width` / `top` / `zIndex` 与拖拽偏移，本身无视觉样式 | `containerClass` / `containerStyle` |
-| 卡片层 | `.dialog-body-wrap` | 白底 / 圆角 / 阴影所在的弹窗卡片 | `bodyClass` / `bodyStyle` |
-| 标题 | `.dialog-header` | 标题区 | `titleClass` / `titleStyle` |
-| 内容 | `.dialog-content` | 正文区 | `contentClass` / `contentStyle` |
+| 外层容器 | `.va-dialog-wrap` | 铺满视口，多实例共享 | `wrapClass` / `wrapStyle` |
+| 蒙层 | `.va-dialog-mask` | 遮罩 | `maskClass` / `maskStyle` |
+| 定位层 | `.va-dialog-container` | 承载 `width` / `top` / `zIndex` 与拖拽偏移，本身无视觉样式 | `containerClass` / `containerStyle` |
+| 卡片层 | `.va-dialog-body-wrap` | 白底 / 圆角 / 阴影所在的弹窗卡片 | `bodyClass` / `bodyStyle` |
+| 标题 | `.va-dialog-header` | 标题区 | `titleClass` / `titleStyle` |
+| 内容 | `.va-dialog-content` | 正文区 | `contentClass` / `contentStyle` |
 
-> 组件上的 `class` / `style` 透传到最外层容器 `.dialog-wrap`（等价于 `wrapClass` / `wrapStyle`）；其余各层请使用上表对应的 `XxxClass` / `XxxStyle`。
+> 组件上的 `class` / `style` 透传到最外层容器 `.va-dialog-wrap`（等价于 `wrapClass` / `wrapStyle`）；其余各层请使用上表对应的 `XxxClass` / `XxxStyle`。
 
 <va-space>
   <va-button type="primary" @click="onCustomClass">自定义卡片类名</va-button>
@@ -1643,14 +1643,14 @@ const open = ref(false)
 
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
-// bodyClass 演示：类名挂在卡片层 .dialog-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层
+// bodyClass 演示：类名挂在卡片层 .va-dialog-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层
 .custom-dialog-body {
   background: linear-gradient(135deg, #fff7e6 0%, #ffd591 100%) !important;
   border: 2px solid #ff6900 !important;
   border-radius: 16px !important;
   box-shadow: 0 6px 24px rgba(255, 105, 0, 0.18) !important;
 }
-// containerClass 演示：类名挂在定位层 .dialog-container 上（透明、本身无视觉），
+// containerClass 演示：类名挂在定位层 .va-dialog-container 上（透明、本身无视觉），
 // 类内用 !important 覆盖内置 top / width，即可直观看到「定位被类接管」
 .custom-dialog-container {
   top: 200px !important;
@@ -1668,7 +1668,7 @@ const message = useMessage()
 function onCustomClass() {
   dialog.open({
     title: '自定义卡片类名（bodyClass）',
-    content: 'bodyClass 挂到卡片层 .dialog-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
+    content: 'bodyClass 挂到卡片层 .va-dialog-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
     bodyClass: 'custom-dialog-body',
     onOk: () => message.success('点击了「确定」')
   })
@@ -1696,12 +1696,12 @@ function onTitleContentStyle() {
     onOk: () => message.success('点击了「确定」')
   })
 }
-// containerClass / containerStyle 作用于定位层 .dialog-container，负责 width / top / zIndex；
-// 卡片外观（背景 / 圆角 / 阴影）请用作用于 .dialog-body-wrap 的 bodyClass / bodyStyle
+// containerClass / containerStyle 作用于定位层 .va-dialog-container，负责 width / top / zIndex；
+// 卡片外观（背景 / 圆角 / 阴影）请用作用于 .va-dialog-body-wrap 的 bodyClass / bodyStyle
 function onContainerClass() {
   dialog.open({
     title: '自定义定位层类名（containerClass）',
-    content: '类名挂在定位层 .dialog-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 560px。',
+    content: '类名挂在定位层 .va-dialog-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 560px。',
     containerClass: 'custom-dialog-container',
     onOk: () => message.success('点击了「确定」')
   })
@@ -2676,8 +2676,8 @@ _每次调用的个性化配置请参考 [DialogOptions Type](#dialogoptions-typ
 | content | 对话框内容，`prop` 支持 `string` / `VNode` / 渲染函数；插槽形态请用默认插槽 | string &#124; VNode &#124; (() => VNode) | undefined |
 | contentClass | 自定义内容类名 | string | undefined |
 | contentStyle | 自定义内容样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
-| bodyClass | 自定义弹窗卡片（`.dialog-body-wrap`）类名，用于定制背景 / 圆角 / 阴影等外观 | string | undefined |
-| bodyStyle | 自定义弹窗卡片（`.dialog-body-wrap`）样式，用于定制背景 / 圆角 / 阴影等外观 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
+| bodyClass | 自定义弹窗卡片（`.va-dialog-body-wrap`）类名，用于定制背景 / 圆角 / 阴影等外观 | string | undefined |
+| bodyStyle | 自定义弹窗卡片（`.va-dialog-body-wrap`）样式，用于定制背景 / 圆角 / 阴影等外观 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
 | scrollbarProps | 内容滚动条 `Scrollbar` 组件属性配置，参考 [Scrollbar Props](./scrollbar.md#scrollbar-props) | [ScrollbarProps](./scrollbar.md#scrollbar-props) | {} |
 | cancelText | 取消按钮文字 | string | '取消' |
 | cancelProps | 取消按钮 `props` 配置，参考 [Button Props](./button.md#button-props) | [ButtonProps](./button.md#button-props) | {} |
@@ -2702,10 +2702,10 @@ _每次调用的个性化配置请参考 [DialogOptions Type](#dialogoptions-typ
 | maskClass | 自定义蒙层类名 | string | undefined |
 | maskStyle | 自定义蒙层样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
 | zIndex | 对话框层级，遮罩取该值，弹窗取该值 `+ 10`；未传时使用默认层级（遮罩 `1000` / 弹窗 `1010`），或由 `ConfigProvider` 的 `baseZIndex` 分配 | number | undefined |
-| wrapClass | 自定义外层容器（`.dialog-wrap`）类名，多实例同时打开时以打开中的实例为准 | string | undefined |
-| wrapStyle | 自定义外层容器（`.dialog-wrap`）样式，多实例同时打开时以打开中的实例为准 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
-| containerClass | 自定义弹窗定位层（`.dialog-container`）类名，用于覆盖 `width` / `top` / `zIndex` 等定位表现 | string | undefined |
-| containerStyle | 自定义弹窗定位层（`.dialog-container`）样式，优先级高于 `width` / `top` / `zIndex` 等内置样式；卡片外观（背景 / 圆角 / 阴影）请用 `bodyClass` / `bodyStyle` | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
+| wrapClass | 自定义外层容器（`.va-dialog-wrap`）类名，多实例同时打开时以打开中的实例为准 | string | undefined |
+| wrapStyle | 自定义外层容器（`.va-dialog-wrap`）样式，多实例同时打开时以打开中的实例为准 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
+| containerClass | 自定义弹窗定位层（`.va-dialog-container`）类名，用于覆盖 `width` / `top` / `zIndex` 等定位表现 | string | undefined |
+| containerStyle | 自定义弹窗定位层（`.va-dialog-container`）样式，优先级高于 `width` / `top` / `zIndex` 等内置样式；卡片外观（背景 / 圆角 / 阴影）请用 `bodyClass` / `bodyStyle` | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
 | focusTriggerAfterClose | 关闭后是否将焦点归还给触发元素 | boolean | true |
 | autoFocusButton | 打开时自动聚焦的按钮；`undefined`（默认）聚焦内容容器。`Esc` 监听绑定在弹窗主体上，需聚焦到弹窗内才响应 | 'ok' &#124; 'cancel' | undefined |
 | draggable | 是否可拖拽，开启后标题栏为拖拽句柄，`{ bounds: 'none' }` 时不限制边界（默认限制在视口内） | boolean &#124; { bounds?: 'none' &#124; 'window' } | false |
@@ -2733,8 +2733,8 @@ _`useDialog().open()` 的配置项，字段与 [Dialog Props](#dialog-props) 基
 | content? | 对话框内容 | string &#124; VNode &#124; (() => VNode) |
 | contentClass? | 自定义内容类名 | string |
 | contentStyle? | 自定义内容样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
-| bodyClass? | 自定义弹窗卡片（`.dialog-body-wrap`）类名，用于定制背景 / 圆角 / 阴影等外观 | string |
-| bodyStyle? | 自定义弹窗卡片（`.dialog-body-wrap`）样式，用于定制背景 / 圆角 / 阴影等外观 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
+| bodyClass? | 自定义弹窗卡片（`.va-dialog-body-wrap`）类名，用于定制背景 / 圆角 / 阴影等外观 | string |
+| bodyStyle? | 自定义弹窗卡片（`.va-dialog-body-wrap`）样式，用于定制背景 / 圆角 / 阴影等外观 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
 | scrollbarProps? | 内容滚动条 `Scrollbar` 组件属性配置 | [ScrollbarProps](./scrollbar.md#scrollbar-props) |
 | cancelText? | 取消按钮文字 | string |
 | cancelProps? | 取消按钮 `props` 配置，参考 [Button Props](./button.md#button-props) | [ButtonProps](./button.md#button-props) |
@@ -2757,10 +2757,10 @@ _`useDialog().open()` 的配置项，字段与 [Dialog Props](#dialog-props) 基
 | maskClass? | 自定义蒙层类名 | string |
 | maskStyle? | 自定义蒙层样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
 | zIndex? | 单实例层级，遮罩取该值，弹窗取该值 `+ 10`；未传时回退到组件级 `zIndex`，再回退到默认层级（遮罩 `1000` / 弹窗 `1010`）或由 `ConfigProvider` 的 `baseZIndex` 分配 | number |
-| wrapClass? | 自定义外层容器（`.dialog-wrap`）类名 | string |
-| wrapStyle? | 自定义外层容器（`.dialog-wrap`）样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
-| containerClass? | 自定义弹窗定位层（`.dialog-container`）类名，用于覆盖 `width` / `top` / `zIndex` 等定位表现 | string |
-| containerStyle? | 自定义弹窗定位层（`.dialog-container`）样式；卡片外观（背景 / 圆角 / 阴影）请用 `bodyClass` / `bodyStyle` | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
+| wrapClass? | 自定义外层容器（`.va-dialog-wrap`）类名 | string |
+| wrapStyle? | 自定义外层容器（`.va-dialog-wrap`）样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
+| containerClass? | 自定义弹窗定位层（`.va-dialog-container`）类名，用于覆盖 `width` / `top` / `zIndex` 等定位表现 | string |
+| containerStyle? | 自定义弹窗定位层（`.va-dialog-container`）样式；卡片外观（背景 / 圆角 / 阴影）请用 `bodyClass` / `bodyStyle` | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) |
 | focusTriggerAfterClose? | 关闭后是否将焦点归还给触发元素 | boolean |
 | autoFocusButton? | 打开时自动聚焦的按钮；`undefined`（默认）聚焦内容容器 | 'ok' &#124; 'cancel' |
 | draggable? | 是否可拖拽，开启后标题栏为拖拽句柄 | boolean &#124; { bounds?: 'none' &#124; 'window' } |

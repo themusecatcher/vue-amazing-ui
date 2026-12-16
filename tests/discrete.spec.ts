@@ -20,9 +20,9 @@ describe('S4 - createDiscreteApi 可在任意位置调用', () => {
     modal.info({ content: '离散弹窗' })
     await new Promise((resolve) => setTimeout(resolve, 50))
 
-    expect(document.querySelector('.notification-container')).not.toBeNull()
-    expect(document.querySelector('.message-container')).not.toBeNull()
-    expect(document.querySelector('.modal-container')).not.toBeNull()
+    expect(document.querySelector('.va-notification-container')).not.toBeNull()
+    expect(document.querySelector('.va-message-container')).not.toBeNull()
+    expect(document.querySelector('.va-modal-container')).not.toBeNull()
     dispose()
   })
 })
@@ -32,11 +32,11 @@ describe('S4 - createDiscreteApi 支持 dispose 销毁独立实例', () => {
     const api = createDiscreteApi(['message'])
     api.message.info({ content: '待销毁', duration: null })
     await new Promise((resolve) => setTimeout(resolve, 50))
-    expect(document.querySelector('.message-container')).not.toBeNull()
+    expect(document.querySelector('.va-message-container')).not.toBeNull()
 
     api.dispose()
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(document.querySelector('.message-container')).toBeNull()
+    expect(document.querySelector('.va-message-container')).toBeNull()
   })
 
   it('重复调用 dispose 不应抛错', () => {
@@ -57,7 +57,7 @@ describe('S4 - createDiscreteApi 的主题作用域', () => {
     message.info({ content: '主题消息', duration: null })
     await new Promise((resolve) => setTimeout(resolve, 50))
 
-    const wrap = document.querySelector('.message-wrap') as HTMLElement
+    const wrap = document.querySelector('.va-message-wrap') as HTMLElement
     expect(wrap).not.toBeNull()
     // 离散实例跳过 <html> 写入：全局变量保持为空，浮层不再依赖主应用的全局主题
     expect(document.documentElement.style.getPropertyValue('--va-primary-color')).toBe('')
@@ -75,7 +75,7 @@ describe('S4 - createDiscreteApi 的主题作用域', () => {
     message.info({ content: '自定义主题消息', duration: null })
     await new Promise((resolve) => setTimeout(resolve, 50))
 
-    const wrap = document.querySelector('.message-wrap') as HTMLElement
+    const wrap = document.querySelector('.va-message-wrap') as HTMLElement
     expect(wrap.style.getPropertyValue('--va-primary-color')).toBe(
       derive({ primary: '#ff0000' }, 'light')['--va-primary-color']
     )
@@ -92,13 +92,13 @@ describe('S4 - createDiscreteApi 的主题作用域', () => {
     const { message, dispose } = createDiscreteApi(['message'], { configProviderProps })
     message.info({ content: '默认主题', duration: null })
     await new Promise((resolve) => setTimeout(resolve, 50))
-    expect(document.querySelector('.message-wrap')).not.toBeNull()
+    expect(document.querySelector('.va-message-wrap')).not.toBeNull()
 
     primaryColor.value = '#ff6900'
     await new Promise((resolve) => setTimeout(resolve, 50))
     message.info({ content: '切换主题', duration: null })
     await new Promise((resolve) => setTimeout(resolve, 50))
-    expect(document.querySelector('.message-wrap')).not.toBeNull()
+    expect(document.querySelector('.va-message-wrap')).not.toBeNull()
     dispose()
   })
 })
@@ -111,7 +111,7 @@ describe('S4 - createDiscreteApi 支持透传各 Provider props', () => {
     message.info({ content: '顶部 66', duration: null })
     await new Promise((resolve) => setTimeout(resolve, 50))
 
-    const wrap = document.querySelector('.message-wrap') as HTMLElement
+    const wrap = document.querySelector('.va-message-wrap') as HTMLElement
     expect(wrap).not.toBeNull()
     expect(wrap.getAttribute('style')).toContain('top: 66px')
     dispose()
@@ -156,7 +156,7 @@ describe('S4 - createDiscreteApi 在 app.runWithContext 上下文内可用（路
 
     api.loadingBar.start()
     await new Promise((resolve) => setTimeout(resolve, 50))
-    expect(document.querySelector('.loading-bar-wrap')).not.toBeNull()
+    expect(document.querySelector('.va-loading-bar-wrap')).not.toBeNull()
 
     api.dispose()
     host.unmount()
@@ -168,11 +168,11 @@ describe('S4 - createDiscreteApi 支持 loadingBar', () => {
     const { loadingBar, dispose } = createDiscreteApi(['loadingBar'])
     loadingBar.start()
     await new Promise((resolve) => setTimeout(resolve, 50))
-    expect(document.querySelector('.loading-bar-wrap')).not.toBeNull()
+    expect(document.querySelector('.va-loading-bar-wrap')).not.toBeNull()
 
     dispose()
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(document.querySelector('.loading-bar-wrap')).toBeNull()
+    expect(document.querySelector('.va-loading-bar-wrap')).toBeNull()
   })
 })
 
@@ -188,6 +188,6 @@ describe('S4 - createDiscreteApi 支持 dialog', () => {
 
     dispose()
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(document.querySelector('.dialog-container')).toBeNull()
+    expect(document.querySelector('.va-dialog-container')).toBeNull()
   })
 })

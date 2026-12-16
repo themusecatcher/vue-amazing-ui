@@ -192,7 +192,7 @@ const arrowVNode = computed<VNode | null>(() =>
 /*
  * 面板类名：宿主基础类 + 皮肤类（panelClass）+ 实际方向类 + 离开态类
  *
- * 方向以**类名**落地（与 `notification-${placement}` / `drawer-${placement}` 同一约定）：皮肤层用
+ * 方向以**类名**落地（与 `va-notification-${placement}` / `va-drawer-${placement}` 同一约定）：皮肤层用
  * 「方向类 + 父子嵌套」即可写出箭头几何，不必解析方向字符串。
  */
 const panelClassName = computed(() =>
@@ -343,7 +343,7 @@ defineExpose({
     </div>
   </Teleport>
 </template>
-<style lang="less" scoped>
+<style lang="less">
 .va-popup-container {
   position: absolute;
   top: 0;

@@ -295,7 +295,7 @@ const renderFnIconOpen = ref(false)
 function onCustomClass() {
   modal.info({
     title: '自定义卡片类名（bodyClass）',
-    content: 'bodyClass 挂到卡片层 .modal-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
+    content: 'bodyClass 挂到卡片层 .va-modal-body-wrap，配合全局 less 将白卡改为橙色渐变 + 描边。',
     icon: h(FireFilled),
     bodyClass: 'custom-modal-body'
   })
@@ -324,13 +324,13 @@ function onTitleContentStyle() {
   })
 }
 /**
- * 定位层与卡片层：containerClass / containerStyle 作用于定位层 .modal-container，用于覆盖 width / top / zIndex；
- * 卡片外观（背景 / 圆角 / 阴影 / 描边）请用作用于 .modal-body-wrap 的 bodyClass / bodyStyle
+ * 定位层与卡片层：containerClass / containerStyle 作用于定位层 .va-modal-container，用于覆盖 width / top / zIndex；
+ * 卡片外观（背景 / 圆角 / 阴影 / 描边）请用作用于 .va-modal-body-wrap 的 bodyClass / bodyStyle
  */
 function onContainerClass() {
   modal.info({
     title: '自定义定位层类名（containerClass）',
-    content: '类名挂在定位层 .modal-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 480px。',
+    content: '类名挂在定位层 .va-modal-container 上，全局样式将默认顶距覆盖为 200px、宽度覆盖为 480px。',
     containerClass: 'custom-modal-container'
   })
 }
@@ -742,7 +742,7 @@ const vDragModal: Directive<HTMLElement> = {
     let offsetY = 0
     function onMousedown(e: MouseEvent) {
       // 仅按住标题栏才触发拖拽，避免影响文本选择与按钮点击
-      if (!(e.target as HTMLElement).closest('.modal-header')) {
+      if (!(e.target as HTMLElement).closest('.va-modal-header')) {
         return
       }
       e.preventDefault()
@@ -1199,21 +1199,21 @@ const layerZIndexOpen = ref(false)
 </style>
 <style lang="less">
 /* 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式 */
-/* bodyClass 演示：类名挂在卡片层 .modal-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层 */
+/* bodyClass 演示：类名挂在卡片层 .va-modal-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层 */
 .custom-modal-body {
   background: linear-gradient(135deg, #fff7e6 0%, #ffd591 100%) !important;
   border: 2px solid #ff6900 !important;
   border-radius: 16px !important;
   box-shadow: 0 6px 24px rgba(255, 105, 0, 0.18) !important;
 }
-/* containerClass 演示：类名挂在定位层 .modal-container 上（透明、本身无视觉）， */
+/* containerClass 演示：类名挂在定位层 .va-modal-container 上（透明、本身无视觉）， */
 /* 类内用 !important 覆盖内置 top / width，即可直观看到「定位被类接管」 */
 .custom-modal-container {
   top: 200px !important;
   width: 480px !important;
 }
 .draggable-modal {
-  .modal-header {
+  .va-modal-header {
     cursor: move;
     user-select: none;
   }

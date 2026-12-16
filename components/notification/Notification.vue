@@ -133,13 +133,16 @@ function getGroup(placement: Placement): NotificationGroup {
   return group
 }
 // 每个弹出位置对应的 TransitionGroup 动画名：居中方向纵向位移，四角沿用横向位移
-const transitionNames: Record<Placement, 'top' | 'bottom' | 'left' | 'right'> = {
-  top: 'top',
-  topLeft: 'left',
-  topRight: 'right',
-  bottom: 'bottom',
-  bottomLeft: 'left',
-  bottomRight: 'right'
+const transitionNames: Record<
+  Placement,
+  'va-notification-top' | 'va-notification-bottom' | 'va-notification-left' | 'va-notification-right'
+> = {
+  top: 'va-notification-top',
+  topLeft: 'va-notification-left',
+  topRight: 'va-notification-right',
+  bottom: 'va-notification-bottom',
+  bottomLeft: 'va-notification-left',
+  bottomRight: 'va-notification-right'
 }
 function topStyle(placement: Placement): CSSProperties {
   if (['top', 'topRight', 'topLeft'].includes(placement)) {
@@ -426,8 +429,8 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
       v-for="group in notificationGroups"
       :key="group.placement"
       v-bind="$attrs"
-      class="notification-wrap"
-      :class="`notification-${group.placement}`"
+      class="va-notification-wrap"
+      :class="`va-notification-${group.placement}`"
       :style="[
         topStyle(group.placement),
         bottomStyle(group.placement),
@@ -439,15 +442,15 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
       :data-va-mode="teleportThemeMode"
     >
       <Scrollbar
-        class="notification-scrollbar"
-        :class="{ 'notification-scrollbar--scrollable': scrollable }"
+        class="va-notification-scrollbar"
+        :class="{ 'va-notification-scrollbar--scrollable': scrollable }"
         :style="scrollable && scrollbarMaxHeight ? { maxHeight: scrollbarMaxHeight } : undefined"
         :content-style="contentStyle(group.placement)"
       >
         <TransitionGroup appear :name="transitionNames[group.placement]" @before-leave="onBeforeLeave">
           <div
-            class="notification-container"
-            :class="[`icon-${notification.mode}`, notification.class]"
+            class="va-notification-container"
+            :class="[`va-notification-icon-${notification.mode}`, notification.class]"
             :style="notification.style"
             v-for="notification in group.data"
             :key="notification.key"
@@ -455,10 +458,14 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
             @mouseenter="onEnter(group, notification.key)"
             @mouseleave="onLeave(group, notification.key)"
           >
-            <component v-if="notification.icon" :is="renderContentToVNode(notification.icon)" class="icon-svg" />
+            <component
+              v-if="notification.icon"
+              :is="renderContentToVNode(notification.icon)"
+              class="va-notification-icon-svg"
+            />
             <svg
               v-else-if="notification.mode === 'info'"
-              class="icon-svg"
+              class="va-notification-icon-svg"
               viewBox="64 64 896 896"
               data-icon="info-circle"
               width="1em"
@@ -476,7 +483,7 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
             </svg>
             <svg
               v-else-if="notification.mode === 'success'"
-              class="icon-svg"
+              class="va-notification-icon-svg"
               viewBox="64 64 896 896"
               data-icon="check-circle"
               width="1em"
@@ -494,7 +501,7 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
             </svg>
             <svg
               v-else-if="notification.mode === 'warning'"
-              class="icon-svg"
+              class="va-notification-icon-svg"
               viewBox="64 64 896 896"
               data-icon="exclamation-circle"
               width="1em"
@@ -512,7 +519,7 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
             </svg>
             <svg
               v-else-if="notification.mode === 'error'"
-              class="icon-svg"
+              class="va-notification-icon-svg"
               viewBox="64 64 896 896"
               data-icon="close-circle"
               width="1em"
@@ -528,24 +535,24 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
                 d="M512 65C264.6 65 64 265.6 64 513s200.6 448 448 448 448-200.6 448-448S759.4 65 512 65zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"
               ></path>
             </svg>
-            <div class="notification-main">
-              <div class="notification-title">
+            <div class="va-notification-main">
+              <div class="va-notification-title">
                 <component v-if="typeof notification.title === 'function'" :is="notification.title()" />
                 <component v-else-if="isVNode(notification.title)" :is="notification.title" />
                 <template v-else>{{ notification.title ?? '' }}</template>
               </div>
-              <div class="notification-content">
+              <div class="va-notification-content">
                 <component v-if="typeof notification.content === 'function'" :is="notification.content()" />
                 <component v-else-if="isVNode(notification.content)" :is="notification.content" />
                 <template v-else>{{ notification.content ?? '' }}</template>
               </div>
-              <div v-if="notification.meta || notification.action" class="notification-footer">
-                <div v-if="notification.meta" class="notification-footer__meta">
+              <div v-if="notification.meta || notification.action" class="va-notification-footer">
+                <div v-if="notification.meta" class="va-notification-footer__meta">
                   <component v-if="typeof notification.meta === 'function'" :is="notification.meta()" />
                   <component v-else-if="isVNode(notification.meta)" :is="notification.meta" />
                   <template v-else>{{ notification.meta }}</template>
                 </div>
-                <div v-if="notification.action" class="notification-footer__action">
+                <div v-if="notification.action" class="va-notification-footer__action">
                   <component v-if="typeof notification.action === 'function'" :is="notification.action()" />
                   <component v-else-if="isVNode(notification.action)" :is="notification.action" />
                   <template v-else>{{ notification.action }}</template>
@@ -555,11 +562,11 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
             <a
               v-if="isClosable(notification)"
               tabindex="0"
-              class="notification-close"
+              class="va-notification-close"
               @click.stop="close(group, notification.key)"
             >
               <svg
-                class="close-svg"
+                class="va-notification-close-svg"
                 viewBox="64 64 896 896"
                 data-icon="close"
                 width="1em"
@@ -579,70 +586,70 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
     </div>
   </Teleport>
 </template>
-<style lang="less" scoped>
-.right-move,
-.right-enter-active,
-.right-leave-active,
-.left-move,
-.left-enter-active,
-.left-leave-active,
-.top-move,
-.top-enter-active,
-.top-leave-active,
-.bottom-move,
-.bottom-enter-active,
-.bottom-leave-active {
+<style lang="less">
+.va-notification-right-move,
+.va-notification-right-enter-active,
+.va-notification-right-leave-active,
+.va-notification-left-move,
+.va-notification-left-enter-active,
+.va-notification-left-leave-active,
+.va-notification-top-move,
+.va-notification-top-enter-active,
+.va-notification-top-leave-active,
+.va-notification-bottom-move,
+.va-notification-bottom-enter-active,
+.va-notification-bottom-leave-active {
   transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
-.right-leave-to,
-.left-leave-to,
-.top-leave-to,
-.bottom-leave-to {
+.va-notification-right-leave-to,
+.va-notification-left-leave-to,
+.va-notification-top-leave-to,
+.va-notification-bottom-leave-to {
   max-height: 0 !important;
   opacity: 0 !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   margin-bottom: 0 !important;
 }
-.right-enter-from {
+.va-notification-right-enter-from {
   transform: translateX(100%);
   opacity: 0;
 }
-.right-leave-active {
+.va-notification-right-leave-active {
   position: absolute;
   right: 0;
 }
-.left-enter-from {
+.va-notification-left-enter-from {
   transform: translateX(-100%);
   opacity: 0;
 }
-.left-leave-active {
+.va-notification-left-leave-active {
   position: absolute;
   left: 0;
 }
-.top-enter-from {
+.va-notification-top-enter-from {
   transform: translateY(-100%);
   opacity: 0;
 }
-.bottom-enter-from {
+.va-notification-bottom-enter-from {
   transform: translateY(100%);
   opacity: 0;
 }
-.top-leave-active,
-.bottom-leave-active {
+.va-notification-top-leave-active,
+.va-notification-bottom-leave-active {
   position: absolute;
   left: 0;
   right: 0;
   margin-left: auto;
   margin-right: auto;
 }
-.notification-wrap {
+.va-notification-wrap {
   position: fixed;
   z-index: var(--notification-z-index, 1040); // 兜底值需与 FLOATING_LAYER_Z_INDEX.notification 保持一致
   color: var(--va-text-color-1);
   font-size: 14px;
   line-height: 1.5714285714285714;
-  .notification-container {
+  .va-notification-container {
     position: relative;
     display: flex;
     width: 384px;
@@ -659,7 +666,7 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
     background: var(--va-bg-elevated-color);
     border-radius: 8px;
     box-shadow: var(--va-popup-shadow);
-    :deep(.icon-svg) {
+    .va-notification-icon-svg {
       flex-shrink: 0;
       display: inline-block;
       font-size: 24px;
@@ -670,32 +677,32 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
         fill: currentColor;
       }
     }
-    .notification-main {
+    .va-notification-main {
       width: 100%;
-      .notification-title {
+      .va-notification-title {
         padding-right: 24px;
         margin-bottom: 8px;
         font-size: 16px;
         color: var(--va-text-color-1);
         line-height: 1.5;
       }
-      .notification-content {
+      .va-notification-content {
         font-size: 14px;
       }
     }
-    .notification-footer {
+    .va-notification-footer {
       display: flex;
       align-items: center;
       margin-top: 16px;
-      .notification-footer__meta {
+      .va-notification-footer__meta {
         font-size: 12px;
         color: var(--va-text-color-3);
       }
-      .notification-footer__action {
+      .va-notification-footer__action {
         margin-left: auto;
       }
     }
-    .notification-close {
+    .va-notification-close {
       position: absolute;
       top: 20px;
       right: 24px;
@@ -710,7 +717,7 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
       transition:
         background-color 0.2s,
         color 0.2s;
-      .close-svg {
+      .va-notification-close-svg {
         display: inline-block;
         font-size: 14px;
         fill: currentColor;
@@ -719,54 +726,54 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
       &:hover {
         background: var(--va-fill-color-2);
 
-        .close-svg {
+        .va-notification-close-svg {
           color: var(--va-text-color-1);
         }
       }
     }
   }
-  .icon-info {
-    :deep(.icon-svg) {
+  .va-notification-icon-info {
+    .va-notification-icon-svg {
       color: var(--va-cp-notification-primary-color, var(--va-primary-color));
     }
   }
-  .icon-success {
-    :deep(.icon-svg) {
+  .va-notification-icon-success {
+    .va-notification-icon-svg {
       color: var(--va-success-color);
     }
   }
-  .icon-warning {
-    :deep(.icon-svg) {
+  .va-notification-icon-warning {
+    .va-notification-icon-svg {
       color: var(--va-warning-color);
     }
   }
-  .icon-error {
-    :deep(.icon-svg) {
+  .va-notification-icon-error {
+    .va-notification-icon-svg {
       color: var(--va-error-color);
     }
   }
 }
-.notification-top,
-.notification-bottom {
+.va-notification-top,
+.va-notification-bottom {
   left: 50%;
   right: auto;
   transform: translateX(-50%);
 }
-.notification-topRight,
-.notification-bottomRight {
+.va-notification-topRight,
+.va-notification-bottomRight {
   right: 0;
 }
-.notification-topLeft,
-.notification-bottomLeft {
+.va-notification-topLeft,
+.va-notification-bottomLeft {
   left: 0;
 }
 /* 通知列表滚动容器：内容较少时高度自适应，超出视口高度时滚动显示 */
-.notification-wrap .notification-scrollbar {
+.va-notification-wrap .va-notification-scrollbar {
   height: fit-content;
-  :deep(.scrollbar-container) {
+  .va-scrollbar-container {
     height: fit-content;
   }
-  &.notification-scrollbar--scrollable {
+  &.va-notification-scrollbar--scrollable {
     max-height: 100vh;
   }
 }

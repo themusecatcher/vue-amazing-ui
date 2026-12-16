@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
   <Teleport :to="to">
     <div
       v-bind="$attrs"
-      class="message-wrap"
+      class="va-message-wrap"
       :style="[
         `
       top: ${messageTop};
@@ -229,25 +229,25 @@ onBeforeUnmount(() => {
       ]"
       :data-va-mode="teleportThemeMode"
     >
-      <TransitionGroup name="slide-fade">
+      <TransitionGroup name="va-message-slide-fade">
         <div
           v-for="message in messageItems"
           :key="message.key"
-          class="message-container"
+          class="va-message-container"
           :class="message.class"
           :style="message.style"
         >
           <div
-            class="message-content-wrap"
-            :class="`icon-${message.mode}`"
+            class="va-message-content-wrap"
+            :class="`va-message-icon-${message.mode}`"
             @mouseenter="onEnter(message.key)"
             @mouseleave="onLeave(message.key)"
             @click="onClick($event, message)"
           >
-            <component v-if="message.icon" :is="renderContentToVNode(message.icon)" class="icon-svg" />
+            <component v-if="message.icon" :is="renderContentToVNode(message.icon)" class="va-message-icon-svg" />
             <svg
               v-else-if="message.mode === 'info'"
-              class="icon-svg"
+              class="va-message-icon-svg"
               focusable="false"
               data-icon="info-circle"
               width="1em"
@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
             </svg>
             <svg
               v-else-if="message.mode === 'success'"
-              class="icon-svg"
+              class="va-message-icon-svg"
               focusable="false"
               data-icon="check-circle"
               width="1em"
@@ -277,7 +277,7 @@ onBeforeUnmount(() => {
             </svg>
             <svg
               v-else-if="message.mode === 'error'"
-              class="icon-svg"
+              class="va-message-icon-svg"
               focusable="false"
               data-icon="close-circle"
               width="1em"
@@ -293,7 +293,7 @@ onBeforeUnmount(() => {
             </svg>
             <svg
               v-else-if="message.mode === 'warning'"
-              class="icon-svg"
+              class="va-message-icon-svg"
               focusable="false"
               data-icon="exclamation-circle"
               width="1em"
@@ -311,12 +311,12 @@ onBeforeUnmount(() => {
               width="1em"
               height="1em"
               fill="currentColor"
-              class="icon-svg circle"
+              class="va-message-icon-svg va-message-circle"
               viewBox="0 0 50 50"
             >
-              <circle class="path" cx="25" cy="25" r="20" fill="none"></circle>
+              <circle class="va-message-path" cx="25" cy="25" r="20" fill="none"></circle>
             </svg>
-            <div class="message-content">
+            <div class="va-message-content">
               <component v-if="typeof message.content === 'function'" :is="message.content()" />
               <component v-else-if="isVNode(message.content)" :is="message.content" />
               <template v-else>{{ message.content ?? '' }}</template>
@@ -327,32 +327,32 @@ onBeforeUnmount(() => {
     </div>
   </Teleport>
 </template>
-<style lang="less" scoped>
-.slide-fade-move {
+<style lang="less">
+.va-message-slide-fade-move {
   transition: all 0.2s cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.slide-fade-enter-active,
-.slide-fade-leave-active {
+.va-message-slide-fade-enter-active,
+.va-message-slide-fade-leave-active {
   transition: all 0.2s;
 }
-.slide-fade-enter-active {
+.va-message-slide-fade-enter-active {
   transition-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
-.slide-fade-leave-active {
+.va-message-slide-fade-leave-active {
   transition-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.slide-fade-enter-from,
-.slide-fade-leave-to {
+.va-message-slide-fade-enter-from,
+.va-message-slide-fade-leave-to {
   transform: translateY(-100%);
   opacity: 0;
 }
-.slide-fade-leave-active {
+.va-message-slide-fade-leave-active {
   position: absolute;
   left: 0;
   right: 0;
   margin: 0 auto;
 }
-.message-wrap {
+.va-message-wrap {
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1.5714285714285714;
@@ -362,12 +362,12 @@ onBeforeUnmount(() => {
   left: 0;
   right: 0;
   pointer-events: none; // 保证整个 message 区域不遮挡背后元素响应鼠标事件
-  .message-container {
+  .va-message-container {
     text-align: center;
     &:not(:last-child) {
       margin-bottom: 8px;
     }
-    .message-content-wrap {
+    .va-message-content-wrap {
       display: inline-flex;
       gap: 8px;
       align-items: center;
@@ -377,27 +377,27 @@ onBeforeUnmount(() => {
       border-radius: 8px;
       box-shadow: var(--va-popup-shadow);
       pointer-events: auto; // 保证内容区域部分可以正常响应鼠标事件
-      :deep(.icon-svg) {
+      .va-message-icon-svg {
         display: inline-block;
         font-size: 16px;
         fill: currentColor;
       }
-      .circle {
+      .va-message-circle {
         display: inline-block;
         stroke: currentColor;
-        animation: loadingRotate 2s linear infinite;
-        @keyframes loadingRotate {
+        animation: va-message-loading-rotate 2s linear infinite;
+        @keyframes va-message-loading-rotate {
           100% {
             transform: rotate(360deg);
           }
         }
-        .path {
+        .va-message-path {
           stroke-dasharray: 90, 150;
           stroke-dashoffset: 0;
           stroke-width: 5;
           stroke-linecap: round;
-          animation: loadingDash 1.5s ease-in-out infinite;
-          @keyframes loadingDash {
+          animation: va-message-loading-dash 1.5s ease-in-out infinite;
+          @keyframes va-message-loading-dash {
             0% {
               stroke-dasharray: 1, 200;
               stroke-dashoffset: 0;
@@ -414,36 +414,37 @@ onBeforeUnmount(() => {
           }
         }
       }
-      .message-content {
+      .va-message-content {
         display: inline-block;
+        text-align: start;
       }
     }
-    .icon-open {
-      :deep(svg) {
+    .va-message-icon-open {
+      .va-message-icon-svg {
         fill: currentColor;
       }
     }
-    .icon-info,
-    .icon-loading {
-      :deep(svg) {
+    .va-message-icon-info,
+    .va-message-icon-loading {
+      .va-message-icon-svg {
         color: var(--va-cp-message-primary-color, var(--va-primary-color));
         fill: currentColor;
       }
     }
-    .icon-success {
-      :deep(svg) {
+    .va-message-icon-success {
+      .va-message-icon-svg {
         color: var(--va-success-color);
         fill: currentColor;
       }
     }
-    .icon-warning {
-      :deep(svg) {
+    .va-message-icon-warning {
+      .va-message-icon-svg {
         color: var(--va-warning-color);
         fill: currentColor;
       }
     }
-    .icon-error {
-      :deep(svg) {
+    .va-message-icon-error {
+      .va-message-icon-svg {
         color: var(--va-error-color);
         fill: currentColor;
       }

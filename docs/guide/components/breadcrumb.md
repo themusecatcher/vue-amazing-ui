@@ -190,22 +190,22 @@ const routes = ref<BreadcrumbRoute[]>([
   font-size: 20px;
   color: #1677ff;
   height: 40px;
-  :deep(.breadcrumb-item) {
-    .breadcrumb-link {
+  :deep(.va-breadcrumb-item) {
+    .va-breadcrumb-link {
       color: rgba(22, 119, 255, 0.72);
       padding: 0 8px;
       border-radius: 8px;
     }
-    .link-hover {
+    .va-breadcrumb-link-hover {
       &:hover {
         color: #fff;
         background: #4096ff;
       }
     }
-    .link-active {
+    .va-breadcrumb-link-active {
       color: #1677ff;
     }
-    .breadcrumb-separator {
+    .va-breadcrumb-separator {
       color: rgba(22, 119, 255, 0.72);
     }
   }
@@ -290,22 +290,22 @@ const customStyle = {
   font-size: 20px;
   color: #1677ff;
   height: 40px;
-  :deep(.breadcrumb-item) {
-    .breadcrumb-link {
+  :deep(.va-breadcrumb-item) {
+    .va-breadcrumb-link {
       color: rgba(22, 119, 255, 0.72);
       padding: 0 8px;
       border-radius: 8px;
     }
-    .link-hover {
+    .va-breadcrumb-link-hover {
       &:hover {
         color: #fff;
         background: #4096ff;
       }
     }
-    .link-active {
+    .va-breadcrumb-link-active {
       color: #1677ff;
     }
-    .breadcrumb-separator {
+    .va-breadcrumb-separator {
       color: rgba(22, 119, 255, 0.72);
     }
   }

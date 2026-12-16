@@ -194,8 +194,8 @@ function closeLayerMessage() {
   layerMessage = null
 }
 function onLayerMessage() {
-  // 重复点击时先关闭上一条，避免常驻消息堆积
-  closeLayerMessage()
+  // 已打开时直接返回，避免重复点击销毁重建造成闪烁与常驻消息堆积
+  if (layerMessage) return
   layerMessage = message.info({
     content: () =>
       h('span', { style: 'display: inline-flex; align-items: center; gap: 8px' }, [
@@ -600,8 +600,8 @@ function closeLayerMessage() {
   layerMessage = null
 }
 function onLayerMessage() {
-  // 重复点击时先关闭上一条，避免常驻消息堆积
-  closeLayerMessage()
+  // 已打开时直接返回，避免重复点击销毁重建造成闪烁与常驻消息堆积
+  if (layerMessage) return
   layerMessage = message.info({
     content: () =>
       h('span', { style: 'display: inline-flex; align-items: center; gap: 8px' }, [
@@ -922,7 +922,7 @@ _每条消息的个性化配置请参考 [MessageOptions Type](#messageoptions-t
 | keepAliveOnHover | 鼠标移入时是否暂停自动关闭 | boolean | true |
 | to | 消息容器挂载的节点，可选：元素标签名（例如 `'body'`）或者元素本身 | string &#124; HTMLElement | 'body' |
 
-> 组件上的 `class` / `style` 透传到消息容器 `.message-wrap`；单条消息的样式请用单条配置项中的 `class` / `style`（落在该条消息自己的容器上）。
+> 组件上的 `class` / `style` 透传到消息容器 `.va-message-wrap`；单条消息的样式请用单条配置项中的 `class` / `style`（落在该条消息自己的容器上）。
 
 ### MessageOptions Type
 

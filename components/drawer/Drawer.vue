@@ -166,7 +166,7 @@ const pushTransform = computed(() => {
   }
   return `translateY(${placement === 'top' ? distance : -distance}px)`
 })
-// 挂载容器：to 为 false 时禁用 Teleport，Drawer 渲染在当前 DOM（配合 .is-inline 绝对定位）
+// 挂载容器：to 为 false 时禁用 Teleport，Drawer 渲染在当前 DOM（配合 .va-drawer-is-inline 绝对定位）
 const teleportDisabled = computed(() => props.to === false)
 // 显示与内容渲染
 const showHeader = computed(() => {
@@ -307,42 +307,42 @@ watch(
       v-bind="$attrs"
       ref="drawerRef"
       tabindex="-1"
-      class="drawer-wrap"
-      :class="[rootClassName, { 'is-inline': teleportDisabled }]"
+      class="va-drawer-wrap"
+      :class="[rootClassName, { 'va-drawer-is-inline': teleportDisabled }]"
       :style="[{ zIndex: drawerZIndex }, teleportThemeVars, rootStyle]"
       :data-va-mode="teleportThemeMode"
       @keydown="onKeydown"
     >
-      <Transition name="fade">
-        <div v-if="mask" v-show="drawerOpen" class="drawer-mask" :style="maskStyle" @click="onMaskClick"></div>
+      <Transition name="va-drawer-fade">
+        <div v-if="mask" v-show="drawerOpen" class="va-drawer-mask" :style="maskStyle" @click="onMaskClick"></div>
       </Transition>
       <Transition
-        :name="`motion-${placement}`"
+        :name="`va-drawer-motion-${placement}`"
         @after-enter="onAfterOpenChange(true)"
         @after-leave="onAfterOpenChange(false)"
       >
         <div
           v-show="drawerOpen"
           data-va-floating-mount=""
-          class="drawer-container"
-          :class="`drawer-${placement}`"
+          class="va-drawer-container"
+          :class="`va-drawer-${placement}`"
           :style="[
             { zIndex: drawerZIndex, transform: sPush ? pushTransform : undefined },
             contentWrapperStyle,
             wrapperSizeStyle
           ]"
         >
-          <div class="drawer-content">
-            <div v-if="shouldRenderBody" class="drawer-body-wrapper">
-              <div v-show="showHeader" class="drawer-header" :class="headerClass" :style="headerStyle">
-                <div class="header-title">
-                  <span v-if="closable" class="drawer-close" @click="closeDrawer">
+          <div class="va-drawer-content">
+            <div v-if="shouldRenderBody" class="va-drawer-body-wrapper">
+              <div v-show="showHeader" class="va-drawer-header" :class="headerClass" :style="headerStyle">
+                <div class="va-drawer-header-title">
+                  <span v-if="closable" class="va-drawer-close" @click="closeDrawer">
                     <slot name="closeIcon">
-                      <component v-if="closeIconNode" :is="closeIconNode" class="svg-close" />
+                      <component v-if="closeIconNode" :is="closeIconNode" class="va-drawer-svg-close" />
                       <svg
                         v-else
                         focusable="false"
-                        class="svg-close"
+                        class="va-drawer-svg-close"
                         data-icon="close"
                         width="1em"
                         height="1em"
@@ -356,20 +356,20 @@ watch(
                       </svg>
                     </slot>
                   </span>
-                  <div v-if="showTitle" class="header-title">
+                  <div v-if="showTitle" class="va-drawer-header-title">
                     <slot name="title">{{ title }}</slot>
                   </div>
                 </div>
-                <div v-if="showExtra" class="header-extra">
+                <div v-if="showExtra" class="va-drawer-header-extra">
                   <slot name="extra">{{ extra }}</slot>
                 </div>
               </div>
               <Scrollbar v-bind="scrollbarProps">
-                <div class="drawer-body" :class="bodyClass" :style="bodyStyle">
+                <div class="va-drawer-body" :class="bodyClass" :style="bodyStyle">
                   <slot></slot>
                 </div>
               </Scrollbar>
-              <div v-if="showFooter" class="drawer-footer" :class="footerClass" :style="footerStyle">
+              <div v-if="showFooter" class="va-drawer-footer" :class="footerClass" :style="footerStyle">
                 <slot name="footer">{{ footer }}</slot>
               </div>
             </div>
@@ -379,16 +379,16 @@ watch(
     </div>
   </Teleport>
 </template>
-<style lang="less" scoped>
-.fade-enter-active,
-.fade-leave-active {
+<style lang="less">
+.va-drawer-fade-enter-active,
+.va-drawer-fade-leave-active {
   transition: opacity 0.3s;
 }
-.fade-enter-from,
-.fade-leave-active {
+.va-drawer-fade-enter-from,
+.va-drawer-fade-leave-to {
   opacity: 0;
 }
-.drawer-wrap {
+.va-drawer-wrap {
   position: fixed;
   inset: 0;
   /* 默认层级与 useZIndex 的回退值一致；ConfigProvider 传入 baseZIndex 时由内联样式覆盖 */
@@ -396,30 +396,30 @@ watch(
   pointer-events: none;
   outline: none;
   /* to 为 false 时渲染在当前 DOM，改用绝对定位相对最近定位祖先 */
-  &.is-inline {
+  &.va-drawer-is-inline {
     position: absolute;
   }
-  .drawer-mask {
+  .va-drawer-mask {
     position: absolute;
     inset: 0;
     background: var(--va-mask-color);
     pointer-events: auto;
   }
-  .drawer-container {
+  .va-drawer-container {
     position: absolute;
     transition: all 0.3s;
-    .drawer-content {
+    .va-drawer-content {
       width: 100%;
       height: 100%;
       overflow: auto;
       background: var(--va-drawer-bg-color, var(--va-bg-elevated-color));
       pointer-events: auto;
-      .drawer-body-wrapper {
+      .va-drawer-body-wrapper {
         display: flex;
         flex-direction: column;
         width: 100%;
         height: 100%;
-        .drawer-header {
+        .va-drawer-header {
           display: flex;
           flex: 0;
           align-items: center;
@@ -427,13 +427,13 @@ watch(
           font-size: 16px;
           line-height: 1.5;
           border-bottom: 1px solid var(--va-drawer-header-border-color, var(--va-border-split-color));
-          > .header-title {
+          > .va-drawer-header-title {
             display: flex;
             flex: 1;
             align-items: center;
             min-width: 0;
             min-height: 0;
-            .drawer-close {
+            .va-drawer-close {
               display: inline-flex;
               align-items: center;
               margin-right: 12px;
@@ -443,14 +443,14 @@ watch(
               &:hover {
                 color: var(--va-text-color-1);
               }
-              .svg-close {
+              .va-drawer-svg-close {
                 display: inline-block;
                 font-size: 16px;
                 font-weight: 600;
                 fill: currentColor;
               }
             }
-            .header-title {
+            .va-drawer-header-title {
               flex: 1;
               margin: 0;
               color: var(--va-text-color-1);
@@ -459,18 +459,18 @@ watch(
               line-height: 1.5;
             }
           }
-          .header-extra {
+          .va-drawer-header-extra {
             flex: none;
             color: var(--va-text-color-1);
           }
         }
-        .drawer-body {
+        .va-drawer-body {
           height: 100%;
           padding: 24px;
           /* 按单词换行，仅当单词超长放不下时才在词内断行，避免英文被腰斩 */
           word-break: break-word;
         }
-        .drawer-footer {
+        .va-drawer-footer {
           flex-shrink: 0;
           padding: 8px 16px;
           border-top: 1px solid var(--va-drawer-footer-border-color, var(--va-border-split-color));
@@ -479,7 +479,7 @@ watch(
       }
     }
   }
-  .drawer-top {
+  .va-drawer-top {
     top: 0;
     left: 0;
     right: 0;
@@ -488,7 +488,7 @@ watch(
       0 3px 6px -4px rgba(0, 0, 0, 0.12),
       0 9px 28px 8px rgba(0, 0, 0, 0.05);
   }
-  .drawer-right {
+  .va-drawer-right {
     top: 0;
     right: 0;
     bottom: 0;
@@ -497,7 +497,7 @@ watch(
       -3px 0 6px -4px rgba(0, 0, 0, 0.12),
       -9px 0 28px 8px rgba(0, 0, 0, 0.05);
   }
-  .drawer-bottom {
+  .va-drawer-bottom {
     bottom: 0;
     left: 0;
     right: 0;
@@ -506,7 +506,7 @@ watch(
       0 -3px 6px -4px rgba(0, 0, 0, 0.12),
       0 -9px 28px 8px rgba(0, 0, 0, 0.05);
   }
-  .drawer-left {
+  .va-drawer-left {
     top: 0;
     bottom: 0;
     left: 0;
@@ -515,36 +515,36 @@ watch(
       3px 0 6px -4px rgba(0, 0, 0, 0.12),
       9px 0 28px 8px rgba(0, 0, 0, 0.05);
   }
-  .motion-top-enter-active,
-  .motion-right-enter-active,
-  .motion-bottom-enter-active,
-  .motion-left-enter-active,
-  .motion-top-leave-active,
-  .motion-right-leave-active,
-  .motion-bottom-leave-active,
-  .motion-left-leave-active {
+  .va-drawer-motion-top-enter-active,
+  .va-drawer-motion-right-enter-active,
+  .va-drawer-motion-bottom-enter-active,
+  .va-drawer-motion-left-enter-active,
+  .va-drawer-motion-top-leave-active,
+  .va-drawer-motion-right-leave-active,
+  .va-drawer-motion-bottom-leave-active,
+  .va-drawer-motion-left-leave-active {
     transition: all 0.3s;
   }
-  .motion-top-enter-from,
-  .motion-right-enter-from,
-  .motion-bottom-enter-from,
-  .motion-left-enter-from {
+  .va-drawer-motion-top-enter-from,
+  .va-drawer-motion-right-enter-from,
+  .va-drawer-motion-bottom-enter-from,
+  .va-drawer-motion-left-enter-from {
     transition: none;
   }
-  .motion-top-enter-from,
-  .motion-top-leave-active {
+  .va-drawer-motion-top-enter-from,
+  .va-drawer-motion-top-leave-active {
     transform: translateY(-100%);
   }
-  .motion-right-enter-from,
-  .motion-right-leave-active {
+  .va-drawer-motion-right-enter-from,
+  .va-drawer-motion-right-leave-active {
     transform: translateX(100%);
   }
-  .motion-bottom-enter-from,
-  .motion-bottom-leave-active {
+  .va-drawer-motion-bottom-enter-from,
+  .va-drawer-motion-bottom-leave-active {
     transform: translateY(100%);
   }
-  .motion-left-enter-from,
-  .motion-left-leave-active {
+  .va-drawer-motion-left-enter-from,
+  .va-drawer-motion-left-leave-active {
     transform: translateX(-100%);
   }
 }

@@ -190,12 +190,12 @@ function onOk(e: Event): void {
     @animationend="emits('animationend', $event)"
   >
     <template #tooltip>
-      <div class="popconfirm-wrap">
-        <span class="popconfirm-icon" :style="iconStyle">
+      <div class="va-popconfirm-wrap">
+        <span class="va-popconfirm-icon" :style="iconStyle">
           <slot name="icon">
             <svg
               v-if="icon === 'info'"
-              class="icon-info"
+              class="va-popconfirm-icon-info"
               focusable="false"
               width="1em"
               height="1em"
@@ -210,7 +210,7 @@ function onOk(e: Event): void {
             </svg>
             <svg
               v-else-if="icon === 'success'"
-              class="icon-success"
+              class="va-popconfirm-icon-success"
               focusable="false"
               width="1em"
               height="1em"
@@ -225,7 +225,7 @@ function onOk(e: Event): void {
             </svg>
             <svg
               v-else-if="icon === 'danger'"
-              class="icon-danger"
+              class="va-popconfirm-icon-danger"
               focusable="false"
               width="1em"
               height="1em"
@@ -240,7 +240,7 @@ function onOk(e: Event): void {
             </svg>
             <svg
               v-else-if="icon === 'warning'"
-              class="icon-warning"
+              class="va-popconfirm-icon-warning"
               focusable="false"
               width="1em"
               height="1em"
@@ -256,14 +256,19 @@ function onOk(e: Event): void {
             <component v-else-if="icon" :is="icon" />
           </slot>
         </span>
-        <div :id="titleId" class="popconfirm-title" :class="{ 'title-font-weight': showDesc }" :style="titleStyle">
+        <div
+          :id="titleId"
+          class="va-popconfirm-title"
+          :class="{ 'va-popconfirm-title-font-weight': showDesc }"
+          :style="titleStyle"
+        >
           <slot name="title">{{ title }}</slot>
         </div>
       </div>
-      <div v-if="showDesc" class="popconfirm-description" :style="descriptionStyle">
+      <div v-if="showDesc" class="va-popconfirm-description" :style="descriptionStyle">
         <slot name="description">{{ description }}</slot>
       </div>
-      <div class="popconfirm-btns">
+      <div class="va-popconfirm-btns">
         <Button v-if="showCancel" size="small" :type="cancelType" @click="onCancel" v-bind="cancelProps">
           <slot name="cancelText">{{ cancelText }}</slot>
         </Button>
@@ -275,8 +280,8 @@ function onOk(e: Event): void {
     <slot></slot>
   </Tooltip>
 </template>
-<style lang="less" scoped>
-.popconfirm-wrap {
+<style lang="less">
+.va-popconfirm-wrap {
   position: relative;
   margin-bottom: 8px;
   font-size: 14px;
@@ -284,51 +289,47 @@ function onOk(e: Event): void {
   display: flex;
   flex-wrap: nowrap;
   align-items: start;
-  .popconfirm-icon {
+  .va-popconfirm-icon {
     flex: none;
     font-size: 14px;
     line-height: 1;
     padding-top: 4px;
     display: inline-block;
     text-align: center;
-    .icon-svg {
-      display: inline-block;
-      fill: currentColor;
-    }
-    :deep(svg) {
+    svg {
       fill: currentColor;
     }
   }
-  .icon-info {
+  .va-popconfirm-icon-info {
     color: var(--va-cp-popconfirm-primary-color, var(--va-primary-color));
   }
-  .icon-success {
+  .va-popconfirm-icon-success {
     color: var(--va-success-color);
   }
-  .icon-danger {
+  .va-popconfirm-icon-danger {
     color: var(--va-error-color);
   }
-  .icon-warning {
+  .va-popconfirm-icon-warning {
     color: var(--va-warning-color);
   }
-  .popconfirm-title {
+  .va-popconfirm-title {
     flex: auto;
     margin-left: 8px;
   }
-  .title-font-weight {
+  .va-popconfirm-title-font-weight {
     font-weight: 600;
   }
 }
-.popconfirm-description {
+.va-popconfirm-description {
   position: relative;
   margin-left: 22px;
   margin-bottom: 8px;
   font-size: 14px;
   color: var(--va-text-color-1);
 }
-.popconfirm-btns {
+.va-popconfirm-btns {
   text-align: end;
-  .btn-wrap {
+  .va-btn-wrap {
     margin-left: 8px;
   }
 }
