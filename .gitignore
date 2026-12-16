@@ -42,3 +42,7 @@ docs/.vitepress/dist
 
 # 命名空间审计产物（scripts/namespace-audit.ts 生成）
 /namespace-classes.json
+
+# 本地临时施工方案（不入库，仅本地保留）
+/NAMESPACE-PLAN.md
+/VUEUSE-REMOVAL-PLAN.md
