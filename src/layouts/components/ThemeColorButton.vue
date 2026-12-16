@@ -78,7 +78,7 @@ const themeTooltipProps = computed(() => ({
   height: 44px;
   /* FloatButton 自身是 position: fixed（偏移取自自身 props），这里改为随外壳排布，
      让「按钮所在位置」与「ColorPicker 的锚点」只有一个来源，避免两处坐标各写一遍 */
-  :deep(.float-btn-wrap) {
+  :deep(.va-float-btn-wrap) {
     position: static;
     width: 100%;
     height: 100%;

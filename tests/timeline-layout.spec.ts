@@ -8,9 +8,8 @@ import { createRequire } from 'node:module'
  *
  * 为什么这样测：这两类缺陷都发生在**同一元素的最终取值**上（多层布局规则互相覆盖），
  * 单看某条规则存在与否没有意义，happy-dom 又没有排版引擎、量不到坐标。
- * 因此这里做三件事：把 SFC 的 `<style lang="less" scoped>` 编译成 CSS → 在真实 DOM 上按
+ * 因此这里做三件事：把 SFC 的 `<style lang="less">` 编译成 CSS → 在真实 DOM 上按
  * 特异性 + 源码顺序求「最终胜出的声明」→ 断言该声明等于几何正确值。
- * （`[data-v]` 属性选择器对每条规则都加同样的权重，不影响相对优先级，故用无 scope 的 DOM 求值。）
  *
  * 用例对应的已发生缺陷（均为实测坐标，非推断）：
  * 1. `mode="right"` + `#dot`：旧实现 `right: 半个轴点` + 基础 `translate(-50%,-50%)`，
@@ -50,16 +49,16 @@ const ROOT_DECLS = new Map<string, string>()
 /** 组件 SFC 的样式块（Less） */
 function readStyleBlock(file: string): string {
   const source = readFileSync(join(process.cwd(), 'components', file), 'utf8')
-  const matched = /<style lang="less" scoped>([\s\S]*?)<\/style>/.exec(source)
+  const matched = /<style lang="less"[^>]*>([\s\S]*?)<\/style>/.exec(source)
   if (!matched) {
-    throw new Error(`${file} 未找到 <style lang="less" scoped> 块`)
+    throw new Error(`${file} 未找到 <style lang="less"> 块`)
   }
   return matched[1]
 }
 
-/** 选择器是否作用在根元素（`.timeline-wrap`）自身，而非它的派生层级上 */
+/** 选择器是否作用在根元素（`.va-timeline-wrap`）自身，而非它的派生层级上 */
 function isRootSelector(selector: string): boolean {
-  const root = '.timeline-wrap'
+  const root = '.va-timeline-wrap'
   if (!selector.startsWith(root)) {
     return false
   }
@@ -230,41 +229,41 @@ interface ItemOptions {
 
 /** 按 TimelineItem 的真实 DOM 结构造节点（顺序：label → tail → head → content） */
 function buildItem(options: ItemOptions = {}): string {
-  const classes = ['timeline-item-wrap']
+  const classes = ['va-timeline-item-wrap']
   if (options.label) {
-    classes.push('timeline-item-has-label')
+    classes.push('va-timeline-item-has-label')
   }
   if (options.position) {
-    classes.push(`timeline-item-${options.position}`)
+    classes.push(`va-timeline-item-${options.position}`)
   }
   if (options.pending) {
-    classes.push('timeline-item-pending')
+    classes.push('va-timeline-item-pending')
   }
-  const label = options.label ? '<div class="timeline-item-label">L</div>' : ''
-  const headClass = `timeline-item-head${options.custom ? ' timeline-item-head-custom' : ''}`
-  const inner = options.custom ? '<svg viewBox="0 0 16 16"></svg>' : '<span class="timeline-item-head-dot"></span>'
+  const label = options.label ? '<div class="va-timeline-item-label">L</div>' : ''
+  const headClass = `va-timeline-item-head${options.custom ? ' va-timeline-item-head-custom' : ''}`
+  const inner = options.custom ? '<svg viewBox="0 0 16 16"></svg>' : '<span class="va-timeline-item-head-dot"></span>'
   return [
     `<li class="${classes.join(' ')}">`,
     label,
-    '<div class="timeline-item-tail"></div>',
+    '<div class="va-timeline-item-tail"></div>',
     `<div class="${headClass}">${inner}</div>`,
-    '<div class="timeline-item-content"><div class="timeline-item-content-body">A</div></div>',
+    '<div class="va-timeline-item-content"><div class="va-timeline-item-content-body">A</div></div>',
     '</li>'
   ].join('')
 }
 
 /** 挂载一条时间轴，返回各节点的查询结果 */
 function mount(listClass: string, items: ItemOptions[]) {
-  document.body.innerHTML = `<ul class="timeline-wrap ${listClass}">${items.map(buildItem).join('')}</ul>`
-  const list = document.querySelector('.timeline-wrap') as HTMLElement
+  document.body.innerHTML = `<ul class="va-timeline-wrap ${listClass}">${items.map(buildItem).join('')}</ul>`
+  const list = document.querySelector('.va-timeline-wrap') as HTMLElement
   const nodes = Array.from(list.querySelectorAll(':scope > li')) as HTMLElement[]
   const pick = (index: number) => {
     const node = nodes[index]
     return {
       li: node,
-      head: node.querySelector('.timeline-item-head') as HTMLElement,
-      content: node.querySelector('.timeline-item-content') as HTMLElement,
-      label: node.querySelector('.timeline-item-label') as HTMLElement | null
+      head: node.querySelector('.va-timeline-item-head') as HTMLElement,
+      content: node.querySelector('.va-timeline-item-content') as HTMLElement,
+      label: node.querySelector('.va-timeline-item-label') as HTMLElement | null
     }
   }
   return { list, pick }
@@ -273,15 +272,15 @@ function mount(listClass: string, items: ItemOptions[]) {
 /** 造一条「外层节点内容里嵌着另一条时间轴」的结构，用于校验嵌套实例的作用域 */
 function mountNested() {
   document.body.innerHTML = [
-    '<ul class="timeline-wrap">',
-    '<li class="timeline-item-wrap">',
-    '<div class="timeline-item-content"><div class="timeline-item-content-body">',
-    `<ul class="timeline-wrap">${buildItem()}${buildItem()}</ul>`,
+    '<ul class="va-timeline-wrap">',
+    '<li class="va-timeline-item-wrap">',
+    '<div class="va-timeline-item-content"><div class="va-timeline-item-content-body">',
+    `<ul class="va-timeline-wrap">${buildItem()}${buildItem()}</ul>`,
     '</div></div>',
     '</li>',
     '</ul>'
   ].join('')
-  const lists = Array.from(document.querySelectorAll('.timeline-wrap')) as HTMLElement[]
+  const lists = Array.from(document.querySelectorAll('.va-timeline-wrap')) as HTMLElement[]
   return { outer: lists[0], inner: lists[1] }
 }
 
@@ -308,7 +307,7 @@ beforeAll(async () => {
 
 describe('时间轴自定义轴点定位', () => {
   it('右侧模式：以 left 基准锚到「100% − 半个轴点」，与默认轴点同轴心', () => {
-    const { pick } = mount('timeline-right', [{}, { custom: true }])
+    const { pick } = mount('va-timeline-right', [{}, { custom: true }])
     const { head } = pick(1)
 
     // 默认轴点右对齐容器右边界（right: 0），轴心落在 100% − 轴点/2；自定义轴点必须同轴心
@@ -319,7 +318,7 @@ describe('时间轴自定义轴点定位', () => {
   })
 
   it('水平排列：轴点以轴心为原点且保留两轴位移', () => {
-    const { pick } = mount('timeline-horizontal', [{}, { custom: true }])
+    const { pick } = mount('va-timeline-horizontal', [{}, { custom: true }])
     const { head } = pick(1)
 
     expect(winningValue(head, 'left')).toBe(HEAD_SIZE_HALF)
@@ -328,7 +327,7 @@ describe('时间轴自定义轴点定位', () => {
   })
 
   it('交替布局：轴点的纵向位移不被 translateX 覆盖', () => {
-    const { pick } = mount('timeline-alternate', [{}, { custom: true }])
+    const { pick } = mount('va-timeline-alternate', [{}, { custom: true }])
     const { head } = pick(1)
 
     expect(winningValue(head, 'left')).toBe('50%')
@@ -347,7 +346,7 @@ describe('时间轴自定义轴点定位', () => {
     const { pick } = mount('', [{}, { custom: true }])
     const dot = winningValue(pick(0).head, 'top')
     const custom = winningValue(pick(1).head, 'top')
-    const tail = winningValue(pick(0).li.querySelector('.timeline-item-tail') as HTMLElement, 'top')
+    const tail = winningValue(pick(0).li.querySelector('.va-timeline-item-tail') as HTMLElement, 'top')
 
     // 默认轴点：中心 = top + 轴点/2 = (行高 − 轴点)/2 − 偏移 + 轴点/2 = 行高/2 − 偏移
     expect(dot).toBe(
@@ -365,7 +364,7 @@ describe('时间轴自定义轴点定位', () => {
   })
 
   it('幽灵节点（自定义加载环）沿用同一套定位', () => {
-    const { pick } = mount('timeline-pending', [{}, { custom: true, pending: true }])
+    const { pick } = mount('va-timeline-pending', [{}, { custom: true, pending: true }])
     const { head } = pick(1)
 
     expect(winningValue(head, 'left')).toBe(HEAD_SIZE_HALF)
@@ -375,7 +374,7 @@ describe('时间轴自定义轴点定位', () => {
 
 describe('时间轴节点级 position 的作用域', () => {
   it('垂直交替（无标签）：position 覆盖奇偶默认侧', () => {
-    const { pick } = mount('timeline-alternate', [{}, { position: 'right' }, { position: 'left' }])
+    const { pick } = mount('va-timeline-alternate', [{}, { position: 'right' }, { position: 'left' }])
 
     expect(winningValue(pick(1).content, 'margin-left')).toBe(ALT_MARGIN)
     expect(winningValue(pick(1).content, 'text-align')).toBe('start')
@@ -384,7 +383,7 @@ describe('时间轴节点级 position 的作用域', () => {
   })
 
   it('水平排列：position 不参与，内容保持顺序排布（不残留 50% 左外边距）', () => {
-    const { pick } = mount('timeline-horizontal timeline-alternate', [{}, { position: 'right' }])
+    const { pick } = mount('va-timeline-horizontal va-timeline-alternate', [{}, { position: 'right' }])
     const { content } = pick(1)
 
     expect(winningValue(content, 'margin-left')).toBe('0')
@@ -393,7 +392,11 @@ describe('时间轴节点级 position 的作用域', () => {
   })
 
   it('标签分栏：position 不越权，内容侧仍由标签规则决定（否则与标签重叠）', () => {
-    const { pick } = mount('timeline-alternate', [{ label: true }, { label: true }, { label: true, position: 'left' }])
+    const { pick } = mount('va-timeline-alternate', [
+      { label: true },
+      { label: true },
+      { label: true, position: 'left' }
+    ])
     // 第 3 项为奇数位，分栏默认内容在右半；position=left 若越权会把内容拽到左半并与标签重叠
     const { content, label } = pick(2)
 
@@ -417,7 +420,7 @@ describe('时间轴自定义轴点结构', () => {
       false
     )
     // 默认轴点仍是实心圆点，不受自定义轴点样式影响
-    expect(winningValue(pick(0).head.querySelector('.timeline-item-head-dot') as HTMLElement, 'border-radius')).toBe(
+    expect(winningValue(pick(0).head.querySelector('.va-timeline-item-head-dot') as HTMLElement, 'border-radius')).toBe(
       '50%'
     )
   })
@@ -434,7 +437,7 @@ describe('时间轴轴点默认值一致性', () => {
 
   it('节点侧描边 fallback 与容器根声明同值', () => {
     const { pick } = mount('', [{}, {}])
-    const border = winningValue(pick(0).head.querySelector('.timeline-item-head-dot') as HTMLElement, 'border')
+    const border = winningValue(pick(0).head.querySelector('.va-timeline-item-head-dot') as HTMLElement, 'border')
 
     expect(ROOT_DECLS.get('--timeline-head-border-width')).toBe('3px')
     expect(border).toContain('var(--timeline-head-border-width, 3px)')
@@ -462,7 +465,7 @@ describe('时间轴收尾留白的作用域', () => {
   it('嵌套只关收尾不动节奏：内层项间距与末项内容高度规则保持原值', () => {
     const { inner } = mountNested()
     const innerLast = inner.querySelector(':scope > li:last-child') as HTMLElement
-    const innerLastContent = innerLast.querySelector('.timeline-item-content') as HTMLElement
+    const innerLastContent = innerLast.querySelector('.va-timeline-item-content') as HTMLElement
 
     expect(winningValue(inner, 'gap')).toBe('var(--timeline-gap)')
     expect(winningValue(innerLast, 'padding-bottom')).toBe('var(--timeline-end-gap, var(--timeline-gap, 20px))')

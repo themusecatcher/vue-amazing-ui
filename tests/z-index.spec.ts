@@ -53,7 +53,7 @@ let wrapper: ReturnType<typeof mount> | null = null
 afterEach(() => {
   wrapper?.unmount()
   wrapper = null
-  document.querySelectorAll('.tooltip-card-container, .select-panel-container').forEach((el) => el.remove())
+  document.querySelectorAll('.va-tooltip-card-container, .va-select-panel-container').forEach((el) => el.remove())
 })
 
 describe('createZIndexManager', () => {
@@ -200,19 +200,19 @@ describe('乙类组件接入（以 Drawer 为例）', () => {
   it('未传 baseZIndex 时沿用既有默认层级 1000（向后兼容）', async () => {
     wrapper = mount(DrawerHost)
     await nextTick()
-    expect(readZIndex(wrapper.find('.drawer-wrap').attributes('style'))).toBe(1000)
+    expect(readZIndex(wrapper.find('.va-drawer-wrap').attributes('style'))).toBe(1000)
   })
 
   it('传入 baseZIndex 后由管理层分配', async () => {
     wrapper = mount(DrawerHost, { props: { baseZIndex: 5000 } })
     await nextTick()
-    expect(readZIndex(wrapper.find('.drawer-wrap').attributes('style'))).toBe(5000)
+    expect(readZIndex(wrapper.find('.va-drawer-wrap').attributes('style'))).toBe(5000)
   })
 
   it('组件自身的 zIndex prop 优先于自动分配', async () => {
     wrapper = mount(DrawerHost, { props: { baseZIndex: 5000, drawerZIndex: 7000 } })
     await nextTick()
-    expect(readZIndex(wrapper.find('.drawer-wrap').attributes('style'))).toBe(7000)
+    expect(readZIndex(wrapper.find('.va-drawer-wrap').attributes('style'))).toBe(7000)
   })
 
   it('两个抽屉同时打开时，后出现的在上', async () => {
@@ -228,7 +228,7 @@ describe('乙类组件接入（以 Drawer 为例）', () => {
     })
     wrapper = mount(Host)
     await nextTick()
-    const wraps = wrapper.findAll('.drawer-wrap')
+    const wraps = wrapper.findAll('.va-drawer-wrap')
     const [first, second] = wraps.map((wrap) => readZIndex(wrap.attributes('style')))
     expect(second).toBeGreaterThan(first)
   })
@@ -243,7 +243,9 @@ describe('甲类浮层接入（Tooltip / Select / AutoComplete）', () => {
       global: { stubs: { transition: false } }
     })
     await flush()
-    expect(readZIndex(document.querySelector('.tooltip-card-container')?.getAttribute('style') ?? undefined)).toBe(1070)
+    expect(readZIndex(document.querySelector('.va-tooltip-card-container')?.getAttribute('style') ?? undefined)).toBe(
+      1070
+    )
     tooltipWrapper.unmount()
 
     wrapper = mount(Select, {
@@ -252,7 +254,9 @@ describe('甲类浮层接入（Tooltip / Select / AutoComplete）', () => {
     })
     await wrapper.trigger('click')
     await flush()
-    expect(readZIndex(document.querySelector('.select-panel-container')?.getAttribute('style') ?? undefined)).toBe(1050)
+    expect(readZIndex(document.querySelector('.va-select-panel-container')?.getAttribute('style') ?? undefined)).toBe(
+      1050
+    )
   })
 
   it('甲类的显式 zIndex prop 优先于默认层级与自动分配', async () => {
@@ -263,7 +267,9 @@ describe('甲类浮层接入（Tooltip / Select / AutoComplete）', () => {
       global: { stubs: { transition: false } }
     })
     await flush()
-    expect(readZIndex(document.querySelector('.tooltip-card-container')?.getAttribute('style') ?? undefined)).toBe(3000)
+    expect(readZIndex(document.querySelector('.va-tooltip-card-container')?.getAttribute('style') ?? undefined)).toBe(
+      3000
+    )
     wrapper.unmount()
 
     // 注入分配器：prop 仍然优先（与乙类组件的同一优先级契约）
@@ -279,7 +285,9 @@ describe('甲类浮层接入（Tooltip / Select / AutoComplete）', () => {
     })
     wrapper = mount(Host, { attachTo: document.body, global: { stubs: { transition: false } } })
     await flush()
-    expect(readZIndex(document.querySelector('.tooltip-card-container')?.getAttribute('style') ?? undefined)).toBe(3000)
+    expect(readZIndex(document.querySelector('.va-tooltip-card-container')?.getAttribute('style') ?? undefined)).toBe(
+      3000
+    )
   })
 
   it('传入 baseZIndex 后甲类同样由管理层分配', async () => {
@@ -295,7 +303,9 @@ describe('甲类浮层接入（Tooltip / Select / AutoComplete）', () => {
     })
     wrapper = mount(Host, { attachTo: document.body, global: { stubs: { transition: false } } })
     await flush()
-    expect(readZIndex(document.querySelector('.tooltip-card-container')?.getAttribute('style') ?? undefined)).toBe(5000)
+    expect(readZIndex(document.querySelector('.va-tooltip-card-container')?.getAttribute('style') ?? undefined)).toBe(
+      5000
+    )
   })
 })
 
@@ -340,13 +350,13 @@ describe('嵌套浮层层级：承载层内嵌 Select', () => {
 
     /** 当前下拉面板的内联层级（无可见面板时为 NaN） */
     const panelZIndex = (): number => {
-      const panel = [...document.querySelectorAll('.select-panel-container')].find(
+      const panel = [...document.querySelectorAll('.va-select-panel-container')].find(
         (el) => (el as HTMLElement).style.display !== 'none'
       )
       return readZIndex(panel?.getAttribute('style') ?? undefined)
     }
     const togglePanel = async (): Promise<void> => {
-      ;(document.querySelector('.drawer-wrap .select-content-container') as HTMLElement).click()
+      ;(document.querySelector('.va-drawer-wrap .va-select-content-container') as HTMLElement).click()
       await flush()
     }
 
@@ -354,7 +364,7 @@ describe('嵌套浮层层级：承载层内嵌 Select', () => {
     await togglePanel()
     const firstPanelZ = panelZIndex()
     expect(firstPanelZ).toBeGreaterThan(
-      readZIndex(document.querySelector('.drawer-wrap')?.getAttribute('style') ?? undefined)
+      readZIndex(document.querySelector('.va-drawer-wrap')?.getAttribute('style') ?? undefined)
     )
 
     // 模拟「承载层二次打开重新领取层级」：后出现的层落在下拉之上
@@ -413,16 +423,20 @@ describe('承载层关闭时内部浮层收起（Modal 内嵌 Select）', () => 
 
     /** 当前可见的下拉面板（v-show 隐藏时元素仍在 DOM 中） */
     const visiblePanel = (): HTMLElement | undefined =>
-      [...document.querySelectorAll<HTMLElement>('.select-panel-container')].find((el) => el.style.display !== 'none')
-    /** 当前可见弹窗外层容器（.modal-wrap）的层级 */
+      [...document.querySelectorAll<HTMLElement>('.va-select-panel-container')].find(
+        (el) => el.style.display !== 'none'
+      )
+    /** 当前可见弹窗外层容器（.va-modal-wrap）的层级 */
     const visibleWrapZIndex = (): number => {
-      const wrap = [...document.querySelectorAll<HTMLElement>('.modal-wrap')].find((el) => el.style.display !== 'none')
+      const wrap = [...document.querySelectorAll<HTMLElement>('.va-modal-wrap')].find(
+        (el) => el.style.display !== 'none'
+      )
       return readZIndex(wrap?.getAttribute('style') ?? undefined)
     }
     const panelZIndex = (): number => readZIndex(visiblePanel()?.getAttribute('style') ?? undefined)
     /** 展开下拉：先派发 mouseenter 模拟真实指针，使 Select 忽略 blur 来源的关闭 */
     const togglePanel = async (): Promise<void> => {
-      const trigger = document.querySelector<HTMLElement>('.modal-wrap .select-content-container')!
+      const trigger = document.querySelector<HTMLElement>('.va-modal-wrap .va-select-content-container')!
       trigger.dispatchEvent(new MouseEvent('mouseenter'))
       trigger.click()
       await settle()
@@ -460,11 +474,11 @@ describe('反馈层默认层级（Message / Notification）', () => {
     await new Promise((resolve) => setTimeout(resolve, 50))
 
     const messageZ = readVarZIndex(
-      document.querySelector<HTMLElement>('.message-wrap')?.getAttribute('style'),
+      document.querySelector<HTMLElement>('.va-message-wrap')?.getAttribute('style'),
       'message-z-index'
     )
     const notificationZ = readVarZIndex(
-      document.querySelector<HTMLElement>('.notification-wrap')?.getAttribute('style'),
+      document.querySelector<HTMLElement>('.va-notification-wrap')?.getAttribute('style'),
       'notification-z-index'
     )
     expect(messageZ).toBe(1030)
@@ -504,7 +518,7 @@ describe('同层级浮层的上下关系（未注入分配器时）', () => {
     /** 目标容器内各面板的文本，按 DOM 顺序（靠后者在上层） */
     const order = (): string[] =>
       [...target.querySelectorAll('.va-popup-container')].map(
-        (el) => el.querySelector('.tooltip-card')?.textContent ?? ''
+        (el) => el.querySelector('.va-tooltip-card')?.textContent ?? ''
       )
 
     // 先 A 后 B：B 后打开 → B 在 DOM 末尾（在上）
@@ -516,7 +530,7 @@ describe('同层级浮层的上下关系（未注入分配器时）', () => {
     await flush()
     expect(order()).toEqual(['A', 'B'])
     // 两者层级同值 → 上层完全由 DOM 顺序（= 打开顺序）决定
-    const zList = [...target.querySelectorAll<HTMLElement>('.tooltip-card-container')].map((el) =>
+    const zList = [...target.querySelectorAll<HTMLElement>('.va-tooltip-card-container')].map((el) =>
       readZIndex(el.getAttribute('style') ?? undefined)
     )
     expect(zList).toEqual([1070, 1070])
@@ -594,10 +608,10 @@ describe('承载层关闭时内部浮层收起（Modal 内嵌 Tooltip）', () =>
 
     /** 面板自身的内联 display（容器隐藏时仍需自身收起，才能保证重开不残留） */
     const panelDisplay = (): string | undefined =>
-      document.querySelector<HTMLElement>('.tooltip-card-container')?.style.display
+      document.querySelector<HTMLElement>('.va-tooltip-card-container')?.style.display
 
     // 打开 Tooltip（点击触发器）
-    ;(document.querySelector('.modal-container .tooltip-content') as HTMLElement).click()
+    ;(document.querySelector('.va-modal-container .va-tooltip-content') as HTMLElement).click()
     await settle()
     expect(panelDisplay()).not.toBe('none')
 
@@ -637,24 +651,24 @@ describe('承载层关闭时内部组件的聚焦态归位', () => {
     wrapper = mount(Host, { attachTo: document.body, global: { stubs: { transition: false } } })
     await settle()
 
-    const content = document.querySelector<HTMLElement>('.modal-container .select-content-container')
+    const content = document.querySelector<HTMLElement>('.va-modal-container .va-select-content-container')
     expect(content).not.toBeNull()
     ;(content!.querySelector('input') as HTMLInputElement).focus()
     await nextTick()
     // 弹窗内容 Teleport 到 body，须从 document 查询
-    const selectWrap = document.querySelector<HTMLElement>('.modal-container .select-wrap')
-    expect(selectWrap?.classList.contains('select-focused')).toBe(true)
+    const selectWrap = document.querySelector<HTMLElement>('.va-modal-container .va-select-wrap')
+    expect(selectWrap?.classList.contains('va-select-focused')).toBe(true)
 
     open.value = false
     await settle()
-    expect(selectWrap?.classList.contains('select-focused')).toBe(false)
+    expect(selectWrap?.classList.contains('va-select-focused')).toBe(false)
 
     open.value = true
     await settle()
-    expect(selectWrap?.classList.contains('select-focused')).toBe(false)
+    expect(selectWrap?.classList.contains('va-select-focused')).toBe(false)
   })
 
-  it('AutoComplete：同上，auto-complete-focused 不残留', async () => {
+  it('AutoComplete：同上，va-auto-complete-focused 不残留', async () => {
     const open = ref(true)
     const Host = defineComponent({
       render: () =>
@@ -673,20 +687,20 @@ describe('承载层关闭时内部组件的聚焦态归位', () => {
     wrapper = mount(Host, { attachTo: document.body, global: { stubs: { transition: false } } })
     await settle()
 
-    const content = document.querySelector<HTMLElement>('.modal-container .auto-complete-content')
+    const content = document.querySelector<HTMLElement>('.va-modal-container .va-auto-complete-content')
     expect(content).not.toBeNull()
     ;(content!.querySelector('input') as HTMLInputElement).focus()
     await nextTick()
-    const autoCompleteWrap = document.querySelector<HTMLElement>('.modal-container .auto-complete-wrap')
-    expect(autoCompleteWrap?.classList.contains('auto-complete-focused')).toBe(true)
+    const autoCompleteWrap = document.querySelector<HTMLElement>('.va-modal-container .va-auto-complete-wrap')
+    expect(autoCompleteWrap?.classList.contains('va-auto-complete-focused')).toBe(true)
 
     open.value = false
     await settle()
-    expect(autoCompleteWrap?.classList.contains('auto-complete-focused')).toBe(false)
+    expect(autoCompleteWrap?.classList.contains('va-auto-complete-focused')).toBe(false)
 
     open.value = true
     await settle()
-    expect(autoCompleteWrap?.classList.contains('auto-complete-focused')).toBe(false)
+    expect(autoCompleteWrap?.classList.contains('va-auto-complete-focused')).toBe(false)
   })
 })
 
@@ -694,8 +708,8 @@ describe('Image 全屏预览的分层（遮罩 1070 / 预览 1080）', () => {
   it('遮罩与预览保持同族 +10 的相对层级，且高于 Modal / Drawer', () => {
     wrapper = mount(Image, { attachTo: document.body, props: { src: 'a.png' } })
     // v-show 隐藏时元素仍在，内联层级已就绪
-    expect(readZIndex(wrapper.find('.preview-mask').attributes('style'))).toBe(1070)
-    expect(readZIndex(wrapper.find('.preview-container').attributes('style'))).toBe(1080)
+    expect(readZIndex(wrapper.find('.va-image-preview-mask').attributes('style'))).toBe(1070)
+    expect(readZIndex(wrapper.find('.va-image-preview-container').attributes('style'))).toBe(1080)
   })
 
   it('传入 baseZIndex 后由管理层分配，两者仍相差 10', async () => {
@@ -713,12 +727,12 @@ describe('Image 全屏预览的分层（遮罩 1070 / 预览 1080）', () => {
     wrapper = mount(Host, { attachTo: document.body })
     await nextTick()
     // 未打开预览：不持有槽位，沿用默认层级（挂载即领取会让未显示的预览无谓抬高后续分配点）
-    expect(readZIndex(wrapper.find('.preview-mask').attributes('style'))).toBe(1070)
+    expect(readZIndex(wrapper.find('.va-image-preview-mask').attributes('style'))).toBe(1070)
 
     // 打开预览：由管理层分配，遮罩与预览仍相差 10
     await imageRef.value?.preview(0)
     await nextTick()
-    expect(readZIndex(wrapper.find('.preview-mask').attributes('style'))).toBe(5000)
-    expect(readZIndex(wrapper.find('.preview-container').attributes('style'))).toBe(5010)
+    expect(readZIndex(wrapper.find('.va-image-preview-mask').attributes('style'))).toBe(5000)
+    expect(readZIndex(wrapper.find('.va-image-preview-container').attributes('style'))).toBe(5010)
   })
 })

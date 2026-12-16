@@ -43,18 +43,18 @@ function stubRail(el: HTMLElement, rect: { left: number; width: number; height: 
 }
 
 async function openPanel(): Promise<void> {
-  document.querySelector<HTMLElement>('.color-picker-display')?.click()
+  document.querySelector<HTMLElement>('.va-color-picker-display')?.click()
   await wait(80)
 }
 
 /** 读取面板中的当前模式标签文字（如 RGB / HEXA） */
 function readModeLabel(): string {
-  return document.querySelector<HTMLElement>('.color-picker-input-mode')?.textContent?.trim() ?? ''
+  return document.querySelector<HTMLElement>('.va-color-picker-input-mode')?.textContent?.trim() ?? ''
 }
 
 /** 点击模式标签，切换到下一个模式 */
 function clickModeLabel(): void {
-  document.querySelector<HTMLElement>('.color-picker-input-mode')?.click()
+  document.querySelector<HTMLElement>('.va-color-picker-input-mode')?.click()
 }
 
 describe('ColorPicker', () => {
@@ -62,9 +62,9 @@ describe('ColorPicker', () => {
     document.body.innerHTML = ''
     const wrapper = mount(ColorPicker, { props: { value: 'red' }, attachTo: document.body })
     await wait()
-    expect(wrapper.find('.color-picker-display').exists()).toBe(true)
+    expect(wrapper.find('.va-color-picker-display').exists()).toBe(true)
     // 无法识别的色值降级为空值态：触发器不展示数值
-    expect(document.querySelector('.color-picker-value')).toBeNull()
+    expect(document.querySelector('.va-color-picker-value')).toBeNull()
     wrapper.unmount()
   })
 
@@ -72,7 +72,7 @@ describe('ColorPicker', () => {
     document.body.innerHTML = ''
     const wrapper = mount(ColorPicker, { props: { defaultValue: '#18A058' }, attachTo: document.body })
     await wait()
-    expect(document.querySelector('.color-picker-value')?.textContent?.trim()).toBe('#18A058')
+    expect(document.querySelector('.va-color-picker-value')?.textContent?.trim()).toBe('#18A058')
     wrapper.unmount()
   })
 
@@ -81,7 +81,7 @@ describe('ColorPicker', () => {
     const wrapper = mount(ColorPicker, { props: {}, attachTo: document.body })
     await wait()
     await openPanel()
-    const [hueRail] = Array.from(document.querySelectorAll<HTMLElement>('.color-picker-slider > div'))
+    const [hueRail] = Array.from(document.querySelectorAll<HTMLElement>('.va-color-picker-slider > div'))
     expect(hueRail).toBeTruthy()
     stubRail(hueRail, { left: 0, width: 100, height: 12 })
     hueRail.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 6, clientY: 6, pointerId: 1 }))
@@ -97,14 +97,14 @@ describe('ColorPicker', () => {
     const wrapper = mount(ColorPicker, { props: {}, attachTo: document.body })
     await wait()
     await openPanel()
-    const sliders = Array.from(document.querySelectorAll<HTMLElement>('.color-picker-slider'))
+    const sliders = Array.from(document.querySelectorAll<HTMLElement>('.va-color-picker-slider'))
     // 滑块数量：色相轨道 + alpha 轨道
     expect(sliders).toHaveLength(2)
     const hueRail = sliders[0].firstElementChild as HTMLElement
     stubRail(hueRail, { left: 0, width: 100, height: 12 })
     const addSpy = vi.spyOn(document, 'addEventListener')
     // alpha 轨道：空值态无颜色可调，忽略指针事件且光标回落箭头（不注册全局监听）
-    expect(sliders[1].classList.contains('slider-empty')).toBe(true)
+    expect(sliders[1].classList.contains('va-color-picker-slider-empty')).toBe(true)
     sliders[1].dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 6, clientY: 6, pointerId: 3 }))
     expect(addSpy.mock.calls.filter(([type]) => type === 'pointermove')).toHaveLength(0)
     expect(wrapper.emitted('update:value')).toBeUndefined()
@@ -122,14 +122,16 @@ describe('ColorPicker', () => {
     const wrapper = mount(ColorPicker, { props: { value: 'rgba(0, 0, 0, 1)' }, attachTo: document.body })
     await wait()
     await openPanel()
-    const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('.color-picker-input-group .input-item'))
+    const inputs = Array.from(
+      document.querySelectorAll<HTMLInputElement>('.va-color-picker-input-group .va-input-item')
+    )
     expect(inputs[3].value).toBe('100%')
     inputs[3].value = '300%'
     inputs[3].dispatchEvent(new Event('input', { bubbles: true }))
     inputs[3].dispatchEvent(new Event('change', { bubbles: true }))
     await wait()
     // 收敛结果与内部值一致：输入框文本回滚为内部值，不再停留 300%
-    const after = Array.from(document.querySelectorAll<HTMLInputElement>('.color-picker-input-group .input-item'))
+    const after = Array.from(document.querySelectorAll<HTMLInputElement>('.va-color-picker-input-group .va-input-item'))
     expect(after[3].value).toBe('100%')
     wrapper.unmount()
   })
@@ -139,8 +141,8 @@ describe('ColorPicker', () => {
     // CSS4 带 alpha 的 hsl()：模式识别为 hsl，但解析器不接受该写法
     const wrapper = mount(ColorPicker, { props: { value: 'hsl(148, 64%, 46%, 1)' }, attachTo: document.body })
     await wait()
-    expect(wrapper.find('.color-picker-display').exists()).toBe(true)
-    expect(document.querySelector('.color-picker-value')).toBeNull()
+    expect(wrapper.find('.va-color-picker-display').exists()).toBe(true)
+    expect(document.querySelector('.va-color-picker-value')).toBeNull()
     wrapper.unmount()
   })
 
@@ -156,7 +158,7 @@ describe('ColorPicker', () => {
     })
     await wait()
     await openPanel()
-    const swatches = Array.from(document.querySelectorAll<HTMLElement>('.color-picker-swatch'))
+    const swatches = Array.from(document.querySelectorAll<HTMLElement>('.va-color-picker-swatch'))
     expect(swatches).toHaveLength(3)
     swatches[0].click()
     swatches[1].click()
@@ -177,7 +179,7 @@ describe('ColorPicker', () => {
     })
     await wait()
     await openPanel()
-    const swatch = document.querySelector<HTMLElement>('.color-picker-swatch')
+    const swatch = document.querySelector<HTMLElement>('.va-color-picker-swatch')
     expect(swatch?.getAttribute('tabindex')).toBe('0')
     // 非 Enter 按键不触发选色
     swatch?.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true }))
@@ -295,7 +297,7 @@ describe('ColorPicker', () => {
     await wait()
     // 无可切换目标：维持当前模式，不产生空模式
     expect(readModeLabel()).toBe('HEX')
-    expect(document.querySelector<HTMLElement>('.color-picker-input-mode')?.style.cursor).toBe('')
+    expect(document.querySelector<HTMLElement>('.va-color-picker-input-mode')?.style.cursor).toBe('')
     wrapper.unmount()
   })
 
@@ -304,7 +306,9 @@ describe('ColorPicker', () => {
     const wrapper = mount(ColorPicker, { props: { value: 'rgba(0, 0, 0, 1)' }, attachTo: document.body })
     await wait()
     await openPanel()
-    const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('.color-picker-input-group .input-item'))
+    const inputs = Array.from(
+      document.querySelectorAll<HTMLInputElement>('.va-color-picker-input-group .va-input-item')
+    )
     expect(inputs).toHaveLength(4)
     const alphaInput = inputs[3]
     alphaInput.value = '300%'
@@ -322,11 +326,11 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    const host = wrapper.find('.color-picker').element as HTMLElement
+    const host = wrapper.find('.va-color-picker').element as HTMLElement
     host.click()
     host.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     await wait(80)
-    expect(document.querySelector('.color-picker-panel')).toBeNull()
+    expect(document.querySelector('.va-color-picker-panel')).toBeNull()
     // 禁用拦截发生在显隐状态机入口：既不展开也不派发开合事件
     expect(wrapper.emitted('openChange')).toBeUndefined()
     wrapper.unmount()
@@ -343,13 +347,13 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    expect(wrapper.find('.color-picker-display').exists()).toBe(false)
+    expect(wrapper.find('.va-color-picker-display').exists()).toBe(false)
     const trigger = wrapper.find('.custom-trigger')
     expect(trigger.exists()).toBe(true)
     expect(trigger.text()).toBe('#18A058')
     await trigger.trigger('click')
     await wait(80)
-    expect(document.querySelector('.color-picker-panel')).not.toBeNull()
+    expect(document.querySelector('.va-color-picker-panel')).not.toBeNull()
     wrapper.unmount()
   })
 
@@ -363,16 +367,16 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    const customHost = custom.find('.color-picker').element as HTMLElement
+    const customHost = custom.find('.va-color-picker').element as HTMLElement
     // 自定义触发器：外壳不预设宽高（内联 width 会撑成整行），改用 inline-flex 随内容自适应
     expect(customHost.getAttribute('style') ?? '').not.toContain('width:')
-    expect(customHost.classList.contains('color-picker-custom-trigger')).toBe(true)
+    expect(customHost.classList.contains('va-color-picker-custom-trigger')).toBe(true)
     custom.unmount()
 
     document.body.innerHTML = ''
     const builtin = mount(ColorPicker, { props: { value: '#ff6900', width: 200 }, attachTo: document.body })
     await wait()
-    const builtinHostStyle = document.querySelector('.color-picker')?.getAttribute('style') ?? ''
+    const builtinHostStyle = document.querySelector('.va-color-picker')?.getAttribute('style') ?? ''
     // 内置触发器：尺寸由外壳承担（展示区按 100% 跟随），否则 style="width: 200px" 之类用法会失效
     expect(builtinHostStyle).toContain('width: 200px')
     expect(builtinHostStyle).toContain('height: 32px')
@@ -395,8 +399,8 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    const host = document.querySelector<HTMLElement>('.color-picker')
-    const display = document.querySelector<HTMLElement>('.color-picker-display')
+    const host = document.querySelector<HTMLElement>('.va-color-picker')
+    const display = document.querySelector<HTMLElement>('.va-color-picker-display')
     // 属性只落外壳一处：重复绑定会让 id 重复、style 成倍生效
     expect(host?.classList.contains('my-picker')).toBe(true)
     expect(host?.id).toBe('my-picker-id')
@@ -419,11 +423,11 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    document.querySelector<HTMLElement>('.color-picker-display')?.click()
+    document.querySelector<HTMLElement>('.va-color-picker-display')?.click()
     await wait(120)
     const panel = document.querySelector<HTMLElement>('.va-popup-panel')
     // 面板皮肤挂载点：宿主面板类 + 使用者自定义类，panelStyle 在定位 / 层级之后合并
-    expect(panel?.classList.contains('color-picker-panel-container')).toBe(true)
+    expect(panel?.classList.contains('va-color-picker-panel-container')).toBe(true)
     expect(panel?.classList.contains('my-panel')).toBe(true)
     expect(panel?.style.width).toBe('280px')
     expect(onOpenChange).toHaveBeenCalledWith(true)
@@ -437,7 +441,7 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    document.querySelector<HTMLElement>('.color-picker-display')?.click()
+    document.querySelector<HTMLElement>('.va-color-picker-display')?.click()
     await wait(120)
     const panel = document.querySelector<HTMLElement>('.va-popup-panel')
     // 回归守护：定位内核曾在 matchTriggerWidth 为 false 时也执行 style.width = ''，
@@ -445,9 +449,9 @@ describe('ColorPicker', () => {
     expect(panel?.style.width).toBe('280px')
     expect(panel?.style.minWidth).toBe('200px')
     // 收起后重新展开，宽度应保持（不因内核清理而回落到 CSS 默认值）
-    document.querySelector<HTMLElement>('.color-picker-display')?.click()
+    document.querySelector<HTMLElement>('.va-color-picker-display')?.click()
     await wait(120)
-    document.querySelector<HTMLElement>('.color-picker-display')?.click()
+    document.querySelector<HTMLElement>('.va-color-picker-display')?.click()
     await wait(120)
     expect(document.querySelector<HTMLElement>('.va-popup-panel')?.style.width).toBe('280px')
     wrapper.unmount()
@@ -471,7 +475,7 @@ describe('ColorPicker', () => {
     })
     await wait()
     // 组件没有自己的触发器元素，属性落外壳，不能丢
-    expect(document.querySelector('.color-picker')?.classList.contains('my-picker')).toBe(true)
+    expect(document.querySelector('.va-color-picker')?.classList.contains('my-picker')).toBe(true)
     await wrapper.find('.custom-trigger').trigger('click')
     await wait(80)
     expect(clickCount).toBe(1)
@@ -483,13 +487,15 @@ describe('ColorPicker', () => {
     const wrapper = mount(ColorPicker, { props: { value: 'rgba(0, 0, 0, 1)' }, attachTo: document.body })
     await wait()
     await openPanel()
-    const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('.color-picker-input-group .input-item'))
+    const inputs = Array.from(
+      document.querySelectorAll<HTMLInputElement>('.va-color-picker-input-group .va-input-item')
+    )
     inputs[0].value = 'abc'
     inputs[0].dispatchEvent(new Event('input', { bubbles: true }))
     inputs[0].dispatchEvent(new Event('change', { bubbles: true }))
     await wait()
     // 非法值触发输入框重建，回滚为内部值
-    const after = Array.from(document.querySelectorAll<HTMLInputElement>('.color-picker-input-group .input-item'))
+    const after = Array.from(document.querySelectorAll<HTMLInputElement>('.va-color-picker-input-group .va-input-item'))
     expect(after[0].value).toBe('0')
     wrapper.unmount()
   })
@@ -510,7 +516,9 @@ describe('ColorPicker', () => {
     const host = mount(Host, { attachTo: document.body })
     await wait()
     await openPanel()
-    const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('.color-picker-input-group .input-item'))
+    const inputs = Array.from(
+      document.querySelectorAll<HTMLInputElement>('.va-color-picker-input-group .va-input-item')
+    )
     const target = inputs[0]
     target.value = '128'
     target.dispatchEvent(new Event('input', { bubbles: true }))
@@ -531,12 +539,14 @@ describe('ColorPicker', () => {
     await wait()
     await openPanel()
     // 色板点击：只更新值，不触发 complete
-    document.querySelector<HTMLElement>('.color-picker-swatch')?.click()
+    document.querySelector<HTMLElement>('.va-color-picker-swatch')?.click()
     await wait()
     expect(wrapper.emitted('update:value')).toBeTruthy()
     expect(wrapper.emitted('complete')).toBeUndefined()
     // 输入框提交：触发 complete
-    const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('.color-picker-input-group .input-item'))
+    const inputs = Array.from(
+      document.querySelectorAll<HTMLInputElement>('.va-color-picker-input-group .va-input-item')
+    )
     inputs[0].value = '128'
     inputs[0].dispatchEvent(new Event('input', { bubbles: true }))
     inputs[0].dispatchEvent(new Event('change', { bubbles: true }))
@@ -544,7 +554,7 @@ describe('ColorPicker', () => {
     expect(wrapper.emitted('complete')).toBeTruthy()
     // 清除：只触发 clear，不触发 complete
     const completeCount = wrapper.emitted('complete')?.length ?? 0
-    const buttons = Array.from(document.querySelectorAll<HTMLElement>('.color-picker-actions .btn-wrap'))
+    const buttons = Array.from(document.querySelectorAll<HTMLElement>('.va-color-picker-actions .va-btn-wrap'))
     buttons[1]?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await wait()
     expect(wrapper.emitted('clear')).toBeTruthy()
@@ -556,10 +566,10 @@ describe('ColorPicker', () => {
     document.body.innerHTML = ''
     const wrapper = mount(ColorPicker, { props: { showPreview: true }, attachTo: document.body })
     await wait()
-    document.querySelector<HTMLElement>('.color-picker-display')?.click()
+    document.querySelector<HTMLElement>('.va-color-picker-display')?.click()
     await wait(120)
     // type=color 的 value 不接受空串（浏览器会报 "does not conform to the required format"），故空值态兜底为 #000000
-    expect(document.querySelector<HTMLInputElement>('.color-picker-circle-input')?.value).toBe('#000000')
+    expect(document.querySelector<HTMLInputElement>('.va-color-picker-circle-input')?.value).toBe('#000000')
     wrapper.unmount()
   })
 
@@ -572,11 +582,11 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    expect(document.querySelector('.color-picker-panel')).toBeNull()
+    expect(document.querySelector('.va-color-picker-panel')).toBeNull()
     expect(onOpenChange).not.toHaveBeenCalled()
     await wrapper.setProps({ open: true })
     await wait(120)
-    expect(document.querySelectorAll('.color-picker-panel')).toHaveLength(1)
+    expect(document.querySelectorAll('.va-color-picker-panel')).toHaveLength(1)
     // 受控值由外部置真也是「展开状态变化」，应派发一次 openChange(true)
     expect(onOpenChange).toHaveBeenCalledTimes(1)
     expect(onOpenChange).toHaveBeenCalledWith(true)
@@ -585,7 +595,7 @@ describe('ColorPicker', () => {
     await wrapper.setProps({ open: true })
     await wrapper.setProps({ open: true })
     await wait(120)
-    expect(document.querySelectorAll('.color-picker-panel')).toHaveLength(1)
+    expect(document.querySelectorAll('.va-color-picker-panel')).toHaveLength(1)
     expect(onUpdateOpen.mock.calls.length).toBe(emitCount)
     expect(onOpenChange).toHaveBeenCalledTimes(1)
     // 外部置假同样派发一次 false（状态未变时不派发）
@@ -604,10 +614,10 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    const display = wrapper.find('.color-picker-display')
+    const display = wrapper.find('.va-color-picker-display')
     // 挂载即展开（首次渲染前即生效，无「先关后开」的过渡）
     expect(display.attributes('aria-expanded')).toBe('true')
-    expect(document.querySelectorAll('.color-picker-panel')).toHaveLength(1)
+    expect(document.querySelectorAll('.va-color-picker-panel')).toHaveLength(1)
     // 初始展开上报一次 openChange(true)：与库内 Select / AutoComplete 的 defaultOpen 口径一致
     // （二者在 onMounted 里驱动内部展开态，同样由状态 watch 上报一次）
     expect(onOpenChange).toHaveBeenCalledTimes(1)
@@ -627,7 +637,7 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    expect(controlled.find('.color-picker-display').attributes('aria-expanded')).toBe('false')
+    expect(controlled.find('.va-color-picker-display').attributes('aria-expanded')).toBe('false')
     controlled.unmount()
 
     document.body.innerHTML = ''
@@ -637,7 +647,7 @@ describe('ColorPicker', () => {
       attachTo: document.body
     })
     await wait()
-    expect(disabled.find('.color-picker-display').attributes('aria-expanded')).toBe('false')
+    expect(disabled.find('.va-color-picker-display').attributes('aria-expanded')).toBe('false')
     disabled.unmount()
   })
 
@@ -645,7 +655,7 @@ describe('ColorPicker', () => {
     document.body.innerHTML = ''
     const wrapper = mount(ColorPicker, { props: { value: '#18A058' }, attachTo: document.body })
     await wait()
-    const display = wrapper.find('.color-picker-display')
+    const display = wrapper.find('.va-color-picker-display')
     await display.trigger('click')
     await wait(120)
     expect(display.attributes('aria-expanded')).toBe('true')
@@ -656,7 +666,7 @@ describe('ColorPicker', () => {
     // 重新展开后点击面板内部：属面板内部，不应关闭
     await display.trigger('click')
     await wait(120)
-    const input = document.querySelector<HTMLInputElement>('.color-picker-input-group .input-item')
+    const input = document.querySelector<HTMLInputElement>('.va-color-picker-input-group .va-input-item')
     input?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await wait(120)
     expect(display.attributes('aria-expanded')).toBe('true')
@@ -671,17 +681,17 @@ describe('ColorPicker', () => {
     document.body.innerHTML = ''
     const wrapper = mount(ColorPicker, { props: { value: '#18A058' }, attachTo: document.body })
     await wait()
-    const display = wrapper.find('.color-picker-display')
+    const display = wrapper.find('.va-color-picker-display')
     await display.trigger('click')
     await wait(120)
     expect(display.attributes('aria-expanded')).toBe('true')
     // 展开后焦点在面板容器上，Esc 自面板发出（面板级监听经宿主落到面板节点）
     document
-      .querySelector<HTMLElement>('.color-picker-panel')
+      .querySelector<HTMLElement>('.va-color-picker-panel')
       ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await wait(120)
     expect(display.attributes('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(wrapper.find('.color-picker').element)
+    expect(document.activeElement).toBe(wrapper.find('.va-color-picker').element)
     wrapper.unmount()
   })
 
@@ -689,7 +699,7 @@ describe('ColorPicker', () => {
     document.body.innerHTML = ''
     const wrapper = mount(ColorPicker, { props: { value: '#18A058' }, attachTo: document.body })
     await wait()
-    const display = wrapper.find('.color-picker-display')
+    const display = wrapper.find('.va-color-picker-display')
     await display.trigger('keydown', { key: 'Enter' })
     await wait(120)
     expect(display.attributes('aria-expanded')).toBe('true')
@@ -707,7 +717,7 @@ describe('ColorPicker', () => {
     await display.trigger('keydown', { key: 'Enter' })
     await wait(120)
     document
-      .querySelector<HTMLElement>('.color-picker-panel')
+      .querySelector<HTMLElement>('.va-color-picker-panel')
       ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await wait(120)
     expect(display.attributes('aria-expanded')).toBe('false')
@@ -718,13 +728,13 @@ describe('ColorPicker', () => {
     document.body.innerHTML = ''
     const builtin = mount(ColorPicker, { props: { value: '#18A058' }, attachTo: document.body })
     await wait()
-    const display = document.querySelector<HTMLElement>('.color-picker-display')
+    const display = document.querySelector<HTMLElement>('.va-color-picker-display')
     expect(display?.getAttribute('role')).toBe('button')
     expect(display?.getAttribute('aria-haspopup')).toBe('dialog')
     expect(display?.getAttribute('aria-expanded')).toBe('false')
     display?.click()
     await wait(120)
-    const panel = document.querySelector<HTMLElement>('.color-picker-panel')
+    const panel = document.querySelector<HTMLElement>('.va-color-picker-panel')
     expect(panel?.getAttribute('role')).toBe('dialog')
     expect(panel?.getAttribute('aria-label')).toBe('颜色选择器')
     // 面板底座已不再借用 Tooltip 皮肤：不存在 tooltip 语义与描述关联
@@ -742,7 +752,7 @@ describe('ColorPicker', () => {
     })
     await wait()
     // 自定义触发器时由外壳承担触发区语义，两形态下 aria-expanded 都反映真实显隐
-    const host = document.querySelector<HTMLElement>('.color-picker')
+    const host = document.querySelector<HTMLElement>('.va-color-picker')
     expect(host?.getAttribute('role')).toBe('button')
     expect(host?.getAttribute('aria-expanded')).toBe('false')
     await custom.find('.custom-trigger').trigger('click')
@@ -755,7 +765,7 @@ describe('ColorPicker', () => {
     document.body.innerHTML = ''
     const wrapper = mount(ColorPicker, { props: { value: '#18A058' }, attachTo: document.body })
     await wait()
-    document.querySelector<HTMLElement>('.color-picker-display')?.click()
+    document.querySelector<HTMLElement>('.va-color-picker-display')?.click()
     await wait(120)
     const panel = document.querySelector<HTMLElement>('.va-popup-panel')
     expect(panel?.style.zIndex).toBe(String(FLOATING_LAYER_Z_INDEX.select))
@@ -799,9 +809,9 @@ describe('ColorPicker', () => {
       { attachTo: document.body }
     )
     await wait(80)
-    const card = document.querySelector<HTMLElement>('.modal-container')
+    const card = document.querySelector<HTMLElement>('.va-modal-container')
     expect(card).not.toBeNull()
-    card?.querySelector<HTMLElement>('.color-picker-display')?.click()
+    card?.querySelector<HTMLElement>('.va-color-picker-display')?.click()
     await wait(160)
     // 未显式传 to 时面板就近挂进承载层内容容器，且不在 body 下另起挂载点
     expect(card?.querySelector('.va-popup-panel')).not.toBeNull()
@@ -828,13 +838,13 @@ describe('ColorPicker', () => {
     // 中间色 #18A058 与白色底板的 WCAG 对比度不足 4.5，取黑字
     const middleTone = mount(ColorPicker, { props: { value: '#18A058' }, attachTo: document.body })
     await wait()
-    expect(document.querySelector<HTMLElement>('.color-picker-value')?.style.color).toBe('black')
+    expect(document.querySelector<HTMLElement>('.va-color-picker-value')?.style.color).toBe('black')
     middleTone.unmount()
     // 深色取白字
     document.body.innerHTML = ''
     const darkTone = mount(ColorPicker, { props: { value: 'rgba(0, 0, 0, 1)' }, attachTo: document.body })
     await wait()
-    expect(document.querySelector<HTMLElement>('.color-picker-value')?.style.color).toBe('white')
+    expect(document.querySelector<HTMLElement>('.va-color-picker-value')?.style.color).toBe('white')
     darkTone.unmount()
   })
 
@@ -855,7 +865,7 @@ describe('ColorPicker', () => {
     const removeSpy = vi.spyOn(document, 'removeEventListener')
     const wrapper = mount(ColorPicker, { props: { value: '#18A058' }, attachTo: document.body })
     await wait()
-    const display = wrapper.find('.color-picker-display')
+    const display = wrapper.find('.va-color-picker-display')
     await display.trigger('click')
     await wait(120)
     // 外点判定挂 mousedown / touchstart，各注册一次
@@ -885,7 +895,7 @@ describe('ColorPicker', () => {
     })
     await wait()
     await openPanel()
-    const swatches = Array.from(document.querySelectorAll<HTMLElement>('.color-picker-swatch'))
+    const swatches = Array.from(document.querySelectorAll<HTMLElement>('.va-color-picker-swatch'))
     swatches[0].click()
     await wait()
     // 非法色板不写入组件值，且提示使用方
@@ -904,7 +914,7 @@ describe('ColorPicker', () => {
     const wrapper = mount(ColorPicker, { props: { value: 'rgba(0, 0, 0, 1)' }, attachTo: document.body })
     await wait()
     await openPanel()
-    const alphaRail = Array.from(document.querySelectorAll<HTMLElement>('.color-picker-slider'))[1]
+    const alphaRail = Array.from(document.querySelectorAll<HTMLElement>('.va-color-picker-slider'))[1]
     stubRail(alphaRail, { left: 0, width: 100, height: 12 })
     alphaRail.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 6, clientY: 6, pointerId: 5 }))
     await wait()

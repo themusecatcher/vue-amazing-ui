@@ -58,10 +58,10 @@ describe('v-model 非受控：不传值时可交互', () => {
       }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
 
-    const option = queryOne<HTMLElement>('.select-option')
+    const option = queryOne<HTMLElement>('.va-select-option')
     option?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
 
@@ -84,11 +84,11 @@ describe('v-model 非受控：不传值时可交互', () => {
       }
     })
     await flush()
-    await wrapper.find('.cascader-wrap').trigger('click')
+    await wrapper.find('.va-cascader-wrap').trigger('click')
     await flush()
 
     expect(wrapper.emitted('update:open')?.[0]).toEqual([true])
-    expect(queryOne('.cascader-panel-container')).not.toBeNull()
+    expect(queryOne('.va-cascader-panel-container')).not.toBeNull()
   })
 
   it('AutoComplete：不传 open 时聚焦即展开面板', async () => {
@@ -122,10 +122,10 @@ describe('v-model 非受控：不传值时可交互', () => {
     wrapper = mount(Dropdown, {
       attachTo: document.body,
       props: { trigger: 'click', menus: [{ key: '1', label: '菜单一' }] },
-      slots: { default: '<a class="dropdown-trigger">触发</a>' }
+      slots: { default: '<a class="va-dropdown-trigger">触发</a>' }
     })
     await flush()
-    await wrapper.find('.dropdown-trigger').trigger('click')
+    await wrapper.find('.va-dropdown-trigger').trigger('click')
     await flush()
 
     expect(wrapper.emitted('update:open')?.[0]).toEqual([true])
@@ -144,15 +144,15 @@ describe('v-model 非受控：defaultXxx 提供初值后可交互', () => {
       slots: { default: () => panes }
     })
     await flush()
-    expect(wrapper.findAll('.tab-item')[0].classes()).toContain('tab-line-active')
+    expect(wrapper.findAll('.va-tab-item')[0].classes()).toContain('va-tab-line-active')
 
-    const items = wrapper.findAll('.tab-item')
+    const items = wrapper.findAll('.va-tab-item')
     await items[1].trigger('click')
     await flush()
 
     expect(wrapper.emitted('update:activeKey')?.[0]).toEqual(['b'])
     // 非受控：本地切换生效（受控且父不回写时会一直停在第一个页签）
-    expect(items[1].classes()).toContain('tab-line-active')
+    expect(items[1].classes()).toContain('va-tab-line-active')
   })
 
   it('Collapse：defaultActiveKey 指定初始展开项，点击可本地切换', async () => {
@@ -166,7 +166,7 @@ describe('v-model 非受控：defaultXxx 提供初值后可交互', () => {
       }
     })
     await flush()
-    const headers = wrapper.findAll('.collapse-header')
+    const headers = wrapper.findAll('.va-collapse-header')
     expect(headers).toHaveLength(2)
 
     await headers[1].trigger('click')
@@ -178,14 +178,14 @@ describe('v-model 非受控：defaultXxx 提供初值后可交互', () => {
   it('Pagination：defaultPage 生效，翻页在本地生效并上报', async () => {
     wrapper = mount(Pagination, { attachTo: document.body, props: { total: 100, defaultPage: 3 } })
     await flush()
-    const active = wrapper.find('.pagination-item-active')
+    const active = wrapper.find('.va-pagination-item-active')
     expect(active.text()).toBe('3')
 
-    await wrapper.find('.pagination-next').trigger('click')
+    await wrapper.find('.va-pagination-next').trigger('click')
     await flush()
 
     expect(wrapper.emitted('update:page')?.[0]).toEqual([4])
-    expect(wrapper.find('.pagination-item-active').text()).toBe('4')
+    expect(wrapper.find('.va-pagination-item-active').text()).toBe('4')
   })
 })
 
@@ -193,7 +193,7 @@ describe('v-model 非受控：其余双模组件', () => {
   it('Rate：点击星标就地生效，再点同一星按 allowClear 清零', async () => {
     wrapper = mount(Rate, { attachTo: document.body, props: { count: 5 } })
     await flush()
-    const stars = wrapper.findAll('.rate-star')
+    const stars = wrapper.findAll('.va-rate-star')
     expect(stars).toHaveLength(5)
 
     await stars[2].trigger('click')
@@ -209,13 +209,13 @@ describe('v-model 非受控：其余双模组件', () => {
   it('Segmented：点击选项就地选中并上报', async () => {
     wrapper = mount(Segmented, { props: { options: ['A', 'B', 'C'] } })
     await flush()
-    expect(wrapper.findAll('.segmented-item-selected')).toHaveLength(0)
+    expect(wrapper.findAll('.va-segmented-item-selected')).toHaveLength(0)
 
-    await wrapper.findAll('.segmented-item')[1].trigger('click')
+    await wrapper.findAll('.va-segmented-item')[1].trigger('click')
     await flush()
 
     expect(wrapper.emitted('update:value')?.[0]).toEqual(['B'])
-    expect(wrapper.findAll('.segmented-item')[1].classes()).toContain('segmented-item-selected')
+    expect(wrapper.findAll('.va-segmented-item')[1].classes()).toContain('va-segmented-item-selected')
   })
 
   it('RadioGroup：不传 value 时选中项就地生效并上报', async () => {
@@ -229,7 +229,7 @@ describe('v-model 非受控：其余双模组件', () => {
     })
     await flush()
 
-    await wrapper.findAll('.radio-label')[1].trigger('click')
+    await wrapper.findAll('.va-radio-label')[1].trigger('click')
     await flush()
 
     expect(wrapper.emitted('update:value')?.[0]).toEqual(['banana'])
@@ -291,7 +291,7 @@ describe('v-model 非受控：其余双模组件', () => {
     await flush()
 
     expect(wrapper.emitted('update:selectedKeys')?.[0]).toEqual([['mail']])
-    expect(wrapper.find('[data-menu-id="mail"]').classes()).toContain('menu-item-selected')
+    expect(wrapper.find('[data-menu-id="mail"]').classes()).toContain('va-menu-item-selected')
   })
 
   it('ColorPicker：不传 open / value 时点开面板并选色就地生效', async () => {
@@ -301,18 +301,18 @@ describe('v-model 非受控：其余双模组件', () => {
     })
     await flush()
 
-    wrapper.find('.color-picker-display').trigger('click')
+    wrapper.find('.va-color-picker-display').trigger('click')
     await flush()
     // 非受控时开合由组件自持：面板必须真的渲染出来
-    expect(document.querySelector('.color-picker-panel')).not.toBeNull()
+    expect(document.querySelector('.va-color-picker-panel')).not.toBeNull()
 
-    const swatches = Array.from(document.querySelectorAll<HTMLElement>('.color-picker-swatch'))
+    const swatches = Array.from(document.querySelectorAll<HTMLElement>('.va-color-picker-swatch'))
     swatches[1]?.click()
     await flush()
 
     // 输出格式取 `modes` 的首项（默认 rgb），与「是否受控」无关
     expect(wrapper.emitted('update:value')?.[0]).toEqual(['rgba(0, 255, 0, 1)'])
-    expect(document.querySelector('.color-picker-value')?.textContent?.trim()).toBe('rgba(0, 255, 0, 1)')
+    expect(document.querySelector('.va-color-picker-value')?.textContent?.trim()).toBe('rgba(0, 255, 0, 1)')
   })
 
   it('Slider：不传 value 时键盘调节手柄就地生效并上报', async () => {
@@ -323,13 +323,13 @@ describe('v-model 非受控：其余双模组件', () => {
     Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
       configurable: true,
       get(this: HTMLElement): number {
-        return this.classList?.contains('slider-wrap') ? 200 : 0
+        return this.classList?.contains('va-slider-wrap') ? 200 : 0
       }
     })
     Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
       configurable: true,
       get(this: HTMLElement): number {
-        return this.classList?.contains('slider-wrap') ? 10 : 0
+        return this.classList?.contains('va-slider-wrap') ? 10 : 0
       }
     })
     globalThis.ResizeObserver = class {
@@ -348,8 +348,8 @@ describe('v-model 非受控：其余双模组件', () => {
       wrapper = mount(Slider, { attachTo: document.body, props: { min: 0, max: 100, step: 1 } })
       await flush()
 
-      await wrapper.find('.slider-handle').trigger('focus')
-      await wrapper.find('.slider-handle').trigger('keydown', { key: 'ArrowRight' })
+      await wrapper.find('.va-slider-handle').trigger('focus')
+      await wrapper.find('.va-slider-handle').trigger('keydown', { key: 'ArrowRight' })
       await flush()
 
       expect(wrapper.emitted('update:value')?.[0]).toEqual([1])

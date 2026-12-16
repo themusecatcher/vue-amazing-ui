@@ -32,7 +32,7 @@ async function flush(): Promise<void> {
   await nextTick()
 }
 
-const isShown = (): boolean => document.querySelector('.tooltip-card-container') !== null
+const isShown = (): boolean => document.querySelector('.va-tooltip-card-container') !== null
 
 let wrapper: ReturnType<typeof mount> | null = null
 
@@ -55,14 +55,14 @@ describe('Popover 依赖属性透传到内层 Tooltip', () => {
     mountPopover({ title: 't', content: 'c', trigger: 'click' })
     await flush()
 
-    const wrapEl = document.querySelector('.tooltip-wrap') as HTMLElement
+    const wrapEl = document.querySelector('.va-tooltip-wrap') as HTMLElement
     // 不应作为普通 DOM 属性残留
     expect(wrapEl.getAttribute('trigger')).toBeNull()
 
     wrapEl.dispatchEvent(new Event('mouseenter'))
     await flush()
     expect(isShown()).toBe(false)
-    ;(document.querySelector('.tooltip-content') as HTMLElement).dispatchEvent(new Event('click'))
+    ;(document.querySelector('.va-tooltip-content') as HTMLElement).dispatchEvent(new Event('click'))
     await flush()
     expect(isShown()).toBe(true)
   })
@@ -71,7 +71,7 @@ describe('Popover 依赖属性透传到内层 Tooltip', () => {
     mountPopover({ title: 't', content: 'c', trigger: 'click', keyboard: true })
     await flush()
 
-    const content = document.querySelector('.tooltip-content') as HTMLElement
+    const content = document.querySelector('.va-tooltip-content') as HTMLElement
     content.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     await flush()
     expect(isShown()).toBe(true)
@@ -80,7 +80,7 @@ describe('Popover 依赖属性透传到内层 Tooltip', () => {
   it('destroyOnHide 透传生效：关闭后卸载面板，再次显示重新创建', async () => {
     mountPopover({ title: 't', content: 'c', open: true, destroyOnHide: true })
     await flush()
-    const first = document.querySelector('.tooltip-card-container') as HTMLElement
+    const first = document.querySelector('.va-tooltip-card-container') as HTMLElement
     expect(first).not.toBeNull()
 
     await wrapper?.setProps({ open: false })
@@ -94,11 +94,11 @@ describe('Popover 依赖属性透传到内层 Tooltip', () => {
 
     await wrapper?.setProps({ open: true })
     await flush()
-    const recreated = document.querySelector('.tooltip-card-container') as HTMLElement
+    const recreated = document.querySelector('.va-tooltip-card-container') as HTMLElement
     expect(recreated).not.toBeNull()
     expect(recreated).not.toBe(first)
     // 重建后皮肤层内容与宿主契约齐全
-    expect(recreated.querySelector('.popover-content')?.textContent).toBe('c')
+    expect(recreated.querySelector('.va-popover-content')?.textContent).toBe('c')
     expect(recreated.classList.contains('va-popup-placement-top')).toBe(true)
   })
 })
@@ -111,7 +111,7 @@ describe('Popover 依赖属性透传到内层 Tooltip', () => {
  * 层级会同时失效，用例即失败。
  */
 describe('Popover 落在 Popup 浮层链上', () => {
-  const queryPanel = (): HTMLElement => document.querySelector('.tooltip-card-container') as HTMLElement
+  const queryPanel = (): HTMLElement => document.querySelector('.va-tooltip-card-container') as HTMLElement
 
   it('面板由 <Popup> 宿主渲染：落方向类、渲染箭头、层级取浮层默认值', async () => {
     mountPopover({ title: 't', content: 'c', open: true })
@@ -121,8 +121,8 @@ describe('Popover 落在 Popup 浮层链上', () => {
     expect(panel).not.toBeNull()
     // 类名取 actualPlacement 的对外命名，箭头几何全部由该类选择器驱动
     expect(panel.classList.contains('va-popup-placement-top')).toBe(true)
-    expect(panel.classList.contains('tooltip-has-arrow')).toBe(true)
-    expect(panel.querySelector('.tooltip-arrow')).not.toBeNull()
+    expect(panel.classList.contains('va-tooltip-has-arrow')).toBe(true)
+    expect(panel.querySelector('.va-tooltip-arrow')).not.toBeNull()
     // 层级取浮层统一默认层级表（Tooltip 族 1070），不再各组件硬编码
     expect(Number(panel.style.zIndex)).toBe(1070)
   })
@@ -132,8 +132,8 @@ describe('Popover 落在 Popup 浮层链上', () => {
     await flush()
 
     const panel = queryPanel()
-    expect(panel.querySelector('.popover-title')?.textContent).toBe('t')
-    expect(panel.querySelector('.popover-content')?.textContent).toBe('c')
+    expect(panel.querySelector('.va-popover-title')?.textContent).toBe('t')
+    expect(panel.querySelector('.va-popover-content')?.textContent).toBe('c')
   })
 
   it('arrow=false 时不渲染箭头 DOM，面板也不保留箭头槽', async () => {
@@ -141,8 +141,8 @@ describe('Popover 落在 Popup 浮层链上', () => {
     await flush()
 
     const panel = queryPanel()
-    expect(panel.querySelector('.tooltip-arrow')).toBeNull()
-    expect(panel.classList.contains('tooltip-has-arrow')).toBe(false)
+    expect(panel.querySelector('.va-tooltip-arrow')).toBeNull()
+    expect(panel.classList.contains('va-tooltip-has-arrow')).toBe(false)
   })
 })
 
@@ -191,7 +191,7 @@ describe('Popover 继承 Tooltip 契约', () => {
   it('5. v-model:open：点击触发后父组件收到 update:open', async () => {
     mountPopover({ title: 't', content: 'c', trigger: 'click', open: false })
     await flush()
-    ;(document.querySelector('.tooltip-content') as HTMLElement).dispatchEvent(new Event('click'))
+    ;(document.querySelector('.va-tooltip-content') as HTMLElement).dispatchEvent(new Event('click'))
     await flush()
 
     expect(wrapper?.emitted('update:open')).toEqual([[true]])

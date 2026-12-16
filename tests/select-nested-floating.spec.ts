@@ -39,13 +39,13 @@ async function settle(): Promise<void> {
 
 /** Select 面板根（内嵌浮层的归属判定对象） */
 function selectPanel(): HTMLElement {
-  return document.querySelector<HTMLElement>('.select-panel-container')!
+  return document.querySelector<HTMLElement>('.va-select-panel-container')!
 }
 
 /** 内嵌浮层的 Teleport 容器：不含 Select 面板的那个 `.va-popup-container` */
 function nestedContainer(): HTMLElement | undefined {
   return [...document.querySelectorAll<HTMLElement>('.va-popup-container')].find(
-    (el) => !el.querySelector('.select-panel-container')
+    (el) => !el.querySelector('.va-select-panel-container')
   )
 }
 
@@ -136,13 +136,13 @@ describe('Select 面板关闭时内嵌浮层收起', () => {
     const tooltipPanel = (): HTMLElement | null =>
       nestedContainer()?.querySelector<HTMLElement>('.va-popup-panel') ?? null
     // 打开态：内嵌 Tooltip 正常显示（触发包裹层在 Select 面板内，不由 nestedContainer 覆盖）
-    ;(document.querySelector('.nested-dropdown .tooltip-wrap') as HTMLElement).dispatchEvent(
+    ;(document.querySelector('.nested-dropdown .va-tooltip-wrap') as HTMLElement).dispatchEvent(
       new MouseEvent('mouseenter')
     )
     await settle()
     expect(tooltipPanel()?.style.display).not.toBe('none')
 
-    const trigger = wrapper!.find('.select-wrap')
+    const trigger = wrapper!.find('.va-select-wrap')
     await trigger.trigger('click')
     await settle()
     expect(tooltipPanel()?.style.display).toBe('none')

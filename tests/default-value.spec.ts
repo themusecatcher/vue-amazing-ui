@@ -57,7 +57,7 @@ const INPUT_CASES: InputCase[] = [
   {
     name: 'Input',
     create: (props) => mount(Input, { props }),
-    field: (w) => w.find('input.input-item'),
+    field: (w) => w.find('input.va-input-item'),
     sample: '初值',
     sampleText: '初值',
     typed: '用户输入',
@@ -66,7 +66,7 @@ const INPUT_CASES: InputCase[] = [
   {
     name: 'InputSearch',
     create: (props) => mount(InputSearch, { props }),
-    field: (w) => w.find('input.input-search'),
+    field: (w) => w.find('input.va-input-search'),
     sample: '初值',
     sampleText: '初值',
     typed: '用户输入',
@@ -75,7 +75,7 @@ const INPUT_CASES: InputCase[] = [
   {
     name: 'Textarea',
     create: (props) => mount(Textarea, { props }),
-    field: (w) => w.find('textarea.textarea-item'),
+    field: (w) => w.find('textarea.va-textarea-item'),
     sample: '初值',
     sampleText: '初值',
     typed: '用户输入',
@@ -84,7 +84,7 @@ const INPUT_CASES: InputCase[] = [
   {
     name: 'InputNumber',
     create: (props) => mount(InputNumber, { props }),
-    field: (w) => w.find('input.input-number'),
+    field: (w) => w.find('input.va-input-number'),
     sample: 5,
     sampleText: '5',
     typed: '8',
@@ -122,7 +122,7 @@ describe.each(INPUT_CASES)('$name 的 defaultValue', (c) => {
 })
 
 describe('InputNumber 的非受控路径', () => {
-  const field = (w: Wrapper) => w.find('input.input-number')
+  const field = (w: Wrapper) => w.find('input.va-input-number')
   const dom = (w: Wrapper): string => (field(w).element as HTMLInputElement).value
 
   it('初值与受控路径同口径：先按 precision / formatter 处理再显示', () => {
@@ -138,11 +138,11 @@ describe('InputNumber 的非受控路径', () => {
 
   it('点击上下箭头以当前显示值为基准步进，并回写显示', async () => {
     wrapper = mount(InputNumber, { props: { defaultValue: 5 } })
-    await wrapper.find('.up-arrow').trigger('click')
+    await wrapper.find('.va-input-number-up-arrow').trigger('click')
     expect(wrapper.emitted('update:value')?.at(-1)).toEqual([6])
     expect(dom(wrapper)).toBe('6')
 
-    await wrapper.find('.down-arrow').trigger('click')
+    await wrapper.find('.va-input-number-down-arrow').trigger('click')
     expect(wrapper.emitted('update:value')?.at(-1)).toEqual([5])
     expect(dom(wrapper)).toBe('5')
   })
@@ -176,7 +176,8 @@ describe('Textarea 的 autoSize 与非受控输入', () => {
     }
   }
 
-  const textareaHeight = (w: Wrapper): string => (w.find('textarea.textarea-item').element as HTMLElement).style.height
+  const textareaHeight = (w: Wrapper): string =>
+    (w.find('textarea.va-textarea-item').element as HTMLElement).style.height
 
   it('首屏高度按 defaultValue 计算', async () => {
     const restore = stubScrollHeight()
@@ -198,7 +199,7 @@ describe('Textarea 的 autoSize 与非受控输入', () => {
       await nextTick()
       expect(textareaHeight(wrapper)).toBe('22px')
 
-      const field = wrapper.find('textarea.textarea-item')
+      const field = wrapper.find('textarea.va-textarea-item')
       setDom(field, 'a\nb\nc')
       await field.trigger('input')
       await nextTick()
@@ -226,25 +227,25 @@ describe('其余双模组件的 defaultValue', () => {
   it('DatePicker：defaultValue 渲染为格式化文本', () => {
     const day = new Date(2026, 0, 15).getTime()
     wrapper = mount(DatePicker, { props: { defaultValue: day } })
-    const input = wrapper.find('input.picker-trigger-input-inner')
+    const input = wrapper.find('input.va-picker-trigger-input-inner')
     expect((input.element as HTMLInputElement).value).toContain('2026-01-15')
   })
 
   it('TimePicker：defaultValue 渲染为格式化文本', () => {
     const moment = new Date(2026, 0, 15, 9, 30, 5).getTime()
     wrapper = mount(TimePicker, { props: { defaultValue: moment } })
-    const input = wrapper.find('input.picker-trigger-input-inner')
+    const input = wrapper.find('input.va-picker-trigger-input-inner')
     expect((input.element as HTMLInputElement).value).toContain('09:30:05')
   })
 
   it('Rate：defaultValue 点亮对应数量的星标', () => {
     wrapper = mount(Rate, { props: { defaultValue: 3 } })
-    expect(wrapper.findAll('.rate-star.star-full')).toHaveLength(3)
+    expect(wrapper.findAll('.va-rate-star.va-rate-star-full')).toHaveLength(3)
   })
 
   it('Segmented：defaultValue 选中对应选项', () => {
     wrapper = mount(Segmented, { props: { defaultValue: 'B', options: ['A', 'B', 'C'] } })
-    expect(wrapper.find('.segmented-item-selected').text()).toBe('B')
+    expect(wrapper.find('.va-segmented-item-selected').text()).toBe('B')
   })
 
   it('RadioGroup / CheckboxGroup：defaultValue 生效', async () => {
@@ -284,6 +285,6 @@ describe('其余双模组件的 defaultValue', () => {
       }
     })
     await nextTick()
-    expect(wrapper.findAll('.file-preview')).toHaveLength(2)
+    expect(wrapper.findAll('.va-upload-file-preview')).toHaveLength(2)
   })
 })

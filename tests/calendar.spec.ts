@@ -34,7 +34,7 @@ async function flush(): Promise<void> {
 
 /** 当月且非今天的日期单元格（避免点击上月日期导致面板跳月、元素重建） */
 function currentMonthCells() {
-  return wrapper!.findAll('.calendar-date-cell.date-cell-in-view:not(.date-cell-today)')
+  return wrapper!.findAll('.va-calendar-date-cell.va-calendar-date-cell-in-view:not(.va-calendar-date-cell-today)')
 }
 
 /** 最近一次 update:value 事件的首个参数（受控挂载时读内层 Calendar 实例） */
@@ -134,7 +134,7 @@ describe('对外取值口径', () => {
     })
     await flush()
 
-    const monthCells = wrapper.findAll('.calendar-month-panel .calendar-date-cell')
+    const monthCells = wrapper.findAll('.va-calendar-month-panel .va-calendar-date-cell')
     expect(monthCells.length).toBe(12)
 
     // 索引 10 即 11 月；原值为 10-31，目标月仅 30 天
@@ -194,7 +194,7 @@ describe('入参健壮性', () => {
     }).not.toThrow()
     await flush()
 
-    expect(wrapper!.findAll('.calendar-date-cell.date-cell-selected').length).toBe(0)
+    expect(wrapper!.findAll('.va-calendar-date-cell.va-calendar-date-cell-selected').length).toBe(0)
   })
 
   it('startDayOfWeek 越界时收敛到合法值，不陷入死循环', async () => {
@@ -205,9 +205,9 @@ describe('入参健壮性', () => {
     await flush()
 
     // 归一后的周一与 0 等价
-    const weekLabels = wrapper.findAll('.calendar-table th').map((th) => th.text())
+    const weekLabels = wrapper.findAll('.va-calendar-table th').map((th) => th.text())
     expect(weekLabels[0]).toBe('一')
-    expect(wrapper.findAll('.calendar-date-cell').length).toBeGreaterThan(0)
+    expect(wrapper.findAll('.va-calendar-date-cell').length).toBeGreaterThan(0)
   })
 
   it('startDayOfWeek 为非法值时同样不阻塞渲染', async () => {
@@ -217,7 +217,7 @@ describe('入参健壮性', () => {
     })
     await flush()
 
-    expect(wrapper.findAll('.calendar-date-cell').length).toBeGreaterThan(0)
+    expect(wrapper.findAll('.va-calendar-date-cell').length).toBeGreaterThan(0)
   })
 })
 
@@ -226,21 +226,21 @@ describe('网格语义（a11y）', () => {
     wrapper = mount(Calendar, { attachTo: document.body })
     await flush()
 
-    expect(wrapper.find('.calendar-table').attributes('role')).toBe('grid')
+    expect(wrapper.find('.va-calendar-table').attributes('role')).toBe('grid')
 
-    const cells = wrapper.findAll('.calendar-date-cell')
+    const cells = wrapper.findAll('.va-calendar-date-cell')
     expect(cells.length).toBeGreaterThan(0)
     expect(cells.every((cell) => cell.attributes('role') === 'gridcell')).toBe(true)
     // 初始无选中值
-    expect(wrapper.findAll('.calendar-date-cell[aria-selected="true"]').length).toBe(0)
+    expect(wrapper.findAll('.va-calendar-date-cell[aria-selected="true"]').length).toBe(0)
 
     await currentMonthCells()[0].trigger('click')
     await flush()
 
-    const selected = wrapper.findAll('.calendar-date-cell[aria-selected="true"]')
+    const selected = wrapper.findAll('.va-calendar-date-cell[aria-selected="true"]')
     expect(selected.length).toBe(1)
     // 语义与展示态同源
-    expect(selected[0].classes()).toContain('date-cell-selected')
+    expect(selected[0].classes()).toContain('va-calendar-date-cell-selected')
   })
 
   it('年份面板的月份单元格同样带 grid 语义与选中态', async () => {
@@ -250,10 +250,10 @@ describe('网格语义（a11y）', () => {
     })
     await flush()
 
-    const monthCells = wrapper.findAll('.calendar-month-panel .calendar-date-cell')
+    const monthCells = wrapper.findAll('.va-calendar-month-panel .va-calendar-date-cell')
     expect(monthCells.length).toBe(12)
     expect(monthCells.every((cell) => cell.attributes('role') === 'gridcell')).toBe(true)
-    expect(wrapper.findAll('.calendar-month-panel .calendar-date-cell[aria-selected="true"]').length).toBe(1)
+    expect(wrapper.findAll('.va-calendar-month-panel .va-calendar-date-cell[aria-selected="true"]').length).toBe(1)
   })
 
   it('被 disabledDate 命中的单元格由 aria-disabled 暴露', async () => {
@@ -267,9 +267,9 @@ describe('网格语义（a11y）', () => {
     })
     await flush()
 
-    const disabledCell = wrapper.find('.calendar-date-cell[aria-disabled="true"]')
+    const disabledCell = wrapper.find('.va-calendar-date-cell[aria-disabled="true"]')
     expect(disabledCell.exists()).toBe(true)
-    expect(disabledCell.classes()).toContain('date-cell-disabled')
+    expect(disabledCell.classes()).toContain('va-calendar-date-cell-disabled')
   })
 })
 
@@ -281,7 +281,7 @@ describe('增强能力', () => {
     })
     await flush()
 
-    const selected = wrapper.findAll('.calendar-date-cell.date-cell-selected')
+    const selected = wrapper.findAll('.va-calendar-date-cell.va-calendar-date-cell-selected')
     expect(selected.length).toBe(1)
     expect(selected[0].attributes('title')).toBe('2026-05-20')
   })
@@ -296,7 +296,7 @@ describe('增强能力', () => {
     })
     await flush()
 
-    const selected = wrapper.findAll('.calendar-date-cell.date-cell-selected')
+    const selected = wrapper.findAll('.va-calendar-date-cell.va-calendar-date-cell-selected')
     expect(selected.length).toBe(1)
     expect(selected[0].attributes('title')).toBe('2026-06-10')
   })
@@ -311,7 +311,7 @@ describe('增强能力', () => {
     })
     await flush()
 
-    const disabledCells = wrapper.findAll('.calendar-date-cell[aria-disabled="true"]')
+    const disabledCells = wrapper.findAll('.va-calendar-date-cell[aria-disabled="true"]')
     expect(disabledCells.length).toBeGreaterThan(0)
 
     await disabledCells[0].trigger('click')
@@ -331,7 +331,7 @@ describe('增强能力', () => {
     })
     await flush()
 
-    const disabledMonths = wrapper.findAll('.calendar-month-panel .calendar-date-cell[aria-disabled="true"]')
+    const disabledMonths = wrapper.findAll('.va-calendar-month-panel .va-calendar-date-cell[aria-disabled="true"]')
     expect(disabledMonths.length).toBe(1)
     expect(disabledMonths[0].attributes('title')).toBe('2026-03')
 
@@ -352,10 +352,10 @@ describe('增强能力', () => {
     })
     await flush()
 
-    const monthCells = wrapper.findAll('.calendar-month-panel .calendar-date-cell')
+    const monthCells = wrapper.findAll('.va-calendar-month-panel .va-calendar-date-cell')
     expect(monthCells.length).toBe(12)
     // 区间只落在 10 月，其余 11 个月整月不可选（disabledDate 缺省时同样成立）
-    expect(wrapper.findAll('.calendar-month-panel .calendar-date-cell[aria-disabled="true"]').length).toBe(11)
+    expect(wrapper.findAll('.va-calendar-month-panel .va-calendar-date-cell[aria-disabled="true"]').length).toBe(11)
 
     const may = monthCells.find((cell) => cell.attributes('title') === '2026-05')
     await may!.trigger('click')
@@ -388,10 +388,10 @@ describe('增强能力', () => {
     const optionValues = (): number[] => (yearSelect.props('options') as { value: number }[]).map((item) => item.value)
     expect(optionValues()).toEqual(Array.from({ length: 20 }, (_, index) => 2016 + index))
 
-    await wrapper!.find('.calendar-year-select').trigger('click')
+    await wrapper!.find('.va-calendar-year-select').trigger('click')
     await flush()
 
-    const target = Array.from(document.querySelectorAll('.select-option')).find((el) =>
+    const target = Array.from(document.querySelectorAll('.va-select-option')).find((el) =>
       el.textContent?.includes('2027年')
     )
     expect(target).toBeTruthy()
@@ -400,17 +400,17 @@ describe('增强能力', () => {
 
     // 关闭动画期间：列表仍按展开时的区间渲染，选中的年份就地打上选中态
     expect(optionValues()).toEqual(Array.from({ length: 20 }, (_, index) => 2016 + index))
-    const selectedLabels = Array.from(document.querySelectorAll('.select-option.option-selected')).map(
+    const selectedLabels = Array.from(document.querySelectorAll('.va-select-option.va-select-option-selected')).map(
       (el) => el.textContent
     )
     expect(selectedLabels.some((label) => label?.includes('2027年'))).toBe(true)
 
     // 重新展开：区间才按当前年份重建，并把选中年份滚入可视区
     await flush()
-    await wrapper!.find('.calendar-year-select').trigger('click')
+    await wrapper!.find('.va-calendar-year-select').trigger('click')
     await flush()
     expect(optionValues()).toEqual(Array.from({ length: 20 }, (_, index) => 2017 + index))
-    const visibleLabels = Array.from(document.querySelectorAll('.select-option')).map((el) => el.textContent)
+    const visibleLabels = Array.from(document.querySelectorAll('.va-select-option')).map((el) => el.textContent)
     expect(visibleLabels.some((label) => label?.includes('2027年'))).toBe(true)
   })
 
@@ -418,7 +418,7 @@ describe('增强能力', () => {
     mountControlled({ value: new Date(2026, 9, 15).getTime() })
     await flush()
 
-    const panel = wrapper!.find('.calendar-display-wrap')
+    const panel = wrapper!.find('.va-calendar-display-wrap')
     await panel.trigger('keydown', { key: 'ArrowRight' })
     await flush()
     expect(format(lastEmittedValue(), 'yyyy-MM-dd')).toBe('2026-10-16')
@@ -436,7 +436,7 @@ describe('增强能力', () => {
     mountControlled({ mode: 'year', value: new Date(2026, 9, 15).getTime() })
     await flush()
 
-    const panel = wrapper!.find('.calendar-display-wrap')
+    const panel = wrapper!.find('.va-calendar-display-wrap')
     await panel.trigger('keydown', { key: 'ArrowRight' })
     await flush()
     expect(format(lastEmittedValue(), 'yyyy-MM-dd')).toBe('2026-11-15')
@@ -459,7 +459,7 @@ describe('增强能力', () => {
     })
     await flush()
 
-    await wrapper.find('.calendar-display-wrap').trigger('keydown', { key: 'PageUp' })
+    await wrapper.find('.va-calendar-display-wrap').trigger('keydown', { key: 'PageUp' })
     await flush()
 
     expect(calendarEmitted('update:value')).toBeUndefined()
@@ -476,9 +476,11 @@ describe('增强能力', () => {
     })
     await flush()
 
-    expect(wrapper.findAll('.calendar-date-cell[aria-disabled="true"]').length).toBeGreaterThan(0)
-    const inRangeCell = wrapper.findAll('.calendar-date-cell').find((cell) => cell.attributes('title') === '2026-10-15')
-    expect(inRangeCell?.classes()).not.toContain('date-cell-disabled')
+    expect(wrapper.findAll('.va-calendar-date-cell[aria-disabled="true"]').length).toBeGreaterThan(0)
+    const inRangeCell = wrapper
+      .findAll('.va-calendar-date-cell')
+      .find((cell) => cell.attributes('title') === '2026-10-15')
+    expect(inRangeCell?.classes()).not.toContain('va-calendar-date-cell-disabled')
   })
 
   it('validRange 字符串无法解析时忽略该区间，不阻断渲染', async () => {
@@ -491,7 +493,7 @@ describe('增强能力', () => {
     })
     await flush()
 
-    expect(wrapper.findAll('.calendar-date-cell[aria-disabled="true"]').length).toBe(0)
+    expect(wrapper.findAll('.va-calendar-date-cell[aria-disabled="true"]').length).toBe(0)
   })
 
   it('validRange 下月份面板：保留的「日」落在区间外时收敛到区间端点', async () => {
@@ -507,7 +509,7 @@ describe('增强能力', () => {
 
     // 11 月仅 1-5 日可选：原「日」为 22，写回时收敛到区间终点
     const november = wrapper
-      .findAll('.calendar-month-panel .calendar-date-cell')
+      .findAll('.va-calendar-month-panel .va-calendar-date-cell')
       .find((cell) => cell.attributes('title') === '2026-11')
     await november!.trigger('click')
     await flush()
@@ -543,7 +545,7 @@ describe('增强能力', () => {
     await wrapper.setProps({ value: 0 })
     await flush()
 
-    const selected = wrapper.findAll('.calendar-date-cell.date-cell-selected')
+    const selected = wrapper.findAll('.va-calendar-date-cell.va-calendar-date-cell-selected')
     expect(selected.length).toBe(1)
     expect(selected[0].attributes('title')).toBe(format(0, 'yyyy-MM-dd'))
   })
@@ -552,7 +554,7 @@ describe('增强能力', () => {
     mountControlled({ value: new Date(2026, 9, 15).getTime() })
     await flush()
 
-    await wrapper!.find('.calendar-display-wrap').trigger('keydown', { key: 'ArrowRight' })
+    await wrapper!.find('.va-calendar-display-wrap').trigger('keydown', { key: 'ArrowRight' })
     await flush()
     expect(calendarEmitted('change')?.[0]?.[1]).toEqual({ date: 16, month: 9, year: 2026 })
 
@@ -568,11 +570,11 @@ describe('增强能力', () => {
     })
     await flush()
 
-    const rows = wrapper.findAll('.calendar-date-panel tbody tr')
+    const rows = wrapper.findAll('.va-calendar-date-panel tbody tr')
     expect(rows.length).toBe(6)
-    expect(wrapper.findAll('.calendar-date-panel .calendar-date-cell').length).toBe(42)
+    expect(wrapper.findAll('.va-calendar-date-panel .va-calendar-date-cell').length).toBe(42)
     // 末行来自下个月：10 月 5 行的月份补齐 11-02 ~ 11-08
-    expect(rows[5].findAll('.calendar-date-cell')[0].attributes('title')).toBe('2026-11-02')
+    expect(rows[5].findAll('.va-calendar-date-cell')[0].attributes('title')).toBe('2026-11-02')
   })
 
   it('面板形态同样恒定六周（与卡片一致）', async () => {
@@ -582,8 +584,8 @@ describe('增强能力', () => {
     })
     await flush()
 
-    expect(wrapper.findAll('.calendar-date-panel tbody tr').length).toBe(6)
-    expect(wrapper.findAll('.calendar-date-panel .calendar-date-cell').length).toBe(42)
+    expect(wrapper.findAll('.va-calendar-date-panel tbody tr').length).toBe(6)
+    expect(wrapper.findAll('.va-calendar-date-panel .va-calendar-date-cell').length).toBe(42)
   })
 
   it('1 号恰为周起始日时不多补上月日期（首格即当月 1 号）', async () => {
@@ -594,9 +596,9 @@ describe('增强能力', () => {
     })
     await flush()
 
-    const firstCell = wrapper.find('.calendar-date-panel .calendar-date-cell')
+    const firstCell = wrapper.find('.va-calendar-date-panel .va-calendar-date-cell')
     expect(firstCell.attributes('title')).toBe('2027-02-01')
-    expect(wrapper.findAll('.calendar-date-panel .calendar-date-cell').length).toBe(42)
+    expect(wrapper.findAll('.va-calendar-date-panel .va-calendar-date-cell').length).toBe(42)
   })
 
   it('月选择器切到禁用日时收敛到同月最近的可用日', async () => {
@@ -628,7 +630,7 @@ describe('增强能力', () => {
     await flush()
 
     const december = wrapper
-      .findAll('.calendar-month-panel .calendar-date-cell')
+      .findAll('.va-calendar-month-panel .va-calendar-date-cell')
       .find((cell) => cell.attributes('title') === '2026-12')
     await december!.trigger('click')
     await flush()
@@ -645,7 +647,7 @@ describe('增强能力', () => {
     await flush()
 
     expect(wrapper.find('.full-cell').exists()).toBe(true)
-    expect(wrapper.find('.date-cell-inner').exists()).toBe(false)
+    expect(wrapper.find('.va-calendar-date-cell-inner').exists()).toBe(false)
   })
 
   it('headerFull 插槽：onTypeChange 切换面板模式、onChange 写回选中值', async () => {

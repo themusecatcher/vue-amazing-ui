@@ -7,7 +7,8 @@
  * 2. 不含 `scoped`、`:deep(`、`:slotted(`、`::v-slotted`；
  * 3. 模板静态 `class="..."` 的类名以 `va-` 开头（跳过动态 `:class` 与三元结果）；
  * 4. `<Transition name="x">` / `<TransitionGroup name="x">` 的 name 以 `va-` 开头；
- * 5. Swiper API 类名保留原样（内置例外表）。
+ * 5. Swiper API 类名保留原样（内置例外表）；
+ * 6. 跨迁移文件不得重复定义 `@keyframes` 名称或过渡类名（去 scoped 后全局生效，重名会互相覆盖）。
  *
  * 为什么只查 `MIGRATED`：3.11.0 按 R1–R4 分批迁移，未迁目录存量巨大，全量断言会一直红；
  * 每完成一个组件目录即追加名单，保证该目录此后不回退，也保证不会出现「半迁移目录」。
@@ -23,10 +24,93 @@ const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const componentsDir = resolve(rootDir, 'components')
 
 /** 已迁移目录名单（相对 components，含其子目录）；每完成一个组件阶段追加 */
-const MIGRATED: string[] = []
+const MIGRATED: string[] = [
+  'alert',
+  'auto-complete',
+  'avatar',
+  'back-top',
+  'badge',
+  'breadcrumb',
+  'button',
+  'calendar',
+  'card',
+  'carousel',
+  'cascader',
+  'checkbox',
+  'collapse',
+  'color-picker',
+  'comment',
+  'config-provider',
+  'countdown',
+  'date-picker',
+  'descriptions',
+  'dialog',
+  'divider',
+  'drawer',
+  'dropdown',
+  'ellipsis',
+  'empty',
+  'flex',
+  'float-button',
+  'gradient-text',
+  'grid',
+  'highlight',
+  'image',
+  'input',
+  'input-number',
+  'input-search',
+  'layout',
+  'list',
+  'loading-bar',
+  'menu',
+  'message',
+  'modal',
+  'notification',
+  'number-animation',
+  'pagination',
+  'picker',
+  'popconfirm',
+  'popover',
+  'popup',
+  'progress',
+  'qr-code',
+  'radio',
+  'rate',
+  'result',
+  'scrollbar',
+  'segmented',
+  'select',
+  'skeleton',
+  'slider',
+  'space',
+  'spin',
+  'statistic',
+  'steps',
+  'swiper',
+  'switch',
+  'table',
+  'tabs',
+  'tag',
+  'text-scroll',
+  'textarea',
+  'time-picker',
+  'timeline',
+  'tooltip',
+  'upload',
+  'video',
+  'waterfall',
+  'watermark'
+]
 
 /** Swiper API 类名例外：保留原样，改名即失效 */
-const EXCEPTIONS = new Set(['swiper', 'swiper-no-swiping', 'swiper-wrapper', 'swiper-slide'])
+const EXCEPTIONS = new Set([
+  'swiper',
+  'swiper-no-swiping',
+  'swiper-wrapper',
+  'swiper-slide',
+  'swiper-pagination-bullet',
+  'swiper-lazy-preloader'
+])
 
 /** 按字典序递归收集 .vue 文件 */
 function walkVueFiles(dir: string, result: string[] = []): string[] {
@@ -70,6 +154,27 @@ function addFailure(relFile: string, detail: string): void {
   failures.push(`components/${relFile}: ${detail}`)
 }
 
+/**
+ * 去 scoped 后关键帧与过渡类均为全局生效，跨文件重名会互相覆盖（例如多个组件共用 `va-fade` / `waveSpread`）。
+ * 按「首次定义文件」登记，后续文件再定义同名即报错。
+ */
+const keyframesOwners = new Map<string, string>()
+const transitionClassOwners = new Map<string, string>()
+const TRANSITION_CLASS_RE = /-(?:enter|leave)(?:-(?:active|from|to))?$|-move$/
+function registerGlobalName(
+  owners: Map<string, string>,
+  relFile: string,
+  name: string,
+  describe: (owner: string) => string
+): void {
+  const owner = owners.get(name)
+  if (owner && owner !== relFile) {
+    addFailure(relFile, describe(owner))
+    return
+  }
+  owners.set(name, relFile)
+}
+
 function isAllowedClass(className: string): boolean {
   return EXCEPTIONS.has(className) || className.startsWith('va-')
 }
@@ -95,8 +200,17 @@ function checkFile(fullPath: string, relFile: string): void {
     if (stripped.includes('::v-slotted')) {
       addFailure(relFile, '样式仍含 ::v-slotted')
     }
+    for (const keyframeMatched of stripped.matchAll(/@keyframes\s+([\w-]+)/g)) {
+      const keyframeName = keyframeMatched[1]
+      registerGlobalName(
+        keyframesOwners,
+        relFile,
+        keyframeName,
+        (owner) => `@keyframes ${keyframeName} 与 components/${owner} 重名（去 scoped 后全局生效）`
+      )
+    }
     const cleaned = stripped.replace(/url\([^)]*\)/g, '').replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g, '')
-    for (const classMatched of cleaned.matchAll(/(?<![\w/-])\.([a-zA-Z][\w-]*)/g)) {
+    for (const classMatched of cleaned.matchAll(/\.([a-zA-Z][\w-]*)/g)) {
       const end = (classMatched.index ?? 0) + classMatched[0].length
       if (cleaned[end] === '(') {
         // `.mixin(@x)` 属 Less mixin，不是类选择器
@@ -105,6 +219,14 @@ function checkFile(fullPath: string, relFile: string): void {
       const className = classMatched[1]
       if (!isAllowedClass(className)) {
         addFailure(relFile, `类选择器 .${className} 缺少 va- 前缀`)
+      }
+      if (TRANSITION_CLASS_RE.test(className)) {
+        registerGlobalName(
+          transitionClassOwners,
+          relFile,
+          className,
+          (owner) => `过渡类 .${className} 与 components/${owner} 重名（去 scoped 后全局生效）`
+        )
       }
     }
   }

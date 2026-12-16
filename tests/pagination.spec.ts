@@ -19,11 +19,11 @@ import Select from 'components/select'
 
 /** 渲染出的页码文本序列（含固定渲染的首尾页码） */
 function pageTexts(wrapper: ReturnType<typeof mount>): string[] {
-  return wrapper.findAll('.pagination-item').map((node) => node.text())
+  return wrapper.findAll('.va-pagination-item').map((node) => node.text())
 }
 
 function activePage(wrapper: ReturnType<typeof mount>): string {
-  return wrapper.find('.pagination-item-active').text()
+  return wrapper.find('.va-pagination-item-active').text()
 }
 
 function hidden(element: Element): boolean {
@@ -35,32 +35,32 @@ describe('Pagination 页码窗口', () => {
     const wrapper = mount(Pagination, { props: { total: 500, page: 1 } })
 
     expect(pageTexts(wrapper)).toEqual(['1', '2', '3', '4', '5', '50'])
-    expect(hidden(wrapper.find('.pagination-jump-prev').element)).toBe(true)
-    expect(hidden(wrapper.find('.pagination-jump-next').element)).toBe(false)
+    expect(hidden(wrapper.find('.va-pagination-jump-prev').element)).toBe(true)
+    expect(hidden(wrapper.find('.va-pagination-jump-next').element)).toBe(false)
   })
 
   it('中间页两侧省略号同时出现', () => {
     const wrapper = mount(Pagination, { props: { total: 500, page: 25 } })
 
     expect(pageTexts(wrapper)).toEqual(['1', '23', '24', '25', '26', '27', '50'])
-    expect(hidden(wrapper.find('.pagination-jump-prev').element)).toBe(false)
-    expect(hidden(wrapper.find('.pagination-jump-next').element)).toBe(false)
+    expect(hidden(wrapper.find('.va-pagination-jump-prev').element)).toBe(false)
+    expect(hidden(wrapper.find('.va-pagination-jump-next').element)).toBe(false)
   })
 
   it('末页右侧省略号隐藏（避免与末页码重复）', () => {
     const wrapper = mount(Pagination, { props: { total: 500, page: 50 } })
 
     expect(pageTexts(wrapper)).toEqual(['1', '46', '47', '48', '49', '50'])
-    expect(hidden(wrapper.find('.pagination-jump-prev').element)).toBe(false)
-    expect(hidden(wrapper.find('.pagination-jump-next').element)).toBe(true)
+    expect(hidden(wrapper.find('.va-pagination-jump-prev').element)).toBe(false)
+    expect(hidden(wrapper.find('.va-pagination-jump-next').element)).toBe(true)
   })
 
   it('总页数不超过一屏时全部页码直出，无省略号', () => {
     const wrapper = mount(Pagination, { props: { total: 40 } })
 
     expect(pageTexts(wrapper)).toEqual(['1', '2', '3', '4'])
-    expect(hidden(wrapper.find('.pagination-jump-prev').element)).toBe(true)
-    expect(hidden(wrapper.find('.pagination-jump-next').element)).toBe(true)
+    expect(hidden(wrapper.find('.va-pagination-jump-prev').element)).toBe(true)
+    expect(hidden(wrapper.find('.va-pagination-jump-next').element)).toBe(true)
   })
 })
 
@@ -134,7 +134,7 @@ describe('Pagination 交互', () => {
   it('点击页码切换并派发 change', async () => {
     const wrapper = mount(Pagination, { props: { total: 500, page: 1 } })
 
-    await wrapper.findAll('.pagination-item')[1].trigger('click')
+    await wrapper.findAll('.va-pagination-item')[1].trigger('click')
 
     expect(wrapper.emitted('change')?.at(-1)).toEqual([2, 10])
   })
@@ -142,7 +142,7 @@ describe('Pagination 交互', () => {
   it('省略号按 pageAmount 翻页', async () => {
     const wrapper = mount(Pagination, { props: { total: 500, page: 25 } })
 
-    await wrapper.find('.pagination-jump-next').trigger('click')
+    await wrapper.find('.va-pagination-jump-next').trigger('click')
 
     expect(wrapper.emitted('change')?.at(-1)).toEqual([30, 10])
   })
@@ -152,7 +152,7 @@ describe('Pagination 交互', () => {
       props: { total: 100, showQuickJumper: true },
       attachTo: document.body
     })
-    const jumper = wrapper.find('.pagination-jump-page input')
+    const jumper = wrapper.find('.va-pagination-jump-page input')
 
     await jumper.setValue('999')
     await jumper.trigger('keydown.enter')
@@ -170,7 +170,7 @@ describe('Pagination 交互', () => {
       props: { total: 100, showQuickJumper: true },
       attachTo: document.body
     })
-    const jumper = wrapper.find('.pagination-jump-page input')
+    const jumper = wrapper.find('.va-pagination-jump-page input')
     ;(jumper.element as HTMLInputElement).value = '3'
     await jumper.trigger('input')
     await jumper.trigger('keydown.enter')
@@ -186,7 +186,7 @@ describe('Pagination 交互', () => {
       props: { total: 500, showQuickJumper: true },
       attachTo: document.body
     })
-    const jumper = wrapper.find('.pagination-jump-page input').element
+    const jumper = wrapper.find('.va-pagination-jump-page input').element
 
     const letter = new KeyboardEvent('keydown', { key: 'a', bubbles: true, cancelable: true })
     jumper.dispatchEvent(letter)
@@ -208,7 +208,7 @@ describe('Pagination 交互', () => {
       props: { total: 500, showQuickJumper: true },
       attachTo: document.body
     })
-    const jumper = wrapper.find('.pagination-jump-page input')
+    const jumper = wrapper.find('.va-pagination-jump-page input')
 
     await jumper.setValue('a1b2')
     await nextTick()
@@ -228,11 +228,11 @@ describe('Pagination 交互', () => {
       props: { total: 500, showQuickJumper: true },
       attachTo: document.body
     })
-    const jumper = wrapper.find('.pagination-jump-page input')
+    const jumper = wrapper.find('.va-pagination-jump-page input')
     await jumper.setValue('7')
 
     // 点击页码会让输入框失焦，且 relatedTarget 是该页码：跳转由点击负责
-    const pager = wrapper.findAll('.pagination-item')[1].element
+    const pager = wrapper.findAll('.va-pagination-item')[1].element
     jumper.element.dispatchEvent(new FocusEvent('blur', { relatedTarget: pager }))
     await nextTick()
     await nextTick()
@@ -248,7 +248,7 @@ describe('Pagination 交互', () => {
       props: { total: 500, showQuickJumper: true },
       attachTo: document.body
     })
-    const jumper = wrapper.find('.pagination-jump-page input')
+    const jumper = wrapper.find('.va-pagination-jump-page input')
     await jumper.setValue('7')
 
     jumper.element.dispatchEvent(new FocusEvent('blur', { relatedTarget: null }))
@@ -266,11 +266,11 @@ describe('Pagination 交互', () => {
       props: { total: 500, showQuickJumper: { goButton: true } },
       attachTo: document.body
     })
-    const button = wrapper.find('.pagination-jump-button')
+    const button = wrapper.find('.va-pagination-jump-button')
     expect(button.exists()).toBe(true)
     expect(button.text()).toBe('确定')
 
-    await wrapper.find('.pagination-jump-page input').setValue('7')
+    await wrapper.find('.va-pagination-jump-page input').setValue('7')
     await button.trigger('click')
     expect(wrapper.emitted('change')?.at(-1)).toEqual([7, 10])
 
@@ -280,7 +280,7 @@ describe('Pagination 交互', () => {
   it('goButton 支持自定义文案', () => {
     const wrapper = mount(Pagination, { props: { total: 500, showQuickJumper: { goButton: '前往' } } })
 
-    expect(wrapper.find('.pagination-jump-button').text()).toBe('前往')
+    expect(wrapper.find('.va-pagination-jump-button').text()).toBe('前往')
   })
 
   it('有 goButton 时失焦不提交，保留输入内容', async () => {
@@ -288,7 +288,7 @@ describe('Pagination 交互', () => {
       props: { total: 500, showQuickJumper: { goButton: true } },
       attachTo: document.body
     })
-    const jumper = wrapper.find('.pagination-jump-page input')
+    const jumper = wrapper.find('.va-pagination-jump-page input')
     await jumper.setValue('7')
 
     jumper.element.dispatchEvent(new FocusEvent('blur', { relatedTarget: null }))
@@ -304,8 +304,8 @@ describe('Pagination 交互', () => {
     const booleanForm = mount(Pagination, { props: { total: 500, showQuickJumper: true } })
     const emptyObjectForm = mount(Pagination, { props: { total: 500, showQuickJumper: {} } })
 
-    expect(booleanForm.find('.pagination-jump-button').exists()).toBe(false)
-    expect(emptyObjectForm.find('.pagination-jump-button').exists()).toBe(false)
+    expect(booleanForm.find('.va-pagination-jump-button').exists()).toBe(false)
+    expect(emptyObjectForm.find('.va-pagination-jump-button').exists()).toBe(false)
 
     booleanForm.unmount()
     emptyObjectForm.unmount()
@@ -314,7 +314,7 @@ describe('Pagination 交互', () => {
   it('禁用时不响应点击与键盘', async () => {
     const wrapper = mount(Pagination, { props: { total: 500, disabled: true } })
 
-    await wrapper.findAll('.pagination-item')[1].trigger('click')
+    await wrapper.findAll('.va-pagination-item')[1].trigger('click')
 
     expect(wrapper.emitted('change')).toBeUndefined()
     expect(activePage(wrapper)).toBe('1')
@@ -323,8 +323,8 @@ describe('Pagination 交互', () => {
   it('翻页控件在边界处不可聚焦', async () => {
     const wrapper = mount(Pagination, { props: { total: 500, page: 1 } })
 
-    expect(wrapper.find('.pagination-prev').attributes('tabindex')).toBe('-1')
-    expect(wrapper.find('.pagination-next').attributes('tabindex')).toBe('0')
+    expect(wrapper.find('.va-pagination-prev').attributes('tabindex')).toBe('-1')
+    expect(wrapper.find('.va-pagination-next').attributes('tabindex')).toBe('0')
   })
 })
 
@@ -338,9 +338,9 @@ describe('Pagination 无障碍与样式开关', () => {
 
   it('bordered 默认带边框，传 false 切换无边框风格', async () => {
     const wrapper = mount(Pagination, { props: { total: 500 } })
-    expect(wrapper.classes()).not.toContain('pagination-borderless')
+    expect(wrapper.classes()).not.toContain('va-pagination-borderless')
 
     await wrapper.setProps({ bordered: false })
-    expect(wrapper.classes()).toContain('pagination-borderless')
+    expect(wrapper.classes()).toContain('va-pagination-borderless')
   })
 })

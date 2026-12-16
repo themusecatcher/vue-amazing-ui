@@ -9,7 +9,7 @@ import FloatButton from 'components/float-button'
  *
  * 背景：FloatButton 无条件用 `Tooltip` 包裹按钮内容，未传 `tooltip` / 未提供 `#tooltip` 插槽时
  * 也会常驻一个浮层实例。现改为「有提示内容才挂载」，无内容时用同名 class 的普通 div 占位，
- * 使 `.float-btn-tooltip` 承载的尺寸与状态样式链在两种结构下保持一致。
+ * 使 `.va-float-btn-tooltip` 承载的尺寸与状态样式链在两种结构下保持一致。
  */
 let wrapper: ReturnType<typeof mount> | null = null
 
@@ -25,20 +25,20 @@ describe('FloatButton：按需挂载 Tooltip', () => {
     await nextTick()
     expect(wrapper.findAllComponents(Tooltip)).toHaveLength(0)
 
-    const holder = wrapper.find('.float-btn-tooltip')
+    const holder = wrapper.find('.va-float-btn-tooltip')
     expect(holder.exists()).toBe(true)
     expect(holder.element.tagName).toBe('DIV')
-    expect(wrapper.find('.float-btn-body').exists()).toBe(true)
-    expect(wrapper.find('.float-btn-content').exists()).toBe(true)
+    expect(wrapper.find('.va-float-btn-body').exists()).toBe(true)
+    expect(wrapper.find('.va-float-btn-content').exists()).toBe(true)
   })
 
   it('传 tooltip 时创建实例且包裹类名保留', async () => {
     wrapper = mount(FloatButton, { props: { tooltip: '提示' } })
     await nextTick()
     expect(wrapper.findAllComponents(Tooltip)).toHaveLength(1)
-    expect(wrapper.find('.float-btn-tooltip').exists()).toBe(true)
+    expect(wrapper.find('.va-float-btn-tooltip').exists()).toBe(true)
     // 触发层类名与默认位置仍走 Tooltip 的公开契约下发（尺寸与角标定位依赖）
-    expect(wrapper.find('.float-btn-tooltip-content').exists()).toBe(true)
+    expect(wrapper.find('.va-float-btn-tooltip-content').exists()).toBe(true)
     expect(wrapper.findComponent(Tooltip).props('placement')).toBe('left')
   })
 
@@ -58,7 +58,7 @@ describe('FloatButton：按需挂载 Tooltip', () => {
     })
     const withoutTooltip = mount(FloatButton, { slots: { icon: () => 'I', description: () => 'D' } })
     await nextTick()
-    expect(withoutTooltip.find('.float-btn-body').html()).toBe(withTooltip.find('.float-btn-body').html())
+    expect(withoutTooltip.find('.va-float-btn-body').html()).toBe(withTooltip.find('.va-float-btn-body').html())
     withTooltip.unmount()
     withoutTooltip.unmount()
   })
@@ -79,6 +79,6 @@ describe('FloatButton：按需挂载 Tooltip', () => {
     wrapper = mount(FloatButton, { props: { badgeProps: { value: 3 } }, slots: { icon: () => 'I' } })
     await nextTick()
     expect(wrapper.findAllComponents(Tooltip)).toHaveLength(0)
-    expect(wrapper.find('.badge-value').exists()).toBe(true)
+    expect(wrapper.find('.va-badge-value').exists()).toBe(true)
   })
 })

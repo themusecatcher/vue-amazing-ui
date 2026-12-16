@@ -38,17 +38,17 @@ async function flush(): Promise<void> {
 
 /** 面板头部的视图文本（范围形态为两颗面板，单选形态为一颗） */
 function viewHeaders(): string[] {
-  return Array.from(document.querySelectorAll('.picker-panel-view')).map((el) => el.textContent?.trim() ?? '')
+  return Array.from(document.querySelectorAll('.va-picker-panel-view')).map((el) => el.textContent?.trim() ?? '')
 }
 
 /** 范围形态的面板容器（钻取收起单面板时长度会变成 1） */
 function rangePanels(): Element[] {
-  return Array.from(document.querySelectorAll('.picker-range-panel-layout .picker-range-panel'))
+  return Array.from(document.querySelectorAll('.va-picker-range-panel-layout .va-picker-range-panel'))
 }
 
 /** 按 title 在指定面板内定位格（月格 `yyyy-MM`、季格 `yyyy-QQQ`、年格 `yyyy`） */
 function findCellIn(scope: ParentNode, title: string): HTMLElement | undefined {
-  return Array.from(scope.querySelectorAll<HTMLElement>('.picker-panel-cell')).find(
+  return Array.from(scope.querySelectorAll<HTMLElement>('.va-picker-panel-cell')).find(
     (cell) => cell.getAttribute('title') === title
   )
 }
@@ -60,12 +60,12 @@ function findCell(title: string): HTMLElement | undefined {
 
 /** 触发器输入区容器：预览文本取提示色时装在它身上 */
 function triggerInput(): HTMLElement | null {
-  return document.querySelector<HTMLElement>('.picker-trigger-input')
+  return document.querySelector<HTMLElement>('.va-picker-trigger-input')
 }
 
 /** 单选形态的触发器输入框（范围形态的输入框嵌在分段容器内，故只认输入区的直接子元素） */
 function singleInput(): HTMLInputElement | null {
-  return document.querySelector<HTMLInputElement>('.picker-trigger-input > input.picker-trigger-input-inner')
+  return document.querySelector<HTMLInputElement>('.va-picker-trigger-input > input.va-picker-trigger-input-inner')
 }
 
 async function mountPicker(props: Partial<DatePickerProps> = {}) {
@@ -95,9 +95,9 @@ describe('形态 → 面板层级', () => {
     await mountPicker({ type: 'month' })
 
     expect(viewHeaders()).toEqual(['2026年'])
-    expect(document.querySelector('.picker-panel-today-btn')).toBeNull()
+    expect(document.querySelector('.va-picker-panel-today-btn')).toBeNull()
 
-    const cells = document.querySelectorAll('.picker-panel-month-content .picker-panel-cell')
+    const cells = document.querySelectorAll('.va-picker-panel-month-content .va-picker-panel-cell')
     expect(cells).toHaveLength(12)
     expect(findCell('2026-03')?.textContent?.trim()).toBe('3月')
   })
@@ -106,7 +106,7 @@ describe('形态 → 面板层级', () => {
     await mountPicker({ type: 'quarter' })
 
     expect(viewHeaders()).toEqual(['2026年'])
-    const cells = document.querySelectorAll('.picker-panel-quarter-content .picker-panel-cell')
+    const cells = document.querySelectorAll('.va-picker-panel-quarter-content .va-picker-panel-cell')
     expect(cells).toHaveLength(4)
     expect(Array.from(cells).map((cell) => cell.textContent?.trim())).toEqual(['Q1', 'Q2', 'Q3', 'Q4'])
     expect(findCell('2026-Q3')).not.toBeUndefined()
@@ -116,7 +116,7 @@ describe('形态 → 面板层级', () => {
     await mountPicker({ type: 'year' })
 
     expect(viewHeaders()).toEqual(['2020-2029'])
-    const cells = document.querySelectorAll('.picker-panel-year-content .picker-panel-cell')
+    const cells = document.querySelectorAll('.va-picker-panel-year-content .va-picker-panel-cell')
     expect(cells).toHaveLength(12)
     expect(findCell('2019')).not.toBeUndefined()
     expect(findCell('2030')).not.toBeUndefined()
@@ -128,17 +128,17 @@ describe('形态 → 面板层级', () => {
 
     expect(viewHeaders()).toEqual(['2026年1月'])
     // 每周一行、行首为周序号格，故每行 8 格（周序号 + 7 天）
-    expect(document.querySelectorAll('.picker-panel-week-content tbody tr')).toHaveLength(6)
-    expect(document.querySelectorAll('.picker-panel-week-content .picker-panel-cell-week')).toHaveLength(6)
-    expect(document.querySelectorAll('.picker-panel-week-content .picker-panel-cell-week-day')).toHaveLength(42)
+    expect(document.querySelectorAll('.va-picker-panel-week-content tbody tr')).toHaveLength(6)
+    expect(document.querySelectorAll('.va-picker-panel-week-content .va-picker-panel-cell-week')).toHaveLength(6)
+    expect(document.querySelectorAll('.va-picker-panel-week-content .va-picker-panel-cell-week-day')).toHaveLength(42)
     // 周序号随行首日所在 ISO 周：1 月网格首行为 2025-12-29 → 第 1 周
-    const weekNumbers = Array.from(document.querySelectorAll('.picker-panel-week-content .picker-panel-cell-week')).map(
-      (cell) => cell.textContent?.trim()
-    )
+    const weekNumbers = Array.from(
+      document.querySelectorAll('.va-picker-panel-week-content .va-picker-panel-cell-week')
+    ).map((cell) => cell.textContent?.trim())
     expect(weekNumbers).toEqual(['1', '2', '3', '4', '5', '6'])
-    const selectedRows = document.querySelectorAll('.picker-panel-week-row-selected')
+    const selectedRows = document.querySelectorAll('.va-picker-panel-week-row-selected')
     expect(selectedRows).toHaveLength(1)
-    expect(selectedRows[0].querySelector('.picker-panel-cell-week')?.textContent?.trim()).toBe('2')
+    expect(selectedRows[0].querySelector('.va-picker-panel-cell-week')?.textContent?.trim()).toBe('2')
   })
 
   it('周范围按周粒度高亮：端点周实心、区间内的周铺底色', async () => {
@@ -151,13 +151,13 @@ describe('形态 → 面板层级', () => {
     expect(viewHeaders()).toEqual(['2026年1月', '2026年2月'])
     const left = rangePanels()[0]
     const weekNumberOf = (selector: string) =>
-      left.querySelector(`${selector} .picker-panel-cell-week`)?.textContent?.trim()
-    expect(left.querySelectorAll('.picker-panel-week-row-range-start')).toHaveLength(1)
-    expect(left.querySelectorAll('.picker-panel-week-row-in-range')).toHaveLength(1)
-    expect(left.querySelectorAll('.picker-panel-week-row-range-end')).toHaveLength(1)
-    expect(weekNumberOf('.picker-panel-week-row-range-start')).toBe('2')
-    expect(weekNumberOf('.picker-panel-week-row-in-range')).toBe('3')
-    expect(weekNumberOf('.picker-panel-week-row-range-end')).toBe('4')
+      left.querySelector(`${selector} .va-picker-panel-cell-week`)?.textContent?.trim()
+    expect(left.querySelectorAll('.va-picker-panel-week-row-range-start')).toHaveLength(1)
+    expect(left.querySelectorAll('.va-picker-panel-week-row-in-range')).toHaveLength(1)
+    expect(left.querySelectorAll('.va-picker-panel-week-row-range-end')).toHaveLength(1)
+    expect(weekNumberOf('.va-picker-panel-week-row-range-start')).toBe('2')
+    expect(weekNumberOf('.va-picker-panel-week-row-in-range')).toBe('3')
+    expect(weekNumberOf('.va-picker-panel-week-row-range-end')).toBe('4')
   })
 
   it('周形态默认展示格式带「周」字后缀', async () => {
@@ -177,15 +177,17 @@ describe('形态 → 面板层级', () => {
     expect(viewHeaders()).toEqual(['2026年1月', '2026年2月'])
     const [left, right] = rangePanels()
     const weekNumbers = (panel: Element, selector: string) =>
-      Array.from(panel.querySelectorAll(`${selector} .picker-panel-cell-week`)).map((cell) => cell.textContent?.trim())
+      Array.from(panel.querySelectorAll(`${selector} .va-picker-panel-cell-week`)).map((cell) =>
+        cell.textContent?.trim()
+      )
     // 左（1 月）面板：起点周实心；第 6 周含终点日期但落在 2 月，故只算区间内部
-    expect(weekNumbers(left, '.picker-panel-week-row-range-start')).toEqual(['2'])
-    expect(left.querySelectorAll('.picker-panel-week-row-range-end')).toHaveLength(0)
-    expect(weekNumbers(left, '.picker-panel-week-row-in-range')).toEqual(['3', '4', '5', '6'])
+    expect(weekNumbers(left, '.va-picker-panel-week-row-range-start')).toEqual(['2'])
+    expect(left.querySelectorAll('.va-picker-panel-week-row-range-end')).toHaveLength(0)
+    expect(weekNumbers(left, '.va-picker-panel-week-row-in-range')).toEqual(['3', '4', '5', '6'])
     // 右（2 月）面板：终点周实心，起点周不在该面板
-    expect(right.querySelectorAll('.picker-panel-week-row-range-start')).toHaveLength(0)
-    expect(weekNumbers(right, '.picker-panel-week-row-range-end')).toEqual(['6'])
-    expect(weekNumbers(right, '.picker-panel-week-row-in-range')).toEqual(['5'])
+    expect(right.querySelectorAll('.va-picker-panel-week-row-range-start')).toHaveLength(0)
+    expect(weekNumbers(right, '.va-picker-panel-week-row-range-end')).toEqual(['6'])
+    expect(weekNumbers(right, '.va-picker-panel-week-row-in-range')).toEqual(['5'])
   })
 
   it('同一周内的范围：整行同时带起止两个端点类名，不产生区间内部行', async () => {
@@ -195,9 +197,9 @@ describe('形态 → 面板层级', () => {
       value: [new Date(2026, 0, 6).getTime(), new Date(2026, 0, 8).getTime()]
     })
 
-    const row = document.querySelector('.picker-panel-week-row-range-start')
-    expect(row?.classList.contains('picker-panel-week-row-range-end')).toBe(true)
-    expect(document.querySelectorAll('.picker-panel-week-row-in-range')).toHaveLength(0)
+    const row = document.querySelector('.va-picker-panel-week-row-range-start')
+    expect(row?.classList.contains('va-picker-panel-week-row-range-end')).toBe(true)
+    expect(document.querySelectorAll('.va-picker-panel-week-row-in-range')).toHaveLength(0)
   })
 
   it('中途选终点：起点行不与待选行重叠（起点行保持整行实心端点）', async () => {
@@ -209,10 +211,10 @@ describe('形态 → 面板层级', () => {
     findCell('2026-01-21')?.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
 
-    const startRow = document.querySelector('.picker-panel-week-row-range-start')
-    expect(startRow?.classList.contains('picker-panel-week-row-range-hover')).toBe(false)
-    const hoverRows = Array.from(document.querySelectorAll('.picker-panel-week-row-range-hover')).map((row) =>
-      row.querySelector('.picker-panel-cell-week')?.textContent?.trim()
+    const startRow = document.querySelector('.va-picker-panel-week-row-range-start')
+    expect(startRow?.classList.contains('va-picker-panel-week-row-range-hover')).toBe(false)
+    const hoverRows = Array.from(document.querySelectorAll('.va-picker-panel-week-row-range-hover')).map((row) =>
+      row.querySelector('.va-picker-panel-cell-week')?.textContent?.trim()
     )
     expect(hoverRows).toEqual(['3', '4'])
   })
@@ -220,14 +222,14 @@ describe('形态 → 面板层级', () => {
   it('年面板头部的十年代是下钻入口：点开为十年面板（世纪区间 + 12 格），点格回年面板', async () => {
     await mountPicker({ type: 'year', value: new Date(2026, 0, 1).getTime() })
 
-    const decadeBtn = document.querySelector<HTMLElement>('.picker-panel-decade-btn')
+    const decadeBtn = document.querySelector<HTMLElement>('.va-picker-panel-decade-btn')
     expect(decadeBtn?.textContent?.trim()).toBe('2020-2029')
     decadeBtn?.click()
     await flush()
 
     // 十年面板头部换为世纪区间，窗内 10 格可选、前后各 1 格灰显
     expect(viewHeaders()).toEqual(['2000-2099'])
-    const decadeCells = Array.from(document.querySelectorAll('.picker-panel-decade-content .picker-panel-cell'))
+    const decadeCells = Array.from(document.querySelectorAll('.va-picker-panel-decade-content .va-picker-panel-cell'))
     expect(decadeCells).toHaveLength(12)
     expect(decadeCells.map((cell) => cell.textContent?.trim())).toEqual([
       '1990-1999',
@@ -243,8 +245,8 @@ describe('形态 → 面板层级', () => {
       '2090-2099',
       '2100-2109'
     ])
-    expect(document.querySelectorAll('.picker-panel-decade-content .picker-panel-cell-out-view')).toHaveLength(2)
-    expect(document.querySelectorAll('.picker-panel-decade-content .picker-panel-cell-selected')).toHaveLength(1)
+    expect(document.querySelectorAll('.va-picker-panel-decade-content .va-picker-panel-cell-out-view')).toHaveLength(2)
+    expect(document.querySelectorAll('.va-picker-panel-decade-content .va-picker-panel-cell-selected')).toHaveLength(1)
 
     // 点格只把视图平移到该十年并回年面板，不提交值（十年不是可选值粒度）
     findCell('2030-2039')?.click()
@@ -255,31 +257,31 @@ describe('形态 → 面板层级', () => {
   it('十年面板的选中格恒为视图日期所在十年：值为空时也标出当前十年', async () => {
     // 未选值：日期面板 → 头部「2026年」→ 年面板 → 头部「2020-2029」→ 十年面板
     await mountPicker({ type: 'date', value: null })
-    document.querySelector<HTMLElement>('.picker-panel-year-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-year-btn')?.click()
     await flush()
-    document.querySelector<HTMLElement>('.picker-panel-decade-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-decade-btn')?.click()
     await flush()
 
-    const selectedCells = document.querySelectorAll('.picker-panel-decade-content .picker-panel-cell-selected')
+    const selectedCells = document.querySelectorAll('.va-picker-panel-decade-content .va-picker-panel-cell-selected')
     expect(selectedCells).toHaveLength(1)
     expect(selectedCells[0].textContent?.trim()).toBe('2020-2029')
   })
 
   it('十年面板翻页后选中格随视图平移（世纪 +100 年）', async () => {
     await mountPicker({ type: 'date', value: JAN_2026 })
-    document.querySelector<HTMLElement>('.picker-panel-year-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-year-btn')?.click()
     await flush()
-    document.querySelector<HTMLElement>('.picker-panel-decade-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-decade-btn')?.click()
     await flush()
     expect(
-      document.querySelector('.picker-panel-decade-content .picker-panel-cell-selected')?.textContent?.trim()
+      document.querySelector('.va-picker-panel-decade-content .va-picker-panel-cell-selected')?.textContent?.trim()
     ).toBe('2020-2029')
 
-    document.querySelector<HTMLElement>('.picker-panel-super-next')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-super-next')?.click()
     await flush()
     expect(viewHeaders()).toEqual(['2100-2199'])
     expect(
-      document.querySelector('.picker-panel-decade-content .picker-panel-cell-selected')?.textContent?.trim()
+      document.querySelector('.va-picker-panel-decade-content .va-picker-panel-cell-selected')?.textContent?.trim()
     ).toBe('2120-2129')
   })
 })
@@ -318,7 +320,7 @@ describe('点格提交与钻取', () => {
 
   it('月形态点头部「年」进年面板，选年只回原层级、不提交', async () => {
     const picker = await mountPicker({ type: 'month' })
-    document.querySelector<HTMLElement>('.picker-panel-year-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-year-btn')?.click()
     await flush()
     expect(viewHeaders()).toEqual(['2020-2029'])
 
@@ -332,7 +334,7 @@ describe('点格提交与钻取', () => {
 
   it('日期形态点月格仍只切换视图、不提交', async () => {
     const picker = await mountPicker({ type: 'date' })
-    document.querySelector<HTMLElement>('.picker-panel-month-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-month-btn')?.click()
     await flush()
     expect(viewHeaders()).toEqual(['2026年'])
 
@@ -347,10 +349,10 @@ describe('点格提交与钻取', () => {
     const picker = await mountPicker({ type: 'week' })
 
     // 周面板头部「1月」→ 月面板；月面板头部「2026年」→ 年面板
-    document.querySelector<HTMLElement>('.picker-panel-month-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-month-btn')?.click()
     await flush()
     expect(viewHeaders()).toEqual(['2026年'])
-    document.querySelector<HTMLElement>('.picker-panel-year-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-year-btn')?.click()
     await flush()
     expect(viewHeaders()).toEqual(['2020-2029'])
 
@@ -370,7 +372,7 @@ describe('点格提交与钻取', () => {
   it('周形态点头部「年」直入年面板，选年落月面板', async () => {
     await mountPicker({ type: 'week' })
 
-    document.querySelector<HTMLElement>('.picker-panel-year-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-year-btn')?.click()
     await flush()
     expect(viewHeaders()).toEqual(['2020-2029'])
 
@@ -389,8 +391,8 @@ describe('点格提交与钻取', () => {
       disabledDate: (timestamp: number) => timestamp < new Date(2026, 3, 1).getTime()
     })
 
-    expect(findCell('2026-Q1')?.classList.contains('picker-panel-cell-disabled')).toBe(true)
-    expect(findCell('2026-Q2')?.classList.contains('picker-panel-cell-disabled')).toBe(false)
+    expect(findCell('2026-Q1')?.classList.contains('va-picker-panel-cell-disabled')).toBe(true)
+    expect(findCell('2026-Q2')?.classList.contains('va-picker-panel-cell-disabled')).toBe(false)
   })
 })
 
@@ -422,7 +424,7 @@ describe('范围形态的粒度与钻取', () => {
   it('年范围右面板翻页时左面板同步平移十年', async () => {
     await mountPicker({ type: 'yearrange' })
 
-    rangePanels()[1].querySelector<HTMLElement>('.picker-panel-super-next')?.click()
+    rangePanels()[1].querySelector<HTMLElement>('.va-picker-panel-super-next')?.click()
     await flush()
 
     expect(viewHeaders()).toEqual(['2030-2039', '2040-2049'])
@@ -445,7 +447,7 @@ describe('范围形态的粒度与钻取', () => {
   it('月范围点头部「年」收成单面板，选年后回到双面板', async () => {
     await mountPicker({ type: 'monthrange' })
 
-    rangePanels()[0].querySelector<HTMLElement>('.picker-panel-year-btn')?.click()
+    rangePanels()[0].querySelector<HTMLElement>('.va-picker-panel-year-btn')?.click()
     await flush()
     expect(rangePanels()).toHaveLength(1)
     expect(viewHeaders()).toEqual(['2020-2029'])
@@ -460,11 +462,11 @@ describe('范围形态的粒度与钻取', () => {
     await mountPicker({ type: 'weekrange' })
 
     // 左面板头部「1月」→ 钻取成单月面板；再进年面板
-    rangePanels()[0].querySelector<HTMLElement>('.picker-panel-month-btn')?.click()
+    rangePanels()[0].querySelector<HTMLElement>('.va-picker-panel-month-btn')?.click()
     await flush()
     expect(rangePanels()).toHaveLength(1)
     expect(viewHeaders()).toEqual(['2026年'])
-    document.querySelector<HTMLElement>('.picker-panel-year-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-year-btn')?.click()
     await flush()
     expect(viewHeaders()).toEqual(['2020-2029'])
 
@@ -482,11 +484,11 @@ describe('范围形态的粒度与钻取', () => {
     await mountPicker({ type: 'monthrange', value: [FEB_2026, MAY_2026] })
 
     const left = rangePanels()[0]
-    expect(findCellIn(left, '2026-02')?.classList.contains('picker-panel-cell-range-start')).toBe(true)
-    expect(findCellIn(left, '2026-03')?.classList.contains('picker-panel-cell-in-range')).toBe(true)
-    expect(findCellIn(left, '2026-04')?.classList.contains('picker-panel-cell-in-range')).toBe(true)
-    expect(findCellIn(left, '2026-05')?.classList.contains('picker-panel-cell-range-end')).toBe(true)
-    expect(findCellIn(left, '2026-06')?.classList.contains('picker-panel-cell-in-range')).toBe(false)
+    expect(findCellIn(left, '2026-02')?.classList.contains('va-picker-panel-cell-range-start')).toBe(true)
+    expect(findCellIn(left, '2026-03')?.classList.contains('va-picker-panel-cell-in-range')).toBe(true)
+    expect(findCellIn(left, '2026-04')?.classList.contains('va-picker-panel-cell-in-range')).toBe(true)
+    expect(findCellIn(left, '2026-05')?.classList.contains('va-picker-panel-cell-range-end')).toBe(true)
+    expect(findCellIn(left, '2026-06')?.classList.contains('va-picker-panel-cell-in-range')).toBe(false)
   })
 
   it('年范围按粒度高亮，十年代外的年格不铺区间底色', async () => {
@@ -496,27 +498,29 @@ describe('范围形态的粒度与钻取', () => {
     })
 
     const left = rangePanels()[0]
-    expect(findCellIn(left, '2026')?.classList.contains('picker-panel-cell-range-start')).toBe(true)
-    expect(findCellIn(left, '2028')?.classList.contains('picker-panel-cell-in-range')).toBe(true)
+    expect(findCellIn(left, '2026')?.classList.contains('va-picker-panel-cell-range-start')).toBe(true)
+    expect(findCellIn(left, '2028')?.classList.contains('va-picker-panel-cell-in-range')).toBe(true)
     // 2030 / 2031 属十年代外：不参与区间底色（其在视图内的文字色另由 out-view 控制）
-    expect(findCellIn(left, '2030')?.classList.contains('picker-panel-cell-in-range')).toBe(false)
+    expect(findCellIn(left, '2030')?.classList.contains('va-picker-panel-cell-in-range')).toBe(false)
   })
 })
 
 describe('范围格类名的粒度', () => {
   it('月格按月比较：同月不同日视为同格', () => {
     const context = { value: [FEB_2026, MAY_2026] as [number, number], viewDate: JAN_2026, mode: 'month' as const }
-    expect(getRangeCellClassNames(FEB_2026, context)['picker-panel-cell-range-start']).toBe(true)
-    expect(getRangeCellClassNames(MAR_2026, context)['picker-panel-cell-in-range']).toBe(true)
-    expect(getRangeCellClassNames(MAY_2026, context)['picker-panel-cell-range-end']).toBe(true)
+    expect(getRangeCellClassNames(FEB_2026, context)['va-picker-panel-cell-range-start']).toBe(true)
+    expect(getRangeCellClassNames(MAR_2026, context)['va-picker-panel-cell-in-range']).toBe(true)
+    expect(getRangeCellClassNames(MAY_2026, context)['va-picker-panel-cell-range-end']).toBe(true)
   })
 
   it('季格按季比较：季内任一月都算同格', () => {
     const context = { value: [FEB_2026, NOV_2026] as [number, number], viewDate: JAN_2026, mode: 'quarter' as const }
-    expect(getRangeCellClassNames(new Date(2026, 0, 1).getTime(), context)['picker-panel-cell-range-start']).toBe(true)
-    expect(getRangeCellClassNames(Q3_2026, context)['picker-panel-cell-in-range']).toBe(true)
-    expect(getRangeCellClassNames(new Date(2026, 9, 1).getTime(), context)['picker-panel-cell-range-end']).toBe(true)
-    expect(getRangeCellClassNames(new Date(2027, 0, 1).getTime(), context)['picker-panel-cell-in-range']).toBe(false)
+    expect(getRangeCellClassNames(new Date(2026, 0, 1).getTime(), context)['va-picker-panel-cell-range-start']).toBe(
+      true
+    )
+    expect(getRangeCellClassNames(Q3_2026, context)['va-picker-panel-cell-in-range']).toBe(true)
+    expect(getRangeCellClassNames(new Date(2026, 9, 1).getTime(), context)['va-picker-panel-cell-range-end']).toBe(true)
+    expect(getRangeCellClassNames(new Date(2027, 0, 1).getTime(), context)['va-picker-panel-cell-in-range']).toBe(false)
   })
 
   it('年格按年比较，且视图范围为当前十年', () => {
@@ -525,7 +529,7 @@ describe('范围格类名的粒度', () => {
       viewDate: JAN_2026,
       mode: 'year' as const
     }
-    expect(getRangeCellClassNames(YEAR_2027, context)['picker-panel-cell-in-range']).toBe(true)
+    expect(getRangeCellClassNames(YEAR_2027, context)['va-picker-panel-cell-in-range']).toBe(true)
   })
 
   it('另一侧面板的视图偏移随层级：月 / 季差 1 年、年差十年、日期差 1 月', () => {
@@ -548,12 +552,12 @@ describe('单选形态悬浮预览', () => {
     findCell('2026-01-15')?.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
     expect(singleInput()?.value).toBe('2026-01-15')
-    expect(triggerInput()?.classList.contains('picker-trigger-input-placeholder')).toBe(true)
+    expect(triggerInput()?.classList.contains('va-picker-trigger-input-placeholder')).toBe(true)
 
     findCell('2026-01-15')?.dispatchEvent(new MouseEvent('mouseleave'))
     await flush()
     expect(singleInput()?.value).toBe('2026-01-01')
-    expect(triggerInput()?.classList.contains('picker-trigger-input-placeholder')).toBe(false)
+    expect(triggerInput()?.classList.contains('va-picker-trigger-input-placeholder')).toBe(false)
 
     // 预览只是展示，不落值也不派发变更
     expect(picker.emitted('change')).toBeUndefined()
@@ -567,6 +571,6 @@ describe('单选形态悬浮预览', () => {
     findCell('2026-07')?.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
     expect(singleInput()?.value).toBe('2026-07')
-    expect(triggerInput()?.classList.contains('picker-trigger-input-placeholder')).toBe(true)
+    expect(triggerInput()?.classList.contains('va-picker-trigger-input-placeholder')).toBe(true)
   })
 })

@@ -79,7 +79,7 @@ describe('B1 Message - duration 为全局单例，hover 离开后按错误的 du
     vm.success({ content: 'B', duration: 5000 })
     await wrapper.vm.$nextTick()
 
-    const items = containers('.message-content-wrap')
+    const items = containers('.va-message-content-wrap')
     expect(items.length).toBe(2)
 
     // hover 暂停计时，离开时重新计时——此时应取 A 自身的 duration
@@ -90,7 +90,7 @@ describe('B1 Message - duration 为全局单例，hover 离开后按错误的 du
     await wrapper.vm.$nextTick()
 
     // 断言与实现无关：A 已被移除、仅剩 B（不依赖 v-show 留下的 display: none）
-    const remaining = containers('.message-container')
+    const remaining = containers('.va-message-container')
     expect(remaining.length).toBe(1)
     expect(remaining[0].textContent).toContain('B')
     wrapper.unmount()
@@ -103,13 +103,13 @@ describe('B2 Message - duration 为 null 时永久阻塞清理', () => {
     vm.info({ content: '常驻', duration: null })
     vm.success({ content: '临时', duration: 100 })
     await wrapper.vm.$nextTick()
-    expect(containers('.message-container').length).toBe(2)
+    expect(containers('.va-message-container').length).toBe(2)
 
     await wait(900) // 覆盖临时消息关闭(100ms) + 清理延时(300ms)
     await wrapper.vm.$nextTick()
 
     // 期望：临时消息被移除，仅剩常驻的 1 条
-    expect(containers('.message-container').length).toBe(1)
+    expect(containers('.va-message-container').length).toBe(1)
     wrapper.unmount()
   })
 })
@@ -123,13 +123,13 @@ describe('B3 Message - 容器 top 为组件级配置，后发消息不改变位�
     })
     api.success({ content: 'A' })
     await wrapper.vm.$nextTick()
-    expect(containers('.message-wrap')[0].style.top).toBe('80px')
+    expect(containers('.va-message-wrap')[0].style.top).toBe('80px')
 
     // 后发消息不再改写容器位置（原 B3 缺陷：messageTop 为全局单例，后发消息顶掉已显示消息）
     api.success({ content: 'B' })
     api.success({ content: 'C' })
     await wrapper.vm.$nextTick()
-    expect(containers('.message-wrap')[0].style.top).toBe('80px')
+    expect(containers('.va-message-wrap')[0].style.top).toBe('80px')
     wrapper.unmount()
   })
 })
@@ -145,15 +145,15 @@ describe('B4 Modal - onOk 内再次弹窗会被 await 之后的关闭逻辑立�
     })
     await flushPromises()
 
-    // Button 组件根元素为 div（:is="href ? 'a' : 'div'"），故按 .btn-wrap 定位而非 button 标签
-    const okBtn = containers('.btn-wrap').find((el) => el.textContent?.trim() === '确定')
+    // Button 组件根元素为 div（:is="href ? 'a' : 'div'"），故按 .va-btn-wrap 定位而非 button 标签
+    const okBtn = containers('.va-btn-wrap').find((el) => el.textContent?.trim() === '确定')
     expect(okBtn).toBeTruthy()
     dispatch(okBtn!, 'click')
     await flushPromises()
     await wrapper.vm.$nextTick()
 
     // 断言与实现无关：按「可见性」判定，而非取 DOM 中的第一个容器
-    const visible = visibleContainers('.modal-container')
+    const visible = visibleContainers('.va-modal-container')
     expect(visible.length).toBe(1)
     expect(visible[0].textContent).toContain('删除失败')
     wrapper.unmount()
@@ -166,13 +166,13 @@ describe('B5 Notification - 存在常驻通知时分组数据永不回收', () =
     vm.info({ title: '常驻', duration: null })
     vm.success({ title: '临时', duration: 100 })
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-container').length).toBe(2)
+    expect(containers('.va-notification-container').length).toBe(2)
 
     await wait(900) // 覆盖临时通知关闭(100ms) + 清理延时(300ms)
     await wrapper.vm.$nextTick()
 
     // 期望：临时通知被移除，仅剩常驻的 1 条
-    expect(containers('.notification-container').length).toBe(1)
+    expect(containers('.va-notification-container').length).toBe(1)
     wrapper.unmount()
   })
 })
@@ -192,15 +192,15 @@ describe('B6 Modal - onOk 抛错导致后续语句被跳过，按钮 loading 卡
       })
       await flushPromises()
 
-      // Button 组件根元素为 div（:is="href ? 'a' : 'div'"），故按 .btn-wrap 定位而非 button 标签
-      const okBtn = containers('.btn-wrap').find((el) => el.textContent?.trim() === '确定')
+      // Button 组件根元素为 div（:is="href ? 'a' : 'div'"），故按 .va-btn-wrap 定位而非 button 标签
+      const okBtn = containers('.va-btn-wrap').find((el) => el.textContent?.trim() === '确定')
       expect(okBtn).toBeTruthy()
       dispatch(okBtn!, 'click')
       await flushPromises()
       await wrapper.vm.$nextTick()
 
       // 断言与实现无关：抛错后弹窗保持打开（reject 阻止关闭），loading 已复位
-      const visible = visibleContainers('.modal-container')
+      const visible = visibleContainers('.va-modal-container')
       expect(visible.length).toBe(1)
       // 组件应记录该错误（仅为日志，不阻断关闭流程）
       expect(errorSpy).toHaveBeenCalled()
@@ -212,44 +212,44 @@ describe('B6 Modal - onOk 抛错导致后续语句被跳过，按钮 loading 卡
 })
 
 describe('Modal 定位 - centered 实例的居中类', () => {
-  it('centered 弹窗的容器应带 is-centered 类', async () => {
+  it('centered 弹窗的容器应带 va-modal-is-centered 类', async () => {
     const { wrapper, vm } = mountModal()
     vm.info({ content: '居中', centered: true })
     await wrapper.vm.$nextTick()
-    const el = containers('.modal-container')[0]
-    expect(el.classList.contains('is-centered')).toBe(true)
+    const el = containers('.va-modal-container')[0]
+    expect(el.classList.contains('va-modal-is-centered')).toBe(true)
     wrapper.unmount()
   })
 
-  it('非 centered 弹窗的容器不应带 is-centered 类', async () => {
+  it('非 centered 弹窗的容器不应带 va-modal-is-centered 类', async () => {
     const { wrapper, vm } = mountModal()
     vm.info({ content: '顶部', top: 100 })
     await wrapper.vm.$nextTick()
-    const el = containers('.modal-container')[0]
-    expect(el.classList.contains('is-centered')).toBe(false)
+    const el = containers('.va-modal-container')[0]
+    expect(el.classList.contains('va-modal-is-centered')).toBe(false)
     wrapper.unmount()
   })
 })
 
 describe('Modal 多实例 - 每实例独占全屏 layer，弹窗层叠而非纵向排列', () => {
-  // 回归保护：曾因所有实例平铺在 flex column 的 .modal-wrap 下而上下排列
-  // 修复后每实例渲染独立全屏 .modal-layer，遮罩与弹窗均在层内，实例间靠 zIndex 层叠。
-  it('同时打开多个实例时各渲染独立 modal-layer，容器不再作为 modal-wrap 的直接子级', async () => {
+  // 回归保护：曾因所有实例平铺在 flex column 的 .va-modal-wrap 下而上下排列
+  // 修复后每实例渲染独立全屏 .va-modal-layer，遮罩与弹窗均在层内，实例间靠 zIndex 层叠。
+  it('同时打开多个实例时各渲染独立 va-modal-layer，容器不再作为 va-modal-wrap 的直接子级', async () => {
     const { wrapper, vm } = mountModal()
     vm.info({ content: 'first' })
     vm.confirm({ content: 'second' })
     vm.error({ content: 'third' })
     await wrapper.vm.$nextTick()
 
-    const layers = containers('.modal-layer')
+    const layers = containers('.va-modal-layer')
     expect(layers.length).toBe(3)
-    // 容器均被 layer 包裹，不再直接平铺在 modal-wrap 下
-    expect(containers('.modal-wrap > .modal-container').length).toBe(0)
-    expect(containers('.modal-wrap > .modal-layer').length).toBe(3)
+    // 容器均被 layer 包裹，不再直接平铺在 va-modal-wrap 下
+    expect(containers('.va-modal-wrap > .va-modal-container').length).toBe(0)
+    expect(containers('.va-modal-wrap > .va-modal-layer').length).toBe(3)
     // 每个 layer 内各含一个弹窗容器与一个遮罩
     layers.forEach((layer) => {
-      expect(layer.querySelector('.modal-container')).not.toBeNull()
-      expect(layer.querySelector('.modal-mask')).not.toBeNull()
+      expect(layer.querySelector('.va-modal-container')).not.toBeNull()
+      expect(layer.querySelector('.va-modal-mask')).not.toBeNull()
     })
     wrapper.unmount()
   })
@@ -260,13 +260,13 @@ describe('Modal 多实例 - 每实例独占全屏 layer，弹窗层叠而非纵�
     vm.confirm({ content: 'second' })
     vm.error({ content: 'third' })
     await wrapper.vm.$nextTick()
-    expect(containers('.modal-layer').length).toBe(3)
+    expect(containers('.va-modal-layer').length).toBe(3)
 
     first.destroy()
     await wrapper.vm.$nextTick()
     // happy-dom 下 Transition 离场动画回调不可靠，DOM 不实际移除，故按「可见性」判定（与既有 Modal 用例一致）：
     // 被关闭实例的容器进入离场态（v-show: false），其余两个实例保持可见
-    const visible = visibleContainers('.modal-container')
+    const visible = visibleContainers('.va-modal-container')
     expect(visible.length).toBe(2)
     expect(visible.some((el) => el.textContent?.includes('second'))).toBe(true)
     expect(visible.some((el) => el.textContent?.includes('third'))).toBe(true)
@@ -284,7 +284,7 @@ describe('B7 Notification - update({ duration: null }) 无法取消已有定时�
     await wait(600) // 远超原定时器的 100ms
     await wrapper.vm.$nextTick()
 
-    expect(containers('.notification-container').length).toBe(1)
+    expect(containers('.va-notification-container').length).toBe(1)
     wrapper.unmount()
   })
 })
@@ -299,11 +299,11 @@ describe('Notification - onClose 返回 false 应取消本次关闭', () => {
       onClose: () => false
     })
     await wrapper.vm.$nextTick()
-    dispatch(containers('.notification-close')[0], 'click')
+    dispatch(containers('.va-notification-close')[0], 'click')
     await flushPromises()
     await wrapper.vm.$nextTick()
 
-    expect(containers('.notification-container').length).toBe(1)
+    expect(containers('.va-notification-container').length).toBe(1)
     wrapper.unmount()
   })
 
@@ -316,11 +316,11 @@ describe('Notification - onClose 返回 false 应取消本次关闭', () => {
       onClose: () => true
     })
     await wrapper.vm.$nextTick()
-    dispatch(containers('.notification-close')[0], 'click')
+    dispatch(containers('.va-notification-close')[0], 'click')
     await flushPromises()
     await wrapper.vm.$nextTick()
 
-    expect(containers('.notification-container').length).toBe(0)
+    expect(containers('.va-notification-container').length).toBe(0)
     wrapper.unmount()
   })
 })
@@ -336,9 +336,9 @@ describe('Notification - meta 与 action 底部区域渲染', () => {
       action: () => h('a', { onClick: () => {} }, '已读')
     })
     await wrapper.vm.$nextTick()
-    const footer = containers('.notification-footer')[0]
-    expect(footer.querySelector('.notification-footer__meta')?.textContent).toContain('2019-5-27 15:11')
-    expect(footer.querySelector('.notification-footer__action')?.textContent).toBe('已读')
+    const footer = containers('.va-notification-footer')[0]
+    expect(footer.querySelector('.va-notification-footer__meta')?.textContent).toContain('2019-5-27 15:11')
+    expect(footer.querySelector('.va-notification-footer__action')?.textContent).toBe('已读')
     wrapper.unmount()
   })
 
@@ -351,9 +351,9 @@ describe('Notification - meta 与 action 底部区域渲染', () => {
       action: () => h('a', { onClick: () => {} }, 'Confirm')
     })
     await wrapper.vm.$nextTick()
-    const footer = containers('.notification-footer')[0]
-    expect(footer.querySelector('.notification-footer__meta')).toBeNull()
-    expect(footer.querySelector('.notification-footer__action')?.textContent).toBe('Confirm')
+    const footer = containers('.va-notification-footer')[0]
+    expect(footer.querySelector('.va-notification-footer__meta')).toBeNull()
+    expect(footer.querySelector('.va-notification-footer__action')?.textContent).toBe('Confirm')
     wrapper.unmount()
   })
 
@@ -361,7 +361,7 @@ describe('Notification - meta 与 action 底部区域渲染', () => {
     const { wrapper, vm } = mountNotification()
     vm.open({ title: 'plain', content: '通知内容', duration: null })
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-footer').length).toBe(0)
+    expect(containers('.va-notification-footer').length).toBe(0)
     wrapper.unmount()
   })
 })
@@ -378,17 +378,17 @@ describe('Notification - 并发关闭时按 key 精确移除（await 期间数�
       onClose: () => new Promise<void>((resolve) => (resolveA = resolve))
     })
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-container').length).toBe(2)
+    expect(containers('.va-notification-container').length).toBe(2)
     // 先关闭 index 0 的 B（同步 onClose，立即移除），A 前移到 index 0
-    dispatch(containers('.notification-close')[0], 'click')
+    dispatch(containers('.va-notification-close')[0], 'click')
     await flushPromises()
-    expect(containers('.notification-container').length).toBe(1)
+    expect(containers('.va-notification-container').length).toBe(1)
     // 再关闭 A（异步 onClose），期间数组已位移，必须按 key 重新定位后再移除
-    dispatch(containers('.notification-close')[0], 'click')
+    dispatch(containers('.va-notification-close')[0], 'click')
     resolveA!()
     await flushPromises()
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-container').length).toBe(0)
+    expect(containers('.va-notification-container').length).toBe(0)
     wrapper.unmount()
   })
 })
@@ -414,7 +414,7 @@ describe('P2 - 命令式组件应 Teleport 到 body', () => {
     })
     api.info({ title: 'P2', duration: null })
     await wrapper.vm.$nextTick()
-    expect(host.querySelector('.notification-wrap')).toBeNull()
+    expect(host.querySelector('.va-notification-wrap')).toBeNull()
     wrapper.unmount()
     host.remove()
   })
@@ -428,7 +428,7 @@ describe('P2 - 命令式组件应 Teleport 到 body', () => {
     })
     api.info({ content: 'P2', duration: null })
     await wrapper.vm.$nextTick()
-    expect(host.querySelector('.message-wrap')).toBeNull()
+    expect(host.querySelector('.va-message-wrap')).toBeNull()
     wrapper.unmount()
     host.remove()
   })
@@ -437,7 +437,7 @@ describe('P2 - 命令式组件应 Teleport 到 body', () => {
     const host = createHost()
     const wrapper = mount(Modal, { attachTo: host })
     await wrapper.vm.$nextTick()
-    expect(host.querySelector('.modal-wrap')).toBeNull()
+    expect(host.querySelector('.va-modal-wrap')).toBeNull()
     wrapper.unmount()
     host.remove()
   })
@@ -507,7 +507,7 @@ describe('P6 - Upload 已移除内嵌 Message，操作提示交由使用方处�
     const host = createHost()
     mount(Upload, { attachTo: host })
     mount(Upload, { attachTo: host })
-    expect(document.querySelectorAll('.message-wrap').length).toBe(0)
+    expect(document.querySelectorAll('.va-message-wrap').length).toBe(0)
     host.remove()
   })
 })
@@ -524,8 +524,8 @@ describe('Notification - top / bottom 偏移通过内容 padding 生效且不裁
     })
     api.info({ title: 'offset', duration: null })
     await wrapper.vm.$nextTick()
-    const wrap = containers('.notification-wrap.notification-topRight')[0]
-    const content = wrap?.querySelector<HTMLElement>('.scrollbar-content')
+    const wrap = containers('.va-notification-wrap.va-notification-topRight')[0]
+    const content = wrap?.querySelector<HTMLElement>('.va-scrollbar-content')
     expect(wrap).toBeTruthy()
     // 容器贴边，偏移落在内容 padding 上，避免裁切通知卡片的溢出阴影
     expect(wrap?.style.top).toBe('0px')
@@ -542,8 +542,8 @@ describe('Notification - top / bottom 偏移通过内容 padding 生效且不裁
     })
     api.info({ title: 'offset', placement: 'bottomRight', duration: null })
     await wrapper.vm.$nextTick()
-    const wrap = containers('.notification-wrap.notification-bottomRight')[0]
-    const content = wrap?.querySelector<HTMLElement>('.scrollbar-content')
+    const wrap = containers('.va-notification-wrap.va-notification-bottomRight')[0]
+    const content = wrap?.querySelector<HTMLElement>('.va-scrollbar-content')
     expect(wrap).toBeTruthy()
     expect(wrap?.style.bottom).toBe('0px')
     expect(content?.style.paddingBottom).toBe('80px')
@@ -559,8 +559,8 @@ describe('Notification - top / bottom 偏移通过内容 padding 生效且不裁
     })
     api.info({ title: 'offset', duration: null })
     await wrapper.vm.$nextTick()
-    const wrap = containers('.notification-wrap.notification-topRight')[0]
-    const content = wrap?.querySelector<HTMLElement>('.scrollbar-content')
+    const wrap = containers('.va-notification-wrap.va-notification-topRight')[0]
+    const content = wrap?.querySelector<HTMLElement>('.va-scrollbar-content')
     expect(wrap).toBeTruthy()
     expect(wrap?.style.top).toBe('0px')
     expect(content?.style.paddingTop).toBe('100px')
@@ -573,14 +573,14 @@ describe('Notification - top / bottom 偏移通过内容 padding 生效且不裁
 describe('Notification - closable 控制关闭按钮渲染', () => {
   // 计数断言基于 document 级查询，先清理此前用例可能残留的容器，避免相互干扰
   beforeEach(() => {
-    containers('.notification-wrap').forEach((el) => el.remove())
+    containers('.va-notification-wrap').forEach((el) => el.remove())
   })
 
   it('closable: false 时不渲染关闭按钮', async () => {
     const { wrapper, vm } = mountNotification()
     vm.info({ title: 'no close', content: 'body', duration: null, closable: false })
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-close').length).toBe(0)
+    expect(containers('.va-notification-close').length).toBe(0)
     wrapper.unmount()
   })
 
@@ -594,14 +594,14 @@ describe('Notification - closable 控制关闭按钮渲染', () => {
     api.info({ title: 'override', content: '单条 true 覆盖组件级', duration: null, closable: true })
     await wrapper.vm.$nextTick()
     // 组件级 false 已生效，仅单条 closable: true 的那条渲染关闭按钮
-    expect(containers('.notification-close').length).toBe(1)
+    expect(containers('.va-notification-close').length).toBe(1)
     wrapper.unmount()
   })
 })
 
 describe('Notification - key 去重与按 key 关闭', () => {
   beforeEach(() => {
-    containers('.notification-wrap').forEach((el) => el.remove())
+    containers('.va-notification-wrap').forEach((el) => el.remove())
   })
 
   it('相同 key 重复调用不叠加，只原地更新该条内容', async () => {
@@ -609,8 +609,8 @@ describe('Notification - key 去重与按 key 关闭', () => {
     vm.info({ key: 'sync', title: '第一次', content: 'first', duration: null })
     vm.info({ key: 'sync', title: '第二次', content: 'second', duration: null })
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-container').length).toBe(1)
-    expect(containers('.notification-container')[0].textContent).toContain('second')
+    expect(containers('.va-notification-container').length).toBe(1)
+    expect(containers('.va-notification-container')[0].textContent).toContain('second')
     wrapper.unmount()
   })
 
@@ -619,18 +619,18 @@ describe('Notification - key 去重与按 key 关闭', () => {
     vm.info({ key: 'sync', title: 'sync', duration: null })
     vm.info({ title: 'other', duration: null })
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-container').length).toBe(2)
+    expect(containers('.va-notification-container').length).toBe(2)
     vm.destroy('sync')
     await flushPromises()
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-container').length).toBe(1)
+    expect(containers('.va-notification-container').length).toBe(1)
     wrapper.unmount()
   })
 })
 
 describe('Notification - onClick 点击通知体回调', () => {
   beforeEach(() => {
-    containers('.notification-wrap').forEach((el) => el.remove())
+    containers('.va-notification-wrap').forEach((el) => el.remove())
   })
 
   it('点击通知体触发 onClick，点击关闭按钮不触发', async () => {
@@ -638,10 +638,10 @@ describe('Notification - onClick 点击通知体回调', () => {
     let clicked = 0
     vm.info({ title: 'click', content: 'body', duration: null, onClick: () => (clicked += 1) })
     await wrapper.vm.$nextTick()
-    dispatch(containers('.notification-container')[0], 'click')
+    dispatch(containers('.va-notification-container')[0], 'click')
     expect(clicked).toBe(1)
     // 关闭按钮点击已阻止冒泡，不应再触发 onClick
-    dispatch(containers('.notification-close')[0], 'click')
+    dispatch(containers('.va-notification-close')[0], 'click')
     await flushPromises()
     await wrapper.vm.$nextTick()
     expect(clicked).toBe(1)
@@ -651,21 +651,21 @@ describe('Notification - onClick 点击通知体回调', () => {
 
 describe('Notification - 通知清空后回收空容器 DOM', () => {
   beforeEach(() => {
-    containers('.notification-wrap').forEach((el) => el.remove())
+    containers('.va-notification-wrap').forEach((el) => el.remove())
   })
 
   it('分组内最后一条通知离场后，容器 DOM 应被移除', async () => {
     const { wrapper, vm } = mountNotification()
     vm.info({ title: 'only', duration: null })
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-wrap').length).toBe(1)
+    expect(containers('.va-notification-wrap').length).toBe(1)
     vm.destroyAll()
     await flushPromises()
     await wrapper.vm.$nextTick()
     // 需等离场动画结束（after-leave）后回收分组，jsdom 无真实动画，短等即可
     await wait(400)
     await wrapper.vm.$nextTick()
-    expect(containers('.notification-wrap').length).toBe(0)
+    expect(containers('.va-notification-wrap').length).toBe(0)
     wrapper.unmount()
   })
 })

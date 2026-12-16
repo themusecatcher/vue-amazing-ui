@@ -23,6 +23,7 @@ const href = withBase('/guide/changelog')
     :class="{ 'version-badge--screen': screen }"
     :href="href"
     :aria-label="`当前版本 ${version}，查看更新日志`"
+    title="查看更新日志"
   >
     <!-- 导航栏形态直接用作组件库的 Tag（processing = 主色系），于是颜色来自 ConfigProvider 的 seed.primary，
          跟着文档站右下角取色器一起变；移动端菜单内仍是纯文本，不套标签 -->
@@ -53,7 +54,7 @@ const href = withBase('/guide/changelog')
 /* 版本数字比 Tag 默认排版更「像版本号」：等宽数字 + 略加字重与字距，缩小后也不易糊成一团；
    圆角取 6px（Tag 默认 4px 偏方、round 的胶囊又太软），横向内边距比默认多 2px；
    无边框：描边只保留 1px 宽度并置透明，几何尺寸不变，形状交给底色 + 一层极淡投影 */
-.version-badge :deep(.tag-wrap) {
+.version-badge :deep(.va-tag-wrap) {
   padding-inline: 9px;
   border-color: transparent;
   border-radius: 6px;
@@ -69,7 +70,7 @@ const href = withBase('/guide/changelog')
 
 /* 悬停：加一层光晕会重新长出「边框」的观感，所以改为整体抬升 —— 两层投影同时加大位移与模糊，
    层数不变（两层 → 两层），transition 才能按层插值，不会跳变 */
-.version-badge:hover :deep(.tag-wrap) {
+.version-badge:hover :deep(.va-tag-wrap) {
   box-shadow:
     0 2px 4px var(--va-shadow-color),
     0 8px 20px -4px var(--va-shadow-color);
@@ -81,7 +82,7 @@ const href = withBase('/guide/changelog')
   outline: none;
 }
 
-.version-badge:focus-visible :deep(.tag-wrap) {
+.version-badge:focus-visible :deep(.va-tag-wrap) {
   box-shadow: 0 0 0 2px var(--va-primary-color);
 }
 
@@ -89,20 +90,20 @@ const href = withBase('/guide/changelog')
    文字提亮到主色的 hover 变体 —— 深底上原本的暗色变体偏闷、对比度不足。
    投影在暗色下一律关掉：阴影基色是 45% 纯黑，大模糊层会在深底上糊出一圈脏晕，
    而深色表面本来也不靠投影分层，层次交给底色 */
-.dark .version-badge :deep(.tag-wrap) {
+.dark .version-badge :deep(.va-tag-wrap) {
   background-color: var(--va-fill-color-1);
   color: var(--va-primary-color-hover);
   box-shadow: none;
 }
 
 /* 暗色的悬停反馈改由底色提亮一档承担（白 8% → 12%），配合外壳的放大 */
-.dark .version-badge:hover :deep(.tag-wrap) {
+.dark .version-badge:hover :deep(.va-tag-wrap) {
   background-color: var(--va-fill-color-2);
   box-shadow: none;
 }
 
 /* 上面的暗色规则会盖掉焦点环（权重同为 0,4,0 且在后方），单独再声明一次 */
-.dark .version-badge:focus-visible :deep(.tag-wrap) {
+.dark .version-badge:focus-visible :deep(.va-tag-wrap) {
   box-shadow: 0 0 0 2px var(--va-primary-color-hover);
 }
 

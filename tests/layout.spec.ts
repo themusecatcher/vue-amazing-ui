@@ -35,24 +35,24 @@ afterEach(() => {
 
 describe('Layout - 根类名与 hasSider 推导', () => {
   it('五个组件的根类名均为 {组件名}-wrap 体系', () => {
-    expect(mount(Layout).classes()).toContain('layout-wrap')
-    expect(mount(LayoutHeader).classes()).toContain('layout-header-wrap')
-    expect(mount(LayoutContent).classes()).toContain('layout-content-wrap')
-    expect(mount(LayoutFooter).classes()).toContain('layout-footer-wrap')
-    expect(mount(LayoutSider).classes()).toContain('layout-sider-wrap')
+    expect(mount(Layout).classes()).toContain('va-layout-wrap')
+    expect(mount(LayoutHeader).classes()).toContain('va-layout-header-wrap')
+    expect(mount(LayoutContent).classes()).toContain('va-layout-content-wrap')
+    expect(mount(LayoutFooter).classes()).toContain('va-layout-footer-wrap')
+    expect(mount(LayoutSider).classes()).toContain('va-layout-sider-wrap')
   })
 
   it('直接子级含 Sider 时切换为水平布局', async () => {
     wrapper = mount(Layout, { slots: { default: () => h(LayoutSider) } })
     // Sider 在自身 setup 中登记，父级随之切换布局方向，故需等一次更新
     await nextTick()
-    expect(wrapper.classes()).toContain('layout-has-sider')
+    expect(wrapper.classes()).toContain('va-layout-has-sider')
   })
 
   it('不含 Sider 时不切换', async () => {
     wrapper = mount(Layout, { slots: { default: () => h(LayoutHeader) } })
     await nextTick()
-    expect(wrapper.classes()).not.toContain('layout-has-sider')
+    expect(wrapper.classes()).not.toContain('va-layout-has-sider')
   })
 
   it('Sider 嵌套在普通元素内仍能识别', async () => {
@@ -60,7 +60,7 @@ describe('Layout - 根类名与 hasSider 推导', () => {
       slots: { default: () => h('div', { class: 'inner' }, [h(LayoutSider)]) }
     })
     await nextTick()
-    expect(wrapper.classes()).toContain('layout-has-sider')
+    expect(wrapper.classes()).toContain('va-layout-has-sider')
   })
 
   it('Sider 卸载后取消登记', async () => {
@@ -71,11 +71,11 @@ describe('Layout - 根类名与 hasSider 推导', () => {
     wrapper = mount(Host)
     const layout = wrapper.findComponent(Layout)
     await nextTick()
-    expect(layout.classes()).toContain('layout-has-sider')
+    expect(layout.classes()).toContain('va-layout-has-sider')
 
     show.value = false
     await nextTick()
-    expect(layout.classes()).not.toContain('layout-has-sider')
+    expect(layout.classes()).not.toContain('va-layout-has-sider')
   })
 
   it('hasSider 显式指定时优先于自动推导', () => {
@@ -83,7 +83,7 @@ describe('Layout - 根类名与 hasSider 推导', () => {
       props: { hasSider: false },
       slots: { default: () => h(LayoutSider) }
     })
-    expect(wrapper.classes()).not.toContain('layout-has-sider')
+    expect(wrapper.classes()).not.toContain('va-layout-has-sider')
   })
 })
 
@@ -91,13 +91,13 @@ describe('LayoutSider - 宽度与收起状态', () => {
   it('默认宽度 200px、默认 dark 主题', () => {
     wrapper = mount(LayoutSider)
     expect(wrapper.attributes('style')).toContain('width: 200px')
-    expect(wrapper.classes()).toContain('layout-sider-dark')
+    expect(wrapper.classes()).toContain('va-layout-sider-dark')
   })
 
   it('width 支持字符串与主题切换', () => {
     wrapper = mount(LayoutSider, { props: { width: '20%', theme: 'light' } })
     expect(wrapper.attributes('style')).toContain('width: 20%')
-    expect(wrapper.classes()).toContain('layout-sider-light')
+    expect(wrapper.classes()).toContain('va-layout-sider-light')
   })
 
   it('width 传纯数字字符串时按 px 处理', () => {
@@ -109,7 +109,7 @@ describe('LayoutSider - 宽度与收起状态', () => {
     wrapper = mount(LayoutSider, { props: { collapsible: true } })
     expect(wrapper.attributes('style')).toContain('width: 200px')
 
-    await wrapper.find('.layout-sider-trigger').trigger('click')
+    await wrapper.find('.va-layout-sider-trigger').trigger('click')
     expect(wrapper.attributes('style')).toContain('width: 80px')
     expect(wrapper.emitted('update:collapsed')?.[0]).toEqual([true])
     expect(wrapper.emitted('collapse')?.[0]).toEqual([true, 'clickTrigger'])
@@ -117,7 +117,7 @@ describe('LayoutSider - 宽度与收起状态', () => {
 
   it('受控时点击只抛出事件，状态由外部驱动', async () => {
     wrapper = mount(LayoutSider, { props: { collapsible: true, collapsed: false } })
-    await wrapper.find('.layout-sider-trigger').trigger('click')
+    await wrapper.find('.va-layout-sider-trigger').trigger('click')
     // 未回写内部状态：仍停留在展开态，等待外部更新 collapsed
     expect(wrapper.attributes('style')).toContain('width: 200px')
     expect(wrapper.emitted('update:collapsed')?.[0]).toEqual([true])
@@ -137,23 +137,23 @@ describe('LayoutSider - 触发器渲染分支', () => {
     wrapper = mount(LayoutSider, {
       props: { collapsible: true, collapsed: true, collapsedWidth: 0 }
     })
-    expect(wrapper.classes()).toContain('layout-sider-zero-width')
-    expect(wrapper.classes()).not.toContain('layout-sider-has-trigger')
-    expect(wrapper.find('.layout-sider-zero-width-trigger').exists()).toBe(true)
-    expect(wrapper.find('.layout-sider-trigger').exists()).toBe(false)
+    expect(wrapper.classes()).toContain('va-layout-sider-zero-width')
+    expect(wrapper.classes()).not.toContain('va-layout-sider-has-trigger')
+    expect(wrapper.find('.va-layout-sider-zero-width-trigger').exists()).toBe(true)
+    expect(wrapper.find('.va-layout-sider-trigger').exists()).toBe(false)
   })
 
   it('reverseArrow 时特殊触发器出现在右侧', () => {
     wrapper = mount(LayoutSider, {
       props: { collapsible: true, collapsed: true, collapsedWidth: 0, reverseArrow: true }
     })
-    expect(wrapper.find('.layout-sider-zero-width-trigger-right').exists()).toBe(true)
+    expect(wrapper.find('.va-layout-sider-zero-width-trigger-right').exists()).toBe(true)
   })
 
   it('trigger 传 null 时隐藏触发器', () => {
     wrapper = mount(LayoutSider, { props: { collapsible: true, trigger: null } })
-    expect(wrapper.find('.layout-sider-trigger').exists()).toBe(false)
-    expect(wrapper.classes()).not.toContain('layout-sider-has-trigger')
+    expect(wrapper.find('.va-layout-sider-trigger').exists()).toBe(false)
+    expect(wrapper.classes()).not.toContain('va-layout-sider-has-trigger')
   })
 
   it('trigger 插槽优先于默认图标', () => {
@@ -161,12 +161,12 @@ describe('LayoutSider - 触发器渲染分支', () => {
       props: { collapsible: true },
       slots: { trigger: () => h('span', { class: 'my-trigger' }, '收起') }
     })
-    expect(wrapper.find('.layout-sider-trigger .my-trigger').exists()).toBe(true)
+    expect(wrapper.find('.va-layout-sider-trigger .my-trigger').exists()).toBe(true)
   })
 
   it('不可收起且未配置断点时默认不渲染触发器', () => {
     wrapper = mount(LayoutSider)
-    expect(wrapper.find('.layout-sider-trigger').exists()).toBe(false)
+    expect(wrapper.find('.va-layout-sider-trigger').exists()).toBe(false)
   })
 })
 
@@ -216,9 +216,9 @@ describe('LayoutSider - 断点响应式', () => {
     // 宽度只由收起状态决定，与「是否可点击收起」无关（响应式用例即此形态）
     wrapper = mount(LayoutSider, { props: { breakpoint: 'lg', collapsedWidth: 0 } })
     await nextTick()
-    expect(wrapper.classes()).toContain('layout-sider-below')
+    expect(wrapper.classes()).toContain('va-layout-sider-below')
     expect(wrapper.attributes('style')).toContain('width: 0px')
-    expect(wrapper.find('.layout-sider-zero-width-trigger').exists()).toBe(true)
+    expect(wrapper.find('.va-layout-sider-zero-width-trigger').exists()).toBe(true)
   })
 })
 
@@ -228,7 +228,7 @@ describe('LayoutSider - 与 Menu 的收起联动', () => {
       props: { collapsed: true },
       slots: { default: () => h(Menu, { mode: 'inline' }) }
     })
-    expect(wrapper.findComponent(Menu).classes()).toContain('menu-inline-collapsed')
+    expect(wrapper.findComponent(Menu).classes()).toContain('va-menu-inline-collapsed')
   })
 
   it('侧边栏展开时覆盖 Menu 自身的 inlineCollapsed', () => {
@@ -236,7 +236,7 @@ describe('LayoutSider - 与 Menu 的收起联动', () => {
       props: { collapsed: false },
       slots: { default: () => h(Menu, { mode: 'inline', inlineCollapsed: true }) }
     })
-    expect(wrapper.findComponent(Menu).classes()).not.toContain('menu-inline-collapsed')
+    expect(wrapper.findComponent(Menu).classes()).not.toContain('va-menu-inline-collapsed')
   })
 
   it('点击触发器收起后内嵌 Menu 跟随', async () => {
@@ -244,10 +244,10 @@ describe('LayoutSider - 与 Menu 的收起联动', () => {
       props: { collapsible: true },
       slots: { default: () => h(Menu, { mode: 'inline' }) }
     })
-    expect(wrapper.findComponent(Menu).classes()).not.toContain('menu-inline-collapsed')
+    expect(wrapper.findComponent(Menu).classes()).not.toContain('va-menu-inline-collapsed')
 
-    await wrapper.find('.layout-sider-trigger').trigger('click')
-    expect(wrapper.findComponent(Menu).classes()).toContain('menu-inline-collapsed')
+    await wrapper.find('.va-layout-sider-trigger').trigger('click')
+    expect(wrapper.findComponent(Menu).classes()).toContain('va-menu-inline-collapsed')
   })
 
   it('断点触发收起时内嵌 Menu 同步收起', async () => {
@@ -257,11 +257,11 @@ describe('LayoutSider - 与 Menu 的收起联动', () => {
       slots: { default: () => h(Menu, { mode: 'inline' }) }
     })
     await nextTick()
-    expect(wrapper.findComponent(Menu).classes()).toContain('menu-inline-collapsed')
+    expect(wrapper.findComponent(Menu).classes()).toContain('va-menu-inline-collapsed')
   })
 
   it('侧边栏之外的 Menu 仍以自身 inlineCollapsed 为准', () => {
     wrapper = mount(Menu, { props: { mode: 'inline', inlineCollapsed: true } })
-    expect(wrapper.classes()).toContain('menu-inline-collapsed')
+    expect(wrapper.classes()).toContain('va-menu-inline-collapsed')
   })
 })

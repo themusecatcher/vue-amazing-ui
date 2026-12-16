@@ -89,7 +89,7 @@ describe('SSR 渲染安全性', () => {
 
   it('svg 类型在服务端输出完整矢量结构（不依赖挂载）', async () => {
     const html = await renderComponent(QRCode, { value: 'https://example.com' })
-    expect(html).toContain('qr-code-svg')
+    expect(html).toContain('va-qr-code-svg')
     // 背景 + 前景两条 path 均由服务端产出，客户端首屏无需二次绘制
     expect(html.match(/<path/g)).toHaveLength(2)
   })
@@ -132,13 +132,13 @@ describe('SSR 浮层与 Teleport', () => {
   it('默认挂载 body：原位只留锚点，内容进入 teleports.body', async () => {
     const { html, ssrContext } = await renderWithContext({ open: true, title: 't' })
     expect(html).toContain('teleport')
-    expect(ssrContext.teleports?.body).toContain('drawer-wrap')
+    expect(ssrContext.teleports?.body).toContain('va-drawer-wrap')
   })
 
   it('to 传 false 时渲染在当前 DOM：内容留在原位，不进入 teleports', async () => {
     const { html, ssrContext } = await renderWithContext({ open: true, title: 't', to: false })
-    expect(html).toContain('drawer-wrap')
+    expect(html).toContain('va-drawer-wrap')
     // Teleport 处于 disabled：内容随组件原位输出，不会收集到 teleports
-    expect(String(ssrContext.teleports?.body ?? '')).not.toContain('drawer-wrap')
+    expect(String(ssrContext.teleports?.body ?? '')).not.toContain('va-drawer-wrap')
   })
 })
