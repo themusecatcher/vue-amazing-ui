@@ -19,6 +19,10 @@
 
 [Vue Amazing UI](https://themusecatcher.github.io/vue-amazing-ui/)
 
+## Upgrading to V4
+
+`V4` (starting from `4.0.0`) includes breaking changes to component registration names, CSS class names and global style baselines. Please read the [V4 upgrade guide](https://themusecatcher.github.io/vue-amazing-ui/guide/namespace-migration.html) before upgrading; see the [changelog](https://themusecatcher.github.io/vue-amazing-ui/guide/changelog.html) for version changes.
+
 ## Features
 
 - Currently, it includes `73` basic UI components and `16` utility functions, with continuous exploration and updates ongoing...

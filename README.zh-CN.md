@@ -19,6 +19,10 @@
 
 [Vue Amazing UI](https://themusecatcher.github.io/vue-amazing-ui/)
 
+## 升级到 V4
+
+`V4`（自 `4.0.0` 起）包含组件注册名、CSS 类名与全局样式基线三方面破坏性变更，升级前请先阅读 [V4 升级指南](https://themusecatcher.github.io/vue-amazing-ui/guide/namespace-migration.html)；版本变更见[更新日志](https://themusecatcher.github.io/vue-amazing-ui/guide/changelog.html)。
+
 ## 特性
 
 - 目前共包含 `73` 个基础 `UI` 组件以及 `16` 个工具函数，并且持续探索更新中...

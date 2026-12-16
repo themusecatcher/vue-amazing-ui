@@ -264,7 +264,7 @@ export default defineConfig({
               link: '/guide/customize-theme'
             },
             {
-              text: '命名空间迁移',
+              text: '升级到 V4',
               link: '/guide/namespace-migration'
             },
             {
