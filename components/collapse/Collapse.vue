@@ -165,18 +165,18 @@ function onCopy(index: number, key: string | number) {
 </script>
 <template>
   <div
-    class="collapse-wrap"
+    class="va-collapse-wrap"
     :class="{
-      'collapse-borderless': !bordered,
-      'collapse-ghost': ghost
+      'va-collapse-borderless': !bordered,
+      'va-collapse-ghost': ghost
     }"
   >
     <div
-      class="collapse-item"
+      class="va-collapse-item"
       :class="{
-        'collapse-arrow-left': getComputedValue(item, 'arrowPlacement') === 'left',
-        'collapse-arrow-right': getComputedValue(item, 'arrowPlacement') === 'right',
-        'collapse-item-disabled': getComputedValue(item, 'disabled')
+        'va-collapse-arrow-left': getComputedValue(item, 'arrowPlacement') === 'left',
+        'va-collapse-arrow-right': getComputedValue(item, 'arrowPlacement') === 'right',
+        'va-collapse-item-disabled': getComputedValue(item, 'disabled')
       }"
       :style="getComputedValue(item, 'collapseStyle') as CSSProperties"
       v-for="(item, index) in items"
@@ -184,15 +184,15 @@ function onCopy(index: number, key: string | number) {
     >
       <div
         tabindex="0"
-        class="collapse-header-wrap"
-        :class="{ 'collapse-header-no-arrow': getComputedValue(item, 'showArrow') }"
+        class="va-collapse-header-wrap"
+        :class="{ 'va-collapse-header-no-arrow': getComputedValue(item, 'showArrow') }"
         :style="getComputedValue(item, 'headerStyle') as CSSProperties"
         @click="getComputedValue(item, 'disabled') ? () => false : onClick(getComputedKey(item.key, index))"
         @keydown.enter="onClick(getComputedKey(item.key, index))"
       >
         <div
           v-if="getComputedValue(item, 'showArrow')"
-          class="collapse-arrow"
+          class="va-collapse-arrow"
           :style="getComputedValue(item, 'arrowStyle') as CSSProperties"
         >
           <slot
@@ -204,13 +204,13 @@ function onCopy(index: number, key: string | number) {
             <component
               v-if="getComputedValue(item, 'arrow')"
               :is="getComputedValue(item, 'arrow')"
-              class="arrow-svg"
-              :class="{ 'arrow-rotate': activeCheck(getComputedKey(item.key, index)) }"
+              class="va-collapse-arrow-svg"
+              :class="{ 'va-collapse-arrow-rotate': activeCheck(getComputedKey(item.key, index)) }"
             />
             <svg
               v-else
-              class="arrow-svg"
-              :class="{ 'arrow-rotate': activeCheck(getComputedKey(item.key, index)) }"
+              class="va-collapse-arrow-svg"
+              :class="{ 'va-collapse-arrow-rotate': activeCheck(getComputedKey(item.key, index)) }"
               focusable="false"
               data-icon="right"
               width="1em"
@@ -225,7 +225,7 @@ function onCopy(index: number, key: string | number) {
             </svg>
           </slot>
         </div>
-        <div class="collapse-header">
+        <div class="va-collapse-header">
           <slot
             name="header"
             :item="item"
@@ -236,7 +236,7 @@ function onCopy(index: number, key: string | number) {
             {{ item.header }}
           </slot>
         </div>
-        <div class="collapse-extra">
+        <div class="va-collapse-extra">
           <slot
             name="extra"
             :item="item"
@@ -249,7 +249,7 @@ function onCopy(index: number, key: string | number) {
         </div>
       </div>
       <Transition
-        name="collapse"
+        name="va-collapse"
         @enter="setProperties"
         @after-enter="removeProperties"
         @leave="setProperties"
@@ -257,10 +257,10 @@ function onCopy(index: number, key: string | number) {
       >
         <div
           v-show="activeCheck(getComputedKey(item.key, index))"
-          class="collapse-content-wrap"
-          :class="{ 'collapse-copyable': getComputedValue(item, 'copyable') }"
+          class="va-collapse-content-wrap"
+          :class="{ 'va-collapse-copyable': getComputedValue(item, 'copyable') }"
         >
-          <div class="collapse-lang">
+          <div class="va-collapse-lang">
             <slot
               name="lang"
               :item="item"
@@ -272,7 +272,7 @@ function onCopy(index: number, key: string | number) {
             </slot>
           </div>
           <Button
-            class="collapse-copy"
+            class="va-collapse-copy"
             size="small"
             type="primary"
             @click="onCopy(index, getComputedKey(item.key, index))"
@@ -282,7 +282,7 @@ function onCopy(index: number, key: string | number) {
           </Button>
           <div
             ref="contentRef"
-            class="collapse-content"
+            class="va-collapse-content"
             :style="getComputedValue(item, 'contentStyle') as CSSProperties"
           >
             <slot
@@ -300,20 +300,20 @@ function onCopy(index: number, key: string | number) {
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.collapse-enter-active,
-.collapse-leave-active {
+<style lang="less">
+.va-collapse-enter-active,
+.va-collapse-leave-active {
   overflow: hidden;
   transition:
     height 0.2s cubic-bezier(0.645, 0.045, 0.355, 1),
     opacity 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
-.collapse-enter-from,
-.collapse-leave-to {
+.va-collapse-enter-from,
+.va-collapse-leave-to {
   height: 0 !important;
   opacity: 0 !important;
 }
-.collapse-wrap {
+.va-collapse-wrap {
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1.5714285714285714;
@@ -321,22 +321,22 @@ function onCopy(index: number, key: string | number) {
   border: 1px solid var(--va-border-color);
   border-bottom: 0;
   border-radius: 8px;
-  .collapse-item {
+  .va-collapse-item {
     border-bottom: 1px solid var(--va-border-color);
     &:first-child {
       border-radius: 8px 8px 0 0;
-      .collapse-header-wrap {
+      .va-collapse-header-wrap {
         border-radius: 8px 8px 0 0;
       }
     }
     &:last-child {
       border-radius: 0 0 8px 8px;
-      .collapse-header-wrap,
-      .collapse-content-wrap {
+      .va-collapse-header-wrap,
+      .va-collapse-content-wrap {
         border-radius: 0 0 8px 8px;
       }
     }
-    .collapse-header-wrap {
+    .va-collapse-header-wrap {
       position: relative;
       display: flex;
       flex-wrap: nowrap;
@@ -349,45 +349,45 @@ function onCopy(index: number, key: string | number) {
       &:focus {
         outline: none;
       }
-      .collapse-arrow {
+      .va-collapse-arrow {
         font-size: 12px;
         height: 22px;
         display: flex;
         align-items: center;
-        :deep(.arrow-svg) {
+        .va-collapse-arrow-svg {
           transition: transform 0.3s;
         }
-        :deep(.arrow-rotate) {
+        .va-collapse-arrow-rotate {
           transform: rotate(90deg);
         }
-        :deep(svg) {
+        svg {
           fill: currentColor;
           transition: transform 0.3s;
         }
       }
-      .collapse-header {
+      .va-collapse-header {
         /* 元素会根据自身的宽度与高度来确定尺寸，但是会伸长并吸收 flex 容器中额外的自由空间，也会缩短自身来适应 flex 容器 */
         flex: auto; // 相当于 flex: 1 1 auto
         margin-right: auto;
         display: inline-block;
       }
-      .collapse-extra {
+      .va-collapse-extra {
         display: flex;
         align-items: center;
-        :deep(svg) {
+        svg {
           fill: currentColor;
         }
       }
     }
-    .collapse-header-no-arrow {
+    .va-collapse-header-no-arrow {
       padding-left: 12px;
     }
-    .collapse-content-wrap {
+    .va-collapse-content-wrap {
       position: relative;
       color: var(--va-text-color-1);
       background-color: var(--va-bg-container-color);
       border-top: 1px solid var(--va-border-color);
-      .collapse-lang {
+      .va-collapse-lang {
         position: absolute;
         right: 10px;
         top: 6px;
@@ -396,7 +396,7 @@ function onCopy(index: number, key: string | number) {
         opacity: 1;
         transition: opacity 0.3s;
       }
-      .collapse-copy {
+      .va-collapse-copy {
         position: absolute;
         right: 8px;
         top: 8px;
@@ -404,64 +404,64 @@ function onCopy(index: number, key: string | number) {
         pointer-events: none;
         transition: opacity 0.3s;
       }
-      .collapse-content {
+      .va-collapse-content {
         padding: 16px;
         white-space: pre-wrap;
       }
     }
-    .collapse-copyable {
+    .va-collapse-copyable {
       &:hover {
-        .collapse-lang {
+        .va-collapse-lang {
           opacity: 0;
           pointer-events: none;
         }
-        .collapse-copy {
+        .va-collapse-copy {
           opacity: 1;
           pointer-events: auto;
         }
       }
     }
   }
-  .collapse-arrow-left {
-    .collapse-header-wrap .collapse-arrow {
+  .va-collapse-arrow-left {
+    .va-collapse-header-wrap .va-collapse-arrow {
       padding-right: 12px;
     }
   }
-  .collapse-arrow-right {
-    .collapse-header-wrap .collapse-arrow {
+  .va-collapse-arrow-right {
+    .va-collapse-header-wrap .va-collapse-arrow {
       order: 1; // order 属性定义项目的排列顺序。数值越小，排列越靠前，默认为 0
       padding-left: 12px;
     }
   }
-  .collapse-item-disabled {
-    .collapse-header-wrap {
+  .va-collapse-item-disabled {
+    .va-collapse-header-wrap {
       color: var(--va-text-color-disabled);
       cursor: not-allowed;
     }
   }
 }
-.collapse-borderless {
+.va-collapse-borderless {
   background-color: var(--va-fill-color-1);
   border: 0;
-  .collapse-item {
+  .va-collapse-item {
     &:last-child {
       border-bottom: 0;
-      .collapse-header-wrap {
+      .va-collapse-header-wrap {
         border-radius: 0;
       }
     }
-    .collapse-content-wrap {
+    .va-collapse-content-wrap {
       background-color: transparent;
       border-top: 0;
     }
   }
 }
-.collapse-ghost {
+.va-collapse-ghost {
   background-color: transparent;
   border: 0;
-  .collapse-item {
+  .va-collapse-item {
     border-bottom: 0;
-    .collapse-content-wrap {
+    .va-collapse-content-wrap {
       background-color: transparent;
       border: 0;
     }

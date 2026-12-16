@@ -88,12 +88,12 @@ export default defineComponent({
     return () =>
       h(
         'span',
-        { class: 'number-value', style: offsetStyle.value, onTransitionend: onTransitionEnd },
+        { class: 'va-badge-number-value', style: offsetStyle.value, onTransitionend: onTransitionEnd },
         units.value.map((unit) =>
           h(
             'span',
             {
-              class: 'number',
+              class: 'va-badge-number',
               style: unit.offset ? { position: 'absolute', top: `${unit.offset * 100}%`, left: 0 } : undefined
             },
             unit.value

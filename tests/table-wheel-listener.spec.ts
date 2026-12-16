@@ -31,7 +31,7 @@ describe('Table 表头滚轮监听', () => {
     const wrapper = mount(Table, { props: { columns, dataSource, sticky: true } })
     await nextTick()
 
-    expect(wheelListenerCount(addSpy, wrapper.find('.table-head table').element)).toBe(0)
+    expect(wheelListenerCount(addSpy, wrapper.find('.va-table-head table').element)).toBe(0)
 
     addSpy.mockRestore()
     wrapper.unmount()
@@ -45,7 +45,7 @@ describe('Table 表头滚轮监听', () => {
     const wrapper = mount(Table, { props: { columns, dataSource, scroll: { x: 800, y: 300 } } })
     await nextTick()
 
-    expect(wheelListenerCount(addSpy, wrapper.find('.table-head table').element)).toBe(1)
+    expect(wheelListenerCount(addSpy, wrapper.find('.va-table-head table').element)).toBe(1)
 
     scrollWidthSpy.mockRestore()
     clientWidthSpy.mockRestore()

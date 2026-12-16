@@ -43,44 +43,44 @@ const showText = computed(() => {
 </script>
 <template>
   <div
-    class="divider-wrap"
+    class="va-divider-wrap"
     :class="[
-      vertical ? 'divider-vertical' : 'divider-horizontal',
+      vertical ? 'va-divider-vertical' : 'va-divider-horizontal',
       {
-        'divider-with-text': showText,
-        'divider-with-text-center': showText && orientation === 'center',
-        'divider-with-text-left': showText && orientation === 'left',
-        'divider-with-text-right': showText && orientation === 'right',
-        'divider-orientation-margin-left': showText && orientation === 'left' && orientationMargin !== undefined,
-        'divider-orientation-margin-right': showText && orientation === 'right' && orientationMargin !== undefined
+        'va-divider-with-text': showText,
+        'va-divider-with-text-center': showText && orientation === 'center',
+        'va-divider-with-text-left': showText && orientation === 'left',
+        'va-divider-with-text-right': showText && orientation === 'right',
+        'va-divider-orientation-margin-left': showText && orientation === 'left' && orientationMargin !== undefined,
+        'va-divider-orientation-margin-right': showText && orientation === 'right' && orientationMargin !== undefined
       }
     ]"
     :style="`--divider-border-width: ${borderWidth}px; --divider-border-style: ${borderStyle}; --divider-border-color: ${borderColor}; --divider-margin: ${margin}; --divider-line-height: ${lineHeight};`"
   >
-    <span v-if="showText" class="divider-text">
+    <span v-if="showText" class="va-divider-text">
       <slot></slot>
     </span>
   </div>
 </template>
-<style lang="less" scoped>
-.divider-wrap {
+<style lang="less">
+.va-divider-wrap {
   color: var(--va-text-color-1);
   font-size: 14px;
   line-height: 1.5714285714285714;
   border-top: var(--divider-border-width) var(--divider-border-style) var(--divider-border-color);
-  .divider-text {
+  .va-divider-text {
     display: inline-block;
     padding: 0 1em;
   }
 }
-.divider-horizontal {
+.va-divider-horizontal {
   display: flex;
   clear: both;
   width: 100%;
   min-width: 100%;
   margin: 24px 0;
 }
-.divider-vertical {
+.va-divider-vertical {
   position: relative;
   top: -0.06em;
   display: inline-block;
@@ -90,7 +90,7 @@ const showText = computed(() => {
   border-top: 0;
   border-left: var(--divider-border-width) var(--divider-border-style) var(--divider-border-color);
 }
-.divider-with-text {
+.va-divider-with-text {
   display: flex;
   align-items: center;
   margin: 16px 0;
@@ -111,7 +111,7 @@ const showText = computed(() => {
     content: '';
   }
 }
-.divider-with-text-left {
+.va-divider-with-text-left {
   &::before {
     width: 5%;
   }
@@ -119,7 +119,7 @@ const showText = computed(() => {
     width: 95%;
   }
 }
-.divider-with-text-right {
+.va-divider-with-text-right {
   &::before {
     width: 95%;
   }
@@ -127,26 +127,26 @@ const showText = computed(() => {
     width: 5%;
   }
 }
-.divider-orientation-margin-left {
+.va-divider-orientation-margin-left {
   &::before {
     width: 0;
   }
   &::after {
     width: 100%;
   }
-  .divider-text {
+  .va-divider-text {
     margin-left: var(--divider-margin);
     padding-left: 0;
   }
 }
-.divider-orientation-margin-right {
+.va-divider-orientation-margin-right {
   &::before {
     width: 100%;
   }
   &::after {
     width: 0;
   }
-  .divider-text {
+  .va-divider-text {
     margin-right: var(--divider-margin);
     padding-right: 0;
   }

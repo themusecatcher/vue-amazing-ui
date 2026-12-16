@@ -93,6 +93,7 @@ function customDownload(url: string, fileName?: string) {
       :src="images"
       :space-props="{ width: 332, gap: 16 }"
       :spin-props="{ tip: 'loading', indicator: 'line-wheel', color: '#fadb14' }"
+      :preview-spin-props="{ tip: 'loading', indicator: 'line-wheel', color: '#fadb14' }"
       loop
     />
     <h2 class="mt30 mb10">无边框</h2>

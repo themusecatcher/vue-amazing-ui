@@ -117,30 +117,30 @@ const strStyle = computed(() => {
 <template>
   <component
     :is="href ? 'a' : 'div'"
-    class="avatar-wrap"
+    class="va-avatar-wrap"
     :class="[
-      `avatar-${shape}`,
+      `va-avatar-${shape}`,
       {
-        [`avatar-${size}`]: typeof size === 'string' && ['small', 'middle', 'large'].includes(size),
-        'avatar-image': src,
-        'avatar-link': href
+        [`va-avatar-${size}`]: typeof size === 'string' && ['small', 'middle', 'large'].includes(size),
+        'va-avatar-image': src,
+        'va-avatar-link': href
       }
     ]"
     :style="avatarStyle"
     :href="href"
     :target="href ? target : undefined"
   >
-    <img v-if="src" class="image-item" :src="src" :alt="alt" />
+    <img v-if="src" class="va-avatar-image-item" :src="src" :alt="alt" />
     <slot v-if="!src && showIcon" name="icon">
       <component :is="icon" />
     </slot>
-    <span v-if="showStr" class="string-item" :style="strStyle">
+    <span v-if="showStr" class="va-avatar-string-item" :style="strStyle">
       <slot></slot>
     </span>
   </component>
 </template>
-<style lang="less" scoped>
-.avatar-wrap {
+<style lang="less">
+.va-avatar-wrap {
   position: relative;
   display: inline-flex;
   justify-content: center;
@@ -160,61 +160,61 @@ const strStyle = computed(() => {
   &:hover {
     color: var(--va-text-color-solid);
   }
-  &.avatar-square {
+  &.va-avatar-square {
     border-radius: 6px;
   }
-  .image-item {
+  .va-avatar-image-item {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  :deep(svg) {
+  svg {
     width: 1em;
     height: 1em;
     fill: currentColor;
   }
-  .string-item {
+  .va-avatar-string-item {
     position: absolute;
     left: 50%;
     transform-origin: 0 center;
   }
 }
-.avatar-small {
+.va-avatar-small {
   font-size: 14px;
   width: 24px;
   height: 24px;
   line-height: 22px;
   border-radius: 50%;
-  .avatar-icon {
+  .va-avatar-icon {
     font-size: 14px;
   }
-  &.avatar-square {
+  &.va-avatar-square {
     border-radius: 4px;
   }
 }
-.avatar-middle {
-  .avatar-icon {
+.va-avatar-middle {
+  .va-avatar-icon {
     font-size: 18px;
   }
 }
-.avatar-large {
+.va-avatar-large {
   font-size: 24px;
   width: 40px;
   height: 40px;
   line-height: 38px;
   border-radius: 50%;
-  .avatar-icon {
+  .va-avatar-icon {
     font-size: 24px;
   }
-  &.avatar-square {
+  &.va-avatar-square {
     border-radius: 8px;
   }
 }
-.avatar-image {
+.va-avatar-image {
   background: transparent;
 }
-.avatar-link {
+.va-avatar-link {
   cursor: pointer;
 }
 </style>

@@ -600,7 +600,7 @@ const tokenStyle: Record<string, string> = {
             </va-space>
           </va-loading-bar-provider>
         </div>
-        <va-card width="50%">
+        <va-card>
           <va-pagination v-model:page="page" :total="500" show-quick-jumper />
         </va-card>
         <va-card width="50%">

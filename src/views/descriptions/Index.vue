@@ -32,6 +32,16 @@ const labelAlignOptions = [
     value: 'center'
   }
 ]
+const layoutOptions = [
+  {
+    label: 'horizontal',
+    value: 'horizontal'
+  },
+  {
+    label: 'vertical',
+    value: 'vertical'
+  }
+]
 const show = ref(true)
 const onClick = () => {
   show.value = false
@@ -383,10 +393,10 @@ const activeColumnTip = computed(() => {
           </va-space>
         </va-col>
         <va-col :span="6">
-          <va-space gap="small" vertical>
+          <va-flex gap="small" vertical>
             layout:
-            <va-switch v-model:value="state.layout" checked-value="vertical" un-checked-value="horizontal" />
-          </va-space>
+            <va-radio-group :options="layoutOptions" v-model:value="state.layout" button button-style="solid" />
+          </va-flex>
         </va-col>
         <va-col :span="6">
           <va-flex gap="small" vertical>
@@ -522,12 +532,12 @@ const activeColumnTip = computed(() => {
  * 胜负取决于样式注入顺序（HMR 下不稳定，实测会被组件样式覆盖）。
  * 故改用非 scoped + 更高优先级选择器，保证演示效果稳定生效。
  */
-.descriptions-wrap .descriptions-item-label.descriptions-demo-label {
+.va-descriptions-wrap .va-descriptions-item-label.descriptions-demo-label {
   color: #1677ff;
   font-weight: 600;
 }
 
-.descriptions-wrap .descriptions-item-content.descriptions-demo-content {
+.va-descriptions-wrap .va-descriptions-item-content.descriptions-demo-content {
   color: #52c41a;
 }
 

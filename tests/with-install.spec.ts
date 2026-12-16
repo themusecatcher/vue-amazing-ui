@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createApp, defineComponent, h, resolveComponent } from 'vue'
 import Button from 'components/button'
+import QRCode from 'components/qr-code'
 
 /*
  * 全局注册名契约：withInstall 只注册 `VaXxx`，不再注册旧名（D3/D8）。
@@ -36,5 +37,13 @@ describe('withInstall - 全局注册名使用 Va 前缀', () => {
 
     app.unmount()
     warn.mockRestore()
+  })
+
+  it('连续大写缩写组件（QRCode）同时支持 VaQRCode 与 kebab 解析出的 VaQrCode', () => {
+    const app = createApp({ render: () => null })
+    app.use(QRCode)
+
+    expect(app.component('VaQRCode')).toBe(QRCode)
+    expect(app.component('VaQrCode')).toBe(QRCode)
   })
 })

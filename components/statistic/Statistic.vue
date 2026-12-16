@@ -48,54 +48,54 @@ const showSuffix = computed(() => {
 })
 </script>
 <template>
-  <div class="statistic-wrap">
-    <div v-if="showTitle" class="statistic-title">
+  <div class="va-statistic-wrap">
+    <div v-if="showTitle" class="va-statistic-title">
       <slot name="title">{{ title }}</slot>
     </div>
-    <div class="statistic-content" :style="valueStyle">
-      <span v-if="showPrefix" class="statistic-prefix">
+    <div class="va-statistic-content" :style="valueStyle">
+      <span v-if="showPrefix" class="va-statistic-prefix">
         <slot name="prefix">{{ prefix }}</slot>
       </span>
-      <span class="statistic-value" :class="{ 'statistic-tabular': tabularNums }">
+      <span class="va-statistic-value" :class="{ 'va-statistic-tabular': tabularNums }">
         <slot>{{ showValue }}</slot>
       </span>
-      <span v-if="showSuffix" class="statistic-suffix">
+      <span v-if="showSuffix" class="va-statistic-suffix">
         <slot name="suffix">{{ suffix }}</slot>
       </span>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.statistic-wrap {
+<style lang="less">
+.va-statistic-wrap {
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1.5714285714285714;
-  .statistic-title {
+  .va-statistic-title {
     margin-bottom: 4px;
     color: var(--va-text-color-3);
     font-size: 14px;
   }
-  .statistic-content {
+  .va-statistic-content {
     color: var(--va-text-color-1);
     font-size: 24px;
-    .statistic-prefix {
+    .va-statistic-prefix {
       display: inline-block;
       margin-right: 4px;
-      :deep(svg) {
+      svg {
         fill: currentColor;
       }
     }
-    .statistic-value {
+    .va-statistic-value {
       display: inline-block;
       direction: ltr;
     }
-    .statistic-tabular {
+    .va-statistic-tabular {
       font-variant-numeric: tabular-nums;
     }
-    .statistic-suffix {
+    .va-statistic-suffix {
       display: inline-block;
       margin-left: 4px;
-      :deep(svg) {
+      svg {
         fill: currentColor;
       }
     }

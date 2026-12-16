@@ -64,7 +64,7 @@ describe('QRCode canvas 渲染', () => {
     })
     await flushPromises()
 
-    const canvas = wrapper.find('.qr-code-canvas')
+    const canvas = wrapper.find('.va-qr-code-canvas')
     expect(canvas.exists()).toBe(true)
     expect(canvas.element.tagName).toBe('CANVAS')
 
@@ -76,12 +76,12 @@ describe('QRCode canvas 渲染', () => {
       props: { value: 'https://a.example.com', type: 'canvas' }
     })
     await flushPromises()
-    expect(wrapper.findAll('.qr-code-canvas')).toHaveLength(1)
+    expect(wrapper.findAll('.va-qr-code-canvas')).toHaveLength(1)
 
     await wrapper.setProps({ value: 'https://b.example.com' })
     await flushPromises()
 
-    expect(wrapper.findAll('.qr-code-canvas')).toHaveLength(1)
+    expect(wrapper.findAll('.va-qr-code-canvas')).toHaveLength(1)
 
     wrapper.unmount()
   })
@@ -95,7 +95,7 @@ describe('QRCode canvas 渲染', () => {
     })
     await flushPromises()
 
-    expect(wrapper.findAll('.qr-code-canvas')).toHaveLength(1)
+    expect(wrapper.findAll('.va-qr-code-canvas')).toHaveLength(1)
 
     wrapper.unmount()
   })
@@ -123,7 +123,7 @@ describe('QRCode canvas 渲染', () => {
         props: { value: 'hello', type: 'canvas' }
       })
       await flushPromises()
-      const width = (wrapper.find('.qr-code-canvas').element as HTMLCanvasElement).width
+      const width = (wrapper.find('.va-qr-code-canvas').element as HTMLCanvasElement).width
       wrapper.unmount()
       return width
     }
@@ -143,7 +143,7 @@ describe('QRCode canvas 渲染', () => {
         props: { value: 'hello', type: 'canvas', size: 300, padding }
       })
       await flushPromises()
-      const width = (wrapper.find('.qr-code-canvas').element as HTMLCanvasElement).width
+      const width = (wrapper.find('.va-qr-code-canvas').element as HTMLCanvasElement).width
       wrapper.unmount()
       return width
     }
@@ -158,7 +158,7 @@ describe('QRCode canvas 渲染', () => {
       props: { value: 'https://a.example.com', type: 'canvas' }
     })
     await flushPromises()
-    const canvas = wrapper.find('.qr-code-canvas').element as HTMLCanvasElement
+    const canvas = wrapper.find('.va-qr-code-canvas').element as HTMLCanvasElement
     expect(canvas.width).toBeGreaterThan(0)
 
     await wrapper.setProps({ value: '' })
@@ -176,7 +176,7 @@ describe('QRCode svg 渲染', () => {
     })
     await flushPromises()
 
-    const svg = wrapper.find('svg.qr-code-svg')
+    const svg = wrapper.find('svg.va-qr-code-svg')
     expect(svg.exists()).toBe(true)
     expect(svg.findAll('path')).toHaveLength(2)
 
@@ -189,7 +189,7 @@ describe('QRCode svg 渲染', () => {
     })
     await flushPromises()
 
-    const svg = wrapper.find('svg.qr-code-svg')
+    const svg = wrapper.find('svg.va-qr-code-svg')
     expect(svg.find('title').text()).toBe('扫码访问示例站点')
     expect(svg.attributes('aria-label')).toBe('扫码访问示例站点')
 
@@ -202,7 +202,7 @@ describe('QRCode svg 渲染', () => {
     })
     await flushPromises()
 
-    expect(wrapper.find('.qr-code-image').attributes('alt')).toBe('扫码访问示例站点')
+    expect(wrapper.find('.va-qr-code-image').attributes('alt')).toBe('扫码访问示例站点')
 
     wrapper.unmount()
   })
@@ -219,7 +219,7 @@ describe('QRCode svg 渲染', () => {
     await flushPromises()
     await flushPromises()
 
-    expect(wrapper.find('.qr-code-svg image').exists()).toBe(true)
+    expect(wrapper.find('.va-qr-code-svg image').exists()).toBe(true)
 
     wrapper.unmount()
   })
@@ -238,7 +238,7 @@ describe('QRCode svg 渲染', () => {
     await flushPromises()
     await flushPromises()
 
-    const background = wrapper.find('.qr-code-svg rect')
+    const background = wrapper.find('.va-qr-code-svg rect')
     expect(background.exists()).toBe(true)
     expect(background.attributes('fill')).toBe('#333333')
     expect(Number(background.attributes('rx'))).toBeGreaterThan(0)
@@ -262,7 +262,7 @@ describe('QRCode svg 渲染', () => {
     await flushPromises()
     await flushPromises()
 
-    const image = wrapper.find('.qr-code-svg image')
+    const image = wrapper.find('.va-qr-code-svg image')
     const width = Number(image.attributes('width'))
     const height = Number(image.attributes('height'))
     expect(width / height).toBeCloseTo(2)
@@ -282,7 +282,7 @@ describe('QRCode 主题取色', () => {
     const wrapper = mountWithTheme('light')
     await flushPromises()
 
-    const paths = wrapper.findAll('.qr-code-svg path')
+    const paths = wrapper.findAll('.va-qr-code-svg path')
     expect(paths[0].attributes('fill')).toBe('#ffffff')
     expect(paths[1].attributes('fill')).toBe('rgba(0, 0, 0, 0.88)')
 
@@ -293,7 +293,7 @@ describe('QRCode 主题取色', () => {
     const wrapper = mountWithTheme('dark')
     await flushPromises()
 
-    const paths = wrapper.findAll('.qr-code-svg path')
+    const paths = wrapper.findAll('.va-qr-code-svg path')
     expect(paths[0].attributes('fill')).toBe('#141414')
     expect(paths[1].attributes('fill')).toBe('rgba(255, 255, 255, 0.85)')
 
@@ -304,7 +304,7 @@ describe('QRCode 主题取色', () => {
     const wrapper = mountWithTheme('dark', { color: '#52c41a', bgColor: '#f5f5f5' })
     await flushPromises()
 
-    const paths = wrapper.findAll('.qr-code-svg path')
+    const paths = wrapper.findAll('.va-qr-code-svg path')
     expect(paths[0].attributes('fill')).toBe('#f5f5f5')
     expect(paths[1].attributes('fill')).toBe('#52c41a')
 
@@ -317,7 +317,7 @@ describe('QRCode 主题取色', () => {
     await flushPromises()
     await flushPromises()
 
-    expect(wrapper.find('.qr-code-svg rect').attributes('fill')).toBe('#141414')
+    expect(wrapper.find('.va-qr-code-svg rect').attributes('fill')).toBe('#141414')
 
     wrapper.unmount()
     vi.unstubAllGlobals()
@@ -352,7 +352,7 @@ describe('QRCode image 渲染', () => {
     })
     await flushPromises()
 
-    expect(wrapper.find('.qr-code-image').attributes('src')).toMatch(/^data:image\/png/)
+    expect(wrapper.find('.va-qr-code-image').attributes('src')).toMatch(/^data:image\/png/)
 
     wrapper.unmount()
   })
@@ -362,11 +362,11 @@ describe('QRCode image 渲染', () => {
       props: { value: 'https://a.example.com', type: 'image' }
     })
     await flushPromises()
-    expect(wrapper.find('.qr-code-image').attributes('src')).toMatch(/^data:image\/png/)
+    expect(wrapper.find('.va-qr-code-image').attributes('src')).toMatch(/^data:image\/png/)
 
     await wrapper.setProps({ value: '' })
     await flushPromises()
-    expect(wrapper.find('.qr-code-image').attributes('src')).toBe('')
+    expect(wrapper.find('.va-qr-code-image').attributes('src')).toBe('')
 
     wrapper.unmount()
   })
@@ -381,7 +381,7 @@ describe('QRCode 编码异常', () => {
 
     expect(errorSpy).toHaveBeenCalled()
     // 编码失败：svg 空渲染（前景路径为空），且不得向渲染层抛错
-    const svg = wrapper.find('svg.qr-code-svg')
+    const svg = wrapper.find('svg.va-qr-code-svg')
     expect(svg.exists()).toBe(true)
     expect(svg.find('path').attributes('d')).toBe('M0 0h0v0H0z')
 
@@ -405,7 +405,7 @@ describe('QRCode 状态遮罩', () => {
     const wrapper = mount(QRCode, { props: { value: 'https://a.example.com' } })
     await flushPromises()
 
-    expect(wrapper.find('.qr-code-mask').exists()).toBe(false)
+    expect(wrapper.find('.va-qr-code-mask').exists()).toBe(false)
 
     wrapper.unmount()
   })
@@ -416,8 +416,8 @@ describe('QRCode 状态遮罩', () => {
     })
     await flushPromises()
 
-    expect(wrapper.find('.qr-code-mask').exists()).toBe(true)
-    expect(wrapper.find('.qr-code-mask .spin-small').exists()).toBe(true)
+    expect(wrapper.find('.va-qr-code-mask').exists()).toBe(true)
+    expect(wrapper.find('.va-qr-code-mask .va-spin-small').exists()).toBe(true)
 
     wrapper.unmount()
   })
@@ -432,10 +432,10 @@ describe('QRCode 状态遮罩', () => {
     })
     await flushPromises()
 
-    const spin = wrapper.find('.qr-code-mask .spin-wrap')
-    expect(spin.classes()).toContain('spin-large')
-    expect(spin.classes()).not.toContain('spin-small')
-    expect(wrapper.find('.qr-code-mask .spin-ring-circle').exists()).toBe(true)
+    const spin = wrapper.find('.va-qr-code-mask .va-spin-wrap')
+    expect(spin.classes()).toContain('va-spin-large')
+    expect(spin.classes()).not.toContain('va-spin-small')
+    expect(wrapper.find('.va-qr-code-mask .va-spin-ring-circle').exists()).toBe(true)
 
     wrapper.unmount()
   })
@@ -446,8 +446,8 @@ describe('QRCode 状态遮罩', () => {
     })
     await flushPromises()
 
-    expect(wrapper.find('.qr-code-expired').text()).toBe('二维码已过期')
-    const button = wrapper.find('.qr-code-mask .btn-wrap')
+    expect(wrapper.find('.va-qr-code-expired').text()).toBe('二维码已过期')
+    const button = wrapper.find('.va-qr-code-mask .va-btn-wrap')
     expect(button.exists()).toBe(true)
     await button.trigger('click')
     expect(wrapper.emitted('refresh')).toHaveLength(1)
@@ -461,7 +461,7 @@ describe('QRCode 状态遮罩', () => {
     })
     await flushPromises()
 
-    expect(wrapper.find('.qr-code-scanned').text()).toBe('已扫描')
+    expect(wrapper.find('.va-qr-code-scanned').text()).toBe('已扫描')
 
     wrapper.unmount()
   })

@@ -10,8 +10,8 @@ _用过搜索引擎的都知道我是做什么的_
 
 <script setup lang="ts">
 import { ref } from 'vue'
-const text = ref('Vue Amazing UI 是一个 Vue 3 的组件库，主题可调，全量使用 TypeScript 和 SFC，支持 tree shaking，有点意思')
-const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shaking'])
+const text = ref('Vue Amazing UI 是一个基于 Vue 3 + TypeScript + Vite 开发的组件库，含 73 个组件与 16 个工具函数，主题可调、明暗双主题，全量使用 TypeScript 和 SFC，支持 tree shaking 与 SSR')
+const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'Vite', 'SFC', 'tree shaking', 'SSR'])
 </script>
 
 ## 基本使用
@@ -24,9 +24,9 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
 <script setup lang="ts">
 import { ref } from 'vue'
 const text = ref(
-  'Vue Amazing UI 是一个 Vue 3 的组件库，主题可调，全量使用 TypeScript 和 SFC，支持 tree shaking，有点意思'
+  'Vue Amazing UI 是一个基于 Vue 3 + TypeScript + Vite 开发的组件库，含 73 个组件与 16 个工具函数，主题可调、明暗双主题，全量使用 TypeScript 和 SFC，支持 tree shaking 与 SSR'
 )
-const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shaking'])
+const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'Vite', 'SFC', 'tree shaking', 'SSR'])
 </script>
 <template>
   <va-highlight :text="text" :patterns="patterns" />
@@ -108,9 +108,9 @@ const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shak
 <script setup lang="ts">
 import { ref } from 'vue'
 const text = ref(
-  'Vue Amazing UI 是一个 Vue 3 的组件库，主题可调，全量使用 TypeScript 和 SFC，支持 tree shaking，有点意思'
+  'Vue Amazing UI 是一个基于 Vue 3 + TypeScript + Vite 开发的组件库，含 73 个组件与 16 个工具函数，主题可调、明暗双主题，全量使用 TypeScript 和 SFC，支持 tree shaking 与 SSR'
 )
-const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'SFC', 'tree shaking'])
+const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'Vite', 'SFC', 'tree shaking', 'SSR'])
 </script>
 <template>
   <va-highlight

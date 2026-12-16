@@ -34,12 +34,12 @@ const hasSider = computed(() => {
 })
 </script>
 <template>
-  <section class="layout-wrap" :class="{ 'layout-has-sider': hasSider }">
+  <section class="va-layout-wrap" :class="{ 'va-layout-has-sider': hasSider }">
     <slot></slot>
   </section>
 </template>
-<style lang="less" scoped>
-.layout-wrap {
+<style lang="less">
+.va-layout-wrap {
   display: flex;
   flex: auto;
   flex-direction: column;
@@ -48,7 +48,7 @@ const hasSider = computed(() => {
   color: var(--layout-color, var(--va-text-color-1));
   background: var(--layout-background, var(--va-bg-layout-color));
 }
-.layout-wrap.layout-has-sider {
+.va-layout-wrap.va-layout-has-sider {
   flex-direction: row;
 }
 </style>

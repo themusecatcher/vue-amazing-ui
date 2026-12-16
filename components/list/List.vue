@@ -52,73 +52,73 @@ const showFooter = computed(() => {
 <template>
   <Spin size="small" :spinning="loading" v-bind="spinProps">
     <div
-      class="list-wrap"
+      class="va-list-wrap"
       :class="{
-        'list-bordered': bordered,
-        'list-vertical': vertical,
-        'list-split': split,
-        'list-small': size === 'small',
-        'list-large': size === 'large',
-        'list-hoverable': hoverable
+        'va-list-bordered': bordered,
+        'va-list-vertical': vertical,
+        'va-list-split': split,
+        'va-list-small': size === 'small',
+        'va-list-large': size === 'large',
+        'va-list-hoverable': hoverable
       }"
     >
-      <div v-if="showHeader" class="list-header">
+      <div v-if="showHeader" class="va-list-header">
         <slot name="header">{{ header }}</slot>
       </div>
       <slot v-if="slotsExist.default"></slot>
-      <div v-else class="list-empty">
+      <div v-else class="va-list-empty">
         <Empty image="outlined" v-bind="emptyProps" />
       </div>
-      <div v-if="showFooter" class="list-footer">
+      <div v-if="showFooter" class="va-list-footer">
         <slot name="footer">{{ footer }}</slot>
       </div>
-      <div v-if="showPagination" class="list-pagination">
+      <div v-if="showPagination" class="va-list-pagination">
         <Pagination placement="right" v-bind="pagination" />
       </div>
     </div>
   </Spin>
 </template>
-<style lang="less" scoped>
-.list-wrap {
+<style lang="less">
+.va-list-wrap {
   margin: 0;
   position: relative;
   color: var(--va-text-color-1);
   font-size: 14px;
   line-height: 1.5714285714285714;
-  .list-header,
-  .list-footer {
+  .va-list-header,
+  .va-list-footer {
     background: transparent;
     padding: 12px 0;
     transition: all 0.3s;
   }
-  .list-empty {
+  .va-list-empty {
     padding: 16px;
   }
-  .list-pagination {
+  .va-list-pagination {
     margin-top: 24px;
   }
 }
-.list-bordered {
+.va-list-bordered {
   border: 1px solid var(--va-border-color);
   border-radius: 8px;
-  .list-header,
-  :deep(.list-item-wrap),
-  .list-footer {
+  .va-list-header,
+  .va-list-item-wrap,
+  .va-list-footer {
     padding-inline: 24px;
   }
-  .list-pagination {
+  .va-list-pagination {
     margin: 16px 24px;
   }
 }
-.list-vertical {
-  :deep(.list-item-wrap) {
+.va-list-vertical {
+  .va-list-item-wrap {
     align-items: initial;
-    .list-item-main {
+    .va-list-item-main {
       display: block;
-      .list-item-meta {
+      .va-list-item-meta {
         margin-bottom: 16px;
-        .list-item-content {
-          .list-item-title {
+        .va-list-item-content {
+          .va-list-item-title {
             margin-bottom: 12px;
             color: var(--va-text-color-1);
             font-size: 16px;
@@ -127,7 +127,7 @@ const showFooter = computed(() => {
           }
         }
       }
-      .list-item-actions {
+      .va-list-item-actions {
         margin-top: 16px;
         margin-left: auto;
         & > * {
@@ -140,42 +140,42 @@ const showFooter = computed(() => {
     }
   }
 }
-.list-split {
-  .list-header {
+.va-list-split {
+  .va-list-header {
     border-bottom: 1px solid var(--va-border-split-color);
   }
-  :deep(.list-item-wrap) {
+  .va-list-item-wrap {
     &:not(:last-child) {
       border-bottom: 1px solid var(--va-border-split-color);
     }
   }
 }
-.list-small {
-  :deep(.list-item-wrap) {
+.va-list-small {
+  .va-list-item-wrap {
     padding: 8px 16px;
   }
 }
-.list-bordered.list-small {
-  .list-header,
-  :deep(.list-item-wrap),
-  .list-footer {
+.va-list-bordered.va-list-small {
+  .va-list-header,
+  .va-list-item-wrap,
+  .va-list-footer {
     padding: 8px 16px;
   }
 }
-.list-large {
-  :deep(.list-item-wrap) {
+.va-list-large {
+  .va-list-item-wrap {
     padding: 16px 24px;
   }
 }
-.list-bordered.list-large {
-  .list-header,
-  :deep(.list-item-wrap),
-  .list-footer {
+.va-list-bordered.va-list-large {
+  .va-list-header,
+  .va-list-item-wrap,
+  .va-list-footer {
     padding: 16px 24px;
   }
 }
-.list-hoverable {
-  :deep(.list-item-wrap) {
+.va-list-hoverable {
+  .va-list-item-wrap {
     &:hover {
       background-color: var(--va-fill-color-1);
     }

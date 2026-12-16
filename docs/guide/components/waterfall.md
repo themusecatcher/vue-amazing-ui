@@ -137,7 +137,7 @@ onMounted(() => {
   const element = lazyWrapRef.value
   if (!element) return
   lazyObserver = new MutationObserver(() => {
-    lazyRenderCount.value = element.querySelectorAll('.waterfall-image').length
+    lazyRenderCount.value = element.querySelectorAll('.va-waterfall-image').length
   })
   lazyObserver.observe(element, { childList: true, subtree: true })
 })
@@ -470,7 +470,7 @@ onMounted(() => {
   const element = lazyWrapRef.value
   if (!element) return
   lazyObserver = new MutationObserver(() => {
-    lazyRenderCount.value = element.querySelectorAll('.waterfall-image').length
+    lazyRenderCount.value = element.querySelectorAll('.va-waterfall-image').length
   })
   lazyObserver.observe(element, { childList: true, subtree: true })
 })

@@ -1386,7 +1386,7 @@ const customScrollbarSelectedKeys = ref<MenuKey[]>(['1'])
 
 ```css
 /* 让浅色侧边栏跟随 Layout 的底色 */
-.layout-sider-wrap.layout-sider-light {
+.va-layout-sider-wrap.va-layout-sider-light {
   --layout-sider-light-background: #f5f5f5;
 }
 ```

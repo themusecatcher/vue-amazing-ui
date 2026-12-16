@@ -121,7 +121,7 @@ function onSlideChange(swiper: SwiperTypes) {
 <template>
   <Swiper
     v-if="mode === 'banner'"
-    class="swiper-banner"
+    class="va-swiper-banner"
     :class="{ 'swiper-no-swiping': !swipe }"
     :style="`
       --swiper-width: ${swiperWidth};
@@ -143,18 +143,23 @@ function onSlideChange(swiper: SwiperTypes) {
     <SwiperSlide v-for="(image, index) in images" :key="index">
       <component
         :is="image.link ? 'a' : 'div'"
-        class="swiper-link"
+        class="va-swiper-link"
         :href="image.link"
         :target="image.target ? image.target : '_blank'"
       >
-        <img class="swiper-image" :src="image.src" :alt="getImageName(image)" loading="lazy" />
+        <img class="va-swiper-image" :src="image.src" :alt="getImageName(image)" loading="lazy" />
       </component>
-      <div :class="`swiper-lazy-preloader swiper-lazy-preloader-${preloaderColor}`"></div>
+      <div
+        :class="[
+          `swiper-lazy-preloader swiper-lazy-preloader-${preloaderColor}`,
+          `va-swiper-lazy-preloader-${preloaderColor}`
+        ]"
+      ></div>
     </SwiperSlide>
   </Swiper>
   <Swiper
     v-if="mode === 'carousel'"
-    class="swiper-carousel swiper-no-swiping"
+    class="va-swiper-carousel swiper-no-swiping"
     :style="`
       --swiper-width: ${swiperWidth};
       --swiper-height: ${swiperHeight};
@@ -172,18 +177,23 @@ function onSlideChange(swiper: SwiperTypes) {
     <SwiperSlide v-for="(image, index) in images" :key="index">
       <component
         :is="image.link ? 'a' : 'div'"
-        class="swiper-link"
+        class="va-swiper-link"
         :href="image.link"
         :target="image.target ? image.target : '_blank'"
       >
-        <img class="swiper-image" :src="image.src" :alt="getImageName(image)" loading="lazy" />
+        <img class="va-swiper-image" :src="image.src" :alt="getImageName(image)" loading="lazy" />
       </component>
-      <div :class="`swiper-lazy-preloader swiper-lazy-preloader-${preloaderColor}`"></div>
+      <div
+        :class="[
+          `swiper-lazy-preloader swiper-lazy-preloader-${preloaderColor}`,
+          `va-swiper-lazy-preloader-${preloaderColor}`
+        ]"
+      ></div>
     </SwiperSlide>
   </Swiper>
   <Swiper
     v-if="mode === 'broadcast'"
-    class="swiper-broadcast"
+    class="va-swiper-broadcast"
     :style="`
       --swiper-width: ${swiperWidth};
       --swiper-height: ${swiperHeight};
@@ -201,59 +211,49 @@ function onSlideChange(swiper: SwiperTypes) {
     <SwiperSlide v-for="(image, index) in images" :key="index">
       <component
         :is="image.link ? 'a' : 'div'"
-        class="swiper-link"
+        class="va-swiper-link"
         :href="image.link"
         :target="image.target ? image.target : '_blank'"
       >
-        <img class="swiper-image" :src="image.src" :alt="getImageName(image)" loading="lazy" />
+        <img class="va-swiper-image" :src="image.src" :alt="getImageName(image)" loading="lazy" />
       </component>
-      <div :class="`swiper-lazy-preloader swiper-lazy-preloader-${preloaderColor}`"></div>
+      <div
+        :class="[
+          `swiper-lazy-preloader swiper-lazy-preloader-${preloaderColor}`,
+          `va-swiper-lazy-preloader-${preloaderColor}`
+        ]"
+      ></div>
     </SwiperSlide>
   </Swiper>
 </template>
-<style lang="less" scoped>
-.swiper-banner {
+<style lang="less">
+.va-swiper-banner,
+.va-swiper-carousel,
+.va-swiper-broadcast {
   width: var(--swiper-width);
   height: var(--swiper-height);
-  :deep(.swiper-wrapper) {
+  --swiper-theme-color: var(--va-cp-swiper-primary-color, var(--va-primary-color));
+  --swiper-pagination-bullet-inactive-color: var(--va-text-color-1);
+  --swiper-pagination-progressbar-bg-color: var(--va-fill-color-3);
+  .swiper-wrapper {
     transition-timing-function: var(--swiper-timing-function);
   }
-}
-.swiper-carousel {
-  width: var(--swiper-width);
-  height: var(--swiper-height);
-  :deep(.swiper-wrapper) {
-    /* 自动切换过渡效果设置 */
-    transition-timing-function: var(--swiper-timing-function); // 线性过渡模拟走马灯效果
+  .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
   }
 }
-.swiper-broadcast {
-  width: var(--swiper-width);
-  height: var(--swiper-height);
-  :deep(.swiper-wrapper) {
-    transition-timing-function: var(--swiper-timing-function);
-  }
-}
-.swiper-link {
+.va-swiper-link {
   display: block;
   height: 100%;
-  .swiper-image {
+  .va-swiper-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
     cursor: pointer;
   }
 }
-.swiper {
-  --swiper-theme-color: var(--va-cp-swiper-primary-color, var(--va-primary-color));
-  --swiper-pagination-bullet-inactive-color: var(--va-text-color-1);
-  --swiper-pagination-progressbar-bg-color: var(--va-fill-color-3);
-}
-:deep(.swiper-pagination-bullet) {
-  width: 12px;
-  height: 12px;
-}
-.swiper-lazy-preloader-theme {
+.va-swiper-lazy-preloader-theme {
   --swiper-preloader-color: var(--va-cp-swiper-primary-color, var(--va-primary-color));
 }
 </style>

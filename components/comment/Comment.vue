@@ -66,27 +66,27 @@ const showNested = computed(() => {
 })
 </script>
 <template>
-  <div class="comment-wrap">
-    <div class="comment-inner">
-      <div v-if="showAvatar" class="comment-avatar">
+  <div class="va-comment-wrap">
+    <div class="va-comment-inner">
+      <div v-if="showAvatar" class="va-comment-avatar">
         <slot name="avatar">
-          <img v-if="avatarSrc" :src="avatarSrc" alt="comment-avatar" />
+          <img v-if="avatarSrc" :src="avatarSrc" alt="va-comment-avatar" />
           <component :is="avatarRender" v-else />
         </slot>
       </div>
-      <div class="comment-content">
-        <div class="comment-content-author">
-          <span v-if="showAuthor" class="comment-content-author-name">
+      <div class="va-comment-content">
+        <div class="va-comment-content-author">
+          <span v-if="showAuthor" class="va-comment-content-author-name">
             <slot name="author">{{ author }}</slot>
           </span>
-          <span v-if="showDatetime" class="comment-content-author-time">
+          <span v-if="showDatetime" class="va-comment-content-author-time">
             <slot name="datetime">{{ datetime }}</slot>
           </span>
         </div>
-        <div class="comment-content-detail">
+        <div class="va-comment-content-detail">
           <slot name="content">{{ content }}</slot>
         </div>
-        <ul v-if="showActions" class="comment-actions">
+        <ul v-if="showActions" class="va-comment-actions">
           <li v-for="(action, index) in actionList" :key="`action-${index}`">
             <span v-if="typeof action === 'string'">{{ action }}</span>
             <component :is="action" v-else />
@@ -94,76 +94,76 @@ const showNested = computed(() => {
         </ul>
       </div>
     </div>
-    <div v-if="showNested" class="comment-nested">
+    <div v-if="showNested" class="va-comment-nested">
       <slot></slot>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.comment-wrap {
+<style lang="less">
+.va-comment-wrap {
   position: relative;
   background-color: inherit;
   font-size: 14px;
   color: var(--va-text-color-1);
-  .comment-inner {
+  .va-comment-inner {
     display: flex;
     padding: 16px 0;
-    .comment-avatar {
+    .va-comment-avatar {
       position: relative;
       flex-shrink: 0;
       margin-right: 12px;
-      :deep(img) {
+      img {
         width: 32px;
         height: 32px;
         border-radius: 50%;
       }
     }
-    .comment-content {
+    .va-comment-content {
       position: relative;
       flex: 1 1 auto;
       min-width: 1px;
       font-size: 14px;
       word-wrap: break-word;
-      .comment-content-author {
+      .va-comment-content-author {
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-start;
         margin-bottom: 4px;
         font-size: 14px;
-        :deep(> a),
+        > a,
         > span {
           padding-right: 8px;
           font-size: 12px;
           line-height: 18px;
         }
-        .comment-content-author-name {
+        .va-comment-content-author-name {
           color: var(--va-text-color-3);
           font-size: 14px;
           transition: color 0.3s;
-          :deep(> *) {
+          > * {
             color: var(--va-text-color-3);
             &:hover {
               color: var(--va-text-color-3);
             }
           }
         }
-        .comment-content-author-time {
+        .va-comment-content-author-time {
           color: var(--va-text-color-disabled);
           white-space: nowrap;
           cursor: auto;
         }
       }
-      .comment-content-detail {
-        :deep(p) {
+      .va-comment-content-detail {
+        p {
           margin-bottom: inherit;
           white-space: pre-wrap;
         }
       }
-      .comment-actions {
+      .va-comment-actions {
         margin-top: 12px;
         margin-bottom: 0;
         padding-left: 0;
-        :deep(> li) {
+        > li {
           display: inline-block;
           color: var(--va-text-color-3);
           > span {
@@ -181,7 +181,7 @@ const showNested = computed(() => {
       }
     }
   }
-  .comment-nested {
+  .va-comment-nested {
     margin-left: 44px;
   }
 }

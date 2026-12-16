@@ -59,11 +59,11 @@ const controlled = computed(() => {
 const tooltipMounted = computed(() => Boolean(tooltipConfig.value) && (disclosed.value || controlled.value))
 const textMaxWidth = computed(() => (typeof props.maxWidth === 'number' ? `${props.maxWidth}px` : props.maxWidth))
 const containerClass = computed(() => [
-  props.line ? 'ellipsis-line' : 'not-ellipsis-line',
+  props.line ? 'va-ellipsis-line' : 'va-ellipsis-not-ellipsis-line',
   {
     // 展开态仍可点击收起，故指针形状要把 expanded 一并算入
-    'ellipsis-cursor-pointer': (truncated.value || expanded.value) && Boolean(props.expand),
-    'ellipsis-expanded': expanded.value
+    'va-ellipsis-cursor-pointer': (truncated.value || expanded.value) && Boolean(props.expand),
+    'va-ellipsis-expanded': expanded.value
   }
 ])
 const containerStyle = computed(
@@ -147,7 +147,7 @@ function onBoxClick(): void {
 <template>
   <div
     ref="boxRef"
-    class="ellipsis-container"
+    class="va-ellipsis-container"
     :class="containerClass"
     :style="containerStyle"
     :tabindex="triggerMode === 'focus' ? 0 : undefined"
@@ -177,29 +177,29 @@ function onBoxClick(): void {
     </template>
   </Tooltip>
 </template>
-<style lang="less" scoped>
-.ellipsis-container {
+<style lang="less">
+.va-ellipsis-container {
   overflow: hidden;
   cursor: text;
   max-width: var(--ellipsis-max-width);
   font-size: inherit; // 文本由使用者传入，字号跟随上下文
 }
-.ellipsis-line {
+.va-ellipsis-line {
   display: -webkit-inline-box;
   -webkit-box-orient: vertical;
   line-clamp: var(--ellipsis-line);
   -webkit-line-clamp: var(--ellipsis-line);
 }
-.not-ellipsis-line {
+.va-ellipsis-not-ellipsis-line {
   display: inline-block;
   vertical-align: bottom;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.ellipsis-cursor-pointer {
+.va-ellipsis-cursor-pointer {
   cursor: pointer;
 }
-.ellipsis-expanded {
+.va-ellipsis-expanded {
   line-clamp: none;
   -webkit-line-clamp: none;
   white-space: normal;

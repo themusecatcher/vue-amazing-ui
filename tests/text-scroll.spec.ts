@@ -23,7 +23,7 @@ const start = (wrapper: VueWrapper): void => {
 /** 垂直模式当前可见条目下标（v-show 落 display: none） */
 function visibleIndex(wrapper: VueWrapper): number {
   return wrapper
-    .findAll('.scroll-item-wrap')
+    .findAll('.va-text-scroll-item-wrap')
     .findIndex((item) => (item.element as HTMLElement).style.display !== 'none')
 }
 async function advance(ms: number): Promise<void> {
@@ -171,32 +171,32 @@ describe('TextScroll：渲染结构', () => {
     wrapper = mount(TextScroll, {
       props: { items: [{ title: 'a', href: 'https://example.com' }] }
     })
-    const item = wrapper.find('.scroll-item')
+    const item = wrapper.find('.va-text-scroll-item')
     expect(item.element.tagName).toBe('A')
-    expect(item.classes()).toContain('href-item')
-    expect(wrapper.find('.ellipsis-container').exists()).toBe(false)
+    expect(item.classes()).toContain('va-text-scroll-href-item')
+    expect(wrapper.find('.va-ellipsis-container').exists()).toBe(false)
   })
 
   it('single 时按一条文字渲染，两个分组各一条', () => {
     wrapper = mount(TextScroll, { props: { items: { title: 'a' }, single: true } })
-    const groups = wrapper.findAll('.scroll-items-group')
+    const groups = wrapper.findAll('.va-text-scroll-items-group')
     expect(groups).toHaveLength(2)
     groups.forEach((group) => {
-      expect(group.findAll('.scroll-item')).toHaveLength(1)
+      expect(group.findAll('.va-text-scroll-item')).toHaveLength(1)
     })
   })
 
   it('single 误传空数组时不渲染条目', () => {
     wrapper = mount(TextScroll, { props: { items: [], single: true } })
-    expect(wrapper.findAll('.scroll-item')).toHaveLength(0)
+    expect(wrapper.findAll('.va-text-scroll-item')).toHaveLength(0)
   })
 
   it('single 误传数组时按首条渲染', () => {
     wrapper = mount(TextScroll, { props: { items: [{ title: 'a' }, { title: 'b' }], single: true } })
-    const groups = wrapper.findAll('.scroll-items-group')
+    const groups = wrapper.findAll('.va-text-scroll-items-group')
     expect(groups).toHaveLength(2)
     groups.forEach((group) => {
-      expect(group.findAll('.scroll-item')).toHaveLength(1)
+      expect(group.findAll('.va-text-scroll-item')).toHaveLength(1)
     })
     expect(wrapper.text()).toBe('aa')
   })
@@ -205,16 +205,16 @@ describe('TextScroll：渲染结构', () => {
     wrapper = mount(TextScroll, {
       props: { items: [{ title: 'a' }, { title: 'b' }], amount: false }
     })
-    expect(wrapper.find('.scroll-item').attributes('style')).toContain('width: auto')
+    expect(wrapper.find('.va-text-scroll-item').attributes('style')).toContain('width: auto')
   })
 
   it('水平模式渲染两个条目数一致的分组', () => {
     wrapper = mount(TextScroll, {
       props: { items: verticalItems.concat({ title: 'e' }) }
     })
-    const groups = wrapper.findAll('.scroll-items-group')
+    const groups = wrapper.findAll('.va-text-scroll-items-group')
     expect(groups).toHaveLength(2)
-    const counts = groups.map((group) => group.findAll('.scroll-item').length)
+    const counts = groups.map((group) => group.findAll('.va-text-scroll-item').length)
     expect(counts).toEqual([5, 5])
   })
 })
@@ -250,16 +250,16 @@ describe('TextScroll：文字数组变更后的复位', () => {
     wrapper = mount(TextScroll, { props: { items } })
     start(wrapper)
     await nextTick()
-    expect(wrapper.find('.scroll-items-group').classes()).not.toContain('scroll-items-reset')
+    expect(wrapper.find('.va-text-scroll-items-group').classes()).not.toContain('va-text-scroll-items-reset')
 
     // 条数少于 amount：复位后动画不再启动
     await wrapper.setProps({ items: [{ title: 'a' }, { title: 'b' }] })
-    expect(wrapper.find('.scroll-items-group').classes()).toContain('scroll-items-reset')
+    expect(wrapper.find('.va-text-scroll-items-group').classes()).toContain('va-text-scroll-items-reset')
 
     // 条数恢复：复位后动画重新启动
     await wrapper.setProps({ items: [{ title: 'a' }, { title: 'b' }, { title: 'c' }, { title: 'd' }, { title: 'e' }] })
     await settle()
-    expect(wrapper.find('.scroll-items-group').classes()).not.toContain('scroll-items-reset')
+    expect(wrapper.find('.va-text-scroll-items-group').classes()).not.toContain('va-text-scroll-items-reset')
   })
 
   it('垂直模式替换 items 后当前索引归零', async () => {
@@ -299,16 +299,16 @@ describe('TextScroll：条目样式落点与取值边界', () => {
         itemStyle: { color: 'red', maxWidth: '200px' }
       }
     })
-    const container = wrapper.find('.ellipsis-container')
+    const container = wrapper.find('.va-ellipsis-container')
     expect(container.attributes('style')).toContain('color: red')
     expect(container.attributes('style')).toContain('max-width: 200px')
-    expect(wrapper.find('.scroll-item').attributes('style')).toBeUndefined()
+    expect(wrapper.find('.va-text-scroll-item').attributes('style')).toBeUndefined()
   })
 
   it('amount 为 0 时条目宽度不出现 Infinity', () => {
     wrapper = mount(TextScroll, {
       props: { items: [{ title: 'a' }, { title: 'b' }], amount: 0 }
     })
-    expect(wrapper.find('.scroll-item').attributes('style')).not.toContain('Infinity')
+    expect(wrapper.find('.va-text-scroll-item').attributes('style')).not.toContain('Infinity')
   })
 })

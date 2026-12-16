@@ -127,6 +127,15 @@ describe('resolver - 样式入口路径', () => {
       sideEffects: ['vue-amazing-ui/es/button/style/index.js']
     })
   })
+
+  it('连续大写缩写组件（QRCode）经 kebab 解析出的 VaQrCode 仍返回真实导出名 QRCode', () => {
+    expect(VueAmazingUIResolver().resolve('VaQrCode')).toEqual({
+      name: 'QRCode',
+      from: 'vue-amazing-ui',
+      sideEffects: ['vue-amazing-ui/es/qr-code/style/index.js']
+    })
+    expect(VueAmazingUIResolver().resolve('VaQRCode')?.name).toBe('QRCode')
+  })
 })
 
 describe('resolver - 可配置标签前缀', () => {

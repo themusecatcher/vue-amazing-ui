@@ -788,12 +788,12 @@ defineExpose({
 <template>
   <div
     ref="carouselRef"
-    class="carousel-wrap"
+    class="va-carousel-wrap"
     :class="{
-      'carousel-vertical': verticalSlide,
-      'carousel-fade': effect === 'fade',
-      'carousel-draggable': draggable,
-      'carousel-dragging': dragging
+      'va-carousel-vertical': verticalSlide,
+      'va-carousel-fade': effect === 'fade',
+      'va-carousel-draggable': draggable,
+      'va-carousel-dragging': dragging
     }"
     :style="`
       --carousel-width: ${carouselWidth};
@@ -813,10 +813,10 @@ defineExpose({
     @pointercancel="onPointerCancel"
     @dragstart="onDragStart"
   >
-    <div class="carousel-flex-wrap" :style="[carouselStyle, bufferShiftStyle]">
+    <div class="va-carousel-flex-wrap" :style="[carouselStyle, bufferShiftStyle]">
       <div
-        class="image-wrap"
-        :class="{ 'image-fade-active': effect === 'fade' && activeSwitcher === item.index + 1 }"
+        class="va-carousel-image-wrap"
+        :class="{ 'va-carousel-image-fade-active': effect === 'fade' && activeSwitcher === item.index + 1 }"
         :aria-hidden="item.clone ? 'true' : undefined"
         @click="onImageClick($event, item.image)"
         v-for="item in slideItems"
@@ -824,8 +824,8 @@ defineExpose({
       >
         <Spin :spinning="!loadedSrcs.has(item.image.src)" indicator="dynamic-circle" v-bind="spinProps">
           <a
-            class="image-link"
-            :class="{ 'link-cursor': item.image.link }"
+            class="va-carousel-image-link"
+            :class="{ 'va-carousel-link-cursor': item.image.link }"
             :href="item.image.link"
             :target="item.image.target ? item.image.target : '_blank'"
             :tabindex="item.clone ? -1 : undefined"
@@ -835,7 +835,7 @@ defineExpose({
               @error="onImageError(item.image.src)"
               :src="item.image.src"
               :alt="item.image.name"
-              class="image-item"
+              class="va-carousel-image-item"
               :style="imageSizeStyle"
               draggable="false"
             />
@@ -845,8 +845,8 @@ defineExpose({
     </div>
     <template v-if="showArrow && imageAmount > 1">
       <div
-        class="arrow-left"
-        :class="{ 'arrow-custom': prevArrowSlotExist, 'arrow-disabled': isPrevDisabled }"
+        class="va-carousel-arrow-left"
+        :class="{ 'va-carousel-arrow-custom': prevArrowSlotExist, 'va-carousel-arrow-disabled': isPrevDisabled }"
         :aria-disabled="isPrevDisabled || undefined"
         tabindex="0"
         :style="prevArrowSlotExist ? undefined : arrowStyle"
@@ -863,7 +863,7 @@ defineExpose({
           :is-prev-disabled="isPrevDisabled"
           :is-next-disabled="isNextDisabled"
         >
-          <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+          <svg class="va-carousel-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
             <path
               d="M10.26 3.2a.75.75 0 0 1 .04 1.06L6.773 8l3.527 3.74a.75.75 0 1 1-1.1 1.02l-4-4.25a.75.75 0 0 1 0-1.02l4-4.25a.75.75 0 0 1 1.06-.04z"
             ></path>
@@ -871,8 +871,8 @@ defineExpose({
         </slot>
       </div>
       <div
-        class="arrow-right"
-        :class="{ 'arrow-custom': nextArrowSlotExist, 'arrow-disabled': isNextDisabled }"
+        class="va-carousel-arrow-right"
+        :class="{ 'va-carousel-arrow-custom': nextArrowSlotExist, 'va-carousel-arrow-disabled': isNextDisabled }"
         :aria-disabled="isNextDisabled || undefined"
         tabindex="0"
         :style="nextArrowSlotExist ? undefined : arrowStyle"
@@ -889,7 +889,7 @@ defineExpose({
           :is-prev-disabled="isPrevDisabled"
           :is-next-disabled="isNextDisabled"
         >
-          <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+          <svg class="va-carousel-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
             <path
               d="M5.74 3.2a.75.75 0 0 0-.04 1.06L9.227 8L5.7 11.74a.75.75 0 1 0 1.1 1.02l4-4.25a.75.75 0 0 0 0-1.02l-4-4.25a.75.75 0 0 0-1.06-.04z"
             ></path>
@@ -897,11 +897,11 @@ defineExpose({
         </slot>
       </div>
     </template>
-    <div class="carousel-switch" :class="`switch-${dotPosition}`" v-if="dots">
+    <div class="va-carousel-switch" :class="`va-carousel-switch-${dotPosition}`" v-if="dots">
       <slot name="dots" :to="to" :total="imageAmount" :current-index="activeSwitcher">
         <div
           tabindex="0"
-          class="dot-item"
+          class="va-carousel-dot-item"
           :style="[
             dotStyle,
             activeSwitcher === n ? { backgroundColor: dotActiveColorComputed, ...dotActiveStyle } : {}
@@ -916,43 +916,43 @@ defineExpose({
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.carousel-wrap {
+<style lang="less">
+.va-carousel-wrap {
   display: inline-block;
   width: var(--carousel-width);
   height: var(--carousel-height);
   margin: 0 auto;
   position: relative;
   overflow: hidden;
-  .carousel-flex-wrap {
+  .va-carousel-flex-wrap {
     display: flex;
     width: 100%;
     height: 100%;
-    .image-wrap {
+    .va-carousel-image-wrap {
       /* 指定了 flex 元素的收缩规则。flex 元素仅在默认宽度之和大于容器的时候才会发生收缩，其收缩的大小是依据 flex-shrink 的值 */
       flex-shrink: 0; // 默认为 1，为 0 时不缩小
       display: inline-block;
       cursor: pointer;
-      .image-link {
+      .va-carousel-image-link {
         display: block;
         height: 100%;
         cursor: default;
-        .image-item {
+        .va-carousel-image-item {
           width: 100%;
           height: 100%;
           display: inline-block;
           vertical-align: bottom;
         }
       }
-      .link-cursor {
+      .va-carousel-link-cursor {
         cursor: pointer;
       }
     }
   }
   &:hover {
     /* 鼠标进入轮播区即显形；自定义箭头由使用方决定外观，不参与显隐 */
-    .arrow-left:not(.arrow-custom):not(.arrow-disabled),
-    .arrow-right:not(.arrow-custom):not(.arrow-disabled) {
+    .va-carousel-arrow-left:not(.va-carousel-arrow-custom):not(.va-carousel-arrow-disabled),
+    .va-carousel-arrow-right:not(.va-carousel-arrow-custom):not(.va-carousel-arrow-disabled) {
       opacity: 0.72;
       pointer-events: auto;
       &:hover {
@@ -961,15 +961,15 @@ defineExpose({
     }
     /* 到达边界（loop 为 false）时该方向已无可切换内容：置灰且不参与提亮； */
     /* 仍保留指针事件，让点击由组件自行吞掉，而不是穿透到图片链接上 */
-    .arrow-left:not(.arrow-custom).arrow-disabled,
-    .arrow-right:not(.arrow-custom).arrow-disabled {
+    .va-carousel-arrow-left:not(.va-carousel-arrow-custom).va-carousel-arrow-disabled,
+    .va-carousel-arrow-right:not(.va-carousel-arrow-custom).va-carousel-arrow-disabled {
       opacity: 0.32;
       pointer-events: auto;
       cursor: not-allowed;
     }
   }
-  .arrow-left,
-  .arrow-right {
+  .va-carousel-arrow-left,
+  .va-carousel-arrow-right {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -987,11 +987,11 @@ defineExpose({
       pointer-events: auto;
     }
     /* 禁用态被键盘聚焦时同样保持置灰，不给出可点击的暗示 */
-    &:not(.arrow-custom).arrow-disabled:focus-visible {
+    &:not(.va-carousel-arrow-custom).va-carousel-arrow-disabled:focus-visible {
       opacity: 0.32;
       cursor: not-allowed;
     }
-    .arrow-icon {
+    .va-carousel-arrow-icon {
       width: 100%;
       height: 100%;
       fill: currentColor;
@@ -1002,22 +1002,22 @@ defineExpose({
   /* text-shadow 对它不生效，box-shadow 只会画在矩形盒上；drop-shadow 沿 alpha 轮廓生成，正好贴合箭头形状。 */
   /* 只保留柔和外晕、不加贴边暗边：紧边虽然更「清晰」，但会给斜边描出一圈硬轮廓，视觉上突兀 */
   /* 必须恒为深色：跟随主题翻转后，暗色模式会变成浅色晕光，白色箭头反而更糊 */
-  .arrow-left:not(.arrow-custom),
-  .arrow-right:not(.arrow-custom) {
+  .va-carousel-arrow-left:not(.va-carousel-arrow-custom),
+  .va-carousel-arrow-right:not(.va-carousel-arrow-custom) {
     filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.36));
   }
-  .arrow-left {
+  .va-carousel-arrow-left {
     left: 6px;
   }
-  .arrow-right {
+  .va-carousel-arrow-right {
     right: 6px;
   }
   /* 自定义箭头由使用方决定外观，默认常显并可直接交互 */
-  .arrow-custom {
+  .va-carousel-arrow-custom {
     opacity: 1;
     pointer-events: auto;
   }
-  .carousel-switch {
+  .va-carousel-switch {
     display: flex;
     justify-content: center;
     gap: 8px;
@@ -1027,7 +1027,7 @@ defineExpose({
     left: 50%;
     transform: translateX(-50%);
     height: auto;
-    .dot-item {
+    .va-carousel-dot-item {
       /* flex: 0 1 auto; */
       width: var(--carousel-dot-size);
       height: var(--carousel-dot-size);
@@ -1037,11 +1037,11 @@ defineExpose({
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
   }
-  .switch-top {
+  .va-carousel-switch-top {
     top: 12px;
     bottom: auto;
   }
-  .switch-left {
+  .va-carousel-switch-left {
     left: 12px;
     right: auto;
     top: 50%;
@@ -1049,7 +1049,7 @@ defineExpose({
     transform: translateY(-50%);
     flex-direction: column;
   }
-  .switch-right {
+  .va-carousel-switch-right {
     right: 12px;
     left: auto;
     top: 50%;
@@ -1059,34 +1059,34 @@ defineExpose({
   }
 }
 /* 可拖拽时禁用浏览器默认手势：水平轮播只接管横向、垂直轮播只接管纵向，其余方向仍可滚动页面 */
-.carousel-draggable {
+.va-carousel-draggable {
   touch-action: pan-y;
 }
-.carousel-vertical.carousel-draggable {
+.va-carousel-vertical.va-carousel-draggable {
   touch-action: pan-x;
 }
-.carousel-dragging {
+.va-carousel-dragging {
   cursor: grabbing;
   user-select: none;
 }
-.carousel-vertical {
-  .carousel-flex-wrap {
+.va-carousel-vertical {
+  .va-carousel-flex-wrap {
     flex-direction: column;
   }
-  .arrow-left {
+  .va-carousel-arrow-left {
     top: 6px;
     left: 50%;
     transform: translateX(-50%) rotate(90deg);
   }
-  .arrow-right {
+  .va-carousel-arrow-right {
     top: auto;
     bottom: 6px;
     left: 50%;
     transform: translateX(-50%) rotate(90deg);
   }
 }
-.carousel-fade {
-  .image-wrap {
+.va-carousel-fade {
+  .va-carousel-image-wrap {
     position: absolute;
     opacity: 0;
     pointer-events: none;
@@ -1094,7 +1094,7 @@ defineExpose({
     transition-duration: var(--carousel-fade-duration);
     transition-timing-function: var(--carousel-fade-function);
   }
-  .image-fade-active {
+  .va-carousel-image-fade-active {
     opacity: 1;
     pointer-events: auto;
   }

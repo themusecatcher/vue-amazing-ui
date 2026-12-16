@@ -464,12 +464,12 @@ function handleCellClick(index: number, event: MouseEvent): void {
 }
 </script>
 <template>
-  <div ref="waterfallRef" class="waterfall-wrap" :style="wrapStyle">
+  <div ref="waterfallRef" class="va-waterfall-wrap" :style="wrapStyle">
     <a
       v-for="cell in cells"
       :key="`${cell.index}-${imageAt(cell.index)?.src}`"
-      class="waterfall-image"
-      :class="{ 'link-cursor': imageAt(cell.index)?.link }"
+      class="va-waterfall-image"
+      :class="{ 'va-waterfall-link-cursor': imageAt(cell.index)?.link }"
       :style="`width: ${cell.width}px; height: ${cell.height}px; top: ${cell.top}px; left: ${cell.left}px;`"
       :href="imageAt(cell.index)?.link"
       :target="imageAt(cell.index)?.target ?? DEFAULT_TARGET"
@@ -477,12 +477,12 @@ function handleCellClick(index: number, event: MouseEvent): void {
     >
       <span
         v-if="showPlaceholder(cell.index)"
-        class="placeholder-item"
-        :class="{ 'placeholder-error': isFailed(cell.index) }"
+        class="va-waterfall-placeholder-item"
+        :class="{ 'va-waterfall-placeholder-error': isFailed(cell.index) }"
       >
         <svg
           v-if="isFailed(cell.index)"
-          class="placeholder-icon"
+          class="va-waterfall-placeholder-icon"
           viewBox="0 0 1098 1024"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
@@ -493,29 +493,29 @@ function handleCellClick(index: number, event: MouseEvent): void {
         </svg>
       </span>
       <img
-        class="image-item"
-        :class="{ 'image-visible': isLoaded(cell.index) }"
+        class="va-waterfall-image-item"
+        :class="{ 'va-waterfall-image-visible': isLoaded(cell.index) }"
         :src="imageAt(cell.index)?.src"
         :alt="getImageName(imageAt(cell.index))"
         @load="handleImageLoad(cell.index)"
         @error="handleImageError(cell.index)"
       />
     </a>
-    <div ref="sentinelRef" class="waterfall-sentinel" aria-hidden="true"></div>
+    <div ref="sentinelRef" class="va-waterfall-sentinel" aria-hidden="true"></div>
   </div>
 </template>
-<style lang="less" scoped>
-.waterfall-wrap {
+<style lang="less">
+.va-waterfall-wrap {
   position: relative;
   width: var(--waterfall-width);
   height: var(--waterfall-height);
   border-radius: var(--waterfall-border-radius);
   background-color: var(--waterfall-bg-color);
-  .waterfall-image {
+  .va-waterfall-image {
     position: absolute;
     display: block;
     cursor: default;
-    .image-item {
+    .va-waterfall-image-item {
       width: 100%;
       height: 100%;
       border-radius: var(--waterfall-border-radius);
@@ -525,10 +525,10 @@ function handleCellClick(index: number, event: MouseEvent): void {
       /* 加载完成前隐藏：失败时浏览器默认的破图图标与替代文本不应叠在占位框上 */
       opacity: 0;
     }
-    .image-visible {
+    .va-waterfall-image-visible {
       opacity: 1;
     }
-    .placeholder-item {
+    .va-waterfall-placeholder-item {
       position: absolute;
       top: 0;
       right: 0;
@@ -540,31 +540,31 @@ function handleCellClick(index: number, event: MouseEvent): void {
       border-radius: var(--waterfall-border-radius);
       background: var(--va-fill-color-2);
       /* 加载中：呼吸动画提示仍在等待；失败后停止动画，避免与「加载很慢」混淆 */
-      animation: waterfall-breath 1.4s ease-in-out infinite;
+      animation: va-waterfall-breath 1.4s ease-in-out infinite;
     }
-    .placeholder-error {
+    .va-waterfall-placeholder-error {
       animation: none;
       color: var(--va-text-color-3);
     }
-    .placeholder-icon {
+    .va-waterfall-placeholder-icon {
       /* 随格子宽度缩放：窄格不挤、大格不空，接近占位图形占三成宽度的观感 */
       width: clamp(32px, 30%, 64px);
       height: auto;
       fill: currentColor;
     }
   }
-  .waterfall-sentinel {
+  .va-waterfall-sentinel {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 1px;
     height: 1px;
   }
-  .link-cursor {
+  .va-waterfall-link-cursor {
     cursor: pointer;
   }
 }
-@keyframes waterfall-breath {
+@keyframes va-waterfall-breath {
   0%,
   100% {
     opacity: 1;
@@ -575,7 +575,7 @@ function handleCellClick(index: number, event: MouseEvent): void {
 }
 /* 关闭动效偏好下停掉呼吸，占位框保持静态底色 */
 @media (prefers-reduced-motion: reduce) {
-  .waterfall-wrap .placeholder-item {
+  .va-waterfall-wrap .va-waterfall-placeholder-item {
     animation: none;
   }
 }

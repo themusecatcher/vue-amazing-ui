@@ -242,7 +242,7 @@ describe('Watermark 绘制层约束', () => {
     await flushAll()
 
     const container = wrapper.element as HTMLElement
-    expect(container.classList.contains('watermark-wrap')).toBe(true)
+    expect(container.classList.contains('va-watermark-wrap')).toBe(true)
     expect(container.style.position).toBe('relative')
 
     const [node] = findWatermarks(container)

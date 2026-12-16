@@ -81,8 +81,8 @@ async function mountCarousel(props: Partial<CarouselProps> = {}) {
 type CarouselWrapper = Awaited<ReturnType<typeof mountCarousel>>
 
 const inst = (wrapper: CarouselWrapper) => wrapper.vm as unknown as CarouselInst
-const rootEl = (wrapper: CarouselWrapper) => wrapper.find('.carousel-wrap').element as HTMLElement
-const slideEl = (wrapper: CarouselWrapper) => wrapper.find('.carousel-flex-wrap').element as HTMLElement
+const rootEl = (wrapper: CarouselWrapper) => wrapper.find('.va-carousel-wrap').element as HTMLElement
+const slideEl = (wrapper: CarouselWrapper) => wrapper.find('.va-carousel-flex-wrap').element as HTMLElement
 
 function slideOffset(el: HTMLElement): number {
   const matched = /translate[XY]\((-?[\d.]+)px\)/.exec(el.style.transform)
@@ -201,13 +201,15 @@ describe('Carousel 拖拽与切换事件契约', () => {
   it('开启 draggable 后点击箭头仍可翻页，点击图片仍抛 click', async () => {
     const wrapper = await mountCarousel({ draggable: true })
     // 未发生指针捕获时 click 才会落在箭头 / 图片上，这是 draggable 可用的前提
-    wrapper.find('.arrow-left').element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    wrapper
+      .find('.va-carousel-arrow-left')
+      .element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
     await waitFor(() => inst(wrapper).getCurrentIndex() === 3)
     expect(wrapper.emitted('beforeChange')).toEqual([[1, 3]])
 
     // 轨道首部是末图副本，首张实图在下标 1
     wrapper
-      .findAll('.image-wrap')[1]
+      .findAll('.va-carousel-image-wrap')[1]
       .element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
     await nextTick()
     expect(wrapper.emitted('click')?.[0]).toEqual([DEFAULT_IMAGES[0]])

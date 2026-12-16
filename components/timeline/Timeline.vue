@@ -34,14 +34,14 @@ defineSlots<TimelineSlots>()
 // 幽灵节点用 aria-busy 表达「进行中」，载入环本身 aria-hidden，无文案时读屏仍能感知
 const rootClasses = computed(() => {
   return [
-    `timeline-${props.mode}`,
-    `timeline-${props.size}`,
-    `timeline-line-${props.lineType}`,
+    `va-timeline-${props.mode}`,
+    `va-timeline-${props.size}`,
+    `va-timeline-line-${props.lineType}`,
     {
-      'timeline-start-left': props.start === 'left',
-      'timeline-horizontal': props.horizontal,
-      'timeline-reverse': props.reverse,
-      'timeline-pending': Boolean(props.pending)
+      'va-timeline-start-left': props.start === 'left',
+      'va-timeline-horizontal': props.horizontal,
+      'va-timeline-reverse': props.reverse,
+      'va-timeline-pending': Boolean(props.pending)
     }
   ]
 })
@@ -55,14 +55,14 @@ const pendingContent = computed(() => {
 })
 </script>
 <template>
-  <ul class="timeline-wrap" :class="rootClasses" :style="rootStyle" role="list">
+  <ul class="va-timeline-wrap" :class="rootClasses" :style="rootStyle" role="list">
     <slot></slot>
-    <TimelineItem v-if="pending" class="timeline-item-pending" aria-busy="true">
+    <TimelineItem v-if="pending" class="va-timeline-item-pending" aria-busy="true">
       <template #dot>
         <slot name="pendingDot">
-          <span v-if="typeof pendingDot === 'string'" class="timeline-pending-dot-text">{{ pendingDot }}</span>
+          <span v-if="typeof pendingDot === 'string'" class="va-timeline-pending-dot-text">{{ pendingDot }}</span>
           <component :is="pendingDot" v-else-if="pendingDot" />
-          <svg v-else class="timeline-pending-dot" viewBox="0 0 16 16" aria-hidden="true">
+          <svg v-else class="va-timeline-pending-dot" viewBox="0 0 16 16" aria-hidden="true">
             <circle
               cx="8"
               cy="8"
@@ -83,8 +83,8 @@ const pendingContent = computed(() => {
     </TimelineItem>
   </ul>
 </template>
-<style lang="less" scoped>
-.timeline-wrap {
+<style lang="less">
+.va-timeline-wrap {
   --timeline-head-size: 10px;
   --timeline-head-border-width: 3px;
   --timeline-line-width: 2px;
@@ -105,64 +105,64 @@ const pendingContent = computed(() => {
   gap: var(--timeline-gap);
   margin: 0;
   padding: 0;
-  &:not(.timeline-horizontal) {
+  &:not(.va-timeline-horizontal) {
     padding-top: var(--timeline-content-offset);
   }
   font-size: 14px;
   line-height: 1.5714285714285714;
   color: var(--va-text-color-1);
   list-style: none;
-  &.timeline-small {
+  &.va-timeline-small {
     --timeline-head-size: 8px;
     --timeline-gap: 16px;
   }
-  &.timeline-large {
+  &.va-timeline-large {
     --timeline-head-size: 14px;
     --timeline-gap: 24px;
     --timeline-title-font-size: 16px;
   }
-  &.timeline-line-solid {
+  &.va-timeline-line-solid {
     --timeline-line-type: solid;
   }
-  &.timeline-line-dashed {
+  &.va-timeline-line-dashed {
     --timeline-line-type: dashed;
   }
-  &.timeline-line-dotted {
+  &.va-timeline-line-dotted {
     --timeline-line-type: dotted;
   }
-  &.timeline-reverse {
+  &.va-timeline-reverse {
     flex-direction: column-reverse;
   }
-  &.timeline-horizontal {
+  &.va-timeline-horizontal {
     flex-direction: row;
     gap: var(--timeline-horizontal-gap);
     overflow-x: auto;
-    &.timeline-reverse {
+    &.va-timeline-reverse {
       flex-direction: row-reverse;
     }
   }
-  .timeline-pending-dot {
+  .va-timeline-pending-dot {
     display: block;
     width: calc(var(--timeline-head-size) + 6px);
     height: calc(var(--timeline-head-size) + 6px);
     color: var(--timeline-head-color);
     transform-origin: center;
-    animation: timeline-pending-rotate 1s linear infinite;
+    animation: va-timeline-pending-rotate 1s linear infinite;
   }
 }
 /* 嵌套在另一条时间轴里的实例只是外层内容的一部分：收尾留白与末项撑高描述的是「这条轴到此结束」， */
 /* 内层继承会在外层内容中间堆出一段无意义的空白，故内层一律按「无收尾」处理 */
-.timeline-wrap .timeline-wrap {
+.va-timeline-wrap .va-timeline-wrap {
   --timeline-end-gap: 0px;
   --timeline-last-content-min-height: 0px;
 }
-@keyframes timeline-pending-rotate {
+@keyframes va-timeline-pending-rotate {
   to {
     transform: rotate(360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .timeline-wrap .timeline-pending-dot {
+  .va-timeline-wrap .va-timeline-pending-dot {
     animation: none;
   }
 }

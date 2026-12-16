@@ -54,35 +54,35 @@ const showExtra = computed(() => {
 </script>
 <template>
   <div
-    class="card-wrap"
+    class="va-card-wrap"
     :class="{
-      'card-bordered': bordered,
-      'card-small': size === 'small',
-      'card-middle': size === 'middle',
-      'card-large': size === 'large',
-      'card-hoverable': hoverable
+      'va-card-bordered': bordered,
+      'va-card-small': size === 'small',
+      'va-card-middle': size === 'middle',
+      'va-card-large': size === 'large',
+      'va-card-hoverable': hoverable
     }"
     :style="`width: ${cardWidth};`"
   >
-    <div class="card-head" :style="headStyle" v-if="showHeader">
-      <div class="head-wrapper">
-        <div v-if="showTitle" class="head-title">
+    <div class="va-card-head" :style="headStyle" v-if="showHeader">
+      <div class="va-card-head-wrapper">
+        <div v-if="showTitle" class="va-card-head-title">
           <slot name="title">{{ title }}</slot>
         </div>
-        <div v-if="showExtra" class="head-extra">
+        <div v-if="showExtra" class="va-card-head-extra">
           <slot name="extra">{{ extra }}</slot>
         </div>
       </div>
     </div>
-    <div class="card-body" :style="bodyStyle">
+    <div class="va-card-body" :style="bodyStyle">
       <Skeleton :title="false" :loading="loading" v-bind="skeletonProps">
         <slot></slot>
       </Skeleton>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.card-wrap {
+<style lang="less">
+.va-card-wrap {
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1.5714285714285714;
@@ -91,7 +91,7 @@ const showExtra = computed(() => {
   border-radius: 8px;
   text-align: left;
   transition: width 0.2s;
-  .card-head {
+  .va-card-head {
     display: flex;
     justify-content: center;
     flex-direction: column;
@@ -102,19 +102,19 @@ const showExtra = computed(() => {
     border-bottom: 1px solid var(--va-card-border-color, var(--va-border-split-color));
     border-radius: 8px 8px 0 0;
     transition: all 0.2s;
-    .head-wrapper {
+    .va-card-head-wrapper {
       width: 100%;
       display: flex;
       align-items: center;
       gap: 8px;
-      .head-title {
+      .va-card-head-title {
         display: inline-block;
         flex: 1;
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
       }
-      .head-extra {
+      .va-card-head-extra {
         margin-left: auto;
         font-weight: normal;
         font-size: 14px;
@@ -122,49 +122,49 @@ const showExtra = computed(() => {
       }
     }
   }
-  .card-body {
+  .va-card-body {
     border-radius: 0 0 8px 8px;
     transition: padding 0.2s;
   }
 }
-.card-bordered {
+.va-card-bordered {
   border: 1px solid var(--va-card-border-color, var(--va-border-split-color));
 }
-.card-small {
-  .card-head {
+.va-card-small {
+  .va-card-head {
     min-height: 38px;
     padding: 0 12px;
     font-size: 14px;
   }
-  .card-body {
+  .va-card-body {
     padding: 12px;
   }
 }
-.card-middle {
-  .card-head {
+.va-card-middle {
+  .va-card-head {
     min-height: 56px;
     padding: 0 24px;
     font-size: 16px;
   }
-  .card-body {
+  .va-card-body {
     padding: 24px;
   }
 }
-.card-large {
+.va-card-large {
   font-size: 16px;
-  .card-head {
+  .va-card-head {
     min-height: 74px;
     padding: 0 36px;
     font-size: 18px;
-    .head-wrapper .head-extra {
+    .va-card-head-wrapper .va-card-head-extra {
       font-size: 16px;
     }
   }
-  .card-body {
+  .va-card-body {
     padding: 36px;
   }
 }
-.card-hoverable {
+.va-card-hoverable {
   cursor: pointer;
   transition:
     box-shadow 0.2s,

@@ -342,10 +342,10 @@ defineExpose({
 })
 </script>
 <template>
-  <div class="qr-code-wrap" :style="qrcodeStyle">
+  <div class="va-qr-code-wrap" :style="qrcodeStyle">
     <svg
       v-if="type === 'svg'"
-      class="qr-code-svg"
+      class="va-qr-code-svg"
       :viewBox="`0 0 ${moduleCount} ${moduleCount}`"
       width="100%"
       height="100%"
@@ -379,18 +379,18 @@ defineExpose({
     <canvas
       v-else-if="type === 'canvas'"
       ref="canvasRef"
-      class="qr-code-canvas"
+      class="va-qr-code-canvas"
       role="img"
       :aria-label="title"
     ></canvas>
-    <img v-else ref="imageRef" :src="imageDataURL" class="qr-code-image" :alt="title || 'QR Code'" />
-    <div v-if="status !== 'active'" class="qr-code-mask">
+    <img v-else ref="imageRef" :src="imageDataURL" class="va-qr-code-image" :alt="title || 'QR Code'" />
+    <div v-if="status !== 'active'" class="va-qr-code-mask">
       <Spin v-if="status === 'loading'" size="small" v-bind="spinProps" />
       <template v-else-if="status === 'expired'">
-        <p class="qr-code-expired">{{ expiredText }}</p>
+        <p class="va-qr-code-expired">{{ expiredText }}</p>
         <Button type="link" @click="onRefresh">
           <template #icon>
-            <svg class="qr-code-refresh-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <svg class="va-qr-code-refresh-icon" viewBox="0 0 16 16" aria-hidden="true">
               <path
                 d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"
                 fill="none"
@@ -411,12 +411,12 @@ defineExpose({
           {{ refreshText }}
         </Button>
       </template>
-      <p v-else class="qr-code-scanned">{{ scannedText }}</p>
+      <p v-else class="va-qr-code-scanned">{{ scannedText }}</p>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.qr-code-wrap {
+<style lang="less">
+.va-qr-code-wrap {
   --qr-code-mask-bg-color: var(--va-bg-container-color);
   --qr-code-mask-opacity: 0.96;
   --qr-code-mask-text-color: var(--va-text-color-1);
@@ -428,14 +428,14 @@ defineExpose({
   border-style: solid;
   border-radius: 8px;
   overflow: hidden;
-  .qr-code-svg,
-  .qr-code-canvas,
-  .qr-code-image {
+  .va-qr-code-svg,
+  .va-qr-code-canvas,
+  .va-qr-code-image {
     display: block;
     width: 100%;
     height: 100%;
   }
-  .qr-code-mask {
+  .va-qr-code-mask {
     position: absolute;
     top: 0;
     right: 0;
@@ -461,16 +461,16 @@ defineExpose({
       background: var(--qr-code-mask-bg-color);
       opacity: var(--qr-code-mask-opacity);
     }
-    .qr-code-expired,
-    .qr-code-scanned {
+    .va-qr-code-expired,
+    .va-qr-code-scanned {
       margin: 0;
       color: inherit;
     }
-    .qr-code-expired {
+    .va-qr-code-expired {
       margin-bottom: 4px;
     }
   }
-  .qr-code-refresh-icon {
+  .va-qr-code-refresh-icon {
     width: 14px;
     height: 14px;
   }

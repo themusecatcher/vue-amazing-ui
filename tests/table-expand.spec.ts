@@ -28,7 +28,7 @@ function mountTable(props: Partial<TableProps> = {}) {
 
 /** 展开行所在的 `<tr>`：`v-show` 把 display 落在它身上，`td` 本身看不出显隐 */
 function expandRowDisplay(wrapper: ReturnType<typeof mountTable>): string {
-  const cell = wrapper.find('.table-td-expand-row')
+  const cell = wrapper.find('.va-table-td-expand-row')
   return (cell.element.parentElement as HTMLElement).style.display
 }
 
@@ -38,7 +38,7 @@ describe('Table 展开行', () => {
     await nextTick()
     expect(expandRowDisplay(wrapper)).toBe('none')
 
-    await wrapper.find('.table-td-expand button.expand-btn').trigger('click')
+    await wrapper.find('.va-table-td-expand button.va-table-expand-btn').trigger('click')
     await nextTick()
 
     expect(wrapper.emitted('update:expandedRowKeys')?.[0]).toEqual([['1']])
@@ -49,7 +49,7 @@ describe('Table 展开行', () => {
     const wrapper = mountTable({ expandedRowKeys: [] })
     await nextTick()
 
-    await wrapper.find('.table-td-expand button.expand-btn').trigger('click')
+    await wrapper.find('.va-table-td-expand button.va-table-expand-btn').trigger('click')
     await nextTick()
 
     expect(wrapper.emitted('update:expandedRowKeys')?.[0]).toEqual([['1']])

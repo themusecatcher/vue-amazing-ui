@@ -1,4 +1,4 @@
-import { componentsMap, isComponentName, styleSources, stylelessComponents } from './style-deps'
+import { componentsMap, resolveComponentName, styleSources, stylelessComponents } from './style-deps'
 import type { ComponentName } from './style-deps'
 import { COMPONENT_PREFIX } from './type'
 
@@ -71,13 +71,14 @@ export function VueAmazingUIResolver(options?: VueAmazingUIResolverOptions) {
       if (!componentName.startsWith(prefix)) return
 
       const base = componentName.slice(prefix.length)
-      if (!isComponentName(base)) return
+      const resolved = resolveComponentName(base)
+      if (!resolved) return
 
       return {
         // 必须返回短导出名：全局导出仍是 Button / Tag 等短名，而非 VaButton
-        name: base,
+        name: resolved,
         from: 'vue-amazing-ui', // 组件库名称
-        sideEffects: getSideEffects(base, options) // 样式入口（用基础名查表，componentsMap 键不带前缀）
+        sideEffects: getSideEffects(resolved, options) // 样式入口（用基础名查表，componentsMap 键不带前缀）
       }
     }
   }

@@ -89,7 +89,7 @@ describe('Space 分隔符（split 插槽）', () => {
       () => [splitNode()],
       { vertical: true }
     )
-    expect(wrapper.find('.space-wrap').classes()).toContain('space-vertical')
+    expect(wrapper.find('.va-space-wrap').classes()).toContain('va-space-vertical')
     expect(wrapper.findAll('.split').length).toBe(1)
     wrapper.unmount()
   })

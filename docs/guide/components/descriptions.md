@@ -41,6 +41,16 @@ const labelAlignOptions = [
     value: 'center'
   }
 ]
+const layoutOptions = [
+  {
+    label: 'horizontal',
+    value: 'horizontal'
+  },
+  {
+    label: 'vertical',
+    value: 'vertical'
+  }
+]
 const show = ref(true)
 const onClick = () => {
   show.value = false
@@ -557,6 +567,16 @@ const labelAlignOptions = [
     value: 'center'
   }
 ]
+const layoutOptions = [
+  {
+    label: 'horizontal',
+    value: 'horizontal'
+  },
+  {
+    label: 'vertical',
+    value: 'vertical'
+  }
+]
 </script>
 <template>
   <va-flex vertical>
@@ -610,12 +630,12 @@ const labelAlignOptions = [
  * 胜负取决于样式注入顺序（HMR 下不稳定，实测会被组件样式覆盖）。
  * 故改用非 scoped + 更高优先级选择器，保证演示效果稳定生效。
  */
-.descriptions-wrap .descriptions-item-label.descriptions-demo-label {
+.va-descriptions-wrap .va-descriptions-item-label.descriptions-demo-label {
   color: #1677ff;
   font-weight: 600;
 }
 
-.descriptions-wrap .descriptions-item-content.descriptions-demo-content {
+.va-descriptions-wrap .va-descriptions-item-content.descriptions-demo-content {
   color: #52c41a;
 }
 </style>
@@ -802,10 +822,10 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
       </va-space>
     </va-col>
     <va-col :span="6">
-      <va-space gap="small" vertical>
+      <va-flex gap="small" vertical>
         layout:
-        <va-switch v-model:value="state.layout" checked-value="vertical" un-checked-value="horizontal" />
-      </va-space>
+        <va-radio-group :options="layoutOptions" v-model:value="state.layout" button button-style="solid" />
+      </va-flex>
     </va-col>
     <va-col :span="6">
       <va-flex gap="small" vertical>
@@ -967,6 +987,16 @@ const labelAlignOptions = [
     value: 'center'
   }
 ]
+const layoutOptions = [
+  {
+    label: 'horizontal',
+    value: 'horizontal'
+  },
+  {
+    label: 'vertical',
+    value: 'vertical'
+  }
+]
 // column 断点：与组件 Responsive 断点一一对应，rule 直观标注生效区间，min / max 用于判断当前视口命中项
 const breakpoints = [
   { key: 'xs', rule: '<576px', min: 0, max: 575 },
@@ -1061,10 +1091,10 @@ const activeColumnTip = computed(() => {
         </va-space>
       </va-col>
       <va-col :span="6">
-        <va-space gap="small" vertical>
+        <va-flex gap="small" vertical>
           layout:
-          <va-switch v-model:value="state.layout" checked-value="vertical" un-checked-value="horizontal" />
-        </va-space>
+          <va-radio-group :options="layoutOptions" v-model:value="state.layout" button button-style="solid" />
+        </va-flex>
       </va-col>
       <va-col :span="6">
         <va-flex gap="small" vertical>
@@ -1212,12 +1242,12 @@ const activeColumnTip = computed(() => {
  * 自定义类名用例的预览样式。
  * 与演示页保持一致：类名落在 Descriptions 内部元素上，需非 scoped + 更高优先级选择器才能稳定覆盖组件样式。
  */
-.descriptions-wrap .descriptions-item-label.descriptions-demo-label {
+.va-descriptions-wrap .va-descriptions-item-label.descriptions-demo-label {
   color: #1677ff;
   font-weight: 600;
 }
 
-.descriptions-wrap .descriptions-item-content.descriptions-demo-content {
+.va-descriptions-wrap .va-descriptions-item-content.descriptions-demo-content {
   color: #52c41a;
 }
 

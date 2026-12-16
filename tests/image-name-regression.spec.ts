@@ -46,7 +46,7 @@ class ImmediateImage {
 async function flushWaterfall(expectedImages: number): Promise<void> {
   await nextTick()
   await vi.waitFor(() => {
-    expect(wrapper?.findAll('img.image-item') ?? []).toHaveLength(expectedImages)
+    expect(wrapper?.findAll('img.va-waterfall-image-item') ?? []).toHaveLength(expectedImages)
   })
 }
 
@@ -62,22 +62,22 @@ afterEach(() => {
 describe('Image - alt 与预览文件名取自统一后的 getImageName', () => {
   it('未设置 name 时，alt 应为 src 路径末段（剥离查询参数）', () => {
     wrapper = mount(Image, { props: { src: 'https://cdn.com/dir/photo.png?v=1.2.3' } })
-    expect(wrapper.find('img.image-item').attributes('alt')).toBe('photo.png')
+    expect(wrapper.find('img.va-image-item').attributes('alt')).toBe('photo.png')
   })
 
   it('src 含 URL 编码时，alt 应解码为可读文件名', () => {
     wrapper = mount(Image, { props: { src: 'https://cdn.com/dir/a%20b.png' } })
-    expect(wrapper.find('img.image-item').attributes('alt')).toBe('a b.png')
+    expect(wrapper.find('img.va-image-item').attributes('alt')).toBe('a b.png')
   })
 
   it('显式传入 name 时应优先于 src 推导', () => {
     wrapper = mount(Image, { props: { src: 'https://cdn.com/dir/photo.png', name: '我的照片' } })
-    expect(wrapper.find('img.image-item').attributes('alt')).toBe('我的照片')
+    expect(wrapper.find('img.va-image-item').attributes('alt')).toBe('我的照片')
   })
 
   it('相对路径 src 也应正确推导（以当前页面地址为 base）', () => {
     wrapper = mount(Image, { props: { src: 'images/local.png' } })
-    expect(wrapper.find('img.image-item').attributes('alt')).toBe('local.png')
+    expect(wrapper.find('img.va-image-item').attributes('alt')).toBe('local.png')
   })
 
   it('数组 src 时每张图片各自推导名称', () => {
@@ -90,16 +90,16 @@ describe('Image - alt 与预览文件名取自统一后的 getImageName', () => 
         ]
       }
     })
-    const alts = wrapper.findAll('img.image-item').map((img) => img.attributes('alt'))
+    const alts = wrapper.findAll('img.va-image-item').map((img) => img.attributes('alt'))
     expect(alts).toEqual(['one.png', 'two x.png', '自定义'])
   })
 
   it('预览面板中的文件名文本与 alt 保持一致', async () => {
     wrapper = mount(Image, { props: { src: 'https://cdn.com/dir/a%20b.png?x=1' } })
-    await wrapper.find('.image-mask').trigger('click')
+    await wrapper.find('.va-image-mask').trigger('click')
     await nextTick()
-    expect(wrapper.find('.preview-name').text()).toBe('a b.png')
-    expect(wrapper.find('.preview-name').attributes('title')).toBe('a b.png')
+    expect(wrapper.find('.va-image-preview-name').text()).toBe('a b.png')
+    expect(wrapper.find('.va-image-preview-name').attributes('title')).toBe('a b.png')
   })
 
   it('下载时传给 customDownload 的文件名应与 getImageName 一致（含解码）', async () => {
@@ -113,7 +113,7 @@ describe('Image - alt 与预览文件名取自统一后的 getImageName', () => 
 
   it('src 无文件名段时 alt 为空字符串，不应渲染为 undefined', () => {
     wrapper = mount(Image, { props: { src: 'https://cdn.com/' } })
-    expect(wrapper.find('img.image-item').attributes('alt')).toBe('')
+    expect(wrapper.find('img.va-image-item').attributes('alt')).toBe('')
   })
 })
 
@@ -129,7 +129,7 @@ describe('Swiper - alt 取自统一后的 getImageName', () => {
       }
     })
     await nextTick()
-    const alts = wrapper.findAll('img.swiper-image').map((img) => img.attributes('alt'))
+    const alts = wrapper.findAll('img.va-swiper-image').map((img) => img.attributes('alt'))
     expect(alts).toEqual(['one.png', 'two x.png', '自定义'])
   })
 })
@@ -155,7 +155,7 @@ describe('Waterfall - alt 取自统一后的 getImageName（行为增强点）',
     })
     await flushWaterfall(2)
 
-    const alts = wrapper.findAll('img.image-item').map((img) => img.attributes('alt'))
+    const alts = wrapper.findAll('img.va-waterfall-image-item').map((img) => img.attributes('alt'))
     // 抽取前 Waterfall 会得到 'two%20x.png'（不解码），统一后应为 'two x.png'
     expect(alts).toEqual(['one.png', 'two x.png'])
   })
@@ -167,6 +167,6 @@ describe('Waterfall - alt 取自统一后的 getImageName（行为增强点）',
     })
     await flushWaterfall(1)
 
-    expect(wrapper.find('img.image-item').attributes('alt')).toBe('自定义名称')
+    expect(wrapper.find('img.va-waterfall-image-item').attributes('alt')).toBe('自定义名称')
   })
 })

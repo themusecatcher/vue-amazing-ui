@@ -1110,26 +1110,26 @@ function onPaginationChange(page: number, pageSize: number): void {
 }
 </script>
 <template>
-  <div ref="tableRef" class="table-wrap">
+  <div ref="tableRef" class="va-table-wrap">
     <Spin size="small" :spinning="loading" v-bind="spinProps">
       <div
-        class="table-container"
+        class="va-table-container"
         :class="{
-          'table-shadow-left': showShadowLeft,
-          'table-shadow-right': showShadowRight,
-          'table-has-fix-left': hasFixLeft,
-          'table-has-fix-right': hasFixRight,
-          'table-small': size === 'small',
-          'table-middle': size === 'middle',
-          'table-striped': striped,
-          'table-bordered': bordered
+          'va-table-shadow-left': showShadowLeft,
+          'va-table-shadow-right': showShadowRight,
+          'va-table-has-fix-left': hasFixLeft,
+          'va-table-has-fix-right': hasFixRight,
+          'va-table-small': size === 'small',
+          'va-table-middle': size === 'middle',
+          'va-table-striped': striped,
+          'va-table-bordered': bordered
         }"
       >
-        <div v-if="showHeader" class="table-header">
+        <div v-if="showHeader" class="va-table-header">
           <slot name="header">{{ header }}</slot>
         </div>
         <!-- 没有设置垂直滚动 & 没有设置粘性定位的表头和水平滚动条 -->
-        <div v-if="!verticalScroll && !sticky" class="table-content-container">
+        <div v-if="!verticalScroll && !sticky" class="va-table-content-container">
           <Scrollbar
             ref="scrollbarRef"
             :style="showHeader ? {} : { borderRadius: '8px 8px 0 0' }"
@@ -1154,10 +1154,10 @@ function onPaginationChange(page: number, pageSize: number): void {
                   <template v-if="rowIndex === 0">
                     <th
                       v-if="showExpandColumn"
-                      class="table-th"
+                      class="va-table-th"
                       :class="{
-                        'table-cell-fix-left': expandColumnFixed,
-                        'table-cell-fix-left-last': expandColumnFixedLast
+                        'va-table-cell-fix-left': expandColumnFixed,
+                        'va-table-cell-fix-left-last': expandColumnFixedLast
                       }"
                       :style="tableExpandCellFixStyle(expandColumnFixed)"
                       :rowspan="thColumnsMaxDepth"
@@ -1168,10 +1168,10 @@ function onPaginationChange(page: number, pageSize: number): void {
                     </th>
                     <th
                       v-if="showSelectionColumn"
-                      class="table-th table-th-selection"
+                      class="va-table-th va-table-th-selection"
                       :class="{
-                        'table-cell-fix-left': selectionColumnFixed,
-                        'table-cell-fix-left-last': selectionColumnFixedLast
+                        'va-table-cell-fix-left': selectionColumnFixed,
+                        'va-table-cell-fix-left-last': selectionColumnFixedLast
                       }"
                       :style="tableSelectionCellFixStyle(selectionColumnFixed)"
                       :rowspan="thColumnsMaxDepth"
@@ -1182,7 +1182,7 @@ function onPaginationChange(page: number, pageSize: number): void {
                         <component v-if="isVNode(rowSelection?.columnTitle)" :is="rowSelection?.columnTitle" />
                         <template v-else>{{ rowSelection?.columnTitle }}</template>
                       </template>
-                      <div v-else-if="showSelectionAll" class="table-selection">
+                      <div v-else-if="showSelectionAll" class="va-table-selection">
                         <Checkbox
                           :indeterminate="indeterminate"
                           v-model:checked="checkAll"
@@ -1194,19 +1194,19 @@ function onPaginationChange(page: number, pageSize: number): void {
                   <template v-for="(column, colIndex) in columns" :key="getColumnKey(column, colIndex)">
                     <th
                       v-if="column.colSpan !== 0"
-                      class="table-th"
+                      class="va-table-th"
                       :class="[
                         column.className,
                         {
-                          'table-cell-has-sorter': column.sorter,
-                          'table-cell-sort': sortColumnDataIndex === column.dataIndex,
-                          'table-cell-align-left': column.align === 'left',
-                          'table-cell-align-center': column.align === 'center',
-                          'table-cell-align-right': column.align === 'right',
-                          'table-cell-fix-left': column.fixed === 'left',
-                          'table-cell-fix-left-last': checkFixLeftLast(columns, column, colIndex),
-                          'table-cell-fix-right': column.fixed === 'right',
-                          'table-cell-fix-right-first': checkFixRightFirst(columns, column, colIndex)
+                          'va-table-cell-has-sorter': column.sorter,
+                          'va-table-cell-sort': sortColumnDataIndex === column.dataIndex,
+                          'va-table-cell-align-left': column.align === 'left',
+                          'va-table-cell-align-center': column.align === 'center',
+                          'va-table-cell-align-right': column.align === 'right',
+                          'va-table-cell-fix-left': column.fixed === 'left',
+                          'va-table-cell-fix-left-last': checkFixLeftLast(columns, column, colIndex),
+                          'va-table-cell-fix-right': column.fixed === 'right',
+                          'va-table-cell-fix-right-first': checkFixRightFirst(columns, column, colIndex)
                         }
                       ]"
                       :style="tableCellFixStyle(column)"
@@ -1228,8 +1228,8 @@ function onPaginationChange(page: number, pageSize: number): void {
                         :tooltip-style="{ fontWeight: 'normal' }"
                         v-bind="getComputedValue(column, 'sortTooltipProps')"
                       >
-                        <div class="table-cell-sorter">
-                          <span class="table-cell-title">
+                        <div class="va-table-cell-sorter">
+                          <span class="va-table-cell-title">
                             <slot v-if="column.ellipsis" name="headerCell" :column="column" :title="column.title">
                               <Ellipsis v-bind="getComputedValue(column, 'ellipsisProps')">
                                 {{ column.title }}
@@ -1240,10 +1240,12 @@ function onPaginationChange(page: number, pageSize: number): void {
                             </slot>
                           </span>
                           <span
-                            class="table-cell-arrow"
+                            class="va-table-cell-arrow"
                             :class="{
-                              'ascend-arrow': sortColumnDataIndex === column.dataIndex && sortSymbol === 'ascend',
-                              'descend-arrow': sortColumnDataIndex === column.dataIndex && sortSymbol === 'descend'
+                              'va-table-ascend-arrow':
+                                sortColumnDataIndex === column.dataIndex && sortSymbol === 'ascend',
+                              'va-table-descend-arrow':
+                                sortColumnDataIndex === column.dataIndex && sortSymbol === 'descend'
                             }"
                           >
                             <svg
@@ -1278,11 +1280,11 @@ function onPaginationChange(page: number, pageSize: number): void {
               </thead>
               <tbody>
                 <tr v-if="!displayDataSource.length">
-                  <td class="table-empty" :colspan="tableFullRowColspan">
-                    <div v-if="xScrollable" class="table-empty-fixed" :style="emptyFixStyle">
-                      <Empty class="empty" image="outlined" v-bind="emptyProps" />
+                  <td class="va-table-empty" :colspan="tableFullRowColspan">
+                    <div v-if="xScrollable" class="va-table-empty-fixed" :style="emptyFixStyle">
+                      <Empty class="va-table-empty-inner" image="outlined" v-bind="emptyProps" />
                     </div>
-                    <Empty v-else class="empty" image="outlined" v-bind="emptyProps" />
+                    <Empty v-else class="va-table-empty-inner" image="outlined" v-bind="emptyProps" />
                   </td>
                 </tr>
                 <template v-if="displayDataSource.length">
@@ -1296,11 +1298,11 @@ function onPaginationChange(page: number, pageSize: number): void {
                     >
                       <td
                         v-if="showExpandColumn"
-                        class="table-td table-td-expand"
+                        class="va-table-td va-table-td-expand"
                         :class="{
-                          'table-cell-fix-left': expandColumnFixed,
-                          'table-cell-fix-left-last': expandColumnFixedLast,
-                          'table-td-hover': hoverRowIndex === rowIndex
+                          'va-table-cell-fix-left': expandColumnFixed,
+                          'va-table-cell-fix-left-last': expandColumnFixedLast,
+                          'va-table-td-hover': hoverRowIndex === rowIndex
                         }"
                         :style="tableExpandCellFixStyle(expandColumnFixed)"
                         @click.stop="onExpandCell(record, rowIndex)"
@@ -1313,9 +1315,11 @@ function onPaginationChange(page: number, pageSize: number): void {
                         >
                           <button
                             type="button"
-                            class="expand-btn"
+                            class="va-table-expand-btn"
                             :class="{
-                              'expand-btn-collapsed': !expandedRowKeysModel.includes(getRowKey(record, rowIndex))
+                              'va-table-expand-btn-collapsed': !expandedRowKeysModel.includes(
+                                getRowKey(record, rowIndex)
+                              )
                             }"
                             :aria-expanded="expandedRowKeysModel.includes(getRowKey(record, rowIndex))"
                             :aria-label="
@@ -1326,15 +1330,15 @@ function onPaginationChange(page: number, pageSize: number): void {
                       </td>
                       <td
                         v-if="showSelectionColumn"
-                        class="table-td table-td-selection"
+                        class="va-table-td va-table-td-selection"
                         :class="{
-                          'table-cell-fix-left': selectionColumnFixed,
-                          'table-cell-fix-left-last': selectionColumnFixedLast,
-                          'table-td-hover': hoverRowIndex === rowIndex
+                          'va-table-cell-fix-left': selectionColumnFixed,
+                          'va-table-cell-fix-left-last': selectionColumnFixedLast,
+                          'va-table-td-hover': hoverRowIndex === rowIndex
                         }"
                         :style="tableSelectionCellFixStyle(selectionColumnFixed)"
                       >
-                        <div class="table-selection">
+                        <div class="va-table-selection">
                           <Radio
                             v-if="rowSelection?.type === 'radio'"
                             v-model:checked="tableOptionsChecked[rowIndex]"
@@ -1350,27 +1354,27 @@ function onPaginationChange(page: number, pageSize: number): void {
                         </div>
                       </td>
                       <td
-                        class="table-td"
+                        class="va-table-td"
                         :class="[
                           column.className,
                           {
-                            'table-cell-sort': sortColumnDataIndex === column.dataIndex,
-                            'table-cell-align-left': column.align === 'left',
-                            'table-cell-align-center': column.align === 'center',
-                            'table-cell-align-right': column.align === 'right',
-                            'table-cell-fix-left': column.fixed === 'left',
-                            'table-cell-fix-left-last': checkFixLeftLast(
+                            'va-table-cell-sort': sortColumnDataIndex === column.dataIndex,
+                            'va-table-cell-align-left': column.align === 'left',
+                            'va-table-cell-align-center': column.align === 'center',
+                            'va-table-cell-align-right': column.align === 'right',
+                            'va-table-cell-fix-left': column.fixed === 'left',
+                            'va-table-cell-fix-left-last': checkFixLeftLast(
                               getTdColumnsGroup(record, rowIndex),
                               column,
                               colIndex
                             ),
-                            'table-cell-fix-right': column.fixed === 'right',
-                            'table-cell-fix-right-first': checkFixRightFirst(
+                            'va-table-cell-fix-right': column.fixed === 'right',
+                            'va-table-cell-fix-right-first': checkFixRightFirst(
                               getTdColumnsGroup(record, rowIndex),
                               column,
                               colIndex
                             ),
-                            'table-td-hover': hoverRowIndex === rowIndex || checkHoverCoord(rowIndex, colIndex)
+                            'va-table-td-hover': hoverRowIndex === rowIndex || checkHoverCoord(rowIndex, colIndex)
                           }
                         ]"
                         :style="tableCellFixStyle(column)"
@@ -1404,8 +1408,12 @@ function onPaginationChange(page: number, pageSize: number): void {
                     </tr>
                     <template v-if="showExpandColumn">
                       <tr v-show="expandedRowKeysModel.includes(getRowKey(record, rowIndex))">
-                        <td class="table-td table-td-expand-row" :colspan="tableFullRowColspan">
-                          <div v-if="expandColumnFixed" class="table-expand-row-fixed" :style="tableExpandRowFixStyle">
+                        <td class="va-table-td va-table-td-expand-row" :colspan="tableFullRowColspan">
+                          <div
+                            v-if="expandColumnFixed"
+                            class="va-table-expand-row-fixed"
+                            :style="tableExpandRowFixStyle"
+                          >
                             <slot
                               name="expandedRowRender"
                               :record="record"
@@ -1429,8 +1437,8 @@ function onPaginationChange(page: number, pageSize: number): void {
             </table>
           </Scrollbar>
         </div>
-        <div v-else class="table-content-container">
-          <div class="table-head" :class="{ 'table-head-sticky': sticky }">
+        <div v-else class="va-table-content-container">
+          <div class="va-table-head" :class="{ 'va-table-head-sticky': sticky }">
             <table :style="[tableStyle, tableHeadStyle]" v-on="xScrollable ? { wheel: onWheel } : {}">
               <colgroup>
                 <col ref="colExpandRef" v-if="showExpandColumn" :style="tableExpandCellStyle" />
@@ -1447,10 +1455,10 @@ function onPaginationChange(page: number, pageSize: number): void {
                   <template v-if="rowIndex === 0">
                     <th
                       v-if="showExpandColumn"
-                      class="table-th"
+                      class="va-table-th"
                       :class="{
-                        'table-cell-fix-left': expandColumnFixed,
-                        'table-cell-fix-left-last': expandColumnFixedLast
+                        'va-table-cell-fix-left': expandColumnFixed,
+                        'va-table-cell-fix-left-last': expandColumnFixedLast
                       }"
                       :style="tableExpandCellFixStyle(expandColumnFixed)"
                       :rowspan="thColumnsMaxDepth"
@@ -1461,10 +1469,10 @@ function onPaginationChange(page: number, pageSize: number): void {
                     </th>
                     <th
                       v-if="showSelectionColumn"
-                      class="table-th table-th-selection"
+                      class="va-table-th va-table-th-selection"
                       :class="{
-                        'table-cell-fix-left': selectionColumnFixed,
-                        'table-cell-fix-left-last': selectionColumnFixedLast
+                        'va-table-cell-fix-left': selectionColumnFixed,
+                        'va-table-cell-fix-left-last': selectionColumnFixedLast
                       }"
                       :style="tableSelectionCellFixStyle(selectionColumnFixed)"
                       :rowspan="thColumnsMaxDepth"
@@ -1475,7 +1483,7 @@ function onPaginationChange(page: number, pageSize: number): void {
                         <component v-if="isVNode(rowSelection?.columnTitle)" :is="rowSelection?.columnTitle" />
                         <template v-else>{{ rowSelection?.columnTitle }}</template>
                       </template>
-                      <div v-else-if="showSelectionAll" class="table-selection">
+                      <div v-else-if="showSelectionAll" class="va-table-selection">
                         <Checkbox
                           :indeterminate="indeterminate"
                           v-model:checked="checkAll"
@@ -1487,19 +1495,19 @@ function onPaginationChange(page: number, pageSize: number): void {
                   <template v-for="(column, colIndex) in columns" :key="getColumnKey(column, colIndex)">
                     <th
                       v-if="column.colSpan !== 0"
-                      class="table-th"
+                      class="va-table-th"
                       :class="[
                         column.className,
                         {
-                          'table-cell-has-sorter': column.sorter,
-                          'table-cell-sort': sortColumnDataIndex === column.dataIndex,
-                          'table-cell-align-left': column.align === 'left',
-                          'table-cell-align-center': column.align === 'center',
-                          'table-cell-align-right': column.align === 'right',
-                          'table-cell-fix-left': column.fixed === 'left',
-                          'table-cell-fix-left-last': checkFixLeftLast(columns, column, colIndex),
-                          'table-cell-fix-right': column.fixed === 'right',
-                          'table-cell-fix-right-first': checkFixRightFirst(columns, column, colIndex)
+                          'va-table-cell-has-sorter': column.sorter,
+                          'va-table-cell-sort': sortColumnDataIndex === column.dataIndex,
+                          'va-table-cell-align-left': column.align === 'left',
+                          'va-table-cell-align-center': column.align === 'center',
+                          'va-table-cell-align-right': column.align === 'right',
+                          'va-table-cell-fix-left': column.fixed === 'left',
+                          'va-table-cell-fix-left-last': checkFixLeftLast(columns, column, colIndex),
+                          'va-table-cell-fix-right': column.fixed === 'right',
+                          'va-table-cell-fix-right-first': checkFixRightFirst(columns, column, colIndex)
                         }
                       ]"
                       :style="tableCellFixStyle(column)"
@@ -1521,8 +1529,8 @@ function onPaginationChange(page: number, pageSize: number): void {
                         :tooltip-style="{ fontWeight: 'normal' }"
                         v-bind="getComputedValue(column, 'sortTooltipProps')"
                       >
-                        <div class="table-cell-sorter">
-                          <span class="table-cell-title">
+                        <div class="va-table-cell-sorter">
+                          <span class="va-table-cell-title">
                             <slot v-if="column.ellipsis" name="headerCell" :column="column" :title="column.title">
                               <Ellipsis v-bind="getComputedValue(column, 'ellipsisProps')">
                                 {{ column.title }}
@@ -1533,10 +1541,12 @@ function onPaginationChange(page: number, pageSize: number): void {
                             </slot>
                           </span>
                           <span
-                            class="table-cell-arrow"
+                            class="va-table-cell-arrow"
                             :class="{
-                              'ascend-arrow': sortColumnDataIndex === column.dataIndex && sortSymbol === 'ascend',
-                              'descend-arrow': sortColumnDataIndex === column.dataIndex && sortSymbol === 'descend'
+                              'va-table-ascend-arrow':
+                                sortColumnDataIndex === column.dataIndex && sortSymbol === 'ascend',
+                              'va-table-descend-arrow':
+                                sortColumnDataIndex === column.dataIndex && sortSymbol === 'descend'
                             }"
                           >
                             <svg
@@ -1573,8 +1583,8 @@ function onPaginationChange(page: number, pageSize: number): void {
           </div>
           <Scrollbar
             ref="scrollbarRef"
-            class="table-body"
-            :class="{ 'table-x-scrollbar-sticky': sticky }"
+            class="va-table-body"
+            :class="{ 'va-table-x-scrollbar-sticky': sticky }"
             :x-scrollable="xScrollable"
             :y-scrollable="yScrollable"
             :style="tableBodyScrollStyle"
@@ -1589,11 +1599,11 @@ function onPaginationChange(page: number, pageSize: number): void {
               </colgroup>
               <tbody>
                 <tr v-if="!displayDataSource.length">
-                  <td class="table-empty" :colspan="tableFullRowColspan">
-                    <div v-if="xScrollable" class="table-empty-fixed" :style="emptyFixStyle">
-                      <Empty class="empty" image="outlined" v-bind="emptyProps" />
+                  <td class="va-table-empty" :colspan="tableFullRowColspan">
+                    <div v-if="xScrollable" class="va-table-empty-fixed" :style="emptyFixStyle">
+                      <Empty class="va-table-empty-inner" image="outlined" v-bind="emptyProps" />
                     </div>
-                    <Empty v-else class="empty" image="outlined" v-bind="emptyProps" />
+                    <Empty v-else class="va-table-empty-inner" image="outlined" v-bind="emptyProps" />
                   </td>
                 </tr>
                 <template v-if="displayDataSource.length">
@@ -1607,11 +1617,11 @@ function onPaginationChange(page: number, pageSize: number): void {
                     >
                       <td
                         v-if="showExpandColumn"
-                        class="table-td table-td-expand"
+                        class="va-table-td va-table-td-expand"
                         :class="{
-                          'table-cell-fix-left': expandColumnFixed,
-                          'table-cell-fix-left-last': expandColumnFixedLast,
-                          'table-td-hover': hoverRowIndex === rowIndex
+                          'va-table-cell-fix-left': expandColumnFixed,
+                          'va-table-cell-fix-left-last': expandColumnFixedLast,
+                          'va-table-td-hover': hoverRowIndex === rowIndex
                         }"
                         :style="tableExpandCellFixStyle(expandColumnFixed)"
                         @click.stop="onExpandCell(record, rowIndex)"
@@ -1624,9 +1634,11 @@ function onPaginationChange(page: number, pageSize: number): void {
                         >
                           <button
                             type="button"
-                            class="expand-btn"
+                            class="va-table-expand-btn"
                             :class="{
-                              'expand-btn-collapsed': !expandedRowKeysModel.includes(getRowKey(record, rowIndex))
+                              'va-table-expand-btn-collapsed': !expandedRowKeysModel.includes(
+                                getRowKey(record, rowIndex)
+                              )
                             }"
                             :aria-expanded="expandedRowKeysModel.includes(getRowKey(record, rowIndex))"
                             :aria-label="
@@ -1637,15 +1649,15 @@ function onPaginationChange(page: number, pageSize: number): void {
                       </td>
                       <td
                         v-if="showSelectionColumn"
-                        class="table-td table-td-selection"
+                        class="va-table-td va-table-td-selection"
                         :class="{
-                          'table-cell-fix-left': selectionColumnFixed,
-                          'table-cell-fix-left-last': selectionColumnFixedLast,
-                          'table-td-hover': hoverRowIndex === rowIndex
+                          'va-table-cell-fix-left': selectionColumnFixed,
+                          'va-table-cell-fix-left-last': selectionColumnFixedLast,
+                          'va-table-td-hover': hoverRowIndex === rowIndex
                         }"
                         :style="tableSelectionCellFixStyle(selectionColumnFixed)"
                       >
-                        <div class="table-selection">
+                        <div class="va-table-selection">
                           <Radio
                             v-if="rowSelection?.type === 'radio'"
                             v-model:checked="tableOptionsChecked[rowIndex]"
@@ -1661,27 +1673,27 @@ function onPaginationChange(page: number, pageSize: number): void {
                         </div>
                       </td>
                       <td
-                        class="table-td"
+                        class="va-table-td"
                         :class="[
                           column.className,
                           {
-                            'table-cell-sort': sortColumnDataIndex === column.dataIndex,
-                            'table-cell-align-left': column.align === 'left',
-                            'table-cell-align-center': column.align === 'center',
-                            'table-cell-align-right': column.align === 'right',
-                            'table-cell-fix-left': column.fixed === 'left',
-                            'table-cell-fix-left-last': checkFixLeftLast(
+                            'va-table-cell-sort': sortColumnDataIndex === column.dataIndex,
+                            'va-table-cell-align-left': column.align === 'left',
+                            'va-table-cell-align-center': column.align === 'center',
+                            'va-table-cell-align-right': column.align === 'right',
+                            'va-table-cell-fix-left': column.fixed === 'left',
+                            'va-table-cell-fix-left-last': checkFixLeftLast(
                               getTdColumnsGroup(record, rowIndex),
                               column,
                               colIndex
                             ),
-                            'table-cell-fix-right': column.fixed === 'right',
-                            'table-cell-fix-right-first': checkFixRightFirst(
+                            'va-table-cell-fix-right': column.fixed === 'right',
+                            'va-table-cell-fix-right-first': checkFixRightFirst(
                               getTdColumnsGroup(record, rowIndex),
                               column,
                               colIndex
                             ),
-                            'table-td-hover': hoverRowIndex === rowIndex || checkHoverCoord(rowIndex, colIndex)
+                            'va-table-td-hover': hoverRowIndex === rowIndex || checkHoverCoord(rowIndex, colIndex)
                           }
                         ]"
                         :style="tableCellFixStyle(column)"
@@ -1715,8 +1727,12 @@ function onPaginationChange(page: number, pageSize: number): void {
                     </tr>
                     <template v-if="showExpandColumn">
                       <tr v-show="expandedRowKeysModel.includes(getRowKey(record, rowIndex))">
-                        <td class="table-td table-td-expand-row" :colspan="tableFullRowColspan">
-                          <div v-if="expandColumnFixed" class="table-expand-row-fixed" :style="tableExpandRowFixStyle">
+                        <td class="va-table-td va-table-td-expand-row" :colspan="tableFullRowColspan">
+                          <div
+                            v-if="expandColumnFixed"
+                            class="va-table-expand-row-fixed"
+                            :style="tableExpandRowFixStyle"
+                          >
                             <slot
                               name="expandedRowRender"
                               :record="record"
@@ -1740,13 +1756,13 @@ function onPaginationChange(page: number, pageSize: number): void {
             </table>
           </Scrollbar>
         </div>
-        <div v-if="showFooter" class="table-footer">
+        <div v-if="showFooter" class="va-table-footer">
           <slot name="footer">{{ footer }}</slot>
         </div>
       </div>
       <Pagination
         v-if="showPagination"
-        class="table-pagination"
+        class="va-table-pagination"
         placement="right"
         :size="size"
         @change="onPaginationChange"
@@ -1760,7 +1776,7 @@ function onPaginationChange(page: number, pageSize: number): void {
     </Spin>
   </div>
 </template>
-<style lang="less" scoped>
+<style lang="less">
 /* 不透明填充：把半透明叠加色（--va-fill-color-* / --va-border-split-color）合成到容器底色上，
    得到可直接使用的实色。背景直接写半透明 rgba 会让 sticky 固定列
    变成半透明，横向滚动时透出下层被遮挡单元格的文字（表现为整行/整列「变透明」+ 文字重叠）；
@@ -1774,28 +1790,28 @@ function onPaginationChange(page: number, pageSize: number): void {
   background-color: var(--va-table-bg-color, var(--va-bg-container-color));
   box-shadow: inset 0 0 0 9999px var(--va-table-header-bg-color, var(--va-fill-color-4));
 }
-.table-wrap {
+.va-table-wrap {
   clear: both;
   max-width: 100%;
-  .table-container {
+  .va-table-container {
     color: var(--va-text-color-1);
     font-size: 14px;
     line-height: 1.5714285714285714;
     background: var(--va-table-bg-color, var(--va-bg-container-color));
     border-radius: 8px 8px 0 0;
-    .table-header {
+    .va-table-header {
       border-radius: 8px 8px 0 0;
       padding: 16px;
       transition: padding 0.3s;
     }
-    .table-footer {
+    .va-table-footer {
       border-radius: 0 0 8px 8px;
       padding: 16px;
       color: var(--va-text-color-1);
       background: var(--va-table-footer-bg-color, var(--va-fill-color-4));
       transition: padding 0.3s;
     }
-    .table-content-container {
+    .va-table-content-container {
       position: relative;
       border-top-left-radius: 8px;
       border-top-right-radius: 8px;
@@ -1816,19 +1832,19 @@ function onPaginationChange(page: number, pageSize: number): void {
         content: '';
         pointer-events: none;
       }
-      .table-head {
+      .va-table-head {
         overflow: hidden;
         border-radius: 8px 8px 0 0;
       }
-      .table-head-sticky {
+      .va-table-head-sticky {
         position: sticky;
         top: 0px;
         z-index: 3;
         background: var(--va-table-bg-color, var(--va-bg-container-color));
       }
-      .table-x-scrollbar-sticky {
+      .va-table-x-scrollbar-sticky {
         overflow: visible;
-        :deep(.rail-horizontal-bottom) {
+        .va-scrollbar-rail-horizontal-bottom {
           position: sticky;
           z-index: 3;
         }
@@ -1857,11 +1873,11 @@ function onPaginationChange(page: number, pageSize: number): void {
         th,
         td {
           border: none;
-          :deep(svg) {
+          svg {
             fill: CurrentColor;
           }
         }
-        .table-th {
+        .va-table-th {
           color: var(--va-text-color-1);
           font-weight: 600;
           text-align: start;
@@ -1876,52 +1892,46 @@ function onPaginationChange(page: number, pageSize: number): void {
           &[colspan]:not([colspan='1']) {
             text-align: center;
           }
-          &.table-cell-sort {
+          &.va-table-cell-sort {
             background: var(--va-table-border-color, var(--va-border-split-color));
           }
         }
-        .table-th-selection {
+        .va-table-th-selection {
           padding-left: 8px;
           padding-right: 8px;
           text-align: center;
-          .table-selection {
+          .va-table-selection {
             height: 22px;
             vertical-align: top;
             display: inline-flex;
             align-items: center;
           }
         }
-        .table-th-ellipsis {
-          overflow: hidden;
-          white-space: nowrap;
-          text-overflow: ellipsis;
-          word-break: keep-all;
-        }
-        .table-cell-has-sorter {
+        .va-table-cell-has-sorter {
           outline: none;
           cursor: pointer;
           transition: all 0.3s;
           &:hover {
             background: var(--va-table-border-color, var(--va-border-split-color));
-            .table-cell-sorter {
-              .table-cell-arrow {
-                &:not(.ascend-arrow, .descend-arrow) {
+            .va-table-cell-sorter {
+              .va-table-cell-arrow {
+                &:not(.va-table-ascend-arrow, .va-table-descend-arrow) {
                   color: var(--va-text-color-2);
                 }
               }
             }
           }
-          .table-cell-sorter {
+          .va-table-cell-sorter {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            .table-cell-title {
+            .va-table-cell-title {
               position: relative;
               z-index: 1;
               flex: 1;
               max-width: calc(100% - 22px);
             }
-            .table-cell-arrow {
+            .va-table-cell-arrow {
               display: inline-flex;
               align-items: center;
               margin-left: 4px;
@@ -1931,38 +1941,38 @@ function onPaginationChange(page: number, pageSize: number): void {
                 fill: currentColor;
               }
             }
-            .ascend-arrow {
+            .va-table-ascend-arrow {
               color: var(--va-cp-table-primary-color, var(--va-primary-color));
             }
-            .descend-arrow {
+            .va-table-descend-arrow {
               color: var(--va-cp-table-primary-color, var(--va-primary-color));
               transform: rotate(180deg);
             }
           }
         }
-        .table-empty {
+        .va-table-empty {
           padding: 16px;
           border-bottom: 1px solid var(--va-table-border-color, var(--va-border-split-color));
-          .table-empty-fixed {
+          .va-table-empty-fixed {
             padding: 16px;
             margin: -16px -17px;
             border-right: 1px solid var(--va-table-border-color, var(--va-border-split-color));
           }
-          .empty {
+          .va-table-empty-inner {
             margin: 32px 0;
           }
         }
-        .table-td {
+        .va-table-td {
           padding: 16px;
           border-bottom: 1px solid var(--va-table-border-color, var(--va-border-split-color));
           transition:
             background-color 0.2s ease,
             box-shadow 0.2s ease,
             padding 0.3s;
-          &.table-cell-sort {
+          &.va-table-cell-sort {
             .solid-fill-header();
           }
-          .expand-btn {
+          .va-table-expand-btn {
             position: relative;
             left: -3px;
             color: inherit;
@@ -2014,7 +2024,7 @@ function onPaginationChange(page: number, pageSize: number): void {
               content: '';
             }
           }
-          .expand-btn-collapsed {
+          .va-table-expand-btn-collapsed {
             &::before {
               transform: rotate(-180deg);
             }
@@ -2022,30 +2032,30 @@ function onPaginationChange(page: number, pageSize: number): void {
               transform: rotate(0deg);
             }
           }
-          .table-expand-row-fixed {
+          .va-table-expand-row-fixed {
             position: relative;
             margin: -16px -16px;
             padding: 16px 16px;
           }
         }
-        .table-cell-align-left {
+        .va-table-cell-align-left {
           text-align: left;
         }
-        .table-cell-align-center {
+        .va-table-cell-align-center {
           text-align: center;
         }
-        .table-cell-align-right {
+        .va-table-cell-align-right {
           text-align: right;
         }
-        .table-cell-fix-left {
+        .va-table-cell-fix-left {
           position: sticky !important;
           z-index: 2;
           background: var(--va-table-bg-color, var(--va-bg-container-color));
         }
-        .table-th.table-cell-fix-left {
+        .va-table-th.va-table-cell-fix-left {
           .solid-fill-header();
         }
-        .table-cell-fix-left-last {
+        .va-table-cell-fix-left-last {
           &::after {
             position: absolute;
             top: 0;
@@ -2058,15 +2068,15 @@ function onPaginationChange(page: number, pageSize: number): void {
             pointer-events: none;
           }
         }
-        .table-cell-fix-right {
+        .va-table-cell-fix-right {
           position: sticky !important;
           z-index: 2;
           background: var(--va-table-bg-color, var(--va-bg-container-color));
         }
-        .table-th.table-cell-fix-right {
+        .va-table-th.va-table-cell-fix-right {
           .solid-fill-header();
         }
-        .table-cell-fix-right-first {
+        .va-table-cell-fix-right-first {
           &::before {
             position: absolute;
             top: 0;
@@ -2081,21 +2091,21 @@ function onPaginationChange(page: number, pageSize: number): void {
         }
         /* 行悬浮底色：fill-4 合成到容器色后的实色，
            必须不透明 —— sticky 固定列用半透明底会透出下层单元格 */
-        .table-td-hover {
+        .va-table-td-hover {
           .solid-fill-header();
         }
-        .table-td-expand {
+        .va-table-td-expand {
           padding-left: 14px;
           padding-right: 14px;
         }
-        .table-td-expand-row {
+        .va-table-td-expand-row {
           .solid-fill-header();
         }
-        .table-td-selection {
+        .va-table-td-selection {
           padding-left: 8px;
           padding-right: 8px;
           text-align: center;
-          .table-selection {
+          .va-table-selection {
             height: 22px;
             vertical-align: top;
             display: inline-flex;
@@ -2104,12 +2114,12 @@ function onPaginationChange(page: number, pageSize: number): void {
         }
       }
     }
-    .table-header + .table-content-container {
+    .va-table-header + .va-table-content-container {
       border-top-left-radius: 0;
       border-top-right-radius: 0;
       table {
         border-radius: 0;
-        .table-th {
+        .va-table-th {
           &:first-child,
           &:last-child {
             border-radius: 0;
@@ -2118,88 +2128,88 @@ function onPaginationChange(page: number, pageSize: number): void {
       }
     }
   }
-  .table-shadow-left {
-    &:not(.table-has-fix-left) {
-      .table-content-container {
+  .va-table-shadow-left {
+    &:not(.va-table-has-fix-left) {
+      .va-table-content-container {
         &::before {
           box-shadow: inset 10px 0 8px -8px var(--va-table-border-color, var(--va-border-split-color));
         }
       }
     }
-    .table-content-container {
-      .table-cell-fix-left-last {
+    .va-table-content-container {
+      .va-table-cell-fix-left-last {
         &::after {
           box-shadow: inset 10px 0 8px -8px var(--va-table-border-color, var(--va-border-split-color));
         }
       }
     }
   }
-  .table-shadow-right {
-    &:not(.table-has-fix-right) {
-      .table-content-container {
+  .va-table-shadow-right {
+    &:not(.va-table-has-fix-right) {
+      .va-table-content-container {
         &::after {
           box-shadow: inset -10px 0 8px -8px var(--va-table-border-color, var(--va-border-split-color));
         }
       }
     }
-    .table-content-container {
-      .table-cell-fix-right-first {
+    .va-table-content-container {
+      .va-table-cell-fix-right-first {
         &::before {
           box-shadow: inset -10px 0 8px -8px var(--va-table-border-color, var(--va-border-split-color));
         }
       }
     }
   }
-  .table-small {
+  .va-table-small {
     font-size: 14px;
-    .table-header,
-    .table-footer {
+    .va-table-header,
+    .va-table-footer {
       padding: 8px;
     }
-    .table-content-container {
+    .va-table-content-container {
       table {
-        .table-th,
-        .table-td {
+        .va-table-th,
+        .va-table-td {
           padding: 8px;
         }
       }
     }
   }
-  .table-middle {
+  .va-table-middle {
     font-size: 14px;
-    .table-header,
-    .table-footer {
+    .va-table-header,
+    .va-table-footer {
       padding: 12px 8px;
     }
-    .table-content-container {
+    .va-table-content-container {
       table {
-        .table-th,
-        .table-td {
+        .va-table-th,
+        .va-table-td {
           padding: 12px 8px;
         }
       }
     }
   }
-  .table-striped {
+  .va-table-striped {
     tbody {
       tr:nth-child(even) {
         /* 悬浮行优先：斑马纹与 hover 同为 fill-color-4，靠 :not 让 hover 的实色底生效 */
-        .table-td:not(.table-td-hover) {
+        .va-table-td:not(.va-table-td-hover) {
           .solid-fill-header();
         }
       }
     }
   }
-  .table-bordered {
-    .table-header {
+  .va-table-bordered {
+    .va-table-header {
       border: 1px solid var(--va-table-border-color, var(--va-border-split-color));
       border-bottom: 0;
     }
-    .table-footer {
+    .va-table-footer {
       border: 1px solid var(--va-table-border-color, var(--va-border-split-color));
       border-top: 0;
     }
-    .table-content-container {
+    .va-table-content-container {
       border: 1px solid var(--va-table-border-color, var(--va-border-split-color));
       border-bottom: 0;
       border-right: 0;
@@ -2209,14 +2219,14 @@ function onPaginationChange(page: number, pageSize: number): void {
           border-right: 1px solid var(--va-table-border-color, var(--va-border-split-color));
         }
       }
-      .table-td {
-        .table-expand-row-fixed {
+      .va-table-td {
+        .va-table-expand-row-fixed {
           margin: -16px -17px;
         }
       }
     }
   }
-  .table-pagination {
+  .va-table-pagination {
     margin: 16px 0;
   }
 }

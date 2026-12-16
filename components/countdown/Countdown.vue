@@ -332,46 +332,46 @@ defineExpose({
 })
 </script>
 <template>
-  <div class="countdown-wrap">
-    <div v-if="showTitle" class="countdown-title" :style="titleStyle">
+  <div class="va-countdown-wrap">
+    <div v-if="showTitle" class="va-countdown-title" :style="titleStyle">
       <slot name="title">{{ title }}</slot>
     </div>
-    <div class="countdown-time">
-      <span v-if="showPrefix" class="time-prefix">
+    <div class="va-countdown-time">
+      <span v-if="showPrefix" class="va-countdown-time-prefix">
         <slot name="prefix">{{ prefix }}</slot>
       </span>
-      <span v-if="showFinish" class="time-value" :style="valueStyle">
+      <span v-if="showFinish" class="va-countdown-time-value" :style="valueStyle">
         <slot name="finish">{{ finish }}</slot>
       </span>
-      <span v-else class="time-value" :style="valueStyle">
+      <span v-else class="va-countdown-time-value" :style="valueStyle">
         <slot v-if="slots.render" name="render" v-bind="timeParts" />
         <component :is="renderNode" v-else-if="renderNode" />
         <template v-else>{{ displayText }}</template>
       </span>
-      <span v-if="showSuffix" class="time-suffix">
+      <span v-if="showSuffix" class="va-countdown-time-suffix">
         <slot name="suffix">{{ suffix }}</slot>
       </span>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.countdown-wrap {
+<style lang="less">
+.va-countdown-wrap {
   display: inline-block;
   line-height: 1.5714285714285714;
-  .countdown-title {
+  .va-countdown-title {
     margin-bottom: 4px;
     color: var(--va-text-color-3);
     font-size: 14px;
   }
-  .countdown-time {
+  .va-countdown-time {
     color: var(--va-text-color-1);
     font-size: 24px;
     font-variant-numeric: tabular-nums; // 数字等宽
-    .time-prefix {
+    .va-countdown-time-prefix {
       display: inline-block;
       margin-right: 4px;
     }
-    .time-value {
+    .va-countdown-time-value {
       display: inline-block;
       direction: ltr;
       /* #render 按「是否提供」判定（见脚本内注释），插槽可能渲染为空：空的行内元素仍会撑起 */
@@ -380,7 +380,7 @@ defineExpose({
         display: none;
       }
     }
-    .time-suffix {
+    .va-countdown-time-suffix {
       display: inline-block;
       margin-left: 4px;
     }

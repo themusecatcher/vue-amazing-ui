@@ -99,7 +99,7 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     margin-top: 8px;
     margin-bottom: 8px;
@@ -156,12 +156,10 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .gutter-row {
-  .grid-col {
-    min-height: 30px;
-    color: #fff;
-    text-align: center;
-    border-radius: 0;
-  }
+  min-height: 30px;
+  color: #fff;
+  text-align: center;
+  border-radius: 0;
   .gutter-box {
     background: #0092ff;
     padding: 8px 0;
@@ -210,12 +208,10 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .gutter-row {
-  .grid-col {
-    min-height: 30px;
-    color: #fff;
-    text-align: center;
-    border-radius: 0;
-  }
+  min-height: 30px;
+  color: #fff;
+  text-align: center;
+  border-radius: 0;
   .gutter-box {
     background: #0092ff;
     padding: 8px 0;
@@ -288,12 +284,10 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .gutter-row {
-  .grid-col {
-    min-height: 30px;
-    color: #fff;
-    text-align: center;
-    border-radius: 0;
-  }
+  min-height: 30px;
+  color: #fff;
+  text-align: center;
+  border-radius: 0;
   .gutter-box {
     background: #0092ff;
     padding: 8px 0;
@@ -366,12 +360,10 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .gutter-row {
-  .grid-col {
-    min-height: 30px;
-    color: #fff;
-    text-align: center;
-    border-radius: 0;
-  }
+  min-height: 30px;
+  color: #fff;
+  text-align: center;
+  border-radius: 0;
   .gutter-box {
     background: #0092ff;
     padding: 8px 0;
@@ -422,7 +414,7 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     margin-top: 8px;
     margin-bottom: 8px;
@@ -535,7 +527,7 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     margin-top: 8px;
     margin-bottom: 8px;
@@ -654,7 +646,7 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     margin-top: 8px;
     margin-bottom: 8px;
@@ -764,7 +756,7 @@ _中间列内容超过容器高：该列把同行其余列一并拉高，并溢�
 </template>
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     color: #fff;
     text-align: center;
@@ -841,7 +833,7 @@ _中间列内容超过容器高：该列把同行其余列一并拉高，并溢�
 </template>
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     margin-top: 8px;
     margin-bottom: 8px;
@@ -880,7 +872,7 @@ _中间列内容超过容器高：该列把同行其余列一并拉高，并溢�
 </template>
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     margin-top: 8px;
     margin-bottom: 8px;
@@ -919,7 +911,7 @@ _中间列内容超过容器高：该列把同行其余列一并拉高，并溢�
 </template>
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     margin-top: 8px;
     margin-bottom: 8px;
@@ -1050,12 +1042,10 @@ const state = reactive({
 </template>
 <style lang="less" scoped>
 .gutter-row {
-  .grid-col {
-    min-height: 30px;
-    color: #fff;
-    text-align: center;
-    border-radius: 0;
-  }
+  min-height: 30px;
+  color: #fff;
+  text-align: center;
+  border-radius: 0;
   .gutter-box {
     background: #0092ff;
     padding: 8px 0;
@@ -1068,7 +1058,7 @@ const state = reactive({
 
 <style lang="less" scoped>
 .row {
-  .grid-col {
+  .va-grid-col {
     min-height: 30px;
     margin-top: 8px;
     margin-bottom: 8px;
@@ -1083,12 +1073,10 @@ const state = reactive({
   }
 }
 .gutter-row {
-  .grid-col {
-    min-height: 30px;
-    color: #fff;
-    text-align: center;
-    border-radius: 0;
-  }
+  min-height: 30px;
+  color: #fff;
+  text-align: center;
+  border-radius: 0;
   .gutter-box {
     background: #0092ff;
     padding: 8px 0;

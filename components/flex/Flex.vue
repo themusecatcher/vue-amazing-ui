@@ -61,8 +61,8 @@ const gapValue = computed(() => {
 <template>
   <component
     :is="component"
-    class="flex-wrap"
-    :class="{ 'flex-vertical': vertical }"
+    class="va-flex-wrap"
+    :class="{ 'va-flex-vertical': vertical }"
     :style="`
       width: ${flexWidth};
       gap: ${gapValue};
@@ -75,8 +75,8 @@ const gapValue = computed(() => {
     <slot></slot>
   </component>
 </template>
-<style lang="less" scoped>
-.flex-wrap {
+<style lang="less">
+.va-flex-wrap {
   display: flex;
   flex-wrap: var(--flex-wrap);
   justify-content: var(--flex-justify);
@@ -88,7 +88,7 @@ const gapValue = computed(() => {
     display: none;
   }
 }
-.flex-vertical {
+.va-flex-vertical {
   flex-direction: column;
 }
 </style>

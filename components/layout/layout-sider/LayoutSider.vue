@@ -190,25 +190,25 @@ function getResponsiveCollapsedWidth(collapsedWidth: LayoutSiderResponsive) {
 </script>
 <template>
   <aside
-    class="layout-sider-wrap"
+    class="va-layout-sider-wrap"
     :class="[
-      `layout-sider-${theme}`,
+      `va-layout-sider-${theme}`,
       {
-        'layout-sider-has-trigger': hasTrigger,
-        'layout-sider-zero-width': zeroWidth,
-        'layout-sider-below': breakpointBroken === true
+        'va-layout-sider-has-trigger': hasTrigger,
+        'va-layout-sider-zero-width': zeroWidth,
+        'va-layout-sider-below': breakpointBroken === true
       }
     ]"
     :style="siderStyle"
   >
-    <div class="layout-sider-children">
+    <div class="va-layout-sider-children">
       <slot></slot>
     </div>
     <template v-if="showTriggerArea">
       <span
         v-if="zeroWidth"
-        class="layout-sider-zero-width-trigger"
-        :class="`layout-sider-zero-width-trigger-${reverseArrow ? 'right' : 'left'}`"
+        class="va-layout-sider-zero-width-trigger"
+        :class="`va-layout-sider-zero-width-trigger-${reverseArrow ? 'right' : 'left'}`"
         :style="zeroWidthTriggerStyle"
         @click="toggleCollapse"
       >
@@ -216,7 +216,7 @@ function getResponsiveCollapsedWidth(collapsedWidth: LayoutSiderResponsive) {
           <component :is="triggerVNode" v-if="hasCustomTrigger" />
           <svg
             v-else
-            class="bars-svg"
+            class="va-layout-sider-bars-svg"
             focusable="false"
             data-icon="bars"
             width="1em"
@@ -231,13 +231,13 @@ function getResponsiveCollapsedWidth(collapsedWidth: LayoutSiderResponsive) {
           </svg>
         </slot>
       </span>
-      <div v-else class="layout-sider-trigger" :style="`width: ${siderWidth}`" @click="toggleCollapse">
+      <div v-else class="va-layout-sider-trigger" :style="`width: ${siderWidth}`" @click="toggleCollapse">
         <slot name="trigger">
           <component :is="triggerVNode" v-if="hasCustomTrigger" />
           <svg
             v-else
-            class="arrow-svg"
-            :class="{ 'rotate-arrow': arrowRotated }"
+            class="va-layout-sider-arrow-svg"
+            :class="{ 'va-layout-sider-rotate-arrow': arrowRotated }"
             focusable="false"
             data-icon="left"
             width="1em"
@@ -255,8 +255,8 @@ function getResponsiveCollapsedWidth(collapsedWidth: LayoutSiderResponsive) {
     </template>
   </aside>
 </template>
-<style lang="less" scoped>
-.layout-sider-wrap {
+<style lang="less">
+.va-layout-sider-wrap {
   position: relative;
   min-width: 0;
   display: flex;
@@ -266,31 +266,31 @@ function getResponsiveCollapsedWidth(collapsedWidth: LayoutSiderResponsive) {
     all 0.2s,
     background 0s;
 }
-.layout-sider-light {
+.va-layout-sider-light {
   background: var(--layout-sider-light-background, var(--va-bg-container-color));
-  .layout-sider-trigger {
+  .va-layout-sider-trigger {
     color: var(--layout-sider-light-trigger-color, var(--va-text-color-1));
     background: var(--layout-sider-light-trigger-background, var(--va-bg-container-color));
   }
-  .layout-sider-zero-width-trigger {
+  .va-layout-sider-zero-width-trigger {
     color: var(--layout-sider-light-trigger-color, var(--va-text-color-1));
     background: var(--layout-sider-light-background, var(--va-bg-container-color));
     border: 1px solid var(--layout-background, var(--va-bg-layout-color));
     border-inline-start: 0;
   }
 }
-.layout-sider-children {
+.va-layout-sider-children {
   flex: 1 1 auto;
   min-height: 0;
   margin-top: -0.1px;
   padding-top: 0.1px;
 }
-.layout-sider-zero-width {
+.va-layout-sider-zero-width {
   > * {
     overflow: hidden;
   }
 }
-.layout-sider-zero-width-trigger {
+.va-layout-sider-zero-width-trigger {
   position: absolute;
   top: 64px;
   right: -40px;
@@ -323,7 +323,7 @@ function getResponsiveCollapsedWidth(collapsedWidth: LayoutSiderResponsive) {
     background: rgba(255, 255, 255, 0.2);
   }
 }
-.layout-sider-zero-width-trigger-right {
+.va-layout-sider-zero-width-trigger-right {
   right: auto;
   left: -40px;
   border-start-start-radius: 6px;
@@ -331,7 +331,7 @@ function getResponsiveCollapsedWidth(collapsedWidth: LayoutSiderResponsive) {
   border-end-end-radius: 0;
   border-end-start-radius: 6px;
 }
-.layout-sider-trigger {
+.va-layout-sider-trigger {
   position: sticky;
   bottom: 0;
   z-index: 1;
@@ -345,14 +345,14 @@ function getResponsiveCollapsedWidth(collapsedWidth: LayoutSiderResponsive) {
   cursor: pointer;
   transition: all 0.2s;
 }
-.bars-svg,
-.arrow-svg {
+.va-layout-sider-bars-svg,
+.va-layout-sider-arrow-svg {
   fill: currentColor;
 }
-.arrow-svg {
+.va-layout-sider-arrow-svg {
   transition: all 0.2s;
 }
-.rotate-arrow {
+.va-layout-sider-rotate-arrow {
   transform: rotateY(180deg);
 }
 </style>

@@ -54,7 +54,7 @@ if (typeof props.baseZIndex === 'number') {
 </script>
 <template>
   <slot v-if="abstract"></slot>
-  <component v-else :is="tag" class="config-provider-wrap" :style="scopeStyle" :data-va-mode="scopeMode">
+  <component v-else :is="tag" class="va-config-provider-wrap" :style="scopeStyle" :data-va-mode="scopeMode">
     <slot></slot>
   </component>
 </template>

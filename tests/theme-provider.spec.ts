@@ -144,7 +144,7 @@ describe('ConfigProvider 主题域', () => {
       props: { abstract: false, theme: { seed: { primary: RED }, mode: 'dark' } }
     })
     await nextTick()
-    const wrap = wrapper.find('.config-provider-wrap').element as HTMLElement
+    const wrap = wrapper.find('.va-config-provider-wrap').element as HTMLElement
     expect(wrap.style.getPropertyValue('--va-primary-color')).toBe(
       derive({ primary: RED }, 'dark')['--va-primary-color']
     )
@@ -245,7 +245,7 @@ describe('嵌套 ConfigProvider 的作用域隔离', () => {
     })
     await nextTick()
 
-    const wraps = wrapper.findAll('.config-provider-wrap')
+    const wraps = wrapper.findAll('.va-config-provider-wrap')
     expect(wraps).toHaveLength(2)
     expect((wraps[0].element as HTMLElement).style.getPropertyValue('--va-primary-color')).toBe(RED)
     expect((wraps[1].element as HTMLElement).style.getPropertyValue('--va-primary-color')).toBe(GREEN)
@@ -267,7 +267,7 @@ describe('嵌套 ConfigProvider 的作用域隔离', () => {
     })
     await nextTick()
 
-    const inner = wrapper.findAll('.config-provider-wrap')[1].element as HTMLElement
+    const inner = wrapper.findAll('.va-config-provider-wrap')[1].element as HTMLElement
     expect(inner.getAttribute(MODE_ATTRIBUTE)).toBe('dark')
     expect(inner.style.getPropertyValue('--va-bg-container-color')).toBe(
       derive({ primary: GREEN }, 'dark')['--va-bg-container-color']
@@ -284,7 +284,7 @@ describe('嵌套 ConfigProvider 的作用域隔离', () => {
     })
     await nextTick()
 
-    const inner = wrapper.findAll('.config-provider-wrap')[1].element as HTMLElement
+    const inner = wrapper.findAll('.va-config-provider-wrap')[1].element as HTMLElement
     expect(inner.getAttribute(MODE_ATTRIBUTE)).toBe('dark')
     expect(inner.style.getPropertyValue('--va-primary-color')).toBe(
       derive({ primary: RED }, 'dark')['--va-primary-color']
@@ -301,7 +301,7 @@ describe('嵌套 ConfigProvider 的作用域隔离', () => {
     })
     await nextTick()
 
-    const inner = wrapper.findAll('.config-provider-wrap')[1].element as HTMLElement
+    const inner = wrapper.findAll('.va-config-provider-wrap')[1].element as HTMLElement
     expect(inner.style.getPropertyValue('--va-primary-color')).toBe(GREEN)
   })
 
@@ -319,7 +319,7 @@ describe('嵌套 ConfigProvider 的作用域隔离', () => {
     })
     await nextTick()
 
-    const inner = wrapper.findAll('.config-provider-wrap')[1].element as HTMLElement
+    const inner = wrapper.findAll('.va-config-provider-wrap')[1].element as HTMLElement
     expect(inner.getAttribute(MODE_ATTRIBUTE)).toBe('light')
     expect(inner.style.getPropertyValue('--va-bg-container-color')).toBe(
       derive({ primary: RED }, 'light')['--va-bg-container-color']
@@ -358,7 +358,7 @@ describe('嵌套 ConfigProvider 的作用域隔离', () => {
       slots: { default: () => h('span', 'content') }
     })
     await nextTick()
-    const wrap = wrapper.find('.config-provider-wrap').element as HTMLElement
+    const wrap = wrapper.find('.va-config-provider-wrap').element as HTMLElement
     expect(wrap.getAttribute(MODE_ATTRIBUTE)).toBe('dark')
     expect(wrap.style.getPropertyValue('--va-primary-color')).toBe(
       derive({ primary: RED }, 'dark')['--va-primary-color']
@@ -370,7 +370,7 @@ describe('嵌套 ConfigProvider 的作用域隔离', () => {
   it('只切 mode 且 abstract: false：只写 data-va-mode，不写内联变量（交给静态表）', async () => {
     const wrapper = mount(ConfigProvider, { props: { abstract: false, theme: { mode: 'dark' } } })
     await nextTick()
-    const wrap = wrapper.find('.config-provider-wrap').element as HTMLElement
+    const wrap = wrapper.find('.va-config-provider-wrap').element as HTMLElement
     expect(wrap.getAttribute(MODE_ATTRIBUTE)).toBe('dark')
     expect(wrap.style.length).toBe(0)
     expect(htmlStyle().length).toBe(0)

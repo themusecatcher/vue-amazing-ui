@@ -82,7 +82,7 @@ function slideOffset(el: HTMLElement): number {
 }
 
 function slideEl(wrapper: CarouselWrapper): HTMLElement {
-  return wrapper.find('.carousel-flex-wrap').element as HTMLElement
+  return wrapper.find('.va-carousel-flex-wrap').element as HTMLElement
 }
 
 function inst(wrapper: CarouselWrapper): CarouselInst {
@@ -90,12 +90,12 @@ function inst(wrapper: CarouselWrapper): CarouselInst {
 }
 
 function slideWraps(wrapper: CarouselWrapper) {
-  return wrapper.findAll('.image-wrap')
+  return wrapper.findAll('.va-carousel-image-wrap')
 }
 
-/** 第 index 个轮播项是否仍处于加载态（Spin 加载中会给内容加 spin-blur） */
+/** 第 index 个轮播项是否仍处于加载态（Spin 加载中会给内容加 va-spin-blur） */
 function isSpinning(wrapper: CarouselWrapper, index: number): boolean {
-  return slideWraps(wrapper)[index].find('.spin-blur').exists()
+  return slideWraps(wrapper)[index].find('.va-spin-blur').exists()
 }
 
 /*
@@ -150,7 +150,7 @@ describe('Carousel 状态与可访问性', () => {
     const wrapper = await mountCarousel()
     // 轨道顺序：末图副本 + a / b / c + 两张首图副本，初始全部处于加载态
     expect(slideWraps(wrapper).length).toBe(6)
-    expect(wrapper.findAll('.spin-blur').length).toBe(6)
+    expect(wrapper.findAll('.va-spin-blur').length).toBe(6)
 
     await slideWraps(wrapper)[1].find('img').trigger('error')
     await nextTick()
@@ -158,7 +158,7 @@ describe('Carousel 状态与可访问性', () => {
     expect(isSpinning(wrapper, 1)).toBe(false)
     expect(isSpinning(wrapper, 4)).toBe(false)
     expect(isSpinning(wrapper, 5)).toBe(false)
-    expect(wrapper.findAll('.spin-blur').length).toBe(3)
+    expect(wrapper.findAll('.va-spin-blur').length).toBe(3)
     wrapper.unmount()
   })
 
@@ -206,7 +206,7 @@ describe('Carousel 状态与可访问性', () => {
 
   it('方向键切换并阻止默认行为，Tab 键保持默认行为', async () => {
     const wrapper = await mountCarousel()
-    const arrow = wrapper.find('.arrow-left')
+    const arrow = wrapper.find('.va-carousel-arrow-left')
     const tabEvent = new KeyboardEvent('keydown', { key: 'Tab', cancelable: true, bubbles: true })
     arrow.element.dispatchEvent(tabEvent)
     // 旧实现的无条件 prevent 会吞掉 Tab，使焦点无法从箭头移出
@@ -222,19 +222,19 @@ describe('Carousel 状态与可访问性', () => {
 
   it('图片不足两张时不渲染箭头，避免出现点击无反应的控件', async () => {
     const empty = await mountCarousel({ images: [] })
-    expect(empty.find('.arrow-left').exists()).toBe(false)
-    expect(empty.find('.arrow-right').exists()).toBe(false)
+    expect(empty.find('.va-carousel-arrow-left').exists()).toBe(false)
+    expect(empty.find('.va-carousel-arrow-right').exists()).toBe(false)
     empty.unmount()
 
     const single = await mountCarousel({ images: [{ src: 'a.png' }] })
-    expect(single.find('.arrow-left').exists()).toBe(false)
-    expect(single.find('.arrow-right').exists()).toBe(false)
+    expect(single.find('.va-carousel-arrow-left').exists()).toBe(false)
+    expect(single.find('.va-carousel-arrow-right').exists()).toBe(false)
     single.unmount()
 
     // 可切换时才渲染箭头
     const multi = await mountCarousel()
-    expect(multi.find('.arrow-left').exists()).toBe(true)
-    expect(multi.find('.arrow-right').exists()).toBe(true)
+    expect(multi.find('.va-carousel-arrow-left').exists()).toBe(true)
+    expect(multi.find('.va-carousel-arrow-right').exists()).toBe(true)
     multi.unmount()
   })
 
@@ -332,7 +332,7 @@ function stubReducedMotion(): () => void {
 }
 
 function carouselRoot(wrapper: CarouselWrapper): HTMLElement {
-  return wrapper.find('.carousel-wrap').element as HTMLElement
+  return wrapper.find('.va-carousel-wrap').element as HTMLElement
 }
 
 /*
@@ -545,10 +545,10 @@ describe('Carousel 新增能力（P2）', () => {
     expect(wrapper.find('.my-prev').text()).toBe('1/3')
     expect(wrapper.find('.my-next').exists()).toBe(true)
     expect(wrapper.find('.my-dots').text()).toBe('1/3')
-    expect(wrapper.find('.arrow-left').classes()).toContain('arrow-custom')
+    expect(wrapper.find('.va-carousel-arrow-left').classes()).toContain('va-carousel-arrow-custom')
     // 自定义插槽替换默认内容
-    expect(wrapper.find('.arrow-icon').exists()).toBe(false)
-    expect(wrapper.find('.dot-item').exists()).toBe(false)
+    expect(wrapper.find('.va-carousel-arrow-icon').exists()).toBe(false)
+    expect(wrapper.find('.va-carousel-dot-item').exists()).toBe(false)
     wrapper.unmount()
   })
 })

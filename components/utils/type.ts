@@ -1,4 +1,5 @@
 import type { App, Plugin, Component } from 'vue'
+import { toKebabPascalName } from './style-deps'
 
 /**
  * 字面量联合 + 任意字符串
@@ -33,7 +34,13 @@ export const withInstall = <T extends Component>(comp: T, name?: string) => {
   c.install = function (app: App) {
     if (!raw) return
     // 只注册 VaXxx：不再注册旧名
-    app.component(`${COMPONENT_PREFIX}${raw}`, comp)
+    const name = `${COMPONENT_PREFIX}${raw}`
+    app.component(name, comp)
+    // 连续大写缩写（如 QRCode）：Vue 会把 <va-qr-code> 解析为 VaQrCode，补注册 kebab 解析别名
+    const alias = `${COMPONENT_PREFIX}${toKebabPascalName(raw)}`
+    if (alias !== name) {
+      app.component(alias, comp)
+    }
   }
   return comp as T & Plugin
 }

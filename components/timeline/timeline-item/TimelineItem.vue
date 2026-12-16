@@ -58,64 +58,64 @@ const headStyle = computed(() => {
 const itemClasses = computed(() => {
   return [
     {
-      'timeline-item-has-label': showLabel.value,
-      'timeline-item-left': props.position === 'left',
-      'timeline-item-right': props.position === 'right'
+      'va-timeline-item-has-label': showLabel.value,
+      'va-timeline-item-left': props.position === 'left',
+      'va-timeline-item-right': props.position === 'right'
     },
-    props.lineType === undefined ? [] : [`timeline-item-line-${props.lineType}`]
+    props.lineType === undefined ? [] : [`va-timeline-item-line-${props.lineType}`]
   ]
 })
 </script>
 <template>
-  <li class="timeline-item-wrap" :class="itemClasses">
-    <div v-if="showLabel" class="timeline-item-label">
+  <li class="va-timeline-item-wrap" :class="itemClasses">
+    <div v-if="showLabel" class="va-timeline-item-label">
       <slot v-if="slotsExist.label" name="label"></slot>
       <template v-else>{{ label }}</template>
     </div>
-    <div class="timeline-item-tail"></div>
-    <div class="timeline-item-head" :class="{ 'timeline-item-head-custom': slotsExist.dot }" :style="headStyle">
+    <div class="va-timeline-item-tail"></div>
+    <div class="va-timeline-item-head" :class="{ 'va-timeline-item-head-custom': slotsExist.dot }" :style="headStyle">
       <slot v-if="slotsExist.dot" name="dot"></slot>
-      <span v-else class="timeline-item-head-dot"></span>
+      <span v-else class="va-timeline-item-head-dot"></span>
     </div>
-    <div class="timeline-item-content">
-      <div v-if="showTitle" class="timeline-item-content-title">
+    <div class="va-timeline-item-content">
+      <div v-if="showTitle" class="va-timeline-item-content-title">
         <slot v-if="slotsExist.title" name="title"></slot>
         <template v-else>{{ title }}</template>
       </div>
-      <div class="timeline-item-content-body">
+      <div class="va-timeline-item-content-body">
         <slot v-if="slotsExist.default" name="default"></slot>
         <template v-else>{{ content }}</template>
       </div>
-      <div v-if="showFooter" class="timeline-item-content-footer">
+      <div v-if="showFooter" class="va-timeline-item-content-footer">
         <slot v-if="slotsExist.footer" name="footer"></slot>
         <template v-else>{{ time }}</template>
       </div>
     </div>
   </li>
 </template>
-<style lang="less" scoped>
-.timeline-item-wrap {
+<style lang="less">
+.va-timeline-item-wrap {
   position: relative;
   min-height: var(--timeline-line-height, 22px);
   margin: 0;
   list-style: none;
-  &.timeline-item-line-solid {
+  &.va-timeline-item-line-solid {
     --timeline-line-type: solid;
   }
-  &.timeline-item-line-dashed {
+  &.va-timeline-item-line-dashed {
     --timeline-line-type: dashed;
   }
-  &.timeline-item-line-dotted {
+  &.va-timeline-item-line-dotted {
     --timeline-line-type: dotted;
   }
 }
-.timeline-item-label {
+.va-timeline-item-label {
   display: block;
   margin-bottom: 4px;
   font-size: var(--timeline-meta-font-size, 12px);
   color: var(--va-text-color-3);
 }
-.timeline-item-tail {
+.va-timeline-item-tail {
   position: absolute;
   top: calc(
     (var(--timeline-line-height, 22px) + var(--timeline-head-size, 10px)) / 2 - var(--timeline-content-offset, 7px)
@@ -125,7 +125,7 @@ const itemClasses = computed(() => {
   border-left: var(--timeline-line-width, 2px) var(--timeline-line-type, solid)
     var(--timeline-line-color, var(--va-border-split-color));
 }
-.timeline-item-head {
+.va-timeline-item-head {
   position: absolute;
   top: calc(
     (var(--timeline-line-height, 22px) - var(--timeline-head-size, 10px)) / 2 - var(--timeline-content-offset, 7px)
@@ -139,10 +139,10 @@ const itemClasses = computed(() => {
   width: var(--timeline-head-size, 10px);
   height: var(--timeline-head-size, 10px);
 }
-.timeline-item-head-custom {
+.va-timeline-item-head-custom {
   color: var(--timeline-dot-color, inherit);
 }
-.timeline-item-head-dot {
+.va-timeline-item-head-dot {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -151,93 +151,100 @@ const itemClasses = computed(() => {
   border-radius: 50%;
   background: var(--timeline-head-bg, var(--va-bg-container-color));
 }
-.timeline-item-content {
+.va-timeline-item-content {
   position: relative;
   top: calc(-1 * var(--timeline-content-offset, 7px));
   margin-left: calc(var(--timeline-head-size, 10px) + var(--timeline-content-gap, 16px));
   word-break: break-word;
 }
-.timeline-item-content-title {
+.va-timeline-item-content-title {
   margin-bottom: 6px;
   font-size: var(--timeline-title-font-size, 14px);
   font-weight: 500;
 }
-.timeline-item-content-footer {
+.va-timeline-item-content-footer {
   margin-top: 6px;
   font-size: var(--timeline-meta-font-size, 12px);
   color: var(--va-text-color-3);
 }
-.timeline-right > .timeline-item-wrap {
-  .timeline-item-tail {
+.va-timeline-right > .va-timeline-item-wrap {
+  .va-timeline-item-tail {
     right: calc((var(--timeline-head-size, 10px) - var(--timeline-line-width, 2px)) / 2);
     left: auto;
   }
-  .timeline-item-head {
+  .va-timeline-item-head {
     right: 0;
     left: auto;
   }
-  .timeline-item-content {
+  .va-timeline-item-content {
     margin-right: calc(var(--timeline-head-size, 10px) + var(--timeline-content-gap, 16px));
     margin-left: 0;
     text-align: end;
   }
 }
-.timeline-alternate:not(.timeline-horizontal) > .timeline-item-wrap {
-  .timeline-item-tail,
-  .timeline-item-head {
+.va-timeline-alternate:not(.va-timeline-horizontal) > .va-timeline-item-wrap {
+  .va-timeline-item-tail,
+  .va-timeline-item-head {
     right: auto;
     left: 50%;
     transform: translateX(-50%);
   }
-  .timeline-item-head-custom {
+  .va-timeline-item-head-custom {
     transform: translate(-50%, -50%);
   }
-  .timeline-item-content {
+  .va-timeline-item-content {
     width: calc(50% - var(--timeline-alt-offset, 12px));
     margin-left: calc(50% + var(--timeline-alt-offset, 12px));
     text-align: start;
   }
 }
-.timeline-alternate:not(.timeline-horizontal) > .timeline-item-wrap:nth-child(even) > .timeline-item-content {
+.va-timeline-alternate:not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap:nth-child(even)
+  > .va-timeline-item-content {
   margin-left: 0;
   text-align: end;
 }
-.timeline-alternate.timeline-start-left:not(.timeline-horizontal)
-  > .timeline-item-wrap:nth-child(odd)
-  > .timeline-item-content {
+.va-timeline-alternate.va-timeline-start-left:not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap:nth-child(odd)
+  > .va-timeline-item-content {
   margin-left: 0;
   text-align: end;
 }
-.timeline-alternate.timeline-start-left:not(.timeline-horizontal)
-  > .timeline-item-wrap:nth-child(even)
-  > .timeline-item-content {
+.va-timeline-alternate.va-timeline-start-left:not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap:nth-child(even)
+  > .va-timeline-item-content {
   margin-left: calc(50% + var(--timeline-alt-offset, 12px));
   text-align: start;
 }
-/* 分栏判定只认直接子项（> .timeline-item-wrap.*）：嵌套时间轴的内层 label 不影响外层布局 */
-.timeline-alternate.timeline-wrap:not(.timeline-horizontal):not(:has(> .timeline-item-wrap.timeline-item-has-label))
-  > .timeline-item-wrap.timeline-item-right
-  > .timeline-item-content {
+/* 分栏判定只认直接子项（> .va-timeline-item-wrap.*）：嵌套时间轴的内层 label 不影响外层布局 */
+.va-timeline-alternate.va-timeline-wrap:not(.va-timeline-horizontal):not(
+    :has(> .va-timeline-item-wrap.va-timeline-item-has-label)
+  )
+  > .va-timeline-item-wrap.va-timeline-item-right
+  > .va-timeline-item-content {
   margin-left: calc(50% + var(--timeline-alt-offset, 12px));
   text-align: start;
 }
-.timeline-alternate.timeline-wrap:not(.timeline-horizontal):not(:has(> .timeline-item-wrap.timeline-item-has-label))
-  > .timeline-item-wrap.timeline-item-left
-  > .timeline-item-content {
+.va-timeline-alternate.va-timeline-wrap:not(.va-timeline-horizontal):not(
+    :has(> .va-timeline-item-wrap.va-timeline-item-has-label)
+  )
+  > .va-timeline-item-wrap.va-timeline-item-left
+  > .va-timeline-item-content {
   margin-left: 0;
   text-align: end;
 }
-.timeline-wrap:has(> .timeline-item-wrap.timeline-item-has-label):not(.timeline-horizontal) > .timeline-item-wrap {
-  .timeline-item-tail,
-  .timeline-item-head {
+.va-timeline-wrap:has(> .va-timeline-item-wrap.va-timeline-item-has-label):not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap {
+  .va-timeline-item-tail,
+  .va-timeline-item-head {
     right: auto;
     left: 50%;
     transform: translateX(-50%);
   }
-  .timeline-item-head-custom {
+  .va-timeline-item-head-custom {
     transform: translate(-50%, -50%);
   }
-  .timeline-item-label {
+  .va-timeline-item-label {
     position: absolute;
     top: calc(-1 * var(--timeline-content-offset, 7px));
     left: 0;
@@ -246,71 +253,75 @@ const itemClasses = computed(() => {
     line-height: var(--timeline-line-height, 22px);
     text-align: end;
   }
-  .timeline-item-content {
+  .va-timeline-item-content {
     width: calc(50% - var(--timeline-alt-offset, 12px));
     margin-right: 0;
     margin-left: calc(50% + var(--timeline-alt-offset, 12px));
     text-align: start;
   }
 }
-.timeline-wrap:has(> .timeline-item-wrap.timeline-item-has-label):not(.timeline-horizontal):where(.timeline-right)
-  > .timeline-item-wrap {
-  .timeline-item-label {
+.va-timeline-wrap:has(> .va-timeline-item-wrap.va-timeline-item-has-label):not(.va-timeline-horizontal):where(
+    .va-timeline-right
+  )
+  > .va-timeline-item-wrap {
+  .va-timeline-item-label {
     right: 0;
     left: auto;
     text-align: start;
   }
-  .timeline-item-content {
+  .va-timeline-item-content {
     margin-right: calc(50% + var(--timeline-alt-offset, 12px));
     margin-left: 0;
     text-align: end;
   }
 }
-.timeline-wrap:has(> .timeline-item-wrap.timeline-item-has-label):not(.timeline-horizontal):where(.timeline-alternate)
-  > .timeline-item-wrap:nth-child(even) {
-  .timeline-item-label {
+.va-timeline-wrap:has(> .va-timeline-item-wrap.va-timeline-item-has-label):not(.va-timeline-horizontal):where(
+    .va-timeline-alternate
+  )
+  > .va-timeline-item-wrap:nth-child(even) {
+  .va-timeline-item-label {
     right: 0;
     left: auto;
     text-align: start;
   }
-  .timeline-item-content {
+  .va-timeline-item-content {
     margin-right: calc(50% + var(--timeline-alt-offset, 12px));
     margin-left: 0;
     text-align: end;
   }
 }
-.timeline-wrap:has(> .timeline-item-wrap.timeline-item-has-label):not(
-    .timeline-horizontal
-  ).timeline-alternate.timeline-start-left
-  > .timeline-item-wrap:nth-child(odd) {
-  .timeline-item-label {
+.va-timeline-wrap:has(> .va-timeline-item-wrap.va-timeline-item-has-label):not(
+    .va-timeline-horizontal
+  ).va-timeline-alternate.va-timeline-start-left
+  > .va-timeline-item-wrap:nth-child(odd) {
+  .va-timeline-item-label {
     right: 0;
     left: auto;
     text-align: start;
   }
-  .timeline-item-content {
+  .va-timeline-item-content {
     margin-right: calc(50% + var(--timeline-alt-offset, 12px));
     margin-left: 0;
     text-align: end;
   }
 }
-.timeline-wrap:has(> .timeline-item-wrap.timeline-item-has-label):not(
-    .timeline-horizontal
-  ).timeline-alternate.timeline-start-left
-  > .timeline-item-wrap:nth-child(even) {
-  .timeline-item-label {
+.va-timeline-wrap:has(> .va-timeline-item-wrap.va-timeline-item-has-label):not(
+    .va-timeline-horizontal
+  ).va-timeline-alternate.va-timeline-start-left
+  > .va-timeline-item-wrap:nth-child(even) {
+  .va-timeline-item-label {
     right: auto;
     left: 0;
     text-align: end;
   }
-  .timeline-item-content {
+  .va-timeline-item-content {
     margin-right: 0;
     margin-left: calc(50% + var(--timeline-alt-offset, 12px));
     text-align: start;
   }
 }
 /* 遮罩色取 --timeline-head-bg（默认容器色），页面底色与容器色不一致时由页面覆盖该变量 */
-.timeline-item-head-custom {
+.va-timeline-item-head-custom {
   top: calc(var(--timeline-line-height, 22px) / 2 - var(--timeline-content-offset, 7px));
   left: calc(var(--timeline-head-size, 10px) / 2);
   width: auto;
@@ -322,25 +333,25 @@ const itemClasses = computed(() => {
   border-radius: 0;
   transform: translate(-50%, -50%);
 }
-.timeline-right > .timeline-item-wrap > .timeline-item-head-custom {
+.va-timeline-right > .va-timeline-item-wrap > .va-timeline-item-head-custom {
   right: auto;
   left: calc(100% - var(--timeline-head-size, 10px) / 2);
 }
 /* 不与 :has() 选择器共用逗号列表：不支持 :has() 的浏览器会整条丢弃，连累左对齐规则 */
-.timeline-alternate > .timeline-item-wrap > .timeline-item-head-custom {
+.va-timeline-alternate > .va-timeline-item-wrap > .va-timeline-item-head-custom {
   right: auto;
   left: 50%;
 }
-.timeline-wrap:has(> .timeline-item-wrap.timeline-item-has-label):not(.timeline-horizontal)
-  > .timeline-item-wrap
-  > .timeline-item-head-custom {
+.va-timeline-wrap:has(> .va-timeline-item-wrap.va-timeline-item-has-label):not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap
+  > .va-timeline-item-head-custom {
   right: auto;
   left: 50%;
 }
-.timeline-wrap.timeline-horizontal > .timeline-item-wrap {
+.va-timeline-wrap.va-timeline-horizontal > .va-timeline-item-wrap {
   flex: 0 0 auto;
   min-height: 0;
-  .timeline-item-tail {
+  .va-timeline-item-tail {
     top: calc(var(--timeline-head-size, 10px) / 2 - var(--timeline-line-width, 2px) / 2);
     right: auto;
     left: var(--timeline-head-size, 10px);
@@ -351,25 +362,25 @@ const itemClasses = computed(() => {
       var(--timeline-line-color, var(--va-border-split-color));
     border-left: 0;
   }
-  .timeline-item-head {
+  .va-timeline-item-head {
     top: 0;
     right: auto;
     left: 0;
     transform: none;
   }
-  .timeline-item-head-custom {
+  .va-timeline-item-head-custom {
     top: calc(var(--timeline-head-size, 10px) / 2);
     right: auto;
     left: calc(var(--timeline-head-size, 10px) / 2);
     transform: translate(-50%, -50%);
   }
-  .timeline-item-label {
+  .va-timeline-item-label {
     position: static;
     width: auto;
     margin-bottom: 4px;
     text-align: start;
   }
-  .timeline-item-content {
+  .va-timeline-item-content {
     top: auto;
     width: auto;
     margin-top: calc(var(--timeline-head-size, 10px) + 12px);
@@ -379,39 +390,45 @@ const itemClasses = computed(() => {
   }
 }
 /* 收尾留白与项间距是两种语义（节点节奏 / 整轴收尾），独立成变量后嵌套实例才能只关掉收尾而不动节奏 */
-.timeline-wrap:not(.timeline-horizontal):not(.timeline-reverse) > .timeline-item-wrap:last-child {
+.va-timeline-wrap:not(.va-timeline-horizontal):not(.va-timeline-reverse) > .va-timeline-item-wrap:last-child {
   padding-bottom: var(--timeline-end-gap, var(--timeline-gap, 20px));
 }
-.timeline-wrap.timeline-reverse:not(.timeline-horizontal) > .timeline-item-wrap:first-child {
+.va-timeline-wrap.va-timeline-reverse:not(.va-timeline-horizontal) > .va-timeline-item-wrap:first-child {
   padding-bottom: var(--timeline-end-gap, var(--timeline-gap, 20px));
 }
-.timeline-wrap:not(.timeline-reverse):not(.timeline-horizontal)
-  > .timeline-item-wrap:last-child:not(.timeline-item-pending)
-  > .timeline-item-content,
-.timeline-wrap.timeline-pending:not(.timeline-reverse):not(.timeline-horizontal)
-  > .timeline-item-wrap:nth-last-child(2)
-  > .timeline-item-content,
-.timeline-wrap.timeline-reverse:not(.timeline-horizontal) > .timeline-item-wrap:first-child > .timeline-item-content,
-.timeline-wrap.timeline-reverse.timeline-pending:not(.timeline-horizontal)
-  > .timeline-item-wrap:last-child
-  > .timeline-item-content {
+.va-timeline-wrap:not(.va-timeline-reverse):not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap:last-child:not(.va-timeline-item-pending)
+  > .va-timeline-item-content,
+.va-timeline-wrap.va-timeline-pending:not(.va-timeline-reverse):not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap:nth-last-child(2)
+  > .va-timeline-item-content,
+.va-timeline-wrap.va-timeline-reverse:not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap:first-child
+  > .va-timeline-item-content,
+.va-timeline-wrap.va-timeline-reverse.va-timeline-pending:not(.va-timeline-horizontal)
+  > .va-timeline-item-wrap:last-child
+  > .va-timeline-item-content {
   min-height: var(--timeline-last-content-min-height, 48px);
 }
-.timeline-wrap > .timeline-item-wrap:last-child > .timeline-item-tail {
+.va-timeline-wrap > .va-timeline-item-wrap:last-child > .va-timeline-item-tail {
   display: none;
 }
-.timeline-wrap.timeline-pending:not(.timeline-reverse) > .timeline-item-wrap:nth-last-child(2) > .timeline-item-tail {
+.va-timeline-wrap.va-timeline-pending:not(.va-timeline-reverse)
+  > .va-timeline-item-wrap:nth-last-child(2)
+  > .va-timeline-item-tail {
   display: block;
   --timeline-line-type: dotted;
 }
-.timeline-wrap.timeline-reverse > .timeline-item-wrap:first-child > .timeline-item-tail {
+.va-timeline-wrap.va-timeline-reverse > .va-timeline-item-wrap:first-child > .va-timeline-item-tail {
   display: none;
 }
-.timeline-wrap.timeline-pending.timeline-reverse > .timeline-item-wrap:last-child > .timeline-item-tail {
+.va-timeline-wrap.va-timeline-pending.va-timeline-reverse > .va-timeline-item-wrap:last-child > .va-timeline-item-tail {
   display: block;
   --timeline-line-type: dotted;
 }
-.timeline-wrap.timeline-horizontal.timeline-reverse > .timeline-item-wrap:last-child > .timeline-item-tail {
+.va-timeline-wrap.va-timeline-horizontal.va-timeline-reverse
+  > .va-timeline-item-wrap:last-child
+  > .va-timeline-item-tail {
   display: block;
 }
 </style>
