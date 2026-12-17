@@ -283,37 +283,3 @@ export const stylelessComponents: ComponentName[] = [
 export function isComponentName(name: string): name is ComponentName {
   return name in componentsMap
 }
-
-/**
- * 连续大写缩写组件名的 kebab-Pascal 别名
- *
- * Vue 解析 `<va-qr-code>` 时会转成 `VaQrCode`（而不是 `VaQRCode`），
- * 因此需要把别名映射回真实组件名 `QRCode`；普通组件名原样返回。
- */
-export function toKebabPascalName(name: string): string {
-  const kebab = name
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .toLowerCase()
-  return kebab
-    .split('-')
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join('')
-}
-
-const componentNameAliases: Record<string, ComponentName> = {}
-;(Object.keys(componentsMap) as ComponentName[]).forEach((name) => {
-  const alias = toKebabPascalName(name)
-  if (alias !== name) {
-    componentNameAliases[alias] = name
-  }
-})
-
-/** 按导出名或 kebab-Pascal 别名解析组件名 */
-export function resolveComponentName(name: string): ComponentName | undefined {
-  if (isComponentName(name)) {
-    return name
-  }
-  return componentNameAliases[name]
-}

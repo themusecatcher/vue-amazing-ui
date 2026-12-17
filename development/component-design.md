@@ -25,14 +25,14 @@
 
 ## 命名空间约定
 
-组件库对外暴露的全局名字统一带库前缀，避免与宿主应用或其它组件库撞名。当前维护两类前缀：全局组件名用大写 `Va`（`components/utils/type.ts` 的 `COMPONENT_PREFIX`），CSS 类名用小写 `va-`（`components/utils/namespace.ts` 的 `PREFIX`），两者分别定义、互不推导。
+组件库对外暴露的全局名字统一带库前缀，避免与宿主应用或其它组件库撞名。当前维护两类前缀：全局组件名用大写 `Va`（`components/utils/type.ts` 的 `COMPONENT_PREFIX`），CSS 类名用小写 `va-`（命名约定，由 `scripts/verify-namespace.ts` 门禁守护），两者分别定义、互不推导。
 
 ### 组件注册名
 
 - 全局注册名 = `Va` + 组件 PascalName：`Button` → `VaButton`、`CheckboxGroup` → `VaCheckboxGroup`。`app.use(VueAmazingUI)` 与单组件 `app.use(Button)` 均经 `withInstall` 包装，只注册 `VaXxx`；文档与演示模板统一使用 kebab-case 写法（如 `<va-button>`，与 naive-ui / antdv 演示一致），PascalCase 写法同样可用。
 - 导出名与类型名不变：`import { Button, type ButtonProps } from 'vue-amazing-ui'`；`Button` 是导出名，不是全局注册名。
-- **不保留旧名别名**（D3/D8）：不再注册 `Button`。理由：宿主的同名组件会与库组件发生全局冲突；双名并存还会让迁移状态不可见。只注册 `VaXxx` 时，漏改的模板会立刻得到 `Failed to resolve component: Button` 的响亮失败，而不是静默命中旧别名。`VueAmazingUIResolver` 默认只接受 `Va` 前缀（`prefix` 选项可改为其它 PascalCase 前缀，仅作用于自动按需引入，空串等假值回退 `Va`；命中时返回短导出名供 unplugin 生成 `import { Button }`），未命中返回 `undefined`，不加旧键回退。
-- 局部注册不受影响（D16）：`<script setup>` 中 `import { Button }` 后，模板以局部绑定名 `Button` 使用仍然有效；库不提供的是 `Button` 这个全局名与自动引入键。文档不得表述为「完全禁止 `Button` 模板标签」。
+- **不保留旧名别名**：不再注册 `Button`。理由：宿主的同名组件会与库组件发生全局冲突；双名并存还会让迁移状态不可见。只注册 `VaXxx` 时，漏改的模板会立刻得到 `Failed to resolve component: Button` 的响亮失败，而不是静默命中旧别名。`VueAmazingUIResolver` 默认只接受 `Va` 前缀（`prefix` 选项可改为其它 PascalCase 前缀，仅作用于自动按需引入，空串等假值回退 `Va`；命中时返回短导出名供 unplugin 生成 `import { Button }`），未命中返回 `undefined`，不加旧键回退。
+- 局部注册不受影响：`<script setup>` 中 `import { Button }` 后，模板以局部绑定名 `Button` 使用仍然有效；库不提供的是 `Button` 这个全局名与自动引入键。文档不得表述为「完全禁止 `Button` 模板标签」。
 - 动态与编程式用法：`<component :is="...">` 与 `h(Button, ...)` 直接使用导入的组件值，不受全局注册名影响；通过 `resolveComponent` 读取全局注册组件时必须传 `Va` 前缀（如 `resolveComponent('VaButton')`）。
 - 守护：`tests/resolver.spec.ts` 锁定 resolver 的默认/自定义前缀识别、短导出名返回与样式入口映射；`tests/with-install.spec.ts` 锁定 `app.use(Button)` 只注册 `VaButton`、`Button` 解析不命中。
 
@@ -267,6 +267,7 @@ log('debug', 'position', '浮层精确尺寸测量失败，跳过位移取整', 
 | `debug` | 仅开发期 | 预期内降级（跨域限制、测量失败、字体检测失败），库内已兜底、用户无需处理 |
 
 - 输出结构固定为 `[vue-amazing-ui] {组件名或工具名}: {中文说明}`，前缀由出口拼装，组件内不要手写。
+- **作用域取公开 API 名**：组件用 PascalCase 公开组件名（如 `Modal` / `ColorPicker`），工具函数用 camelCase 公开函数名（如 `position` / `formatNumber`）；组件目录内的辅助文件沿用所属组件的公开名（如 `upload/accept.ts` 用 `Upload`），不写内部文件名或模块名，文案里也不重复函数名。
 - **提醒类（`warn` / `debug`）按「前缀 + 说明」自动去重**，同一问题只输出一次；`error` 不去重。提醒类告警常写在 `computed` / `getter` 等渲染路径上，去重是避免刷屏的必要条件。测试用例里用 `resetLogDedup()` 清空记录，避免模块级状态跨用例累积。
 - 「开发期」指**最终构建 / 运行这份代码时的模式**（`NODE_ENV !== 'production'`），不是「库作者写代码期间」：库自身演示站与单测、第三方项目的 dev server 都算开发期；第三方项目的 build 产物算生产。同一份库产物在两种场景下表现不同，这是设计目的。
 - **环境判定必须经 `components/utils/log.ts`（内部用 `process.env.NODE_ENV`），禁止手写 `import.meta.env.DEV`**：后者在库构建中会被内联为 `false`，导致使用方任何环境都收不到告警；前者原样保留在产物中（`dist` / `es` / `lib` 已核对），由使用方的打包工具按其自身环境替换。
@@ -285,6 +286,10 @@ log('debug', 'position', '浮层精确尺寸测量失败，跳过位移取整', 
 ## 样式规范
 
 - Less + 全局命名空间，类名统一带 `va-` 前缀并沿用组件短名（如 `va-btn-wrap` / `va-btn-primary` / `va-btn-icon-only`），不再使用 `scoped`；通用裸类名改为 `va-<组件短名>-<原名>`（如 `icon-svg` → `va-select-icon-svg`）。
+- **盒模型与 UA 默认样式（2026-12-17 定）**：`components/style/global.less` 不再使用 `*` 全局重置，仅对带 `va-` 类名的库元素及其伪元素设置 `box-sizing: border-box`；新增或改动组件样式时须自行兜底：
+  - 组件内使用的原生标签若自带 UA `margin` / `padding`，必须在组件样式中显式重置或声明（如 `p`、`ul`、`h1`~`h6`、`button`、`input`、`textarea` 的 `margin: 0; padding: 0`，`table` 的 `margin: 0`，`th` / `td` 的 `padding: 0` 或具体内边距，`a` 的 `color` / `text-decoration` / `cursor`）；`div` / `span` / `svg` 等 UA 默认值为 `0`，无需机械添加。
+  - 不带 `va-` 类名的裸元素仍为 `content-box`；若同时设置宽高与 `padding` / `border`，须显式声明 `box-sizing: border-box`（或为该元素加 `va-` 类名）。
+  - 原因：避免用 `*` 重置污染宿主页面与插槽内容；`verify:namespace` 只校验命名空间，不校验 UA 默认样式，漏写需靠评审与目视发现。
 - 主题相关颜色**必须使用语义变量**，禁止硬编码主题色：
 
 ```less
@@ -319,7 +324,7 @@ log('debug', 'position', '浮层精确尺寸测量失败，跳过位移取整', 
   - 新增样式时：**有标准等价物的一律成对写**，标准属性在前（如 `line-clamp: 3;` + `-webkit-line-clamp: 3;`）；没有标准等价物的（如 `-webkit-box-orient`）保持现状，并保证配套依赖完整（`display: -webkit-inline-box` + `-webkit-box-orient: vertical` + `-webkit-line-clamp` 三者必须同时存在）。
   - IDE 报 `Also define the standard property 'line-clamp' for compatibility` 时，正确处置是**补上标准属性**，而不是删掉前缀。
 - 字体口径（2026-09-30 定，2026-10-01 补齐承接与档位；落地文件：`components/style/global.less` + `components/utils/inherit-font.ts` + 各组件样式）：
-  - **字体族**：库**不**在 `body` / `html` 上声明字体，组件内也**不声明字体族**（字体归宿主，「谁提供字体谁声明」），内置组件不得依赖库级字体声明；确因字形需要写死的（如 `Pagination` 的省略号装饰字符），必须就地注释说明依据。原生表单控件因浏览器 UA 样式**不继承**页面字体，统一由 `components/style/global.less` 的 `:where(input, textarea, select, button) { font-family: inherit }` 兜底（该规则为库级全局规则，会作用于宿主页面上的同名原生控件；`:where()` 使特异性为 0 —— 库只提供默认值，使用方任何同名规则均可覆盖，避免「库规则与宿主规则同特异性、胜负取决于加载顺序」）。
+  - **字体族**：库**不**在 `body` / `html` 上声明字体，组件内也**不声明字体族**（字体归宿主，「谁提供字体谁声明」），内置组件不得依赖库级字体声明；确因字形需要写死的（如 `Pagination` 的省略号装饰字符），必须就地注释说明依据。原生表单控件因浏览器 UA 样式**不继承**页面字体，统一由 `components/style/global.less` 的 `:where([class^='va-'], [class*=' va-']) :where(input, textarea, select, button) { font-family: inherit }` 在库元素范围内兜底（不再影响宿主页面上的裸原生控件；`:where()` 使特异性为 0 —— 库只提供默认值，使用方任何同名规则均可覆盖，避免「库规则与宿主规则同特异性、胜负取决于加载顺序」）。
   - **浮层承接**：既然库不声明字体族，`Teleport` 到 `body` 的浮层（未命中承载层时）便脱离宿主字体继承链 → 由 `components/utils/inherit-font.ts` 的 `useInheritAnchorFont(anchor, container, visible)` 在每次「出现」时把**锚点的计算字体族**复制到浮层容器上（只承接 `font-family`，不承接字号；写在容器而非面板，面板自身的字体声明仍可覆盖它）。新增**带锚点的浮层容器**时须调用它一并承接（现由 `Popup` 统一调用，`Select` / `AutoComplete` 的面板已交给它承载）；无锚点的容器（`Modal` / `Drawer` / `Dialog`）没有可靠的字体来源，改用 `to` 指向宿主字体容器（见 `docs/guide/customize-theme.md`）。
   - **字号**：**呈现型文本必须显式声明 `font-size`**（组件根给出该组件的默认字号，逐元素按需覆盖），**禁止依赖宿主继承**。内容归属判定：文本由使用者传入、且组件**未为其提供视觉规格**的纯文本包装组件（如 `Ellipsis`）必须显式写 `font-size: inherit`；而容器类组件（`Card` / `Alert` / `Descriptions` / `Timeline` / `Collapse`）与**浮层面板内的内容**（如 `Popover`，字号由面板规格决定）已提供视觉规格，由容器根声明字号，**不**改为 `inherit`。⚠️ `Highlight` / `NumberAnimation` 属**无样式组件**（`tests/resolver.spec.ts` 有断言守护），不得为其新增 `<style>` 块，其隐式继承即为正确行为。
   - **字号档位**：正文基准 `14px`；辅助 `12px`；组件标题 / `large` 尺寸 `16px`（`16px` 不得用于正文）；展示型大标题 `20px` / `24px`；装饰性字号（图标微调 `10px`、`font-size: 0` 消隙）必须注释用途。**同一 `size` 档位（`small` / `middle` / `large`）在同类语义下必须取同值**。

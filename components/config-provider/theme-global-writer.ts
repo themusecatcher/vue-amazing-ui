@@ -155,11 +155,7 @@ export function createGlobalWriter(options: GlobalWriterOptions): GlobalWriter {
     // 只切 mode（无生效种子、无组件配置）：交给静态默认表，只写 data-va-mode
     if (!Object.keys(vars).length) {
       restoreWrittenValues()
-      if (theme?.mode !== undefined) {
-        writeModeAttribute(element, mode)
-      } else {
-        restoreModeAttribute()
-      }
+      writeModeAttribute(element, mode)
       return
     }
 
@@ -183,11 +179,9 @@ export function createGlobalWriter(options: GlobalWriterOptions): GlobalWriter {
       previousValues.delete(name)
     })
 
-    if (theme?.mode !== undefined) {
-      writeModeAttribute(element, mode)
-    } else {
-      restoreModeAttribute()
-    }
+    // 写入变量后同步 mode 属性：与包裹元素形态的 scopeMode 对齐，
+    // 让 `[data-va-mode]` 作用域内的链接基座等样式在只传 seed 时也生效
+    writeModeAttribute(element, mode)
   }
 
   /** 写 mode 属性并记录首次写入前的值（供卸载恢复） */

@@ -3,8 +3,8 @@
  * 命名空间产物门禁（`pnpm verify:namespace:dist`，进 `verify:artifacts`，需先 build）
  *
  * 断言 `dist/style.css` 中：
- * 5. 无 `*` 选择器；
- * 6. 无顶层裸 `a` / `h1`~`h6`（`body` 仅允许 `-webkit-tap-highlight-color`）。
+ * 1. 无 `*` 选择器；
+ * 2. 无顶层裸 `a` / `h1`~`h6`（`body` 仅允许 `-webkit-tap-highlight-color`）。
  *
  * 为什么单独拆成产物级脚本：`pnpm check` 先于 `build` 运行，产物断言若放进 `check:static`，
  * 干净检出会因为缺少 `dist/style.css` 直接失败；故源码断言归 `verify:namespace`，
@@ -108,7 +108,7 @@ function splitSelectors(selector: string): string[] {
 
 function main(): void {
   if (!existsSync(cssFile)) {
-    console.error('[verify:namespace:dist] 缺少 dist/style.css，请先执行 pnpm build')
+    console.error('❌ 缺少 dist/style.css，请先执行 pnpm build')
     process.exitCode = 1
     return
   }
@@ -148,14 +148,12 @@ function main(): void {
   }
 
   if (violations.size === 0) {
-    console.log('[verify:namespace:dist] 通过：dist/style.css 无全局级联残留')
+    console.log('✅ 命名空间产物门禁通过：dist/style.css 无全局级联残留')
     return
   }
 
-  console.log(`[verify:namespace:dist] 失败：${violations.size} 项全局级联残留：`)
-  for (const violation of violations) {
-    console.log(`  - ${violation}`)
-  }
+  console.error(`❌ 命名空间产物门禁未通过（${violations.size} 项全局级联残留）：`)
+  violations.forEach((violation) => console.error(`   ✗ ${violation}`))
   process.exitCode = 1
 }
 

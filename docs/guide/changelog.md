@@ -20,14 +20,20 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 - 通用组合式函数改用 `effectScope` 自动清理，修复 `useScroll` 等工具在非组件作用域下的监听残留或静默失效
 - 组件库及文档代码优化
 
-## 4.0.0 <span class="changelog-date">2026-12-16</span>
+## 4.0.0 <span class="changelog-date">2026-12-17</span>
 
-- 组件注册名统一为 `Va` 前缀（`VaButton` / `<va-button>`），不再注册 `Button`，全局注册与模板写法需同步改名
-- 组件样式改为命名空间方案：类名统一加 `va-` 前缀并移除 `scoped`（`btn-wrap` → `va-btn-wrap`、`menu-item` → `va-menu-item`），依赖旧类名或 `:deep()` 的自定义样式需同步改名
-- 面板类公开类名不再携带 `data-v` 哈希（`.va-popup-panel` 等），覆盖时无需再堆特异性
-- 全局样式不再重置页面元素的 `margin` / `padding`，`box-sizing` 与链接配色收敛到库元素与主题作用域内；不再内置页面级 reset 文件，需要页面基线请在宿主侧自行引入 normalize / Preflight 或自写样式
-- 动画名统一为 `va-<组件短名>-<语义>`（如 `antCheckboxEffect` → `va-checkbox-effect`），引用旧动画名的自定义样式需同步改名
-- 更新使用者文档与 `README`，补充 4.0.0 迁移说明（组件标签、类名映射、全局样式基线与动画名）
+<va-alert type="warning" :bordered="false" show-icon>
+
+本版破坏性变更范围较广，升级前请先阅读 [升级到 V4](/guide/namespace-migration.html)。
+
+</va-alert>
+
+- 组件注册名统一为 `Va` 前缀（`VaButton` / `<va-button>`），全局注册与模板标签需同步改名（原 `Button` 不再注册）；自动按需引入默认只识别 `Va` 前缀，可用 `prefix` 自定义
+- 组件类名统一使用 `va-` 前缀，公开类名稳定、不带 `data-v` 哈希；依赖旧类名或 `:deep()` 的自定义样式需同步改名
+- 组件样式与宿主页面隔离：`box-sizing` 与链接配色仅作用于库元素和主题作用域，不全局重置 `margin` / `padding`；宿主页面间距需自行维护
+- 动画与过渡名统一为 `va-<组件短名>-*` 前缀，与宿主隔离、避免命名冲突；引用旧动画名或过渡类的自定义样式需同步改名
+- 修复部分组件 `v-model` 清空为 `undefined` 时不上报的问题
+- 更新使用者文档与 `README`，补充升级到 V4 迁移说明（组件标签、样式类名、全局样式基线与动画名）
 - 组件库及文档代码优化
 
 ## 3.9.8 <span class="changelog-date">2026-12-08</span>

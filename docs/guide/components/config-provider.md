@@ -1612,11 +1612,11 @@ const overrideTheme = computed<ConfigProviderTheme>(() =>
 
 ## 链接色：随种子派生
 
-_链接色由种子派生：`--va-link-color` / `-hover` / `-active` 随主色同步重算，页面链接与组件插槽内的链接一并更新，无需额外配置。_
+_链接色由种子派生：`--va-link-color` / `-hover` / `-active` 随主色同步重算，主题作用域内的页面链接与组件插槽内的链接一并更新，无需额外配置。_
 
 <br/>
 
-<!-- 文档站正文的 `.vp-doc a`（特异性 0,1,1）会覆盖库的全局链接基座（特异性 0），此处为演示单独引用 CSS 变量以便观察；实际项目无需此处理 -->
+<!-- 文档站正文的 `.vp-doc a`（特异性 0,1,1）会覆盖库的链接基座（特异性 0），此处为演示单独引用 CSS 变量以便观察；实际项目无需此处理 -->
 <style>
   .link-theme-demo a {
     color: var(--va-link-color, #1677ff);
@@ -1721,7 +1721,7 @@ _链接色由种子派生：`--va-link-color` / `-hover` / `-active` 随主色�
   </va-config-provider>
 </va-flex>
 
-- 链接基座为 `:where(a)`（特异性 `0`），宿主的 `a { color }` 可直接覆盖，无需 `!important`；
+- 链接基座为 `:where(.va-scope, [data-va-mode]) :where(a)`（特异性 `0`），只在主题作用域内生效，宿主的 `a { color }` 可直接覆盖，无需 `!important`；需要整页链接跟随主题时在最外层使用 `abstract: true`（`[data-va-mode]` 写到 `<html>`）；
 - 只想改链接、不动主色时，单独覆盖 `--va-link-color` / `-hover` / `-active` 三个变量即可；
 - 上方 `<style>` 仅用于覆盖文档站正文样式，实际项目无需引入。
 
@@ -1752,7 +1752,7 @@ const linkPrimaryColor = ref<string>('#1677ff')
 
 :::
 
-若需单独定制链接颜色，直接在自己的页面样式中覆盖即可（链接基座特异性为 `0`，任何链接规则都能覆盖它）：
+若需单独定制主题作用域内的链接颜色，直接在自己的页面样式中覆盖即可（链接基座特异性为 `0`，任何链接规则都能覆盖它）：
 
 ```css
 a {

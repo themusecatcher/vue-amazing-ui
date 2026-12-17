@@ -70,6 +70,7 @@ declare module 'vue' {
     VaPopover: typeof VueAmazingUI.Popover
     VaProgress: typeof VueAmazingUI.Progress
     VaQRCode: typeof VueAmazingUI.QRCode
+    VaQrCode: typeof VueAmazingUI.QRCode
     VaRadio: typeof VueAmazingUI.Radio
     VaRadioButton: typeof VueAmazingUI.RadioButton
     VaRadioGroup: typeof VueAmazingUI.RadioGroup

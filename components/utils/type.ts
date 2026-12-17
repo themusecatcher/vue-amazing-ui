@@ -1,5 +1,4 @@
 import type { App, Plugin, Component } from 'vue'
-import { toKebabPascalName } from './style-deps'
 
 /**
  * 字面量联合 + 任意字符串
@@ -18,10 +17,28 @@ export type LiteralUnion<T extends string> = T | (string & {})
 export const COMPONENT_PREFIX = 'Va'
 
 /**
+ * 连续大写缩写组件名的 kebab-Pascal 别名
+ *
+ * Vue 解析 `<va-qr-code>` 时会转成 `VaQrCode`（而不是 `VaQRCode`），
+ * 因此需要把别名映射回真实组件名 `QRCode`；普通组件名原样返回。
+ */
+export function toKebabPascalName(name: string): string {
+  const kebab = name
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .toLowerCase()
+  return kebab
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('')
+}
+
+/**
  * 为组件挂载 `install` 方法，使其可被 `app.use()` 全局注册
  *
  * 全局注册名 = `Va${raw}`（SFC 编译产物上的 `__name` 即组件文件名，或显式传入 `name`），
- * 不再注册旧名（D3/D8，与 antdv 的 `AButton` 一致）；返回值带 `Plugin` 类型，
+ * 不再注册旧名（与 antdv 的 `AButton` 一致）；返回值带 `Plugin` 类型，
  * `export default withInstall(Xxx)` 即可直接作为插件导出。
  *
  * @param comp - 待包装的组件

@@ -14,7 +14,7 @@
  *   - closure ⊆ table → 抓「漏写依赖」；
  *   - table ⊆ closure → 抓「写了但已不再依赖」（stale）。
  *
- * ⚠️ 边界（不改变 D1 的分工）：
+ * ⚠️ 边界（不改变既有分工）：
  *   - 只校验**依赖集合的完整性**；**顺序与层叠仍由手写表 `componentDependencies` 决定**（生成器按表顺序写入口）；
  *   - 无法从 chunk 图推导的合法依赖（异步 `import()`、条件渲染、跨包耦合，以及同目录共享纯 JS 模块
  *     被目录兜底误判）用下方 EXEMPTIONS 显式登记，每条必须写明原因
@@ -133,7 +133,7 @@ function componentByDirFallback(dir: string): ComponentName | undefined {
  * 递归收集产物 chunk（`es/` 下全部 `.js`）
  *
  * 刻意不按 SFC 产物文件名（如 `*.vue2.js`）筛选：`preserveModules` 下同名 chunk 的编号后缀取决于
- * Rollup 创建模块的顺序（受 SFC 是否 scoped 等影响），同一份源码在不同组件上会落到 `X.vue.js` /
+ * Rollup 创建模块的顺序（受 SFC 编译产物等影响），同一份源码在不同组件上会落到 `X.vue.js` /
  * `X.vue2.js` / `X2.vue.js` 这类不同名字上 —— 按名筛选会让整个组件在图中消失（Menu 即此例）。
  *
  * 必须排除 `style/`：该目录由 generate-style-entries 按手写依赖表生成，其 import 与表同源，

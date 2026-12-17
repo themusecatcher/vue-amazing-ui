@@ -12,7 +12,7 @@ import Switch from 'components/switch'
  *
  * 本轮把四个组件各自实现的 `wave / startWave / endWave` 统一收敛到 `useWave()`，
  * 组件模板上的 `@animationend` 回调同步由 `onWaveEnd` 改名为 `endWave`。
- * 这些类名（`.xxx-wave` / `.wave-active`）与事件绑定是动画可见性的唯一开关，
+ * 这些类名（`.va-<组件短名>-wave` / `.va-<组件短名>-wave-active`）与事件绑定是动画可见性的唯一开关，
  * 一旦抽取过程中改名或漏接，动画会静默失效而没有任何类型错误，故逐一锁定。
  *
  * 说明：连点时以 `key` 重建波纹节点、以及扩散 / 淡出两段动画的复位时机，
@@ -23,7 +23,7 @@ import Switch from 'components/switch'
 const waveCases = [
   {
     name: 'Button',
-    waveSelector: '.va-button-wave',
+    waveSelector: '.va-btn-wave',
     activeClass: 'va-btn-wave-active',
     clickSelector: '.va-btn-wrap',
     mount: () => mount(Button, { slots: { default: '按钮' } })
@@ -89,15 +89,15 @@ describe('水波纹 - 连点每次重建波纹节点（不叠加）', () => {
   it('Button：连点两次应替换波纹节点，且始终只有一条', async () => {
     wrapper = mount(Button, { slots: { default: '按钮' } })
     await wrapper.find('.va-btn-wrap').trigger('click')
-    const first = wrapper.find('.va-button-wave').element
+    const first = wrapper.find('.va-btn-wave').element
 
     await wrapper.find('.va-btn-wrap').trigger('click')
-    const second = wrapper.find('.va-button-wave').element
+    const second = wrapper.find('.va-btn-wave').element
 
     // 复用同一节点时摘类与挂类同帧发生，浏览器不会重启动画，连点会静默失效
     expect(second).not.toBe(first)
-    expect(wrapper.findAll('.va-button-wave')).toHaveLength(1)
-    expect(wrapper.find('.va-button-wave').classes()).toContain('va-btn-wave-active')
+    expect(wrapper.findAll('.va-btn-wave')).toHaveLength(1)
+    expect(wrapper.find('.va-btn-wave').classes()).toContain('va-btn-wave-active')
   })
 
   it('Switch：连点两次应替换波纹节点，且始终只有一条', async () => {
@@ -115,9 +115,9 @@ describe('水波纹 - 连点每次重建波纹节点（不叠加）', () => {
 })
 
 describe('水波纹 - 禁用态不渲染波纹节点', () => {
-  it('Button disabled 时不渲染 .va-button-wave', () => {
+  it('Button disabled 时不渲染 .va-btn-wave', () => {
     wrapper = mount(Button, { props: { disabled: true }, slots: { default: '按钮' } })
-    expect(wrapper.find('.va-button-wave').exists()).toBe(false)
+    expect(wrapper.find('.va-btn-wave').exists()).toBe(false)
   })
 
   it('Switch disabled 时不渲染 .va-switch-wave', () => {
@@ -140,14 +140,14 @@ describe('水波纹 - 禁用期间复位，重新启用不残留', () => {
   it('Button：点击后动画未结束就被禁用，重新启用时不应带 wave-active', async () => {
     wrapper = mount(Button, { slots: { default: '按钮' } })
     await wrapper.find('.va-btn-wrap').trigger('click')
-    expect(wrapper.find('.va-button-wave').classes()).toContain('va-btn-wave-active')
+    expect(wrapper.find('.va-btn-wave').classes()).toContain('va-btn-wave-active')
 
     // disabled 期间波纹节点不渲染，animationend 不会触发，状态必须在禁用时即时复位
     await wrapper.setProps({ disabled: true })
-    expect(wrapper.find('.va-button-wave').exists()).toBe(false)
+    expect(wrapper.find('.va-btn-wave').exists()).toBe(false)
 
     await wrapper.setProps({ disabled: false })
-    expect(wrapper.find('.va-button-wave').classes()).not.toContain('va-btn-wave-active')
+    expect(wrapper.find('.va-btn-wave').classes()).not.toContain('va-btn-wave-active')
   })
 
   it('Switch：点击后动画未结束就被禁用，重新启用时不应带 wave-active', async () => {
@@ -296,7 +296,7 @@ describe('水波纹 - 兄弟组件互不干扰', () => {
     const sw = mount(Switch, { props: { value: false } })
 
     await button.find('.va-btn-wrap').trigger('click')
-    expect(button.find('.va-button-wave').classes()).toContain('va-btn-wave-active')
+    expect(button.find('.va-btn-wave').classes()).toContain('va-btn-wave-active')
     expect(sw.find('.va-switch-wave').classes()).not.toContain('va-switch-wave-active')
 
     button.unmount()

@@ -19,10 +19,6 @@
 
 [Vue Amazing UI](https://themusecatcher.github.io/vue-amazing-ui/)
 
-## Upgrading to V4
-
-`V4` (starting from `4.0.0`) includes breaking changes to component registration names, CSS class names and global style baselines. Please read the [V4 upgrade guide](https://themusecatcher.github.io/vue-amazing-ui/guide/namespace-migration.html) before upgrading; see the [changelog](https://themusecatcher.github.io/vue-amazing-ui/guide/changelog.html) for version changes.
-
 ## Features
 
 - Currently, it includes `73` basic UI components and `17` utility functions, with continuous exploration and updates ongoing...
@@ -70,17 +66,17 @@ _In this form, only the imported components will be bundled._
 ```ts
 import { createApp } from 'vue'
 import App from './App.vue'
-import { Button, Tag } from 'vue-amazing-ui'
-// One style entry per component (recommended form): global default styles + the component's own styles + its dependency components' styles
+import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
+// One style entry per component (recommended form): global style baseline + the component's own styles + its dependency components' styles
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 
 const app = createApp(App)
-app.use(Button).use(Tag)
+app.use(VaButton).use(VaTag)
 app.mount('#app')
 ```
 
-> `app.use(Button)` registers the global name `VaButton` (templates write `<va-button>`) and `app.use(Tag)` registers `VaTag`; the old names `Button` / `Tag` are no longer registered.
+> `app.use(VaButton)` registers the global name `VaButton` (templates write `<va-button>`) and `app.use(VaTag)` registers `VaTag`; the export names remain `Button` / `Tag`, and the old names `Button` / `Tag` are no longer registered.
 
 **Local Registration**
 
@@ -89,7 +85,7 @@ _In this form, only the imported components will be bundled as well._
 ```vue
 <script setup lang="ts">
 import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
-// One style entry per component (recommended form): global default styles + the component's own styles + its dependency components' styles
+// One style entry per component (recommended form): global style baseline + the component's own styles + its dependency components' styles
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 </script>
@@ -205,7 +201,7 @@ _Modern browsers only (`Chrome` / `Edge` / `Safari` / `Firefox`). `Opera Mini`, 
 
 ## Project
 
-Tech stack: `Vue@3.5.45` + `TypeScript@5.9.3` + `Vite@7.3.7` + `Less@4.9.1`
+Tech stack: `Vue@3.5.47` + `TypeScript@5.9.3` + `Vite@7.3.7` + `Less@4.9.1`
 
 - Get the project code
 

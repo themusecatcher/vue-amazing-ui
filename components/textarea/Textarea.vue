@@ -226,6 +226,7 @@ defineExpose({ focus, blur })
   display: inline-block;
   width: var(--textarea-width);
   .va-textarea-item {
+    margin: 0;
     width: 100%;
     min-width: 0;
     min-height: 32px;

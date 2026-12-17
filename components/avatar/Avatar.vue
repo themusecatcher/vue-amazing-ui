@@ -150,6 +150,7 @@ const strStyle = computed(() => {
   border-radius: 50%;
   font-size: 14px;
   color: var(--va-text-color-solid);
+  text-decoration: none;
   line-height: 30px;
   border: 1px solid transparent;
   overflow: hidden;

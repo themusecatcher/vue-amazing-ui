@@ -383,13 +383,13 @@ export function injectFromChain<T>(key: InjectionKey<T>): T | undefined {
 /**
  * 组合式函数：水波纹动画状态（Material 风格的点击 / 选中涟漪）
  *
- * `wave` 驱动 `.wave-active` 类；`waveKey` 作为波纹节点的 `key`，每次 `startWave` 递增一次。
+ * `wave` 驱动 `va-<组件短名>-wave-active` 类；`waveKey` 作为波纹节点的 `key`，每次 `startWave` 递增一次。
  * **不能只切类名**：摘类与挂类落在同一帧，浏览器不会重启动画，连点会静默失效（靠 `key` 重建节点）。
  * 波纹由选中态驱动（无需连点重播）的组件可不绑定 `waveKey`。
  *
  * 扩散与淡出时长不同：`endWave` 只在淡出结束时复位，扩散结束即摘类会截断淡出；
- * 扩散动画名在组件内为 `va-<组件短名>-wave-spread`（去 scoped 后），旧作用域样式会改写成
- * `waveSpread-<scopeId>`，故同时按后缀与前缀判定而非全等。
+ * 扩散动画名在组件内为 `va-<组件短名>-wave-spread`；同时兼容无前缀的 `waveSpread` 命名，
+ * 故按后缀 / 前缀判定而非全等。
  *
  * @returns 波纹标志、节点 key 与启停方法
  */
@@ -406,7 +406,7 @@ export function useWave(): {
     waveKey.value += 1
   }
   function endWave(e?: AnimationEvent): void {
-    // 扩散段先结束，此时复位会截断淡出；兼容组件作用域名与旧 scoped 后缀两种形态
+    // 扩散段先结束，此时复位会截断淡出；兼容组件作用域名与无前缀旧命名两种形态
     const animationName = e?.animationName ?? ''
     if (animationName.startsWith('waveSpread') || animationName.endsWith('-wave-spread')) {
       return

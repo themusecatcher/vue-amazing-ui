@@ -24,7 +24,7 @@ _本文件是「支持矩阵」与「高版本 CSS / JS 特性使用政策」的
 | `:has()` | 8 条选择器 | Safari 15.4 / Chrome 105 | `Timeline` 标签分栏退化为「标签在内容上方」 | ✅ 已实测 |
 | `scroll-behavior: smooth` | 8 处 | Safari 15.4 / Chrome 61 | 平滑滚动退化为跳转 | ✅ |
 | `inset` 简写 | 29 处（含 1 处注释） | Safari 14.1 / Chrome 87 | 遮罩 / 浮层不覆盖 —— **功能级塌陷** | ❌ |
-| `:where()` | 6 处 | Safari 14 / Chrome 88 | 该条规则整体失效（含特异性归零手段） | ⚠️ |
+| `:where()` | 8 处 | Safari 14 / Chrome 88 | 该条规则整体失效（含特异性归零手段） | ⚠️ |
 | `line-clamp` | 4 处 | 均成对带 `-webkit-line-clamp` | 无影响 | ✅ |
 | `ResizeObserver` | 51 处 | Safari 13.1 | 尺寸测量静默失效（无 polyfill） | ❌ 无兜底 |
 | JS 现代 API（`.at` / `Object.hasOwn` / `structuredClone` / `toSorted` / `groupBy` / `withResolvers` / `randomUUID`） | 0 | — | — | 已达标 |

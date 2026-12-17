@@ -2,16 +2,13 @@
 /**
  * 命名空间源码门禁（`pnpm verify:namespace`，进 `check:static`）
  *
- * 只校验 `MIGRATED` 名单内的组件目录（未迁移目录不在名单内，不做断言；半迁移由本门禁拦住）：
+ * 校验 `components/` 下全部 `.vue` 文件（4.0.0 起全量生效，新增组件自动纳入）：
  * 1. `<style>` 块内类选择器以 `va-` 开头（跳过 `&` / 伪类 / CSS 变量 / Less mixin）；
  * 2. 不含 `scoped`、`:deep(`、`:slotted(`、`::v-slotted`；
  * 3. 模板静态 `class="..."` 的类名以 `va-` 开头（跳过动态 `:class` 与三元结果）；
  * 4. `<Transition name="x">` / `<TransitionGroup name="x">` 的 name 以 `va-` 开头；
  * 5. Swiper API 类名保留原样（内置例外表）；
- * 6. 跨迁移文件不得重复定义 `@keyframes` 名称或过渡类名（去 scoped 后全局生效，重名会互相覆盖）。
- *
- * 为什么只查 `MIGRATED`：3.11.0 按 R1–R4 分批迁移，未迁目录存量巨大，全量断言会一直红；
- * 每完成一个组件目录即追加名单，保证该目录此后不回退，也保证不会出现「半迁移目录」。
+ * 6. 跨文件不得重复定义 `@keyframes` 名称或过渡类名（去 scoped 后全局生效，重名会互相覆盖）。
  *
  * 本脚本是源码级断言，不依赖构建产物；产物级断言见 `scripts/verify-namespace-dist.ts`。
  */
@@ -22,85 +19,6 @@ import { stripComments } from './component-vars-parse'
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const componentsDir = resolve(rootDir, 'components')
-
-/** 已迁移目录名单（相对 components，含其子目录）；每完成一个组件阶段追加 */
-const MIGRATED: string[] = [
-  'alert',
-  'auto-complete',
-  'avatar',
-  'back-top',
-  'badge',
-  'breadcrumb',
-  'button',
-  'calendar',
-  'card',
-  'carousel',
-  'cascader',
-  'checkbox',
-  'collapse',
-  'color-picker',
-  'comment',
-  'config-provider',
-  'countdown',
-  'date-picker',
-  'descriptions',
-  'dialog',
-  'divider',
-  'drawer',
-  'dropdown',
-  'ellipsis',
-  'empty',
-  'flex',
-  'float-button',
-  'gradient-text',
-  'grid',
-  'highlight',
-  'image',
-  'input',
-  'input-number',
-  'input-search',
-  'layout',
-  'list',
-  'loading-bar',
-  'menu',
-  'message',
-  'modal',
-  'notification',
-  'number-animation',
-  'pagination',
-  'picker',
-  'popconfirm',
-  'popover',
-  'popup',
-  'progress',
-  'qr-code',
-  'radio',
-  'rate',
-  'result',
-  'scrollbar',
-  'segmented',
-  'select',
-  'skeleton',
-  'slider',
-  'space',
-  'spin',
-  'statistic',
-  'steps',
-  'swiper',
-  'switch',
-  'table',
-  'tabs',
-  'tag',
-  'text-scroll',
-  'textarea',
-  'time-picker',
-  'timeline',
-  'tooltip',
-  'upload',
-  'video',
-  'waterfall',
-  'watermark'
-]
 
 /** Swiper API 类名例外：保留原样，改名即失效 */
 const EXCEPTIONS = new Set([
@@ -259,26 +177,18 @@ function checkFile(fullPath: string, relFile: string): void {
 
 function main(): void {
   const allFiles = walkVueFiles(componentsDir)
-  const checked: string[] = []
   for (const fullPath of allFiles) {
     const relFile = relative(componentsDir, fullPath).split(sep).join('/')
-    const migrated = MIGRATED.some((dir) => relFile === dir || relFile.startsWith(`${dir}/`))
-    if (!migrated) {
-      continue
-    }
-    checked.push(relFile)
     checkFile(fullPath, relFile)
   }
 
   if (failures.length > 0) {
-    console.error(`[verify:namespace] 源码命名空间门禁失败（${failures.length} 项）：`)
-    for (const failure of failures) {
-      console.error(`  - ${failure}`)
-    }
+    console.error(`❌ 命名空间源码门禁未通过（${failures.length} 项）：`)
+    failures.forEach((failure) => console.error(`   ✗ ${failure}`))
     process.exitCode = 1
     return
   }
-  console.log(`[verify:namespace] 通过：MIGRATED ${MIGRATED.length} 个目录，检查文件 ${checked.length} 个`)
+  console.log(`✅ 命名空间源码门禁通过：检查组件文件 ${allFiles.length} 个`)
 }
 
 main()

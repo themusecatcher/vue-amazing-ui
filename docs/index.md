@@ -22,7 +22,7 @@ hero:
 features:
   - icon: 💡
     title: 最新技术
-    details: '基于 Vue@3.5.45 · TypeScript@5.9.3 · Vite@7.3.7 等最新技术栈'
+    details: '基于 Vue@3.5.47 · TypeScript@5.9.3 · Vite@7.3.7 等最新技术栈'
   - icon: 🚀
     title: 开箱即用
     details: 目前共包含 73 个基础 UI 组件以及 17 个工具函数，持续探索更新中

@@ -486,7 +486,7 @@ export function derive(seed: ThemeSeed = {}, mode: ResolvedMode = 'light'): Them
 export function deriveColorStates(color: string, mode: ResolvedMode = 'light'): ColorStates {
   const normalized = normalizeSeedColor(color)
   if (!normalized) {
-    log('warn', 'theme', `deriveColorStates 收到非法颜色：${String(color)}，已回退默认主色`)
+    log('warn', 'deriveColorStates', `收到非法颜色：${String(color)}，已回退默认主色`)
     return deriveColorStates(DEFAULT_SEEDS.primary, mode)
   }
   const roles = colorRoles(normalized, mode)

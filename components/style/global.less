@@ -3,7 +3,7 @@
 // 以 inline 方式并入本文档，因此每份按需样式入口天然携带默认表，首帧不依赖 JS。
 @import (inline) './generated/theme.css';
 
-/* 盒模型基准：只命中带库类名的元素及其内部带库类名的元素。
+/* 盒模型基准：只命中带 `va-` 类名的库元素及其伪元素（后代库元素同样带 `va-` 类名）。
    `:where()` 特异性 0，使用方任意同名规则可覆盖，且不受加载顺序影响。 */
 :where([class^='va-'], [class*=' va-']) {
   box-sizing: border-box;
@@ -11,15 +11,6 @@
   &::before,
   &::after {
     box-sizing: border-box;
-  }
-
-  :where([class^='va-'], [class*=' va-']) {
-    box-sizing: border-box;
-
-    &::before,
-    &::after {
-      box-sizing: border-box;
-    }
   }
 }
 

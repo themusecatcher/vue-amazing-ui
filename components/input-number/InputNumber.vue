@@ -390,6 +390,8 @@ defineExpose({ focus, blur })
       align-items: center;
     }
     .va-input-number {
+      margin: 0;
+      padding: 0;
       font-size: 14px;
       color: var(--va-text-color-1);
       width: 100%;

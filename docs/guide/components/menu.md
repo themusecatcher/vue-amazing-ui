@@ -1264,7 +1264,7 @@ import { ref } from 'vue'
 import { AppstoreOutlined, MailOutlined } from '@ant-design/icons-vue'
 import type { MenuKey } from 'vue-amazing-ui'
 
-// MenuItem / MenuSubMenu / MenuItemGroup / MenuDivider 为全局注册的子组件，无需引入
+// VaMenuItem / VaMenuSubMenu / VaMenuItemGroup / VaMenuDivider 为全局注册的子组件，无需引入
 const componentSelected = ref<MenuKey[]>(['1'])
 const componentOpenKeys = ref<MenuKey[]>(['sub2'])
 </script>

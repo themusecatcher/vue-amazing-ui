@@ -1975,6 +1975,7 @@ function onPaginationChange(page: number, pageSize: number): void {
           .va-table-expand-btn {
             position: relative;
             left: -3px;
+            padding: 0;
             color: inherit;
             float: left;
             width: 26px;

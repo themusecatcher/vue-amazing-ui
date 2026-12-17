@@ -87,7 +87,7 @@
 
 ## 第三方样式处理（vendor-styles）
 
-部分组件依赖第三方库的独立 CSS（`Swiper` → `swiper`），无法被组件 `<style scoped>` 覆盖：
+部分组件依赖第三方库的独立 CSS（`Swiper` → `swiper`），需在构建期复制进产物后再由组件样式入口按需引用：
 
 - `components/utils/vendor-styles.ts` 是**单一数据源**，定义 `source`（node_modules 源路径）与 `target`（产物内路径）。
 - `stylePostBuildPlugin` 内的 `copyVendorStyles()`（vite.config.ts）：构建时把第三方 CSS 复制到产物的 `vendor-styles/` 目录，并清理 Vite 隐式 emit 到 `node_modules` 的孤儿 CSS asset（已被固定路径取代）。
@@ -105,12 +105,14 @@ pnpm format:check      # 只检查不写盘（CI 与 pnpm check 使用；范围�
 pnpm lint              # ESLint 检查并修复
 pnpm type-check        # vue-tsc 类型检查：源码 / 构建期脚本走 --build，tests/ 单独走 tsconfig.test.json
 pnpm check             # 聚合检查：lint:check + format:check + type-check + check:static + test（免构建）
-pnpm check:static      # 免构建的源码契约守护：verify:theme + verify:inject-keys + verify:docs（含文档章节顺序）
+pnpm check:static      # 免构建的源码契约守护：verify:theme + verify:inject-keys + verify:docs + verify:namespace（含文档章节顺序与命名空间源码门禁）
 pnpm test              # vitest 运行测试
 pnpm verify            # 重量级门禁：build + verify:artifacts + guard（发布前 / CI 自检）
-pnpm verify:artifacts  # 产物校验：verify:deps + verify:on-demand（需已构建产物）
+pnpm verify:artifacts  # 产物校验：verify:deps + verify:on-demand + verify:namespace:dist（需已构建产物）
 pnpm verify:deps       # 产物一致性校验：依赖表 ↔ chunk 闭包 + 聚合入口类型声明 ↔ 运行时导出（需已构建产物）
 pnpm verify:on-demand  # 按需引入端到端验证：临时消费方工程 + canary 断言（需已构建产物）
+pnpm verify:namespace  # 命名空间源码门禁：类选择器与模板静态类名 va- 前缀 / 无 scoped、:deep、:slotted / 过渡名 va- 前缀 / 跨文件关键帧与过渡类重名（只扫源码）
+pnpm verify:namespace:dist # 命名空间产物门禁：dist/style.css 无全局 * 选择器、无顶层裸 a 与 h1~h6，body 仅允许 -webkit-tap-highlight-color（需已构建产物）
 pnpm verify:theme      # 主题架构守护（--strict）：变量引用登记与写入位置 / 公开变量闭合 / 色值三档统计 / 演示站与文档桥变量回退
 pnpm verify:inject-keys # 注入契约守护：键类型 / 命名 / 描述串 / 读取通道（只扫源码）
 pnpm verify:docs       # 文档守护：Props「默认值」列 ↔ 源码 withDefaults 逐字段比对 + 尾部章节顺序（APIs → Slots → Events → Methods → CSS 变量 → 在 setup 外使用）+ 演示用例一致性（Show Code 自包含 / 跨分节 v-model 独立）+ 首页与 README 技术栈版本号、更新日志首条版本号 ↔ package.json

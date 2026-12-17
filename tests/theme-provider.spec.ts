@@ -98,10 +98,13 @@ describe('ConfigProvider 主题域', () => {
     expect(readVar('--va-primary-color')).toBe(RED)
     expect(readVar('--va-link-color')).toBe(expected['--va-link-color'])
     expect(readVar('--va-text-color-1')).toBe(expected['--va-text-color-1'])
+    // 只传 seed 时也写 data-va-mode：与包裹元素形态一致，让主题作用域内的链接基座生效
+    expect(document.documentElement.getAttribute(MODE_ATTRIBUTE)).toBe('light')
 
     wrapper.unmount()
     expect(readVar('--va-primary-color')).toBe('')
     expect(readVar('--va-link-color')).toBe('')
+    expect(document.documentElement.hasAttribute(MODE_ATTRIBUTE)).toBe(false)
   })
 
   it('只传 mode 时只写 data-va-mode，不写变量（交给静态暗色表）', async () => {

@@ -337,6 +337,7 @@ function onAfterLeave() {
     font-size: 12px;
     color: var(--va-text-color-3);
     line-height: 12px;
+    text-decoration: none;
     cursor: pointer;
     outline: none;
     transition: color 0.2s;

@@ -19,10 +19,6 @@
 
 [Vue Amazing UI](https://themusecatcher.github.io/vue-amazing-ui/)
 
-## 升级到 V4
-
-`V4`（自 `4.0.0` 起）包含组件注册名、CSS 类名与全局样式基线三方面破坏性变更，升级前请先阅读 [V4 升级指南](https://themusecatcher.github.io/vue-amazing-ui/guide/namespace-migration.html)；版本变更见[更新日志](https://themusecatcher.github.io/vue-amazing-ui/guide/changelog.html)。
-
 ## 特性
 
 - 目前共包含 `73` 个基础 `UI` 组件以及 `17` 个工具函数，并且持续探索更新中...
@@ -70,17 +66,17 @@ _这种情况下，只有导入的组件才会被打包_
 ```ts
 import { createApp } from 'vue'
 import App from './App.vue'
-import { Button, Tag } from 'vue-amazing-ui'
-// 每个组件一个样式入口（推荐写法）：内含全局默认样式 + 组件自身样式 + 其依赖组件样式
+import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
+// 每个组件一个样式入口（推荐写法）：内含全局样式基座 + 组件自身样式 + 其依赖组件样式
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 
 const app = createApp(App)
-app.use(Button).use(Tag)
+app.use(VaButton).use(VaTag)
 app.mount('#app')
 ```
 
-> `app.use(Button)` 注册的全局名为 `VaButton`（模板写 `<va-button>`），`app.use(Tag)` 注册 `VaTag`；不再注册旧名 `Button` / `Tag`。
+> `app.use(VaButton)` 注册的全局名为 `VaButton`（模板写 `<va-button>`），`app.use(VaTag)` 注册 `VaTag`；组件导出名仍是 `Button` / `Tag`，不再注册旧名 `Button` / `Tag`。
 
 **局部注册组件**
 
@@ -89,7 +85,7 @@ _这种情况下，也只有导入的组件才会被打包_
 ```vue
 <script setup lang="ts">
 import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
-// 每个组件一个样式入口（推荐写法）：内含全局默认样式 + 组件自身样式 + 其依赖组件样式
+// 每个组件一个样式入口（推荐写法）：内含全局样式基座 + 组件自身样式 + 其依赖组件样式
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 </script>
@@ -205,7 +201,7 @@ _仅支持现代浏览器（`Chrome` / `Edge` / `Safari` / `Firefox`）。不支
 
 ## 项目
 
-技术栈：`Vue@3.5.45` + `TypeScript@5.9.3` + `Vite@7.3.7` + `Less@4.9.1`
+技术栈：`Vue@3.5.47` + `TypeScript@5.9.3` + `Vite@7.3.7` + `Less@4.9.1`
 
 - 获取项目代码
 

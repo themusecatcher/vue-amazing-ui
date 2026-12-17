@@ -342,7 +342,10 @@ if (bridgeOffenders.length > 0) {
   failures.push(`演示 / 文档中的桥变量缺少回退值（无组件级主色配置时整条声明会被丢弃）：${bridgeOffenders.join('、')}`)
 }
 
-warnings.forEach((warning) => console.warn(`⚠️  [verify-theme] ${warning}`))
+if (warnings.length > 0) {
+  console.warn('⚠️  主题守护告警：')
+  warnings.forEach((warning) => console.warn(`   ! ${warning}`))
+}
 if (failures.length > 0) {
   console.error('❌ 主题守护未通过：')
   failures.forEach((failure) => console.error(`   ✗ ${failure}`))

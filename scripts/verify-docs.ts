@@ -124,7 +124,7 @@ function docCellValue(cell: string): string {
   return withoutNote.replace(/^\s*默认\s*/, '')
 }
 
-/** 首列是否就是该 prop（允许反引号与 `<Tag>` 修饰） */
+/** 首列是否就是该 prop（允许反引号与 `<va-tag>` 修饰） */
 function isPropRow(line: string, prop: string): boolean {
   if (!line.trim().startsWith('|')) return false
   const first = (line.split('|')[1] ?? '').replace(/`/g, '').trim()

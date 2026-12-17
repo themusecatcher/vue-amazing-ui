@@ -4,7 +4,7 @@ import Button from 'components/button'
 import QRCode from 'components/qr-code'
 
 /*
- * 全局注册名契约：withInstall 只注册 `VaXxx`，不再注册旧名（D3/D8）。
+ * 全局注册名契约：withInstall 只注册 `VaXxx`，不再注册旧名。
  *
  * `app.use(Button)` 后，模板/渲染函数里通过 `resolveComponent('VaButton')` 可命中 Button 组件；
  * `resolveComponent('Button')` 不命中（返回原始名字符串并由 Vue 告警），不再保留兼容别名。
