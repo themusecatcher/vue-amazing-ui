@@ -1,13 +1,13 @@
-import { ref, toValue, computed, watch, onBeforeUnmount, onMounted } from 'vue'
+import { ref, toValue, computed, watch, onScopeDispose } from 'vue'
 import type { MaybeRefOrGetter, Ref } from 'vue'
-import { useSupported, useOptionsSupported, useEventListener } from './hooks'
+import { ensureActiveScope, useSupported, useOptionsSupported, useEventListener } from './hooks'
 import { getScrollParent } from './dom'
 
 /**
  * 基于观察者（Observer）的组合式函数集合
  *
  * 统一处理三类观察目标：DOM 变更（MutationObserver）、尺寸变化（ResizeObserver）、滚动位置
- * （scroll 事件）；观察目标均支持 Ref / 元素 / 数组，且随组件卸载自动清理。
+ * （scroll 事件）；观察目标均支持 Ref / 元素 / 数组，且随组件卸载或 effectScope 停止自动清理。
  */
 
 /**
@@ -30,8 +30,8 @@ function resolveTargetElements(target: Ref | Ref[] | HTMLElement | HTMLElement[]
 /**
  * 组合式函数：用 MutationObserver 观察 DOM 变化
  *
- * 支持 Ref / 元素 / 元素数组作为目标；目标变化时自动重建观察，组件卸载时自动断开（避免内存泄漏）。
- * SSR（Node）下自动跳过。
+ * 支持 Ref / 元素 / 元素数组作为目标；目标变化时自动重建观察，组件卸载或 `effectScope` 停止时自动断开（避免内存泄漏）。
+ * SSR（Node）下自动跳过；无 active scope 时开发期告警并返回空操作。
  *
  * @param target - 观察目标（单个或数组，元素可为 Ref）
  * @param callback - 观察到变化时的回调
@@ -43,6 +43,9 @@ export function useMutationObserver(
   callback: MutationCallback,
   options: object = {}
 ): { start: () => void; stop: () => void } {
+  if (!ensureActiveScope('useMutationObserver')) {
+    return { start: () => {}, stop: () => {} }
+  }
   // 用 typeof 判断而非裸 window：SSR（Node）下裸引用会直接抛 ReferenceError
   const isSupported = useSupported(() => typeof window !== 'undefined' && 'MutationObserver' in window)
   const stopObservation = ref(false)
@@ -82,8 +85,8 @@ export function useMutationObserver(
     stopObservation.value = true
     cleanup()
   }
-  // 在组件卸载前清理 MutationObserver
-  onBeforeUnmount(() => cleanup())
+  // 作用域销毁时清理 MutationObserver
+  onScopeDispose(cleanup)
   return {
     start,
     stop
@@ -92,8 +95,8 @@ export function useMutationObserver(
 /**
  * 组合式函数：用 ResizeObserver 观察元素尺寸变化
  *
- * 支持 Ref / 元素 / 元素数组作为目标；目标变化时自动重建观察，组件卸载时自动断开（避免内存泄漏）。
- * SSR（Node）下自动跳过。
+ * 支持 Ref / 元素 / 元素数组作为目标；目标变化时自动重建观察，组件卸载或 `effectScope` 停止时自动断开（避免内存泄漏）。
+ * SSR（Node）下自动跳过；无 active scope 时开发期告警并返回空操作。
  *
  * @param target - 观察目标（单个或数组，元素可为 Ref）
  * @param callback - 尺寸变化时的回调
@@ -105,6 +108,9 @@ export function useResizeObserver(
   callback: ResizeObserverCallback,
   options: object = {}
 ): { start: () => void; stop: () => void } {
+  if (!ensureActiveScope('useResizeObserver')) {
+    return { start: () => {}, stop: () => {} }
+  }
   // 用 typeof 判断而非裸 window：SSR（Node）下裸引用会直接抛 ReferenceError
   const isSupported = useSupported(() => typeof window !== 'undefined' && 'ResizeObserver' in window)
   let observer: ResizeObserver | undefined
@@ -144,8 +150,8 @@ export function useResizeObserver(
     stopObservation.value = true
     cleanup()
   }
-  // 在组件卸载前清理 ResizeObserver
-  onBeforeUnmount(() => cleanup())
+  // 作用域销毁时清理 ResizeObserver
+  onScopeDispose(cleanup)
   return {
     start,
     stop
@@ -156,6 +162,9 @@ export function useIntersectionObserver(
   callback: IntersectionObserverCallback,
   options: IntersectionObserverInit | (() => IntersectionObserverInit) = {}
 ): { start: () => void; stop: () => void } {
+  if (!ensureActiveScope('useIntersectionObserver')) {
+    return { start: () => {}, stop: () => {} }
+  }
   // 用 typeof 判断而非裸 window：SSR（Node）下裸引用会直接抛 ReferenceError
   const isSupported = useSupported(
     () => typeof window !== 'undefined' && typeof window.IntersectionObserver === 'function'
@@ -196,8 +205,8 @@ export function useIntersectionObserver(
     stopObservation.value = true
     cleanup()
   }
-  // 在组件卸载前清理 IntersectionObserver
-  onBeforeUnmount(() => cleanup())
+  // 作用域销毁时清理 IntersectionObserver
+  onScopeDispose(cleanup)
   return {
     start,
     stop
@@ -293,6 +302,9 @@ const SCROLL_EDGE_TOLERANCE = 1
  *   无关；双轴同时位移取位移更大的一轴，滚动结束置 `null`；
  * - **滚动结束**：原生 `scrollend` 与 `scrollEndDelay` 静默期定时器双保险，先到者收尾；两条路径靠
  *   `isScrolling` 幂等，`onStop` 不会重复触发（无原生 `scrollend` 的浏览器由定时器接管）。
+ *
+ * 副作用随 effect scope 清理：组件卸载或 `effectScope` 停止时解绑监听并取消静默期定时器；
+ * 无 active scope 时开发期告警并返回初始状态与空操作控制方法。
  *
  * @param target - 滚动目标（元素 / window / document / Ref / getter）；未传时默认整页（window），传入但未就位（如模板 ref 尚未挂载）时先不监听
  * @param options - 配置项
@@ -449,6 +461,24 @@ export function useScroll(
     listening = false
     unbind()
   }
+  // 无 active scope 时返回初始状态与空操作，避免创建无人清理的监听
+  if (!ensureActiveScope('useScroll')) {
+    return {
+      x,
+      y,
+      maxX,
+      maxY,
+      isScrolling,
+      direction,
+      atLeft,
+      atRight,
+      atTop,
+      atBottom,
+      refresh: () => {},
+      start: () => {},
+      stop: () => {}
+    }
+  }
   // 目标变化（含挂载后 ref 就位）时重建监听；stop 期间不绑定
   watch(
     scrollTarget,
@@ -458,8 +488,8 @@ export function useScroll(
     },
     { immediate: true, flush: 'post' }
   )
-  // 卸载前解绑监听并取消静默期定时器
-  onBeforeUnmount(() => {
+  // 作用域销毁时解绑监听并取消静默期定时器
+  onScopeDispose(() => {
     listening = false
     unbind()
   })
@@ -479,6 +509,8 @@ export interface ScrollParentOptions {
  * 与定位算法解耦，任何需要滚动感知的组件均可复用：滚动父元素查找（`getScrollParent`）、
  * 滚动监听（`observeScroll`）、清理（`cleanup`）在此收敛。整页滚动（无滚动祖先，`scrollTarget`
  * 为 documentElement）时自动改听 window 的 scroll —— 该场景下事件派发在 window 上，documentElement 收不到。
+ * 副作用随 effect scope 清理：`contentRef` 元素就位 / 变化时自动重建监听，置空或作用域销毁时清理；
+ * 无 active scope 时开发期告警并返回初始状态与空操作方法。
  *
  * @param contentRef - 触发内容元素，用于向上查找可滚动父元素
  * @param onScroll - 滚动 / resize 触发的回调（组件侧传入 updatePosition）
@@ -501,6 +533,16 @@ export function useScrollParent(
   // SSR（Node）环境无 document，取 0；浏览器端初始值与原来一致
   const viewportWidth = ref(typeof document !== 'undefined' ? document.documentElement.clientWidth : 0)
   const viewportHeight = ref(typeof document !== 'undefined' ? document.documentElement.clientHeight : 0)
+  // 无 active scope 时返回初始状态与空操作，避免注册无人清理的 resize 监听与 watch
+  if (!ensureActiveScope('useScrollParent')) {
+    return {
+      scrollTarget,
+      viewportWidth,
+      viewportHeight,
+      observeScroll: () => {},
+      cleanup: () => {}
+    }
+  }
   const { isSupported: passiveSupported } = useOptionsSupported('passive')
   const usePassive = options.passive !== false && passiveSupported.value
 
@@ -532,8 +574,22 @@ export function useScrollParent(
   if (typeof window !== 'undefined') {
     useEventListener(window, 'resize', getViewportSize)
   }
-  onMounted(observeScroll)
-  onBeforeUnmount(cleanup)
+  // contentRef 从空变为元素或元素被替换时重建监听，元素置空时清理
+  watch(
+    contentRef,
+    (element) => {
+      if (!element) {
+        // 仅在确实建立过监听时清理，避免初始 ref 为 null 时误触发 options.onCleanup
+        if (scrollEventTarget || scrollTarget.value) {
+          cleanup()
+        }
+        return
+      }
+      observeScroll()
+    },
+    { immediate: true, flush: 'post' }
+  )
+  onScopeDispose(cleanup)
 
   return { scrollTarget, viewportWidth, viewportHeight, observeScroll, cleanup }
 }

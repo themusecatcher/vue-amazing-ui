@@ -10,16 +10,25 @@ _使用 `MutationObserver` 观察 `DOM` 元素的变化的组合式函数_
 /**
  * 组合式函数：用 MutationObserver 观察 DOM 变化
  *
- * 支持 Ref / 元素 / 元素数组作为目标；目标变化时自动重建观察，组件卸载时自动断开（避免内存泄漏）。
- * SSR（Node）下自动跳过。
+ * 支持 Ref / 元素 / 元素数组作为目标；目标变化时自动重建观察，组件卸载或 `effectScope` 停止时自动断开（避免内存泄漏）。
+ * SSR（Node）下自动跳过；无 active scope 时开发期告警并返回空操作。
  *
  * @param target - 观察目标（单个或数组，元素可为 Ref）
  * @param callback - 观察到变化时的回调
  * @param options - MutationObserver 观察选项，如 `{ subtree, childList, attributes, attributeFilter }`，默认 `{}`
  * @returns `start` / `stop` 用于手动开始与停止观察
  */
-import { ref, toValue, computed, watch, onBeforeUnmount, onMounted, getCurrentInstance } from 'vue'
+import { ref, toValue, computed, watch, onScopeDispose, onMounted, getCurrentInstance, getCurrentScope } from 'vue'
 import type { Ref, ComputedRef } from 'vue'
+import { log } from './log'
+// 内部作用域守卫（未对外导出）：无 active scope 时开发期告警并跳过副作用注册
+function ensureActiveScope(name: string): boolean {
+  if (getCurrentScope()) {
+    return true
+  }
+  log('warn', name, '需在组件 setup 或 effectScope() 内调用，已跳过副作用注册')
+  return false
+}
 /**
  * 归一化观察目标为 HTMLElement 数组
  *
@@ -42,6 +51,9 @@ export function useMutationObserver(
   callback: MutationCallback,
   options: object = {}
 ): { start: () => void; stop: () => void } {
+  if (!ensureActiveScope('useMutationObserver')) {
+    return { start: () => {}, stop: () => {} }
+  }
   // 用 typeof 判断而非裸 window：SSR（Node）下裸引用会直接抛 ReferenceError
   const isSupported = useSupported(() => typeof window !== 'undefined' && 'MutationObserver' in window)
   const stopObservation = ref(false)
@@ -81,29 +93,24 @@ export function useMutationObserver(
     stopObservation.value = true
     cleanup()
   }
-  // 在组件卸载前清理 MutationObserver
-  onBeforeUnmount(() => cleanup())
+  // 作用域销毁时清理 MutationObserver
+  onScopeDispose(cleanup)
   return {
     start,
     stop
   }
 }
 /**
- * 组合式函数：探测某项能力是否可用（挂载后才求值）
+ * 组合式函数：探测某项能力是否可用
  *
- * 在挂载后才执行 `callback`，避免 SSR（Node）期访问浏览器 API 抛错；依赖 `useMounted` 触发重算，
- * 故 callback 内引用浏览器对象时仍需自行判断存在性。
+ * 直接对 `callback` 结果求值并转为布尔值，不再等待挂载；调用方仍需自行判断浏览器对象存在性
+ * （SSR / Node 下无 `window` / `document`，callback 应返回 `false` 而非裸访问抛错）。
  *
  * @param callback - 探测函数，返回是否可用
  * @returns 探测结果的计算属性
  */
 export function useSupported(callback: () => unknown): ComputedRef<boolean> {
-  const isMounted = useMounted()
-  return computed(() => {
-    // to trigger the ref
-    isMounted.value
-    return Boolean(callback())
-  })
+  return computed(() => Boolean(callback()))
 }
 /**
  * 组合式函数：判断组件是否已挂载
@@ -253,6 +260,12 @@ function removeItem() {
 | :-- | :-- | :-- |
 | start | 开始观察目标元素 | () => void |
 | stop | 停止观察并断开与目标元素的连接 | () => void |
+
+## 注意事项
+
+- 组件卸载或 `effectScope.stop()` 时自动断开观察，避免内存泄漏；目标变化时自动重建观察
+- 无 active scope（既非组件 `setup` 也无 `effectScope`）时开发期告警，并返回空操作的 `start` / `stop`
+- `SSR`（`Node`）下自动跳过，不实例化观察器
 
 ## 参考文档
 

@@ -1,4 +1,4 @@
-import { ref, toValue, computed, watch, onBeforeUnmount } from 'vue'
+import { ref, toValue, computed, watch, onScopeDispose } from 'vue'
 import type { CSSProperties, MaybeRefOrGetter, Ref } from 'vue'
 import { beforeNextFrameOnce } from 'seemly'
 import { getScrollParent } from './dom'
@@ -59,8 +59,8 @@ export function getFloatingBoundaryRect(
  * 2. 测量层：用 `position: fixed; inset: 0` 的隐藏元素量真实视口矩形；支持 DOM 元素 / 虚拟锚点 /
  *    x-y 手动定位三种锚点；浮层尺寸取布局尺寸（`offsetWidth / offsetHeight`），避开缩放动画期间
  *    的 rect 失真；
- * 3. 同步层：监听锚点全链滚动祖先、视口 resize、字体就绪，并提供 `sync()` 供锚点持续移动
- *    （如拖动）的场景主动重对齐。
+ * 3. 同步层：监听锚点全链滚动祖先、视口 resize、字体就绪，并观察锚点祖先布局尺寸变化（覆盖布局过渡 /
+ *    重排导致的锚点移动），另有 `sync()` 供锚点持续移动（如拖动）的场景主动重对齐。
  *
  * 与常见实现的两点差异：
  * - 把 flip 与 shift 拆成两个独立开关，`!flip` 不会连带跳过 align 自适应与 shift；
@@ -1015,6 +1015,7 @@ export function useFloating(panelRef: Ref<HTMLElement | null>, options: UseFloat
     translate: styleTranslate.value
   }))
   let scrollTargets: (HTMLElement | Window)[] = []
+  let layoutObserver: ResizeObserver | null = null // 锚点祖先尺寸观察器：捕获布局过渡 / 重排引起的锚点位移
   let boundaryScrollParent: HTMLElement | null = null // 遮挡边界参照的滚动祖先（随锚点刷新，避免每帧走 getComputedStyle）
   let disposed = false // 组件已卸载：忽略在途的帧回调与字体就绪回调
   let fontsReadyAttached = false // 字体就绪回调每实例至多挂一次，避免反复 show 累积 promise 回调
@@ -1149,6 +1150,16 @@ export function useFloating(panelRef: Ref<HTMLElement | null>, options: UseFloat
     if (syncTrigger.includes('resize') && typeof window !== 'undefined') {
       window.addEventListener('resize', scheduleSync, SYNC_LISTENER_OPTIONS)
     }
+    // 布局变化跟随：resize 事件只覆盖视口尺寸变化当刻，若锚点随后因布局过渡（如祖先 CSS width 过渡）
+    // 或响应式重排继续位移，单次 resize 重算会停在旧位置。观察锚点及其祖先链尺寸，布局每变一帧即重算
+    if (anchorEl && typeof ResizeObserver !== 'undefined') {
+      layoutObserver = new ResizeObserver(scheduleSync)
+      let cursor: Element | null = anchorEl
+      while (cursor) {
+        layoutObserver.observe(cursor)
+        cursor = cursor.parentElement
+      }
+    }
     if (syncTrigger.includes('font') && !fontsReadyAttached && typeof document !== 'undefined') {
       fontsReadyAttached = true
       document.fonts?.ready
@@ -1167,6 +1178,8 @@ export function useFloating(panelRef: Ref<HTMLElement | null>, options: UseFloat
     if (typeof window !== 'undefined') {
       window.removeEventListener('resize', scheduleSync, SYNC_LISTENER_OPTIONS)
     }
+    layoutObserver?.disconnect()
+    layoutObserver = null
   }
 
   // 锚点来源 / 浮层 / 启用态变化时重建监听并立即定位：post flush 保证 DOM 已就绪且在浏览器绘制前
@@ -1200,7 +1213,7 @@ export function useFloating(panelRef: Ref<HTMLElement | null>, options: UseFloat
     },
     { flush: 'post' }
   )
-  onBeforeUnmount(() => {
+  onScopeDispose(() => {
     disposed = true
     removeSyncListeners()
   })

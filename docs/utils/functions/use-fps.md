@@ -10,20 +10,31 @@ _实时监测浏览器刷新率 `FPS` 的组合式函数_
 /**
  * 组合式函数：实时统计浏览器 FPS
  *
- * 每累计 10 帧计算一次平均帧率；帧循环在挂载后启动（SSR 无 requestAnimationFrame）、
- * 卸载时取消，避免循环永久自我续期。
+ * 每累计 10 帧计算一次平均帧率；客户端调用时即启动帧循环（须在组件 setup 或 `effectScope` 内调用），
+ * 随作用域销毁取消，避免循环永久自我续期；SSR / 无 `requestAnimationFrame` 环境不启动，`fps` 恒为 0。
  *
  * @returns 当前 FPS（初始 0）
  */
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onScopeDispose, getCurrentScope } from 'vue'
 import type { Ref } from 'vue'
+import { log } from './log'
+// 内部作用域守卫（未对外导出）：无 active scope 时开发期告警并跳过副作用注册
+function ensureActiveScope(name: string): boolean {
+  if (getCurrentScope()) {
+    return true
+  }
+  log('warn', name, '需在组件 setup 或 effectScope() 内调用，已跳过副作用注册')
+  return false
+}
 export function useFps(): { fps: Ref<number> } {
   const fps = ref<number>(0)
   const frameCount = ref<number>(0)
-  let lastTime = performance.now()
-  let rafId: number | null = null // 当前帧请求 ID，用于卸载时取消帧回调
+  let lastTime = 0
+  let rafId: number | null = null // 当前帧请求 ID，用于作用域销毁时取消帧回调
+  let stopped = false // 已停止标志：作用域销毁后阻止续帧
   const every = 10 // 每 10 帧统计一次，避免逐帧计算带来的抖动
   const calculateFrameRate = (currentTime: number) => {
+    if (stopped) return
     frameCount.value++
     if (frameCount.value >= every) {
       // 每 every 帧进行一次 FPS 计算
@@ -34,12 +45,18 @@ export function useFps(): { fps: Ref<number> } {
     }
     rafId = requestAnimationFrame(calculateFrameRate)
   }
-  // SSR（Node）环境无 requestAnimationFrame，帧循环放到挂载后启动，浏览器端行为不变
-  onMounted(() => {
-    rafId = requestAnimationFrame(calculateFrameRate)
-  })
-  // 卸载时取消帧回调，否则该循环会永久自我续期，并持续持有 fps / frameCount 等状态
-  onUnmounted(() => {
+  // SSR / 无 rAF 环境合法降级：不启动帧循环，fps 恒为 0
+  if (typeof window === 'undefined' || typeof requestAnimationFrame !== 'function') {
+    return { fps }
+  }
+  if (!ensureActiveScope('useFps')) {
+    return { fps }
+  }
+  lastTime = performance.now()
+  rafId = requestAnimationFrame(calculateFrameRate)
+  // 作用域销毁时取消帧回调，否则该循环会永久自我续期，并持续持有 fps / frameCount 等状态
+  onScopeDispose(() => {
+    stopped = true
     if (rafId !== null) {
       cancelAnimationFrame(rafId)
       rafId = null
@@ -83,5 +100,6 @@ const { fps } = useFps()
 
 ## 注意事项
 
-- 帧循环在挂载后启动（`requestAnimationFrame`）：`SSR` / 无 `requestAnimationFrame` 的环境不启动，`fps` 恒为 `0`
+- 客户端调用时即启动帧循环（`requestAnimationFrame`），须在组件 `setup` 或 `effectScope` 内调用，随作用域销毁（组件卸载 / `effectScope().stop()`）取消；无 active scope 时开发期告警且不启动
+- `SSR` / 无 `requestAnimationFrame` 的环境不启动，`fps` 恒为 `0`
 - 每累计 10 帧计算一次平均帧率，数值随页面负载与设备刷新率波动
