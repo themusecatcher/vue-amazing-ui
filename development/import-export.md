@@ -150,7 +150,7 @@ export const withInstall = <T extends Component>(comp: T) => {
 
 ```
 es/tooltip/style/index.js
-├── import '../../style/global.css'   // 1. 全局默认样式
+├── import '../../style/global.css'   // 1. 全局样式基座
 ├── import '../Tooltip.css'           // 2. 自身样式（或 styleSources 指向的来源组件）
 ├── import '../../popup/Popup.css'    // 3. 依赖组件样式（componentDependencies 表顺序、去重保留首次出现）
 └── import '../../vendor-styles/…'    // 4. 第三方样式（vendorStylesByComponent）

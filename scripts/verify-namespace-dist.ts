@@ -3,8 +3,8 @@
  * 命名空间产物门禁（`pnpm verify:namespace:dist`，进 `verify:artifacts`，需先 build）
  *
  * 断言 `dist/style.css` 中：
- * 5. 无 `*` 选择器；
- * 6. 无顶层裸 `a` / `h1`~`h6`（`body` 仅允许 `-webkit-tap-highlight-color`）。
+ * 1. 无 `*` 选择器；
+ * 2. 无顶层裸 `a` / `h1`~`h6`（`body` 仅允许 `-webkit-tap-highlight-color`）。
  *
  * 为什么单独拆成产物级脚本：`pnpm check` 先于 `build` 运行，产物断言若放进 `check:static`，
  * 干净检出会因为缺少 `dist/style.css` 直接失败；故源码断言归 `verify:namespace`，

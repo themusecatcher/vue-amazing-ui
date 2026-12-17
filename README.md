@@ -67,7 +67,7 @@ _In this form, only the imported components will be bundled._
 import { createApp } from 'vue'
 import App from './App.vue'
 import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
-// One style entry per component (recommended form): global default styles + the component's own styles + its dependency components' styles
+// One style entry per component (recommended form): global style baseline + the component's own styles + its dependency components' styles
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 
@@ -85,7 +85,7 @@ _In this form, only the imported components will be bundled as well._
 ```vue
 <script setup lang="ts">
 import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
-// One style entry per component (recommended form): global default styles + the component's own styles + its dependency components' styles
+// One style entry per component (recommended form): global style baseline + the component's own styles + its dependency components' styles
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 </script>

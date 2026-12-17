@@ -78,7 +78,7 @@
 
 | 文件 | 作用 | 用法 |
 | :-- | :-- | :-- |
-| `rename-component-tags.ts` | 按 `components/components.ts` 的组件名把 `src/` + `docs/` 中的旧 PascalCase / kebab 组件标签批量改为 `VaXxx` / `va-xxx`（跳过原生 HTML 同名 kebab 与历史 `changelog.md`，幂等）；`--check` 只扫描不写文件 | `npx tsx scripts/rename-component-tags.ts --dir=src --dir=docs`；残留扫描加 `--check` |
+| `rename-component-tags.ts` | 按 `components/components.ts` 的组件名把 `src/` + `docs/` 中的旧 PascalCase / kebab 组件标签批量改为 `VaXxx` / `va-xxx`（跳过原生 HTML 同名 kebab、历史 `changelog.md` 与升级指南 `namespace-migration.md`，幂等）；`--check` 只扫描不写文件 | `npx tsx scripts/rename-component-tags.ts --dir=src --dir=docs`；残留扫描加 `--check` |
 
 ## 判定模块（无命令，返回 problem 列表）
 

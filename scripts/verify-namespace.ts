@@ -8,7 +8,7 @@
  * 3. 模板静态 `class="..."` 的类名以 `va-` 开头（跳过动态 `:class` 与三元结果）；
  * 4. `<Transition name="x">` / `<TransitionGroup name="x">` 的 name 以 `va-` 开头；
  * 5. Swiper API 类名保留原样（内置例外表）；
- * 6. 跨迁移文件不得重复定义 `@keyframes` 名称或过渡类名（去 scoped 后全局生效，重名会互相覆盖）。
+ * 6. 跨文件不得重复定义 `@keyframes` 名称或过渡类名（去 scoped 后全局生效，重名会互相覆盖）。
  *
  * 本脚本是源码级断言，不依赖构建产物；产物级断言见 `scripts/verify-namespace-dist.ts`。
  */

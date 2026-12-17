@@ -16,11 +16,18 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 
 ## 4.0.0 <span class="changelog-date">2026-12-17</span>
 
-- 组件注册名统一为 `Va` 前缀（`VaButton` / `<va-button>`），全局注册与模板标签需同步改名（原 `Button` 不再注册）
+<va-alert type="warning" :bordered="false" show-icon>
+
+本版破坏性变更范围较广，升级前请先阅读 [升级到 V4](/guide/namespace-migration.html)。
+
+</va-alert>
+
+- 组件注册名统一为 `Va` 前缀（`VaButton` / `<va-button>`），全局注册与模板标签需同步改名（原 `Button` 不再注册）；自动按需引入默认只识别 `Va` 前缀，可用 `prefix` 自定义
 - 组件类名统一使用 `va-` 前缀，公开类名稳定、不带 `data-v` 哈希；依赖旧类名或 `:deep()` 的自定义样式需同步改名
 - 组件样式与宿主页面隔离：`box-sizing` 与链接配色仅作用于库元素和主题作用域，不全局重置 `margin` / `padding`；宿主页面间距需自行维护
-- 动画名统一为 `va-<组件短名>-<语义>`，与宿主动画隔离、避免命名冲突；引用旧动画名的自定义样式需同步改名
-- 更新使用者文档与 `README`，补充 V4 升级指南（组件标签、样式类名、全局样式基线与动画名）
+- 动画与过渡名统一为 `va-<组件短名>-*` 前缀，与宿主隔离、避免命名冲突；引用旧动画名或过渡类的自定义样式需同步改名
+- 修复部分组件 `v-model` 清空为 `undefined` 时不上报的问题
+- 更新使用者文档与 `README`，补充升级到 V4 迁移说明（组件标签、样式类名、全局样式基线与动画名）
 - 组件库及文档代码优化
 
 ## 3.9.8 <span class="changelog-date">2026-12-08</span>

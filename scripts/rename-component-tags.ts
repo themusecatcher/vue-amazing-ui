@@ -15,7 +15,8 @@
  *    模板里这些标签编译为原生元素，不是组件标签，误改会破坏原生标签（基线里的 9 处 kebab 即此类）。
  * 4. 跳过 `<component :is="...">`（动态标签无法静态改名；按组件名匹配天然不会命中 `component`）。
  * 5. 扫描默认 `src/**\/*.{vue,md,ts}` + `docs/**\/*.{vue,md,ts}`，排除 `.temp` / `cache` / `dist` / `node_modules`；
- *    `docs/guide/changelog.md` 为历史更新日志（按当时版本如实记录旧标签），不改写也不参与 `--check`。
+ *    `docs/guide/changelog.md`（历史更新日志）与 `docs/guide/namespace-migration.md`（升级指南含旧标签示例）
+ *    均不改写也不参与 `--check`。
  * 6. `--check` 只输出「仍存在旧标签」的 `文件:行:片段`，退出码 1（供发布前残留扫描）。
  * 7. 组件名单、kebab 映射与正则均在启动时从 `components/components.ts` 派生，不手写第二份清单。
  */
@@ -150,8 +151,8 @@ const IGNORED_DIRS = new Set(['node_modules', '.git', 'dist', 'cache', '.temp'])
 /** 扫描的文件扩展名 */
 const TARGET_EXTENSIONS = ['.vue', '.md', '.ts']
 
-/** 跳过的文件（相对仓库根的 posix 路径）：历史更新日志按当时版本如实记录旧标签，不改写也不参与残留检查 */
-const IGNORED_FILES = new Set(['docs/guide/changelog.md'])
+/** 跳过的文件（相对仓库根的 posix 路径）：历史更新日志与升级指南按当时版本如实记录旧标签，不改写也不参与残留检查 */
+const IGNORED_FILES = new Set(['docs/guide/changelog.md', 'docs/guide/namespace-migration.md'])
 
 const argv = process.argv.slice(2)
 if (argv.includes('--help') || argv.includes('-h')) {

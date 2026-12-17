@@ -67,7 +67,7 @@ _这种情况下，只有导入的组件才会被打包_
 import { createApp } from 'vue'
 import App from './App.vue'
 import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
-// 每个组件一个样式入口（推荐写法）：内含全局默认样式 + 组件自身样式 + 其依赖组件样式
+// 每个组件一个样式入口（推荐写法）：内含全局样式基座 + 组件自身样式 + 其依赖组件样式
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 
@@ -85,7 +85,7 @@ _这种情况下，也只有导入的组件才会被打包_
 ```vue
 <script setup lang="ts">
 import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
-// 每个组件一个样式入口（推荐写法）：内含全局默认样式 + 组件自身样式 + 其依赖组件样式
+// 每个组件一个样式入口（推荐写法）：内含全局样式基座 + 组件自身样式 + 其依赖组件样式
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 </script>

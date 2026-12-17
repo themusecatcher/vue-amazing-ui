@@ -7,7 +7,7 @@ import { createDiscreteApi, useDialog, useMessage } from 'vue-amazing-ui'
 import type { DialogApi, DialogReactive, DialogUpdate, DiscreteApiInstance } from 'vue-amazing-ui'
 // 以下组件在渲染函数（h）中作编程式引用，需要组件值；组件已由 main.ts 的
 // app.use(VueAmazingUI) 全局注册，故在 setup 期用 resolveComponent 取全局注册组件，
-// 不 import 组件库入口（规范见 checklists.md F8「确需 VNode/编程式引用」条）
+// 不 import 组件库入口（确需 VNode / 编程式引用时改用全局注册组件）
 const Button = resolveComponent('VaButton')
 const Switch = resolveComponent('VaSwitch')
 // 命令式调用入口：setup 内通过 useDialog() 获取 api，需外层存在 <va-dialog-provider>（本项目已在 App.vue 入口全局包裹）

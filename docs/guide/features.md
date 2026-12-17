@@ -89,10 +89,10 @@ _种子 → 派生 → `CSS` 变量 → 组件消费，`JS` 只算一次，换�
 _每个组件的样式入口（如 `import 'vue-amazing-ui/es/button/style'`）已内含全局样式基座，无需单独引入（推荐使用[自动按需引入](/guide/import-on-demand.html#自动按需引入-强烈推荐)），作用范围仅限以下几条：_
 
 - 不重置页面元素的 `margin` / `padding`；页面基线（盒模型、字体、normalize 等）请在宿主侧引入 `normalize.css` / `modern-normalize` / Tailwind Preflight 或自写样式。
-- `box-sizing: border-box` 只作用于带 `va-` 类名的库元素及其伪元素与后代库元素。
+- `box-sizing: border-box` 只作用于带 `va-` 类名的库元素及其伪元素。
 - 原生表单控件（`input` / `textarea` / `select` / `button`）的 `font-family: inherit` 只在库元素内部生效，不影响宿主页面上的裸原生控件。
 - `body` 只声明 `-webkit-tap-highlight-color: transparent`。
-- 链接基座只在显式主题作用域内生效：`ConfigProvider` 非 `abstract` 模式的包裹元素带 `.va-scope`，`abstract: true` 时把 `[data-va-mode]` 写到 `<html>`；裸用组件不会改写宿主页面的链接样式。链接颜色取语义变量 `--va-link-*`（默认值来自静态变量表，`ConfigProvider` 按种子派生后覆盖）；以上规则均以 `:where()` 包裹，特异性为 `0`，使用方任意同名规则均可覆盖。
+- 链接基座只在显式主题作用域内生效：`ConfigProvider` 非 `abstract` 模式的包裹元素带 `.va-scope`，`abstract: true` 且配置了 `seed` / `mode` 时把 `[data-va-mode]` 写到 `<html>`；裸用组件不会改写宿主页面的链接样式。链接颜色取语义变量 `--va-link-*`（默认值来自静态变量表，`ConfigProvider` 按种子派生后覆盖）；链接基座规则以 `:where()` 包裹，特异性为 `0`，使用方任意同名规则均可覆盖。
 
 基座源码见 `components/style/global.less`，V4 前后的变化见[升级到 V4](/guide/namespace-migration.html#更新全局样式基线与动画名)。主题请通过 [全局化配置 ConfigProvider](/guide/components/config-provider.html) 的 `theme.seed` 定制，插入光标等页面级样式由使用方在自己的页面样式中定义。
 
