@@ -25,5 +25,5 @@ let siderUid = 0
 /** 生成 Sider 唯一标识：仅作登记表键使用、不写入 DOM，故 SSR 两端计数不一致也无副作用 */
 export function getSiderId(): string {
   siderUid += 1
-  return `layout-sider-${siderUid}`
+  return `va-layout-sider-${siderUid}`
 }

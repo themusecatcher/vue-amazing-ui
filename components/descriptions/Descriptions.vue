@@ -265,16 +265,16 @@ const rows = computed<CellData[][]>(() => {
 })
 </script>
 <template>
-  <div class="descriptions-wrap" :class="`descriptions-${size}`">
-    <div v-if="showHeader" class="descriptions-header">
+  <div class="va-descriptions-wrap" :class="`va-descriptions-${size}`">
+    <div v-if="showHeader" class="va-descriptions-header">
       <slot name="header">
-        <div class="descriptions-title">
+        <div class="va-descriptions-title">
           <slot name="title">
             <component v-if="isVNode(title)" :is="title" />
             <template v-else>{{ title }}</template>
           </slot>
         </div>
-        <div class="descriptions-extra">
+        <div class="va-descriptions-extra">
           <slot name="extra">
             <component v-if="isVNode(extra)" :is="extra" />
             <template v-else>{{ extra }}</template>
@@ -282,22 +282,22 @@ const rows = computed<CellData[][]>(() => {
         </div>
       </slot>
     </div>
-    <div class="descriptions-view" :class="{ 'descriptions-bordered': bordered }">
+    <div class="va-descriptions-view" :class="{ 'va-descriptions-bordered': bordered }">
       <table>
         <tbody>
           <template v-for="(row, rowIndex) in rows" :key="rowIndex">
             <!-- 垂直布局：标签行 + 内容行 -->
             <template v-if="isVertical">
-              <tr class="descriptions-row">
+              <tr class="va-descriptions-row">
                 <th
                   v-for="cell in row"
                   :key="cell.key"
-                  class="descriptions-item-label"
+                  class="va-descriptions-item-label"
                   :class="[
                     labelClass,
                     cell.labelClass,
-                    `descriptions-label-align-${labelAlign}`,
-                    { 'descriptions-item-no-colon': !colon || !cell.hasLabel }
+                    `va-descriptions-label-align-${labelAlign}`,
+                    { 'va-descriptions-item-no-colon': !colon || !cell.hasLabel }
                   ]"
                   :colspan="cell.span"
                   :style="cell.labelStyle"
@@ -305,11 +305,11 @@ const rows = computed<CellData[][]>(() => {
                   <component v-for="(child, childIndex) in cell.labelNodes" :key="childIndex" :is="child" />
                 </th>
               </tr>
-              <tr class="descriptions-row">
+              <tr class="va-descriptions-row">
                 <td
                   v-for="cell in row"
                   :key="cell.key"
-                  class="descriptions-item-content"
+                  class="va-descriptions-item-content"
                   :class="[contentClass, cell.contentClass]"
                   :colspan="cell.span"
                   :style="cell.contentStyle"
@@ -319,22 +319,22 @@ const rows = computed<CellData[][]>(() => {
               </tr>
             </template>
             <!-- 水平 + 边框：标签 / 内容成对 -->
-            <tr v-else-if="bordered" class="descriptions-row">
+            <tr v-else-if="bordered" class="va-descriptions-row">
               <template v-for="cell in row" :key="cell.key">
                 <th
-                  class="descriptions-item-label"
+                  class="va-descriptions-item-label"
                   :class="[
                     labelClass,
                     cell.labelClass,
-                    `descriptions-label-align-${labelAlign}`,
-                    { 'descriptions-item-no-colon': !colon }
+                    `va-descriptions-label-align-${labelAlign}`,
+                    { 'va-descriptions-item-no-colon': !colon }
                   ]"
                   :style="cell.labelStyle"
                 >
                   <component v-for="(child, childIndex) in cell.labelNodes" :key="childIndex" :is="child" />
                 </th>
                 <td
-                  class="descriptions-item-content"
+                  class="va-descriptions-item-content"
                   :class="[contentClass, cell.contentClass]"
                   :colspan="cell.span * 2 - 1"
                   :style="cell.contentStyle"
@@ -344,24 +344,24 @@ const rows = computed<CellData[][]>(() => {
               </template>
             </tr>
             <!-- 水平 + 无边框：单个单元格内含标签与内容 -->
-            <tr v-else class="descriptions-row">
-              <td v-for="cell in row" :key="cell.key" class="descriptions-item" :colspan="cell.span">
-                <div class="descriptions-item-container">
+            <tr v-else class="va-descriptions-row">
+              <td v-for="cell in row" :key="cell.key" class="va-descriptions-item" :colspan="cell.span">
+                <div class="va-descriptions-item-container">
                   <span
                     v-if="cell.hasLabel"
-                    class="descriptions-item-label"
+                    class="va-descriptions-item-label"
                     :class="[
                       labelClass,
                       cell.labelClass,
-                      `descriptions-label-align-${labelAlign}`,
-                      { 'descriptions-item-no-colon': !colon }
+                      `va-descriptions-label-align-${labelAlign}`,
+                      { 'va-descriptions-item-no-colon': !colon }
                     ]"
                     :style="cell.labelStyle"
                   >
                     <component v-for="(child, childIndex) in cell.labelNodes" :key="childIndex" :is="child" />
                   </span>
                   <span
-                    class="descriptions-item-content"
+                    class="va-descriptions-item-content"
                     :class="[contentClass, cell.contentClass]"
                     :style="cell.contentStyle"
                   >
@@ -376,26 +376,26 @@ const rows = computed<CellData[][]>(() => {
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.descriptions-wrap {
+<style lang="less">
+.va-descriptions-wrap {
   --descriptions-item-padding-bottom: 16px;
   --descriptions-bordered-padding: 16px 24px;
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1.5714285714285714;
-  &.descriptions-middle {
+  &.va-descriptions-middle {
     --descriptions-item-padding-bottom: 12px;
     --descriptions-bordered-padding: 12px 24px;
   }
-  &.descriptions-small {
+  &.va-descriptions-small {
     --descriptions-item-padding-bottom: 8px;
     --descriptions-bordered-padding: 8px 16px;
   }
-  .descriptions-header {
+  .va-descriptions-header {
     display: flex;
     align-items: center;
     margin-bottom: 20px;
-    .descriptions-title {
+    .va-descriptions-title {
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -405,7 +405,7 @@ const rows = computed<CellData[][]>(() => {
       color: var(--va-text-color-1);
       line-height: 1.5714285714285714;
     }
-    .descriptions-extra {
+    .va-descriptions-extra {
       margin-left: auto;
       color: var(--va-text-color-1);
       font-size: 14px;
@@ -413,12 +413,12 @@ const rows = computed<CellData[][]>(() => {
   }
   /* 行内单元格统一底部留白：只作用于 tr 的直接子级， */
   /* 避免命中无边框水平模式中 container 内的 span（那会与 td 的内边距叠加） */
-  .descriptions-row {
+  .va-descriptions-row {
     border: none; // 可选
     background: transparent; // 可选
-    > .descriptions-item,
-    > .descriptions-item-label,
-    > .descriptions-item-content {
+    > .va-descriptions-item,
+    > .va-descriptions-item-label,
+    > .va-descriptions-item-content {
       border: none;
       background: transparent;
       padding: 0 0 var(--descriptions-item-padding-bottom);
@@ -426,18 +426,18 @@ const rows = computed<CellData[][]>(() => {
       transition: padding 0.3s;
     }
   }
-  .descriptions-item-label {
+  .va-descriptions-item-label {
     color: var(--va-text-color-1);
     font-weight: normal;
     font-size: 14px;
     line-height: 1.5714285714285714;
-    &.descriptions-label-align-left {
+    &.va-descriptions-label-align-left {
       text-align: left;
     }
-    &.descriptions-label-align-right {
+    &.va-descriptions-label-align-right {
       text-align: right;
     }
-    &.descriptions-label-align-center {
+    &.va-descriptions-label-align-center {
       text-align: center;
     }
     &::after {
@@ -446,29 +446,29 @@ const rows = computed<CellData[][]>(() => {
       top: -0.5px;
       margin-inline: 2px 8px;
     }
-    &.descriptions-item-no-colon::after {
+    &.va-descriptions-item-no-colon::after {
       content: '';
     }
   }
-  .descriptions-item-content {
+  .va-descriptions-item-content {
     color: var(--va-text-color-1);
     font-size: 14px;
     line-height: 1.5714285714285714;
     word-break: break-word;
     overflow-wrap: break-word;
   }
-  .descriptions-item-container {
+  .va-descriptions-item-container {
     display: flex;
-    > .descriptions-item-label,
-    > .descriptions-item-content {
+    > .va-descriptions-item-label,
+    > .va-descriptions-item-content {
       display: inline-flex;
       align-items: baseline;
     }
-    > .descriptions-item-content {
+    > .va-descriptions-item-content {
       flex: 1;
     }
   }
-  .descriptions-view {
+  .va-descriptions-view {
     width: 100%;
     border-radius: 8px;
     table {
@@ -479,20 +479,20 @@ const rows = computed<CellData[][]>(() => {
       margin: 0; // 可选
     }
   }
-  .descriptions-bordered {
+  .va-descriptions-bordered {
     border: 1px solid var(--va-border-split-color);
     table {
       table-layout: auto;
       border-collapse: collapse;
     }
-    .descriptions-row {
+    .va-descriptions-row {
       border-bottom: 1px solid var(--va-border-split-color);
       &:last-child {
         border-bottom: none;
       }
     }
-    .descriptions-item-label,
-    .descriptions-item-content {
+    .va-descriptions-item-label,
+    .va-descriptions-item-content {
       padding: var(--descriptions-bordered-padding);
       border-right: 1px solid var(--va-border-split-color);
       display: table-cell;
@@ -501,7 +501,7 @@ const rows = computed<CellData[][]>(() => {
         border-right: none;
       }
     }
-    .descriptions-item-label {
+    .va-descriptions-item-label {
       font-weight: normal;
       background-color: var(--va-fill-color-4);
       &::after {

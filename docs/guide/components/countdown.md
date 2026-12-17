@@ -46,7 +46,7 @@ _`format`: `MM月 DD天 HH:mm:ss`_
 
 <br/>
 
-<Countdown
+<va-countdown
   title="Countdown 1年"
   :value="12 * 30 * 24 * 60 * 60 * 1000"
   :future="false"
@@ -63,7 +63,7 @@ function onFinish() {
 }
 </script>
 <template>
-  <Countdown
+  <va-countdown
     title="Countdown 1年"
     :value="12 * 30 * 24 * 60 * 60 * 1000"
     :future="false"
@@ -81,13 +81,13 @@ _字面量中用 `[]` 包裹可避免被当成单位解析；`Time left` 含单�
 
 <br/>
 
-<Countdown :value="12 * 60 * 60 * 1000" :future="false" format="[Time left] HH:mm:ss" />
+<va-countdown :value="12 * 60 * 60 * 1000" :future="false" format="[Time left] HH:mm:ss" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Countdown :value="12 * 60 * 60 * 1000" :future="false" format="[Time left] HH:mm:ss" />
+  <va-countdown :value="12 * 60 * 60 * 1000" :future="false" format="[Time left] HH:mm:ss" />
 </template>
 ```
 
@@ -99,7 +99,7 @@ _`format`: `Y 年 M 月 D 天 H 时 m 分 s 秒 SSS 毫秒`_
 
 <br/>
 
-<Countdown
+<va-countdown
   title="Million Seconds"
   :value="12 * 30 * 24 * 60 * 60 * 1000"
   :future="false"
@@ -110,7 +110,7 @@ _`format`: `Y 年 M 月 D 天 H 时 m 分 s 秒 SSS 毫秒`_
 
 ```vue
 <template>
-  <Countdown
+  <va-countdown
     title="Million Seconds"
     :value="12 * 30 * 24 * 60 * 60 * 1000"
     :future="false"
@@ -127,33 +127,33 @@ _`S`、`SS`、`SSS` 分别展示 `1`、`2`、`3` 位毫秒_
 
 <br/>
 
-<Row :gutter="16">
-  <Col :span="8">
-    <Countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.S" />
-  </Col>
-  <Col :span="8">
-    <Countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.SS" />
-  </Col>
-  <Col :span="8">
-    <Countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.SSS" />
-  </Col>
-</Row>
+<va-row :gutter="16">
+  <va-col :span="8">
+    <va-countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.S" />
+  </va-col>
+  <va-col :span="8">
+    <va-countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.SS" />
+  </va-col>
+  <va-col :span="8">
+    <va-countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.SSS" />
+  </va-col>
+</va-row>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Row :gutter="16">
-    <Col :span="8">
-      <Countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.S" />
-    </Col>
-    <Col :span="8">
-      <Countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.SS" />
-    </Col>
-    <Col :span="8">
-      <Countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.SSS" />
-    </Col>
-  </Row>
+  <va-row :gutter="16">
+    <va-col :span="8">
+      <va-countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.S" />
+    </va-col>
+    <va-col :span="8">
+      <va-countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.SS" />
+    </va-col>
+    <va-col :span="8">
+      <va-countdown :value="12 * 60 * 60 * 1000" :future="false" format="HH:mm:ss.SSS" />
+    </va-col>
+  </va-row>
 </template>
 ```
 
@@ -161,21 +161,21 @@ _`S`、`SS`、`SSS` 分别展示 `1`、`2`、`3` 位毫秒_
 
 ## 前缀和后缀
 
-<Countdown :value="2471875200000" format="Y 年 M 月 D 天 H 时 m 分 s 秒 SSS 毫秒">
+<va-countdown :value="2471875200000" format="Y 年 M 月 D 天 H 时 m 分 s 秒 SSS 毫秒">
   <template #title>2048年 五一 Countdown</template>
   <template #prefix>There's only</template>
   <template #suffix>left for the end.</template>
-</Countdown>
+</va-countdown>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Countdown :value="2471875200000" format="Y 年 M 月 D 天 H 时 m 分 s 秒 SSS 毫秒">
+  <va-countdown :value="2471875200000" format="Y 年 M 月 D 天 H 时 m 分 s 秒 SSS 毫秒">
     <template #title>2048年 五一 Countdown</template>
     <template #prefix>There's only</template>
     <template #suffix>left for the end.</template>
-  </Countdown>
+  </va-countdown>
 </template>
 ```
 
@@ -183,27 +183,27 @@ _`S`、`SS`、`SSS` 分别展示 `1`、`2`、`3` 位毫秒_
 
 ## 自定义样式
 
-<Countdown
+<va-countdown
   :value="2485094400000"
   format="Y 年 MM 月 DD 天 HH 时 mm 分 ss 秒 SSS 毫秒"
   :title-style="{ fontWeight: 500, fontSize: '18px' }"
   :value-style="{ fontWeight: 600, color: '#1677ff' }"
 >
   <template #title>2048年 十一 Countdown</template>
-</Countdown>
+</va-countdown>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Countdown
+  <va-countdown
     :value="2485094400000"
     format="Y 年 MM 月 DD 天 HH 时 mm 分 ss 秒 SSS 毫秒"
     :title-style="{ fontWeight: 500, fontSize: '18px' }"
     :value-style="{ fontWeight: 600, color: '#1677ff' }"
   >
     <template #title>2048年 十一 Countdown</template>
-  </Countdown>
+  </va-countdown>
 </template>
 ```
 
@@ -215,9 +215,9 @@ _`render` 属性与 `#render` 插槽都能接管排版：作用域参数一致�
 
 <br/>
 
-<Space vertical>
-  <Countdown :value="12 * 60 * 60 * 1000" :future="false" :render="renderText" />
-  <Countdown :value="12 * 60 * 60 * 1000" :future="false">
+<va-space vertical>
+  <va-countdown :value="12 * 60 * 60 * 1000" :future="false" :render="renderText" />
+  <va-countdown :value="12 * 60 * 60 * 1000" :future="false">
     <template #render="{ hours, minutes, seconds }">
       <span style="padding: 0 4px; border-radius: 4px; background: var(--va-fill-color-2)">{{ pad(hours) }}</span>
       <span>:</span>
@@ -225,8 +225,8 @@ _`render` 属性与 `#render` 插槽都能接管排版：作用域参数一致�
       <span>:</span>
       <span style="padding: 0 4px; border-radius: 4px; background: var(--va-fill-color-2)">{{ pad(seconds) }}</span>
     </template>
-  </Countdown>
-</Space>
+  </va-countdown>
+</va-space>
 
 ::: details Show Code
 
@@ -241,9 +241,9 @@ function renderText(parts: CountdownRenderParams) {
 }
 </script>
 <template>
-  <Space vertical>
-    <Countdown :value="12 * 60 * 60 * 1000" :future="false" :render="renderText" />
-    <Countdown :value="12 * 60 * 60 * 1000" :future="false">
+  <va-space vertical>
+    <va-countdown :value="12 * 60 * 60 * 1000" :future="false" :render="renderText" />
+    <va-countdown :value="12 * 60 * 60 * 1000" :future="false">
       <template #render="{ hours, minutes, seconds }">
         <span style="padding: 0 4px; border-radius: 4px; background: var(--va-fill-color-2)">{{ pad(hours) }}</span>
         <span>:</span>
@@ -251,8 +251,8 @@ function renderText(parts: CountdownRenderParams) {
         <span>:</span>
         <span style="padding: 0 4px; border-radius: 4px; background: var(--va-fill-color-2)">{{ pad(seconds) }}</span>
       </template>
-    </Countdown>
-  </Space>
+    </va-countdown>
+  </va-space>
 </template>
 ```
 
@@ -260,16 +260,16 @@ function renderText(parts: CountdownRenderParams) {
 
 ## 随时暂停
 
-<Space vertical>
-  <Switch v-model:value="active" />
-  <Countdown
+<va-space vertical>
+  <va-switch v-model:value="active" />
+  <va-countdown
     :active="active"
     title="Pause at any time"
     :value="24 * 60 * 60 * 1000"
     :future="false"
     format="HH:mm:ss:SSS"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -279,16 +279,16 @@ import { ref } from 'vue'
 const active = ref(true)
 </script>
 <template>
-  <Space vertical>
-    <Switch v-model:value="active" />
-    <Countdown
+  <va-space vertical>
+    <va-switch v-model:value="active" />
+    <va-countdown
       :active="active"
       title="Pause at any time"
       :value="24 * 60 * 60 * 1000"
       :future="false"
       format="HH:mm:ss:SSS"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -300,10 +300,10 @@ _倒计时结束后派发一次 `finish`，可点击按钮重新开始_
 
 <br/>
 
-<Space align="center">
-  <Countdown ref="shortRef" :value="10 * 1000" :future="false" format="mm:ss" @finish="onShortFinish" />
-  <Button type="primary" @click="onShortReset">重新开始</Button>
-</Space>
+<va-space align="center">
+  <va-countdown ref="shortRef" :value="10 * 1000" :future="false" format="mm:ss" @finish="onShortFinish" />
+  <va-button type="primary" @click="onShortReset">重新开始</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -320,10 +320,10 @@ function onShortReset() {
 }
 </script>
 <template>
-  <Space align="center">
-    <Countdown ref="shortRef" :value="10 * 1000" :future="false" format="mm:ss" @finish="onShortFinish" />
-    <Button type="primary" @click="onShortReset">重新开始</Button>
-  </Space>
+  <va-space align="center">
+    <va-countdown ref="shortRef" :value="10 * 1000" :future="false" format="mm:ss" @finish="onShortFinish" />
+    <va-button type="primary" @click="onShortReset">重新开始</va-button>
+  </va-space>
 </template>
 ```
 
@@ -331,37 +331,37 @@ function onShortReset() {
 
 ## 倒计时已完成
 
-<Row :gutter="16">
-  <Col :span="8">
-    <Countdown />
-  </Col>
-  <Col :span="8">
-    <Countdown finish="Finished" />
-  </Col>
-  <Col :span="8">
-    <Countdown>
+<va-row :gutter="16">
+  <va-col :span="8">
+    <va-countdown />
+  </va-col>
+  <va-col :span="8">
+    <va-countdown finish="Finished" />
+  </va-col>
+  <va-col :span="8">
+    <va-countdown>
       <template #finish>已完成</template>
-    </Countdown>
-  </Col>
-</Row>
+    </va-countdown>
+  </va-col>
+</va-row>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Row :gutter="16">
-    <Col :span="8">
-      <Countdown />
-    </Col>
-    <Col :span="8">
-      <Countdown finish="Finished" />
-    </Col>
-    <Col :span="8">
-      <Countdown>
+  <va-row :gutter="16">
+    <va-col :span="8">
+      <va-countdown />
+    </va-col>
+    <va-col :span="8">
+      <va-countdown finish="Finished" />
+    </va-col>
+    <va-col :span="8">
+      <va-countdown>
         <template #finish>已完成</template>
-      </Countdown>
-    </Col>
-  </Row>
+      </va-countdown>
+    </va-col>
+  </va-row>
 </template>
 ```
 
@@ -369,19 +369,19 @@ function onShortReset() {
 
 ## 重置倒计时
 
-<Space vertical>
-  <Space align="center">
-    <Switch v-model:value="resetActive" />
-    <Button type="primary" @click="onReset">Reset</Button>
-  </Space>
-  <Countdown
+<va-space vertical>
+  <va-space align="center">
+    <va-switch v-model:value="resetActive" />
+    <va-button type="primary" @click="onReset">Reset</va-button>
+  </va-space>
+  <va-countdown
     ref="countdownRef"
     :active="resetActive"
     :value="24 * 60 * 60 * 1000"
     :future="false"
     format="HH:mm:ss:SSS"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -396,19 +396,19 @@ function onReset() {
 }
 </script>
 <template>
-  <Space vertical>
-    <Space align="center">
-      <Switch v-model:value="resetActive" />
-      <Button type="primary" @click="onReset">Reset</Button>
-    </Space>
-    <Countdown
+  <va-space vertical>
+    <va-space align="center">
+      <va-switch v-model:value="resetActive" />
+      <va-button type="primary" @click="onReset">Reset</va-button>
+    </va-space>
+    <va-countdown
       ref="countdownRef"
       :active="resetActive"
       :value="24 * 60 * 60 * 1000"
       :future="false"
       format="HH:mm:ss:SSS"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 

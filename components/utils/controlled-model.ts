@@ -50,6 +50,8 @@ export function useControlledModel<T>(name: string, defaultValue: T): WritableCo
   // 去重窗口只覆盖同一轮更新（本轮 nextTick 结束即失效）：窗口长期有效会让「父拒绝 / 钳制回写后，
   // 组件再次请求同一个目标值」永远上报不出去，表现为「点一次没反应，必须换个值再点回来」
   let lastEmitted: T | undefined
+  // lastEmitted 的合法性标记：T 可能包含 undefined（如清空单选值），不能拿 undefined 作「尚未上报」的哨兵
+  let hasLastEmitted = false
   let resetScheduled = false
   return computed<T>({
     get: () => {
@@ -59,12 +61,14 @@ export function useControlledModel<T>(name: string, defaultValue: T): WritableCo
     set: (value: T) => {
       // 受控时本地值不被读取（不影响显示），但仍写入以保证「父忽然不再传值」时状态连续
       localValue.value = value
-      if (Object.is(value, lastEmitted)) return
+      if (hasLastEmitted && Object.is(value, lastEmitted)) return
       lastEmitted = value
+      hasLastEmitted = true
       if (!resetScheduled) {
         resetScheduled = true
         nextTick(() => {
           lastEmitted = undefined
+          hasLastEmitted = false
           resetScheduled = false
         })
       }

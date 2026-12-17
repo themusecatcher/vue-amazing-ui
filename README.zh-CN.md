@@ -19,6 +19,10 @@
 
 [Vue Amazing UI](https://themusecatcher.github.io/vue-amazing-ui/)
 
+## 升级到 V4
+
+`V4`（自 `4.0.0` 起）包含组件注册名、CSS 类名与全局样式基线三方面破坏性变更，升级前请先阅读 [V4 升级指南](https://themusecatcher.github.io/vue-amazing-ui/guide/namespace-migration.html)；版本变更见[更新日志](https://themusecatcher.github.io/vue-amazing-ui/guide/changelog.html)。
+
 ## 特性
 
 - 目前共包含 `73` 个基础 `UI` 组件以及 `16` 个工具函数，并且持续探索更新中...
@@ -76,23 +80,27 @@ app.use(Button).use(Tag)
 app.mount('#app')
 ```
 
+> `app.use(Button)` 注册的全局名为 `VaButton`（模板写 `<va-button>`），`app.use(Tag)` 注册 `VaTag`；不再注册旧名 `Button` / `Tag`。
+
 **局部注册组件**
 
 _这种情况下，也只有导入的组件才会被打包_
 
 ```vue
 <script setup lang="ts">
-import { Button, Tag } from 'vue-amazing-ui'
+import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
 // 每个组件一个样式入口（推荐写法）：内含全局默认样式 + 组件自身样式 + 其依赖组件样式
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 </script>
 <template>
-  <Button>button</Button>
-  <Tag>tag</Tag>
+  <va-button>button</va-button>
+  <va-tag>tag</va-tag>
 </template>
 ```
 
+> 局部注册按导出名解析：导入绑定名可自行指定（如 `Button as VaButton` 后模板写 `<va-button>`），不改别名直接以导出名 `Button` 作为模板标签同样有效；库仅移除全局注册名与 `resolver` 旧入口。
+>
 > 样式入口也支持（更显式的）文件写法 `import 'vue-amazing-ui/es/button/style/index.js'`。
 
 **自动按需引入（强烈推荐）**
@@ -123,9 +131,10 @@ export default defineConfig({
     vue(),
     Components({
       resolvers: [
-        // auto import components from VueAmazingUI
+        // vue-amazing-ui 按需引入
         VueAmazingUIResolver({
-          cjs: false // whether use commonjs build, default false
+          cjs: false, // 是否使用 commonjs 构建，默认 false
+          prefix: 'Va' // 组件标签前缀（PascalCase），默认 'Va'；仅作用于自动按需引入
         })
       ]
     })
@@ -137,10 +146,14 @@ export default defineConfig({
 
 ```vue
 <template>
-  <Button>button</Button>
-  <Tag>tag</Tag>
+  <va-button>button</va-button>
+  <va-tag>tag</va-tag>
 </template>
 ```
+
+> 自动按需引入的 `resolver` 默认只识别 `Va` 前缀的组件名（`<va-button>`）；未带前缀的 `Button` 标签不会被解析，Vue 会报 `Failed to resolve component: Button`。
+>
+> 可通过 `prefix` 选项自定义自动按需引入的标签前缀（按 PascalCase 传入，如 `prefix: 'My'` 后可写 `<MyButton>` / `<my-button>`，插件仍会按短导出名 `Button` 生成局部导入）；空串等假值回退默认 `'Va'`。该选项只影响自动按需引入：全局注册仍只注册 `VaXxx`，导出名不变，`GlobalComponents` 静态类型声明不包含自定义前缀标签，CSS 前缀仍固定为 `va-`。
 
 ## 使用类型
 
@@ -153,7 +166,7 @@ import type { ButtonProps } from 'vue-amazing-ui'
 const shape = ref<ButtonProps['shape']>('default')
 </script>
 <template>
-  <Button :shape="shape">button</Button>
+  <va-button :shape="shape">button</va-button>
 </template>
 ```
 

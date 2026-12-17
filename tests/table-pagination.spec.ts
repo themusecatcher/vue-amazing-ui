@@ -27,7 +27,7 @@ function rowTexts(wrapper: ReturnType<typeof mountTable>): string[] {
 }
 
 async function clickPage(wrapper: ReturnType<typeof mountTable>, page: string): Promise<void> {
-  const target = wrapper.findAll('.pagination-item').find((node) => node.text() === page)
+  const target = wrapper.findAll('.va-pagination-item').find((node) => node.text() === page)
   if (!target) {
     throw new Error(`未找到页码 ${page}`)
   }
@@ -40,7 +40,7 @@ describe('Table 分页', () => {
     const wrapper = mountTable({ dataSource: makeData(12), pagination: { page: 3, pageSize: 10 } })
     await nextTick()
 
-    expect(wrapper.find('.pagination-item-active').text()).toBe('2')
+    expect(wrapper.find('.va-pagination-item-active').text()).toBe('2')
     expect(rowTexts(wrapper)).toEqual(['row-11', 'row-12'])
   })
 
@@ -54,7 +54,7 @@ describe('Table 分页', () => {
     await wrapper.setProps({ dataSource: makeData(12) })
     await nextTick()
 
-    expect(wrapper.find('.pagination-item-active').text()).toBe('2')
+    expect(wrapper.find('.va-pagination-item-active').text()).toBe('2')
     expect(rowTexts(wrapper)).toEqual(['row-11', 'row-12'])
   })
 
@@ -69,7 +69,7 @@ describe('Table 分页', () => {
     await nextTick()
     await clickPage(wrapper, '1')
 
-    expect(wrapper.find('.pagination-item-active').text()).toBe('1')
+    expect(wrapper.find('.va-pagination-item-active').text()).toBe('1')
     expect(rowTexts(wrapper)).toHaveLength(10)
   })
 
@@ -84,7 +84,7 @@ describe('Table 分页', () => {
     const wrapper = mountTable({ dataSource: makeData(30), pagination: { defaultPage: 3 } })
     await nextTick()
 
-    expect(wrapper.find('.pagination-item-active').text()).toBe('3')
+    expect(wrapper.find('.va-pagination-item-active').text()).toBe('3')
     expect(rowTexts(wrapper)[0]).toBe('row-21')
     expect(rowTexts(wrapper)).toHaveLength(10)
   })

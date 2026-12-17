@@ -17,15 +17,15 @@ const openControlOpen = ref(false)
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Popover title="Title" @open-change="openChange">
+    <va-popover title="Title" @open-change="openChange">
       <template #content>
         <p>Content</p>
         <p>Content</p>
       </template>
-      <Button type="primary">Hover me</Button>
-    </Popover>
+      <va-button type="primary">Hover me</va-button>
+    </va-popover>
     <h2 class="mt30 mb10">自定义样式</h2>
-    <Popover
+    <va-popover
       :max-width="180"
       bg-color="#000"
       :title-style="{ fontSize: '16px', fontWeight: 'bold', color: '#1677ff' }"
@@ -37,117 +37,117 @@ const openControlOpen = ref(false)
         <p>Custom Content</p>
         <p>Custom Content</p>
       </template>
-      <Button type="primary">Hover me</Button>
-    </Popover>
+      <va-button type="primary">Hover me</va-button>
+    </va-popover>
     <h2 class="mt30 mb10">弹出位置</h2>
     <p class="mb10">
       通过 <code>placement</code> 指定方向；复合方向（如 <code>topLeft</code>）配合
       <code>arrowPointAtCenter</code> 可让箭头指向触发元素中心，空间不足时 <code>flip</code> 会自动翻转
     </p>
-    <Flex vertical>
-      <Space align="center">
+    <va-flex vertical>
+      <va-space align="center">
         placement:
-        <Segmented v-model:value="placement" :options="placements" />
-      </Space>
-      <Popover :placement="placement" title="Title">
+        <va-segmented v-model:value="placement" :options="placements" />
+      </va-space>
+      <va-popover :placement="placement" title="Title">
         <template #content>
           <p>Content</p>
         </template>
-        <Button type="primary">Adjust Placement</Button>
-      </Popover>
-    </Flex>
+        <va-button type="primary">Adjust Placement</va-button>
+      </va-popover>
+    </va-flex>
     <h2 class="mt30 mb10">箭头指向</h2>
     <p class="mb10">
       设置 <code>arrowPointAtCenter</code> 后，箭头将指向目标元素中心，仅当 <code>placement</code> 为复合方向（如
       <code>topLeft</code>）时生效
     </p>
-    <Space>
-      <Popover placement="topLeft" title="Title" content="Vue Amazing UI">
-        <Button type="primary">Align edge</Button>
-      </Popover>
-      <Popover placement="topLeft" arrow-point-at-center title="Title" content="Vue Amazing UI">
-        <Button type="primary">Arrow points to center</Button>
-      </Popover>
-    </Space>
+    <va-space>
+      <va-popover placement="topLeft" title="Title" content="Vue Amazing UI">
+        <va-button type="primary">Align edge</va-button>
+      </va-popover>
+      <va-popover placement="topLeft" arrow-point-at-center title="Title" content="Vue Amazing UI">
+        <va-button type="primary">Arrow points to center</va-button>
+      </va-popover>
+    </va-space>
     <h2 class="mt30 mb10">不同的触发方式</h2>
-    <Space>
-      <Popover title="Hover Title">
+    <va-space>
+      <va-popover title="Hover Title">
         <template #content>
           <p>Content</p>
           <p>Content</p>
         </template>
-        <Button type="primary">Hover Me</Button>
-      </Popover>
-      <Popover title="Click Title" trigger="click">
+        <va-button type="primary">Hover Me</va-button>
+      </va-popover>
+      <va-popover title="Click Title" trigger="click">
         <template #content>
           <p>Content</p>
           <p>Content</p>
         </template>
-        <Button type="primary">Click Me</Button>
-      </Popover>
-    </Space>
+        <va-button type="primary">Click Me</va-button>
+      </va-popover>
+    </va-space>
     <h2 class="mt30 mb10">受控显示</h2>
     <p class="mb10">
       使用 <code>v-model:open</code> 控制显隐；<code>openControl</code> 为真时
       <code>trigger: hover</code> 不再驱动显隐，显隐完全由 <code>open</code> 决定
     </p>
-    <Space vertical :gap="12">
-      <Space>
-        <Popover v-model:open="controlledOpen" title="Click Title" trigger="click">
+    <va-space vertical :gap="12">
+      <va-space>
+        <va-popover v-model:open="controlledOpen" title="Click Title" trigger="click">
           <template #content>
             <a @click="controlledOpen = false">Close</a>
           </template>
-          <Button>Controlled: {{ controlledOpen }}</Button>
-        </Popover>
-        <Button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</Button>
-      </Space>
-      <Space>
-        <Popover v-model:open="openControlOpen" open-control trigger="hover" title="Controlled Only">
+          <va-button>Controlled: {{ controlledOpen }}</va-button>
+        </va-popover>
+        <va-button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</va-button>
+      </va-space>
+      <va-space>
+        <va-popover v-model:open="openControlOpen" open-control trigger="hover" title="Controlled Only">
           <template #content>
             <p>悬停不会展开，只有 open 为真才显示</p>
           </template>
-          <Button>Hover (openControl)</Button>
-        </Popover>
-        <Button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</Button>
-      </Space>
-    </Space>
+          <va-button>Hover (openControl)</va-button>
+        </va-popover>
+        <va-button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</va-button>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">自定义过渡动画时间</h2>
-    <Popover title="Transition Duration 300ms" :transition-duration="300">
+    <va-popover title="Transition Duration 300ms" :transition-duration="300">
       <template #content>
         <p>Content</p>
         <p>Content</p>
       </template>
-      <Button type="primary">Transition Duration 300ms</Button>
-    </Popover>
+      <va-button type="primary">Transition Duration 300ms</va-button>
+    </va-popover>
     <h2 class="mt30 mb10">延迟显示隐藏</h2>
-    <Space>
-      <Popover :show-delay="300" :hide-delay="300" title="delay 300ms" content="Vue Amazing UI">
-        <Button type="primary">Delay 300ms Popover</Button>
-      </Popover>
-      <Popover :show-delay="500" :hide-delay="500" title="delay 500ms" content="Vue Amazing UI">
-        <Button type="primary">Delay 500ms Popover</Button>
-      </Popover>
-    </Space>
+    <va-space>
+      <va-popover :show-delay="300" :hide-delay="300" title="delay 300ms" content="Vue Amazing UI">
+        <va-button type="primary">Delay 300ms Popover</va-button>
+      </va-popover>
+      <va-popover :show-delay="500" :hide-delay="500" title="delay 500ms" content="Vue Amazing UI">
+        <va-button type="primary">Delay 500ms Popover</va-button>
+      </va-popover>
+    </va-space>
     <h2 class="mt30 mb10">隐藏后卸载</h2>
     <p class="mb10">
       设置 <code>destroyOnHide</code> 后，浮层在离开动画结束时卸载 <code>DOM</code>，再次显示时重新创建并定位；默认
       <code>false</code>（元素常驻，仅切换显示）
     </p>
-    <Space>
-      <Popover title="Title" content="Vue Amazing UI" destroy-on-hide>
-        <Button type="primary">Hover (destroyOnHide)</Button>
-      </Popover>
-      <Popover title="Title" content="Vue Amazing UI">
-        <Button>Hover (default)</Button>
-      </Popover>
-    </Space>
+    <va-space>
+      <va-popover title="Title" content="Vue Amazing UI" destroy-on-hide>
+        <va-button type="primary">Hover (destroyOnHide)</va-button>
+      </va-popover>
+      <va-popover title="Title" content="Vue Amazing UI">
+        <va-button>Hover (default)</va-button>
+      </va-popover>
+    </va-space>
     <h2 class="mt30 mb10">隐藏箭头</h2>
-    <Popover :arrow="false" title="Title">
+    <va-popover :arrow="false" title="Title">
       <template #content>
         <p>Content</p>
         <p>Content</p>
       </template>
-      <Button type="primary">Hide Arrow</Button>
-    </Popover>
+      <va-button type="primary">Hide Arrow</va-button>
+    </va-popover>
   </div>
 </template>

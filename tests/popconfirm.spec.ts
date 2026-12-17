@@ -33,11 +33,11 @@ async function flush(): Promise<void> {
   await flushTransition()
 }
 
-const queryPanel = (): HTMLElement | null => document.querySelector('.tooltip-card-container')
+const queryPanel = (): HTMLElement | null => document.querySelector('.va-tooltip-card-container')
 
 /** 点击触发器（Popconfirm 默认 trigger 为 click）并等待面板渲染 */
 async function clickTrigger(): Promise<void> {
-  ;(document.querySelector('.tooltip-content') as HTMLElement).dispatchEvent(new Event('click'))
+  ;(document.querySelector('.va-tooltip-content') as HTMLElement).dispatchEvent(new Event('click'))
   await flush()
 }
 
@@ -83,8 +83,8 @@ describe('Popconfirm 落在 Popup 浮层链上', () => {
     expect(panel).not.toBeNull()
     // 宿主契约：类名取 actualPlacement 的对外命名
     expect(panel.classList.contains('va-popup-placement-top')).toBe(true)
-    expect(panel.classList.contains('tooltip-has-arrow')).toBe(true)
-    expect(panel.querySelector('.tooltip-arrow')).not.toBeNull()
+    expect(panel.classList.contains('va-tooltip-has-arrow')).toBe(true)
+    expect(panel.querySelector('.va-tooltip-arrow')).not.toBeNull()
     // 层级取浮层统一默认层级表（Tooltip 族 1070）
     expect(Number(panel.style.zIndex)).toBe(1070)
   })
@@ -95,9 +95,9 @@ describe('Popconfirm 落在 Popup 浮层链上', () => {
     await clickTrigger()
 
     const panel = queryPanel() as HTMLElement
-    expect(panel.querySelector('.popconfirm-title')?.textContent).toBe('删除确认')
-    expect(panel.querySelector('.popconfirm-description')?.textContent).toBe('确定删除吗？')
-    expect(panel.querySelector('.popconfirm-btns')).not.toBeNull()
+    expect(panel.querySelector('.va-popconfirm-title')?.textContent).toBe('删除确认')
+    expect(panel.querySelector('.va-popconfirm-description')?.textContent).toBe('确定删除吗？')
+    expect(panel.querySelector('.va-popconfirm-btns')).not.toBeNull()
   })
 
   it('点击确定：发出 ok 并关闭浮层', async () => {
@@ -150,8 +150,8 @@ describe('Popconfirm · 无障碍语义与焦点管理', () => {
     await clickTrigger()
 
     const panel = queryPanel() as HTMLElement
-    const card = panel.querySelector('.tooltip-card') as HTMLElement
-    const title = panel.querySelector('.popconfirm-title') as HTMLElement
+    const card = panel.querySelector('.va-tooltip-card') as HTMLElement
+    const title = panel.querySelector('.va-popconfirm-title') as HTMLElement
     expect(card.getAttribute('role')).toBe('alertdialog')
     expect(title.id).toBeTruthy()
     expect(card.getAttribute('aria-labelledby')).toBe(title.id)
@@ -162,7 +162,7 @@ describe('Popconfirm · 无障碍语义与焦点管理', () => {
     await flush()
     await clickTrigger()
 
-    const trigger = document.querySelector('.tooltip-content') as HTMLElement
+    const trigger = document.querySelector('.va-tooltip-content') as HTMLElement
     expect(trigger.hasAttribute('aria-describedby')).toBe(false)
   })
 
@@ -173,12 +173,12 @@ describe('Popconfirm · 无障碍语义与焦点管理', () => {
     await wrapper!.setProps({ open: true })
     await flush()
     const panel = queryPanel() as HTMLElement
-    const okBtn = panel.querySelectorAll('.popconfirm-btns .btn-wrap')[1] as HTMLElement
+    const okBtn = panel.querySelectorAll('.va-popconfirm-btns .va-btn-wrap')[1] as HTMLElement
     expect(document.activeElement).toBe(okBtn)
 
     await wrapper!.setProps({ open: false })
     await flush()
-    expect(document.activeElement).toBe(document.querySelector('.tooltip-content .btn'))
+    expect(document.activeElement).toBe(document.querySelector('.va-tooltip-content .btn'))
   })
 
   it('打开后焦点落在「确定」，关闭后归还触发器', async () => {
@@ -187,7 +187,7 @@ describe('Popconfirm · 无障碍语义与焦点管理', () => {
     await clickTrigger()
 
     const panel = queryPanel() as HTMLElement
-    const buttons = panel.querySelectorAll('.popconfirm-btns .btn-wrap')
+    const buttons = panel.querySelectorAll('.va-popconfirm-btns .va-btn-wrap')
     expect(buttons).toHaveLength(2)
     const okBtn = buttons[1] as HTMLElement
     expect(document.activeElement).toBe(okBtn)
@@ -195,7 +195,7 @@ describe('Popconfirm · 无障碍语义与焦点管理', () => {
     okBtn.click()
     await waitClosed(panel)
 
-    const triggerBtn = document.querySelector('.tooltip-content .btn') as HTMLElement
+    const triggerBtn = document.querySelector('.va-tooltip-content .btn') as HTMLElement
     expect(document.activeElement).toBe(triggerBtn)
   })
 })
@@ -227,8 +227,8 @@ describe('Popconfirm · destroyOnHide 经两跳透传到浮层宿主', () => {
     const recreated = queryPanel() as HTMLElement
     expect(recreated).not.toBeNull()
     expect(recreated).not.toBe(first)
-    expect(recreated.querySelector('.popconfirm-title')?.textContent).toBe('删除确认')
-    expect(recreated.querySelector('.popconfirm-btns')).not.toBeNull()
+    expect(recreated.querySelector('.va-popconfirm-title')?.textContent).toBe('删除确认')
+    expect(recreated.querySelector('.va-popconfirm-btns')).not.toBeNull()
     expect(recreated.classList.contains('va-popup-placement-top')).toBe(true)
   })
 })

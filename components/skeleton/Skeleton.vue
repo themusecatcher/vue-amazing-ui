@@ -118,51 +118,55 @@ const paragraphWidth = computed(() => {
 <template>
   <div
     v-if="loading"
-    class="skeleton-wrap"
-    :class="{ 'skeleton-avatar': avatar, 'skeleton-animated': animated }"
+    class="va-skeleton-wrap"
+    :class="{ 'va-skeleton-avatar': avatar, 'va-skeleton-animated': animated }"
     :style="`--skeleton-button-size: ${buttonSize}px; --skeleton-title-top: ${titleTop}px;`"
   >
     <span
       v-if="button"
-      class="skeleton-button"
+      class="va-skeleton-button"
       :class="{
-        'button-round': typeof button !== 'boolean' && button.shape === 'round',
-        'button-circle': typeof button !== 'boolean' && button.shape === 'circle',
-        'button-sm': typeof button !== 'boolean' && button.size === 'small',
-        'button-lg': typeof button !== 'boolean' && button.size === 'large',
-        'button-block': typeof button !== 'boolean' && button.shape !== 'circle' && button.block
+        'va-skeleton-button-round': typeof button !== 'boolean' && button.shape === 'round',
+        'va-skeleton-button-circle': typeof button !== 'boolean' && button.shape === 'circle',
+        'va-skeleton-button-sm': typeof button !== 'boolean' && button.size === 'small',
+        'va-skeleton-button-lg': typeof button !== 'boolean' && button.size === 'large',
+        'va-skeleton-button-block': typeof button !== 'boolean' && button.shape !== 'circle' && button.block
       }"
     ></span>
     <span
       v-if="input"
-      class="skeleton-input"
+      class="va-skeleton-input"
       :class="{
-        'input-sm': typeof input !== 'boolean' && input.size === 'small',
-        'input-lg': typeof input !== 'boolean' && input.size === 'large'
+        'va-skeleton-input-sm': typeof input !== 'boolean' && input.size === 'small',
+        'va-skeleton-input-lg': typeof input !== 'boolean' && input.size === 'large'
       }"
     ></span>
-    <div v-if="image" class="skeleton-image">
-      <svg class="image-svg" viewBox="0 0 1098 1024" xmlns="http://www.w3.org/2000/svg">
+    <div v-if="image" class="va-skeleton-image">
+      <svg class="va-skeleton-image-svg" viewBox="0 0 1098 1024" xmlns="http://www.w3.org/2000/svg">
         <path
-          class="svg-path"
+          class="va-skeleton-svg-path"
           d="M365.714286 329.142857q0 45.714286-32.036571 77.677714t-77.677714 32.036571-77.677714-32.036571-32.036571-77.677714 32.036571-77.677714 77.677714-32.036571 77.677714 32.036571 32.036571 77.677714zM950.857143 548.571429l0 256-804.571429 0 0-109.714286 182.857143-182.857143 91.428571 91.428571 292.571429-292.571429zM1005.714286 146.285714l-914.285714 0q-7.460571 0-12.873143 5.412571t-5.412571 12.873143l0 694.857143q0 7.460571 5.412571 12.873143t12.873143 5.412571l914.285714 0q7.460571 0 12.873143-5.412571t5.412571-12.873143l0-694.857143q0-7.460571-5.412571-12.873143t-12.873143-5.412571zM1097.142857 164.571429l0 694.857143q0 37.741714-26.843429 64.585143t-64.585143 26.843429l-914.285714 0q-37.741714 0-64.585143-26.843429t-26.843429-64.585143l0-694.857143q0-37.741714 26.843429-64.585143t64.585143-26.843429l914.285714 0q37.741714 0 64.585143 26.843429t26.843429 64.585143z"
         ></path>
       </svg>
     </div>
-    <div v-if="avatar" class="skeleton-header">
+    <div v-if="avatar" class="va-skeleton-header">
       <span
-        class="skeleton-avatar"
+        class="va-skeleton-avatar"
         :class="{
-          'avatar-sm': typeof avatar !== 'boolean' && avatar.size === 'small',
-          'avatar-lg': typeof avatar !== 'boolean' && avatar.size === 'large',
-          'avatar-square': typeof avatar !== 'boolean' && avatar.shape === 'square'
+          'va-skeleton-avatar-sm': typeof avatar !== 'boolean' && avatar.size === 'small',
+          'va-skeleton-avatar-lg': typeof avatar !== 'boolean' && avatar.size === 'large',
+          'va-skeleton-avatar-square': typeof avatar !== 'boolean' && avatar.shape === 'square'
         }"
       ></span>
     </div>
     <template v-if="!button && !image && !input">
-      <div v-if="title || paragraph" class="skeleton-content">
-        <h3 v-if="title" class="skeleton-title" :style="{ width: titleWidth }"></h3>
-        <ul v-if="paragraph" class="skeleton-paragraph" :class="{ mt24: title, mt28: title && avatar }">
+      <div v-if="title || paragraph" class="va-skeleton-content">
+        <h3 v-if="title" class="va-skeleton-title" :style="{ width: titleWidth }"></h3>
+        <ul
+          v-if="paragraph"
+          class="va-skeleton-paragraph"
+          :class="{ 'va-skeleton-mt24': title, 'va-skeleton-mt28': title && avatar }"
+        >
           <li v-for="n in paragraphRows" :key="n" :style="`width: ${paragraphWidth[(n as number) - 1]};`"></li>
         </ul>
       </div>
@@ -170,11 +174,11 @@ const paragraphWidth = computed(() => {
   </div>
   <slot v-else></slot>
 </template>
-<style lang="less" scoped>
-.skeleton-wrap {
+<style lang="less">
+.va-skeleton-wrap {
   display: table;
   width: 100%;
-  .skeleton-button {
+  .va-skeleton-button {
     display: inline-block;
     vertical-align: top;
     background: var(--va-fill-color-2);
@@ -184,30 +188,30 @@ const paragraphWidth = computed(() => {
     height: 32px;
     line-height: 32px;
   }
-  .button-sm {
+  .va-skeleton-button-sm {
     width: 48px;
     min-width: 48px;
     height: 24px;
     line-height: 24px;
   }
-  .button-lg {
+  .va-skeleton-button-lg {
     width: 80px;
     min-width: 80px;
     height: 40px;
     line-height: 40px;
   }
-  .button-round {
+  .va-skeleton-button-round {
     border-radius: var(--skeleton-button-size);
   }
-  .button-circle {
+  .va-skeleton-button-circle {
     width: var(--skeleton-button-size);
     min-width: var(--skeleton-button-size);
     border-radius: 50%;
   }
-  .button-block {
+  .va-skeleton-button-block {
     width: 100%;
   }
-  .skeleton-input {
+  .va-skeleton-input {
     display: inline-block;
     vertical-align: top;
     background: var(--va-fill-color-2);
@@ -217,19 +221,19 @@ const paragraphWidth = computed(() => {
     height: 32px;
     line-height: 32px;
   }
-  .input-sm {
+  .va-skeleton-input-sm {
     width: 120px;
     min-width: 120px;
     height: 24px;
     line-height: 24px;
   }
-  .input-lg {
+  .va-skeleton-input-lg {
     width: 200px;
     min-width: 200px;
     height: 40px;
     line-height: 40px;
   }
-  .skeleton-image {
+  .va-skeleton-image {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -239,7 +243,7 @@ const paragraphWidth = computed(() => {
     width: 96px;
     height: 96px;
     line-height: 96px;
-    .image-svg {
+    .va-skeleton-image-svg {
       width: 48px;
       height: 48px;
       line-height: 48px;
@@ -247,26 +251,26 @@ const paragraphWidth = computed(() => {
       max-height: 192px;
       /* 图标需与容器底色（fill-color-2）拉开对比，否则在两种模式下都不可见 */
       color: var(--va-text-color-3);
-      .svg-path {
+      .va-skeleton-svg-path {
         fill: currentColor;
       }
     }
   }
   /* 尺寸 / 形状 / block 切换时做几何过渡，避免占位块原地突变 */
-  .skeleton-button,
-  .skeleton-input,
-  .skeleton-header .skeleton-avatar {
+  .va-skeleton-button,
+  .va-skeleton-input,
+  .va-skeleton-header .va-skeleton-avatar {
     transition:
       width 0.2s,
       min-width 0.2s,
       height 0.2s,
       border-radius 0.2s;
   }
-  .skeleton-header {
+  .va-skeleton-header {
     display: table-cell;
     padding-right: 16px;
     vertical-align: top;
-    .skeleton-avatar {
+    .va-skeleton-avatar {
       display: inline-block;
       vertical-align: top;
       background: var(--va-fill-color-2);
@@ -275,31 +279,31 @@ const paragraphWidth = computed(() => {
       line-height: 32px;
       border-radius: 50%;
     }
-    .avatar-sm {
+    .va-skeleton-avatar-sm {
       width: 24px;
       height: 24px;
       line-height: 24px;
     }
-    .avatar-lg {
+    .va-skeleton-avatar-lg {
       width: 40px;
       height: 40px;
       line-height: 40px;
     }
-    .avatar-square {
+    .va-skeleton-avatar-square {
       border-radius: 6px;
     }
   }
-  .skeleton-content {
+  .va-skeleton-content {
     display: table-cell;
     width: 100%;
     vertical-align: top;
-    .skeleton-title {
+    .va-skeleton-title {
       margin: 0;
       height: 16px;
       background: var(--va-fill-color-2);
       border-radius: 4px;
     }
-    .skeleton-paragraph {
+    .va-skeleton-paragraph {
       margin: 0;
       padding: 0;
       li {
@@ -315,28 +319,28 @@ const paragraphWidth = computed(() => {
         }
       }
     }
-    .mt24 {
+    .va-skeleton-mt24 {
       margin-top: 24px;
     }
-    .mt28 {
+    .va-skeleton-mt28 {
       margin-top: 28px;
     }
   }
 }
-.skeleton-avatar {
-  .skeleton-content {
-    .skeleton-title {
+.va-skeleton-avatar {
+  .va-skeleton-content {
+    .va-skeleton-title {
       margin-top: var(--skeleton-title-top);
     }
   }
 }
-.skeleton-animated {
-  .skeleton-button,
-  .skeleton-input,
-  .skeleton-image,
-  .skeleton-header .skeleton-avatar,
-  .skeleton-content .skeleton-title,
-  .skeleton-content .skeleton-paragraph li {
+.va-skeleton-animated {
+  .va-skeleton-button,
+  .va-skeleton-input,
+  .va-skeleton-image,
+  .va-skeleton-header .va-skeleton-avatar,
+  .va-skeleton-content .va-skeleton-title,
+  .va-skeleton-content .va-skeleton-paragraph li {
     position: relative;
     z-index: 0;
     overflow: hidden;
@@ -354,13 +358,13 @@ const paragraphWidth = computed(() => {
         var(--va-fill-color-3) 37%,
         var(--va-fill-color-2) 63%
       );
-      animation-name: skeletonLoading;
+      animation-name: va-skeleton-loading;
       animation-duration: 1.4s;
       animation-timing-function: ease;
       animation-iteration-count: infinite;
       content: '';
     }
-    @keyframes skeletonLoading {
+    @keyframes va-skeleton-loading {
       0% {
         transform: translateX(-37.5%);
       }
@@ -372,13 +376,13 @@ const paragraphWidth = computed(() => {
 }
 /* 关闭动效偏好下停掉扫光，并把底色还回占位块本身，避免 ::after 盖住图像占位图里的图标 */
 @media (prefers-reduced-motion: reduce) {
-  .skeleton-animated {
-    .skeleton-button,
-    .skeleton-input,
-    .skeleton-image,
-    .skeleton-header .skeleton-avatar,
-    .skeleton-content .skeleton-title,
-    .skeleton-content .skeleton-paragraph li {
+  .va-skeleton-animated {
+    .va-skeleton-button,
+    .va-skeleton-input,
+    .va-skeleton-image,
+    .va-skeleton-header .va-skeleton-avatar,
+    .va-skeleton-content .va-skeleton-title,
+    .va-skeleton-content .va-skeleton-paragraph li {
       background: var(--va-fill-color-2);
       &::after {
         display: none;

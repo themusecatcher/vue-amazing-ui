@@ -147,7 +147,7 @@ function onAutoCompleteSearch(searchText: string) {
     : [searchText, `${searchText}${searchText}`, `${searchText}${searchText}${searchText}`]
 }
 const cardRef = ref<HTMLDivElement>()
-// 局部加载条挂载到 cardRef 容器，通过 <LoadingBarProvider> 的 @ready 取到该作用域内的 api
+// 局部加载条挂载到 cardRef 容器，通过 <va-loading-bar-provider> 的 @ready 取到该作用域内的 api
 const localLoadingBar = ref<LoadingBarApi>()
 // 这三处刻意用组件形态 + @ready 取实例：useMessage() / useModal() / useNotification() 命中的是入口的全局 Provider，
 // 弹层挂在 body 上只跟随页面级主题；只有组件形态落在本段 ConfigProvider 作用域内，才能演示「改种子 → 弹层同步换色」
@@ -466,11 +466,11 @@ _只修改种子 `seed.primary` 一个值，所有消费主色的组件同步换
 
 <br/>
 
-<ConfigProvider :theme="{ seed: { primary: primaryColor } }">
-  <Card title="修改主题色，以下组件配色实时联动">
-    <Space align="center">
-      primaryColor:<ColorPicker style="width: 200px" v-model:value="primaryColor" :show-alpha="false" />
-    </Space>
+<va-config-provider :theme="{ seed: { primary: primaryColor } }">
+  <va-card title="修改主题色，以下组件配色实时联动">
+    <va-space align="center">
+      primaryColor:<va-color-picker style="width: 200px" v-model:value="primaryColor" :show-alpha="false" />
+    </va-space>
     <div class="theme-demo-swatches">
       <span class="theme-demo-swatch"><i class="theme-demo-chip chip-primary"></i><code>--va-primary-color</code></span>
       <span class="theme-demo-swatch"><i class="theme-demo-chip chip-primary-hover"></i><code>--va-primary-color-hover</code></span>
@@ -482,74 +482,74 @@ _只修改种子 `seed.primary` 一个值，所有消费主色的组件同步换
     <p class="theme-demo-hint">
       色块取自当前作用域实际写入的变量值，而非静态示例色。修改种子后仅重算 15 个变量：主色 6（含上排 5 个色块与主色文字）、info 3、链接 3（末位色块，基色取 <code>info</code>，本节未单独设置故与主色同值）、焦点环 1、深色皮肤底色 2（只被 <code>Menu</code> 的 <code>theme="dark"</code> 消费，故不单独占色块）。其余 27 个值不变。
     </p>
-  </Card>
+  </va-card>
   <br/>
   <br/>
-  <Flex vertical>
-    <Space align="center">
-      <Alert style="width: 200px" message="Info Text" type="info" show-icon />
-      <AutoComplete
+  <va-flex vertical>
+    <va-space align="center">
+      <va-alert style="width: 200px" message="Info Text" type="info" show-icon />
+      <va-auto-complete
         :width="200"
         v-model:value="autoCompleteValue"
         :options="autoCompleteOptions"
         placeholder="输入以远程搜索"
         @search="onAutoCompleteSearch"
       />
-      <BackTop />
-      <Button type="primary">Primary Button</Button>
-      <Cascader v-model:value="cascaderValue" :options="cascaderOptions" />
-      <Checkbox v-model:checked="checkboxChecked">Checkbox</Checkbox>
-      <ColorPicker :width="200" />
-      <DatePicker v-model:value="dateValue" format="yyyy-MM-dd" placeholder="请选择日期" />
-      <Input :width="200" v-model:value="seedInputValue" placeholder="please input" />
-      <InputNumber :width="120" v-model:value="inputNumberValue" placeholder="please input" />
-      <InputSearch
+      <va-back-top />
+      <va-button type="primary">Primary Button</va-button>
+      <va-cascader v-model:value="cascaderValue" :options="cascaderOptions" />
+      <va-checkbox v-model:checked="checkboxChecked">Checkbox</va-checkbox>
+      <va-color-picker :width="200" />
+      <va-date-picker v-model:value="dateValue" format="yyyy-MM-dd" placeholder="请选择日期" />
+      <va-input :width="200" v-model:value="seedInputValue" placeholder="please input" />
+      <va-input-number :width="120" v-model:value="inputNumberValue" placeholder="please input" />
+      <va-input-search
         :width="200"
         v-model:value="inputSearchValue"
         :search-props="{ type: 'primary' }"
         placeholder="input search"
       />
-      <Button type="primary" @click="messageRef?.info('This is an info message')">Show Message</Button>
-      <Message @ready="messageRef = $event" />
-      <Button
+      <va-button type="primary" @click="messageRef?.info('This is an info message')">Show Message</va-button>
+      <va-message @ready="messageRef = $event" />
+      <va-button
         type="primary"
         @click="modalRef?.info({ title: 'This is an info modal', content: 'Some descriptions ...' })"
-        >Show Modal</Button
+        >Show Modal</va-button
       >
-      <Modal @ready="modalRef = $event" />
-      <Button
+      <va-modal @ready="modalRef = $event" />
+      <va-button
         type="primary"
         @click="notificationRef?.info({ title: 'Notification Title', content: 'This is a normal notification' })"
-        >Show Notification</Button
+        >Show Notification</va-button
       >
-      <Notification @ready="notificationRef = $event" />
-      <Popconfirm title="Custom Theme" description="There will have some descriptions ..." icon="info">
-        <Button type="primary">Show Confirm</Button>
-      </Popconfirm>
-      <Radio v-model:checked="radioChecked">Radio</Radio>
-      <Select :options="selectOptions" v-model:value="selectedValue" />
-      <Switch v-model:value="seedSwitchChecked" />
-      <Textarea :width="360" v-model:value="textareaValue" placeholder="custom theme textarea" />
-      <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
-    </Space>
-    <Space align="center">
-      <Badge :value="5">
-        <Avatar shape="square" size="large" />
-      </Badge>
-      <Tag color="processing">Processing</Tag>
-      <GradientText>Gradient Text</GradientText>
-      <TimePicker v-model:value="themeTimeValue" placeholder="请选择时间" />
-      <Timeline>
-        <TimelineItem v-for="(item, index) in themeTimelineItems" :key="index" v-bind="item" />
-      </Timeline>
-    </Space>
-    <Card>
-      <Table :columns="themeTableColumns" :data-source="themeTableData" :show-pagination="false" size="small" />
-    </Card>
-    <Calendar v-model:value="cardDate" display="card" />
-    <Carousel style="margin-left: 0" :images="images" :height="450" />
-    <Card>
-      <Menu
+      <va-notification @ready="notificationRef = $event" />
+      <va-popconfirm title="Custom Theme" description="There will have some descriptions ..." icon="info">
+        <va-button type="primary">Show Confirm</va-button>
+      </va-popconfirm>
+      <va-radio v-model:checked="radioChecked">Radio</va-radio>
+      <va-select :options="selectOptions" v-model:value="selectedValue" />
+      <va-switch v-model:value="seedSwitchChecked" />
+      <va-textarea :width="360" v-model:value="textareaValue" placeholder="custom theme textarea" />
+      <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
+    </va-space>
+    <va-space align="center">
+      <va-badge :value="5">
+        <va-avatar shape="square" size="large" />
+      </va-badge>
+      <va-tag color="processing">Processing</va-tag>
+      <va-gradient-text>Gradient Text</va-gradient-text>
+      <va-time-picker v-model:value="themeTimeValue" placeholder="请选择时间" />
+      <va-timeline>
+        <va-timeline-item v-for="(item, index) in themeTimelineItems" :key="index" v-bind="item" />
+      </va-timeline>
+    </va-space>
+    <va-card>
+      <va-table :columns="themeTableColumns" :data-source="themeTableData" :show-pagination="false" size="small" />
+    </va-card>
+    <va-calendar v-model:value="cardDate" display="card" />
+    <va-carousel style="margin-left: 0" :images="images" :height="450" />
+    <va-card>
+      <va-menu
         v-model:openKeys="seedMenuOpenKeys"
         v-model:selectedKeys="seedMenuSelectedKeys"
         style="width: 256px"
@@ -557,19 +557,19 @@ _只修改种子 `seed.primary` 一个值，所有消费主色的组件同步换
         theme="dark"
         :items="seedMenuItems"
       />
-    </Card>
-    <Card style="height: 300px; transform: translate(0)">
-      <FloatButton type="primary" :right="96">
+    </va-card>
+    <va-card style="height: 300px; transform: translate(0)">
+      <va-float-button type="primary" :right="96">
         <template #icon>
           <MessageOutlined />
         </template>
-      </FloatButton>
-      <FloatButton type="primary" shape="square">
+      </va-float-button>
+      <va-float-button type="primary" shape="square">
         <template #icon>
           <CommentOutlined />
         </template>
-      </FloatButton>
-    </Card>
+      </va-float-button>
+    </va-card>
     <div
       style="
         position: relative;
@@ -580,49 +580,49 @@ _只修改种子 `seed.primary` 一个值，所有消费主色的组件同步换
       "
     >
       <div ref="cardRef" style="position: absolute; inset: 0; pointer-events: none"></div>
-      <LoadingBarProvider
+      <va-loading-bar-provider
         :container-style="{ position: 'absolute' }"
         :to="cardRef"
         @ready="localLoadingBar = $event"
       >
-        <Space>
-          <Button type="primary" @click="localLoadingBar?.start()">Start</Button>
-          <Button @click="localLoadingBar?.finish()">Finish</Button>
-          <Button type="danger" @click="localLoadingBar?.error()">Error</Button>
-        </Space>
-      </LoadingBarProvider>
+        <va-space>
+          <va-button type="primary" @click="localLoadingBar?.start()">Start</va-button>
+          <va-button @click="localLoadingBar?.finish()">Finish</va-button>
+          <va-button type="danger" @click="localLoadingBar?.error()">Error</va-button>
+        </va-space>
+      </va-loading-bar-provider>
     </div>
-    <Card>
-      <Pagination v-model:page="page" :total="500" show-quick-jumper />
-    </Card>
-    <Card>
-      <Flex vertical>
-        <Progress :percent="percent" />
-        <Space align="center">
-          <Progress type="circle" :percent="percent" />
-          <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-          <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-        </Space>
-      </Flex>
-    </Card>
-    <Card>
-      <Slider v-model:value="sliderValue" />
-    </Card>
-    <Card>
-      <Flex style="height: 60px">
-        <Spin spinning />
-        <Spin spinning indicator="dot-wheel" />
-        <Spin spinning indicator="line-wheel" />
-        <Spin spinning :spin-circle-percent="50" indicator="ring-circle" />
-        <Spin spinning :spin-circle-percent="50" indicator="ring-rail" />
-        <Spin spinning indicator="dynamic-circle" />
-        <Spin spinning indicator="magic-ring" />
-      </Flex>
-    </Card>
-    <Card>
-      <Steps :items="stepsItems" v-model:current="current" />
-    </Card>
-    <Swiper
+    <va-card>
+      <va-pagination v-model:page="page" :total="500" show-quick-jumper />
+    </va-card>
+    <va-card>
+      <va-flex vertical>
+        <va-progress :percent="percent" />
+        <va-space align="center">
+          <va-progress type="circle" :percent="percent" />
+          <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+          <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+        </va-space>
+      </va-flex>
+    </va-card>
+    <va-card>
+      <va-slider v-model:value="sliderValue" />
+    </va-card>
+    <va-card>
+      <va-flex style="height: 60px">
+        <va-spin spinning />
+        <va-spin spinning indicator="dot-wheel" />
+        <va-spin spinning indicator="line-wheel" />
+        <va-spin spinning :spin-circle-percent="50" indicator="ring-circle" />
+        <va-spin spinning :spin-circle-percent="50" indicator="ring-rail" />
+        <va-spin spinning indicator="dynamic-circle" />
+        <va-spin spinning indicator="magic-ring" />
+      </va-flex>
+    </va-card>
+    <va-card>
+      <va-steps :items="stepsItems" v-model:current="current" />
+    </va-card>
+    <va-swiper
       style="margin-left: 0"
       :images="images"
       :height="450"
@@ -632,23 +632,23 @@ _只修改种子 `seed.primary` 一个值，所有消费主色的组件同步换
         clickable: true
       }"
     />
-    <Card>
-      <Tabs v-model:active-key="activeKey">
-        <TabPane key="1" tab="Tab 1">Content of Tab Pane 1</TabPane>
-        <TabPane key="2" tab="Tab 2">Content of Tab Pane 2</TabPane>
-        <TabPane key="3" tab="Tab 3">Content of Tab Pane 3</TabPane>
-      </Tabs>
-    </Card>
-    <TextScroll :items="scrollItems" />
-    <Upload v-model:fileList="fileList" />
-  </Flex>
-</ConfigProvider>
+    <va-card>
+      <va-tabs v-model:active-key="activeKey">
+        <va-tab-pane key="1" tab="Tab 1">Content of Tab Pane 1</va-tab-pane>
+        <va-tab-pane key="2" tab="Tab 2">Content of Tab Pane 2</va-tab-pane>
+        <va-tab-pane key="3" tab="Tab 3">Content of Tab Pane 3</va-tab-pane>
+      </va-tabs>
+    </va-card>
+    <va-text-scroll :items="scrollItems" />
+    <va-upload v-model:fileList="fileList" />
+  </va-flex>
+</va-config-provider>
 
 - 色块与下方组件读取**同一组 `CSS` 变量**：二者位于同一 `Provider` 作用域，不存在第二份色值，因此始终同步；
 - 示例覆盖全部 `40` 个消费主色的组件；`Table` 排序箭头、`Badge` 计数底、`Timeline` 的 `blue` 圆点、`GradientText` 渐变端点均取自种子（点击 `Table` 表头可见）；
 - `Tag` 的 `processing` 预设取主色，`success` / `warning` / `error` 取语义色（见「语义种子」一节）；其余 `13` 个命名色为组件自有色板，与种子无关；
 - 深色皮肤（如 `Menu` 的 `theme="dark"`）底色取种子派生的品牌色暗底：改主色时根列表、浮层面板与内联子菜单一起换；
-- `Message` / `Modal` / `Notification` 在本节用组件形态（`<Message @ready>` 等）取实例：弹层渲染在本作用域内，换主色时一起变色，`useXxx()` 命中的是入口的全局实例，只跟随页面级主题；
+- `Message` / `Modal` / `Notification` 在本节用组件形态（`<va-message @ready>` 等）取实例：弹层渲染在本作用域内，换主色时一起变色，`useXxx()` 命中的是入口的全局实例，只跟随页面级主题；
 - 组件样式只消费 `var(--va-*)`，不参与换色计算：切换种子不会重建组件，也不会触发重渲染。
 
 ::: details Show Code
@@ -718,7 +718,7 @@ function onAutoCompleteSearch(searchText: string) {
     : [searchText, `${searchText}${searchText}`, `${searchText}${searchText}${searchText}`]
 }
 const cardRef = ref<HTMLDivElement>()
-// 局部加载条挂载到 cardRef 容器，通过 <LoadingBarProvider> 的 @ready 取到该作用域内的 api
+// 局部加载条挂载到 cardRef 容器，通过 <va-loading-bar-provider> 的 @ready 取到该作用域内的 api
 const localLoadingBar = ref<LoadingBarApi>()
 // 这三处刻意用组件形态 + @ready 取实例：useMessage() / useModal() / useNotification() 命中的是入口的全局 Provider，
 // 弹层挂在 body 上只跟随页面级主题；只有组件形态落在本段 ConfigProvider 作用域内，才能演示「改种子 → 弹层同步换色」
@@ -941,79 +941,79 @@ function onDecline(scale: number) {
 }
 </script>
 <template>
-  <ConfigProvider :theme="{ seed: { primary: primaryColor } }">
-    <Card title="修改主题色，以下组件配色实时联动">
-      <Space align="center">
-        primaryColor:<ColorPicker style="width: 200px" v-model:value="primaryColor" :show-alpha="false" />
-      </Space>
-    </Card>
+  <va-config-provider :theme="{ seed: { primary: primaryColor } }">
+    <va-card title="修改主题色，以下组件配色实时联动">
+      <va-space align="center">
+        primaryColor:<va-color-picker style="width: 200px" v-model:value="primaryColor" :show-alpha="false" />
+      </va-space>
+    </va-card>
     <br/>
     <br/>
-    <Flex vertical>
-      <Space align="center">
-        <Alert style="width: 200px" message="Info Text" type="info" show-icon />
-        <AutoComplete
+    <va-flex vertical>
+      <va-space align="center">
+        <va-alert style="width: 200px" message="Info Text" type="info" show-icon />
+        <va-auto-complete
           :width="200"
           v-model:value="autoCompleteValue"
           :options="autoCompleteOptions"
           placeholder="输入以远程搜索"
           @search="onAutoCompleteSearch"
         />
-        <BackTop />
-        <Button type="primary">Primary Button</Button>
-        <Cascader v-model:value="cascaderValue" :options="cascaderOptions" />
-        <Checkbox v-model:checked="checkboxChecked">Checkbox</Checkbox>
-        <ColorPicker :width="200" />
-        <DatePicker v-model:value="dateValue" format="yyyy-MM-dd" placeholder="请选择日期" />
-        <Input :width="200" v-model:value="inputValue" placeholder="please input" />
-        <InputNumber :width="120" v-model:value="inputNumberValue" placeholder="please input" />
-        <InputSearch
+        <va-back-top />
+        <va-button type="primary">Primary Button</va-button>
+        <va-cascader v-model:value="cascaderValue" :options="cascaderOptions" />
+        <va-checkbox v-model:checked="checkboxChecked">Checkbox</va-checkbox>
+        <va-color-picker :width="200" />
+        <va-date-picker v-model:value="dateValue" format="yyyy-MM-dd" placeholder="请选择日期" />
+        <va-input :width="200" v-model:value="inputValue" placeholder="please input" />
+        <va-input-number :width="120" v-model:value="inputNumberValue" placeholder="please input" />
+        <va-input-search
           :width="200"
           v-model:value="inputSearchValue"
           :search-props="{ type: 'primary' }"
           placeholder="input search"
         />
-        <Button type="primary" @click="messageRef?.info('This is an info message')">Show Message</Button>
-        <Message @ready="messageRef = $event" />
-        <Button
+        <va-button type="primary" @click="messageRef?.info('This is an info message')">Show Message</va-button>
+        <va-message @ready="messageRef = $event" />
+        <va-button
           type="primary"
           @click="modalRef?.info({ title: 'This is an info modal', content: 'Some descriptions ...' })"
-          >Show Modal</Button
+          >Show Modal</va-button
         >
-        <Modal @ready="modalRef = $event" />
-        <Button
+        <va-modal @ready="modalRef = $event" />
+        <va-button
           type="primary"
           @click="notificationRef?.info({ title: 'Notification Title', content: 'This is a normal notification' })"
-          >Show Notification</Button
+          >Show Notification</va-button
         >
-        <Notification @ready="notificationRef = $event" />
-        <Popconfirm title="Custom Theme" description="There will have some descriptions ..." icon="info">
-          <Button type="primary">Show Confirm</Button>
-        </Popconfirm>
-        <Radio v-model:checked="radioChecked">Radio</Radio>
-        <Select :options="selectOptions" v-model:value="selectedValue" />
-        <Switch v-model:value="switchChecked" />
-        <Textarea :width="360" v-model:value="textareaValue" placeholder="custom theme textarea" />
-        <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
-      </Space>
-      <Space align="center">
-        <Badge :value="5">
-          <Avatar shape="square" size="large" />
-        </Badge>
-        <Tag color="processing">Processing</Tag>
-        <GradientText>Gradient Text</GradientText>
-        <TimePicker v-model:value="themeTimeValue" placeholder="请选择时间" />
-        <Timeline>
-          <TimelineItem v-for="(item, index) in themeTimelineItems" :key="index" v-bind="item" />
-        </Timeline>
-      </Space>
-      <Card>
-        <Table :columns="themeTableColumns" :data-source="themeTableData" :show-pagination="false" size="small" />
-      </Card>
-      <Calendar v-model:value="cardDate" display="card" />
-      <Carousel style="margin-left: 0" :images="images" :height="450" />
-      <Card>
-        <Menu
+        <va-notification @ready="notificationRef = $event" />
+        <va-popconfirm title="Custom Theme" description="There will have some descriptions ..." icon="info">
+          <va-button type="primary">Show Confirm</va-button>
+        </va-popconfirm>
+        <va-radio v-model:checked="radioChecked">Radio</va-radio>
+        <va-select :options="selectOptions" v-model:value="selectedValue" />
+        <va-switch v-model:value="switchChecked" />
+        <va-textarea :width="360" v-model:value="textareaValue" placeholder="custom theme textarea" />
+        <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
+      </va-space>
+      <va-space align="center">
+        <va-badge :value="5">
+          <va-avatar shape="square" size="large" />
+        </va-badge>
+        <va-tag color="processing">Processing</va-tag>
+        <va-gradient-text>Gradient Text</va-gradient-text>
+        <va-time-picker v-model:value="themeTimeValue" placeholder="请选择时间" />
+        <va-timeline>
+          <va-timeline-item v-for="(item, index) in themeTimelineItems" :key="index" v-bind="item" />
+        </va-timeline>
+      </va-space>
+      <va-card>
+        <va-table :columns="themeTableColumns" :data-source="themeTableData" :show-pagination="false" size="small" />
+      </va-card>
+      <va-calendar v-model:value="cardDate" display="card" />
+      <va-carousel style="margin-left: 0" :images="images" :height="450" />
+      <va-card>
+        <va-menu
           v-model:openKeys="seedMenuOpenKeys"
           v-model:selectedKeys="seedMenuSelectedKeys"
           style="width: 256px"
@@ -1021,19 +1021,19 @@ function onDecline(scale: number) {
           theme="dark"
           :items="seedMenuItems"
         />
-      </Card>
-      <Card style="height: 300px; transform: translate(0)">
-        <FloatButton type="primary" :right="96">
+      </va-card>
+      <va-card style="height: 300px; transform: translate(0)">
+        <va-float-button type="primary" :right="96">
           <template #icon>
             <MessageOutlined />
           </template>
-        </FloatButton>
-        <FloatButton type="primary" shape="square">
+        </va-float-button>
+        <va-float-button type="primary" shape="square">
           <template #icon>
             <CommentOutlined />
           </template>
-        </FloatButton>
-      </Card>
+        </va-float-button>
+      </va-card>
       <div
         style="
           position: relative;
@@ -1044,49 +1044,49 @@ function onDecline(scale: number) {
         "
       >
         <div ref="cardRef" style="position: absolute; inset: 0; pointer-events: none"></div>
-        <LoadingBarProvider
+        <va-loading-bar-provider
           :container-style="{ position: 'absolute' }"
           :to="cardRef"
           @ready="localLoadingBar = $event"
         >
-          <Space>
-            <Button type="primary" @click="localLoadingBar?.start()">Start</Button>
-            <Button @click="localLoadingBar?.finish()">Finish</Button>
-            <Button type="danger" @click="localLoadingBar?.error()">Error</Button>
-          </Space>
-        </LoadingBarProvider>
+          <va-space>
+            <va-button type="primary" @click="localLoadingBar?.start()">Start</va-button>
+            <va-button @click="localLoadingBar?.finish()">Finish</va-button>
+            <va-button type="danger" @click="localLoadingBar?.error()">Error</va-button>
+          </va-space>
+        </va-loading-bar-provider>
       </div>
-      <Card>
-        <Pagination v-model:page="page" :total="500" show-quick-jumper />
-      </Card>
-      <Card>
-        <Flex vertical>
-          <Progress :percent="percent" />
-          <Space align="center">
-            <Progress type="circle" :percent="percent" />
-            <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-            <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-          </Space>
-        </Flex>
-      </Card>
-      <Card>
-        <Slider v-model:value="sliderValue" />
-      </Card>
-      <Card>
-        <Flex style="height: 60px">
-          <Spin spinning />
-          <Spin spinning indicator="dot-wheel" />
-          <Spin spinning indicator="line-wheel" />
-          <Spin spinning :spin-circle-percent="50" indicator="ring-circle" />
-          <Spin spinning :spin-circle-percent="50" indicator="ring-rail" />
-          <Spin spinning indicator="dynamic-circle" />
-          <Spin spinning indicator="magic-ring" />
-        </Flex>
-      </Card>
-      <Card>
-        <Steps :items="stepsItems" v-model:current="current" />
-      </Card>
-      <Swiper
+      <va-card>
+        <va-pagination v-model:page="page" :total="500" show-quick-jumper />
+      </va-card>
+      <va-card>
+        <va-flex vertical>
+          <va-progress :percent="percent" />
+          <va-space align="center">
+            <va-progress type="circle" :percent="percent" />
+            <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+            <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+          </va-space>
+        </va-flex>
+      </va-card>
+      <va-card>
+        <va-slider v-model:value="sliderValue" />
+      </va-card>
+      <va-card>
+        <va-flex style="height: 60px">
+          <va-spin spinning />
+          <va-spin spinning indicator="dot-wheel" />
+          <va-spin spinning indicator="line-wheel" />
+          <va-spin spinning :spin-circle-percent="50" indicator="ring-circle" />
+          <va-spin spinning :spin-circle-percent="50" indicator="ring-rail" />
+          <va-spin spinning indicator="dynamic-circle" />
+          <va-spin spinning indicator="magic-ring" />
+        </va-flex>
+      </va-card>
+      <va-card>
+        <va-steps :items="stepsItems" v-model:current="current" />
+      </va-card>
+      <va-swiper
         style="margin-left: 0"
         :images="images"
         :height="450"
@@ -1096,17 +1096,17 @@ function onDecline(scale: number) {
           clickable: true
         }"
       />
-      <Card>
-        <Tabs v-model:active-key="activeKey">
-          <TabPane key="1" tab="Tab 1">Content of Tab Pane 1</TabPane>
-          <TabPane key="2" tab="Tab 2">Content of Tab Pane 2</TabPane>
-          <TabPane key="3" tab="Tab 3">Content of Tab Pane 3</TabPane>
-        </Tabs>
-      </Card>
-      <TextScroll :items="scrollItems" />
-      <Upload v-model:fileList="fileList" />
-    </Flex>
-  </ConfigProvider>
+      <va-card>
+        <va-tabs v-model:active-key="activeKey">
+          <va-tab-pane key="1" tab="Tab 1">Content of Tab Pane 1</va-tab-pane>
+          <va-tab-pane key="2" tab="Tab 2">Content of Tab Pane 2</va-tab-pane>
+          <va-tab-pane key="3" tab="Tab 3">Content of Tab Pane 3</va-tab-pane>
+        </va-tabs>
+      </va-card>
+      <va-text-scroll :items="scrollItems" />
+      <va-upload v-model:fileList="fileList" />
+    </va-flex>
+  </va-config-provider>
 </template>
 ```
 
@@ -1118,36 +1118,36 @@ _`seed` 的 `success` / `warning` / `error` / `info` 与 `primary` 共用同一�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     <span>success:</span>
-    <ColorPicker style="width: 160px" v-model:value="seedSuccess" :show-alpha="false" />
+    <va-color-picker style="width: 160px" v-model:value="seedSuccess" :show-alpha="false" />
     <span>warning:</span>
-    <ColorPicker style="width: 160px" v-model:value="seedWarning" :show-alpha="false" />
-  </Space>
-  <Space align="center">
+    <va-color-picker style="width: 160px" v-model:value="seedWarning" :show-alpha="false" />
+  </va-space>
+  <va-space align="center">
     <span>error:</span>
-    <ColorPicker style="width: 160px" v-model:value="seedError" :show-alpha="false" />
+    <va-color-picker style="width: 160px" v-model:value="seedError" :show-alpha="false" />
     <span>info:</span>
-    <ColorPicker style="width: 160px" v-model:value="seedInfo" :show-alpha="false" />
-  </Space>
-  <ConfigProvider :abstract="false" :theme="seedTheme">
-    <Flex vertical>
-      <Space align="center">
-        <Alert style="width: 180px" type="success" message="Success" show-icon />
-        <Alert style="width: 180px" type="warning" message="Warning" show-icon />
-        <Alert style="width: 180px" type="error" message="Error" show-icon />
-        <Alert style="width: 180px" type="info" message="Info" show-icon />
-      </Space>
-      <Space align="center">
-        <Button type="danger">Danger</Button>
-        <Tag color="success">Success</Tag>
-        <Tag color="warning">Warning</Tag>
-        <Tag color="error">Error</Tag>
-      </Space>
-    </Flex>
-  </ConfigProvider>
-</Flex>
+    <va-color-picker style="width: 160px" v-model:value="seedInfo" :show-alpha="false" />
+  </va-space>
+  <va-config-provider :abstract="false" :theme="seedTheme">
+    <va-flex vertical>
+      <va-space align="center">
+        <va-alert style="width: 180px" type="success" message="Success" show-icon />
+        <va-alert style="width: 180px" type="warning" message="Warning" show-icon />
+        <va-alert style="width: 180px" type="error" message="Error" show-icon />
+        <va-alert style="width: 180px" type="info" message="Info" show-icon />
+      </va-space>
+      <va-space align="center">
+        <va-button type="danger">Danger</va-button>
+        <va-tag color="success">Success</va-tag>
+        <va-tag color="warning">Warning</va-tag>
+        <va-tag color="error">Error</va-tag>
+      </va-space>
+    </va-flex>
+  </va-config-provider>
+</va-flex>
 
 - 每个语义色各自派生「常态 / 浅底 / 描边」，组件读 `--va-{success,warning,error,info}-*`，无需逐组件配置；
 - `info` 未传时复用主色（链接色 `--va-link-*` 亦取 `info`），仅修改主色即可同步信息提示与链接；本节单独传入 `info`，因此不再随主色派生；
@@ -1175,36 +1175,36 @@ const seedTheme = computed<ConfigProviderTheme>(() => ({
 }))
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       <span>success:</span>
-      <ColorPicker style="width: 160px" v-model:value="seedSuccess" :show-alpha="false" />
+      <va-color-picker style="width: 160px" v-model:value="seedSuccess" :show-alpha="false" />
       <span>warning:</span>
-      <ColorPicker style="width: 160px" v-model:value="seedWarning" :show-alpha="false" />
-    </Space>
-    <Space align="center">
+      <va-color-picker style="width: 160px" v-model:value="seedWarning" :show-alpha="false" />
+    </va-space>
+    <va-space align="center">
       <span>error:</span>
-      <ColorPicker style="width: 160px" v-model:value="seedError" :show-alpha="false" />
+      <va-color-picker style="width: 160px" v-model:value="seedError" :show-alpha="false" />
       <span>info:</span>
-      <ColorPicker style="width: 160px" v-model:value="seedInfo" :show-alpha="false" />
-    </Space>
-    <ConfigProvider :abstract="false" :theme="seedTheme">
-      <Flex vertical>
-        <Space align="center">
-          <Alert style="width: 180px" type="success" message="Success" show-icon />
-          <Alert style="width: 180px" type="warning" message="Warning" show-icon />
-          <Alert style="width: 180px" type="error" message="Error" show-icon />
-          <Alert style="width: 180px" type="info" message="Info" show-icon />
-        </Space>
-        <Space align="center">
-          <Button type="danger">Danger</Button>
-          <Tag color="success">Success</Tag>
-          <Tag color="warning">Warning</Tag>
-          <Tag color="error">Error</Tag>
-        </Space>
-      </Flex>
-    </ConfigProvider>
-  </Flex>
+      <va-color-picker style="width: 160px" v-model:value="seedInfo" :show-alpha="false" />
+    </va-space>
+    <va-config-provider :abstract="false" :theme="seedTheme">
+      <va-flex vertical>
+        <va-space align="center">
+          <va-alert style="width: 180px" type="success" message="Success" show-icon />
+          <va-alert style="width: 180px" type="warning" message="Warning" show-icon />
+          <va-alert style="width: 180px" type="error" message="Error" show-icon />
+          <va-alert style="width: 180px" type="info" message="Info" show-icon />
+        </va-space>
+        <va-space align="center">
+          <va-button type="danger">Danger</va-button>
+          <va-tag color="success">Success</va-tag>
+          <va-tag color="warning">Warning</va-tag>
+          <va-tag color="error">Error</va-tag>
+        </va-space>
+      </va-flex>
+    </va-config-provider>
+  </va-flex>
 </template>
 ```
 
@@ -1216,41 +1216,41 @@ _`theme.mode` 决定派生使用的色阶（`light` / `dark`），`auto` 跟随�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     mode:
-    <Segmented v-model:value="mode" :options="modeOptions" />
-  </Space>
-  <ConfigProvider :abstract="false" :theme="{ mode }">
-    <Card title="作用域内的明暗切换">
-      <Flex vertical>
-        <Space align="center">
-          <Button type="primary">Primary Button</Button>
-          <Button>Default Button</Button>
-          <Button type="danger">Danger Button</Button>
-          <Tag color="blue">Tag</Tag>
-          <Switch v-model:value="modeSwitchChecked" />
-          <Slider :value="60" style="width: 160px" />
-          <Progress :percent="percent" style="width: 180px" />
-        </Space>
-        <Space align="center">
-          <Input :width="180" v-model:value="modeInputValue" placeholder="please input" />
-          <Select :options="darkSelectOptions" v-model:value="darkSelectValue" :width="160" />
-          <Pagination v-model:page="darkPage" :total="50" :page-size="10" />
-          <Tooltip tooltip="浮层跟随当前作用域">
-            <Button>Hover me</Button>
-          </Tooltip>
-        </Space>
-        <Space align="center">
-          <Alert style="width: 190px" message="Info Text" type="info" show-icon />
-          <Alert style="width: 190px" message="Success Text" type="success" show-icon />
-          <Alert style="width: 190px" message="Warning Text" type="warning" show-icon />
-          <Alert style="width: 190px" message="Error Text" type="error" show-icon />
-        </Space>
-      </Flex>
-    </Card>
-  </ConfigProvider>
-</Flex>
+    <va-segmented v-model:value="mode" :options="modeOptions" />
+  </va-space>
+  <va-config-provider :abstract="false" :theme="{ mode }">
+    <va-card title="作用域内的明暗切换">
+      <va-flex vertical>
+        <va-space align="center">
+          <va-button type="primary">Primary Button</va-button>
+          <va-button>Default Button</va-button>
+          <va-button type="danger">Danger Button</va-button>
+          <va-tag color="blue">Tag</va-tag>
+          <va-switch v-model:value="modeSwitchChecked" />
+          <va-slider :value="60" style="width: 160px" />
+          <va-progress :percent="percent" style="width: 180px" />
+        </va-space>
+        <va-space align="center">
+          <va-input :width="180" v-model:value="modeInputValue" placeholder="please input" />
+          <va-select :options="darkSelectOptions" v-model:value="darkSelectValue" :width="160" />
+          <va-pagination v-model:page="darkPage" :total="50" :page-size="10" />
+          <va-tooltip tooltip="浮层跟随当前作用域">
+            <va-button>Hover me</va-button>
+          </va-tooltip>
+        </va-space>
+        <va-space align="center">
+          <va-alert style="width: 190px" message="Info Text" type="info" show-icon />
+          <va-alert style="width: 190px" message="Success Text" type="success" show-icon />
+          <va-alert style="width: 190px" message="Warning Text" type="warning" show-icon />
+          <va-alert style="width: 190px" message="Error Text" type="error" show-icon />
+        </va-space>
+      </va-flex>
+    </va-card>
+  </va-config-provider>
+</va-flex>
 
 - 本节默认展示 `dark`，切换即可对比两套默认表；种子不变，仅更换派生入参；
 - 最外层只切 `mode`、又没有可继承的种子时，`Provider` 不写变量、只写 `data-va-mode`，由构建期的静态默认表接管 —— 因此切换暗色为纯 `CSS` 行为，不触发样式重建；
@@ -1281,41 +1281,41 @@ const darkSelectOptions = [
 const darkPage = ref<number>(1)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       mode:
-      <Segmented v-model:value="mode" :options="modeOptions" />
-    </Space>
-    <ConfigProvider :abstract="false" :theme="{ mode }">
-      <Card title="作用域内的明暗切换">
-        <Flex vertical>
-          <Space align="center">
-            <Button type="primary">Primary Button</Button>
-            <Button>Default Button</Button>
-            <Button type="danger">Danger Button</Button>
-            <Tag color="blue">Tag</Tag>
-            <Switch v-model:value="switchChecked" />
-            <Slider :value="60" style="width: 160px" />
-            <Progress :percent="percent" style="width: 180px" />
-          </Space>
-          <Space align="center">
-            <Input :width="180" v-model:value="inputValue" placeholder="please input" />
-            <Select :options="darkSelectOptions" v-model:value="darkSelectValue" :width="160" />
-            <Pagination v-model:page="darkPage" :total="50" :page-size="10" />
-            <Tooltip tooltip="浮层跟随当前作用域">
-              <Button>Hover me</Button>
-            </Tooltip>
-          </Space>
-          <Space align="center">
-            <Alert style="width: 190px" message="Info Text" type="info" show-icon />
-            <Alert style="width: 190px" message="Success Text" type="success" show-icon />
-            <Alert style="width: 190px" message="Warning Text" type="warning" show-icon />
-            <Alert style="width: 190px" message="Error Text" type="error" show-icon />
-          </Space>
-        </Flex>
-      </Card>
-    </ConfigProvider>
-  </Flex>
+      <va-segmented v-model:value="mode" :options="modeOptions" />
+    </va-space>
+    <va-config-provider :abstract="false" :theme="{ mode }">
+      <va-card title="作用域内的明暗切换">
+        <va-flex vertical>
+          <va-space align="center">
+            <va-button type="primary">Primary Button</va-button>
+            <va-button>Default Button</va-button>
+            <va-button type="danger">Danger Button</va-button>
+            <va-tag color="blue">Tag</va-tag>
+            <va-switch v-model:value="switchChecked" />
+            <va-slider :value="60" style="width: 160px" />
+            <va-progress :percent="percent" style="width: 180px" />
+          </va-space>
+          <va-space align="center">
+            <va-input :width="180" v-model:value="inputValue" placeholder="please input" />
+            <va-select :options="darkSelectOptions" v-model:value="darkSelectValue" :width="160" />
+            <va-pagination v-model:page="darkPage" :total="50" :page-size="10" />
+            <va-tooltip tooltip="浮层跟随当前作用域">
+              <va-button>Hover me</va-button>
+            </va-tooltip>
+          </va-space>
+          <va-space align="center">
+            <va-alert style="width: 190px" message="Info Text" type="info" show-icon />
+            <va-alert style="width: 190px" message="Success Text" type="success" show-icon />
+            <va-alert style="width: 190px" message="Warning Text" type="warning" show-icon />
+            <va-alert style="width: 190px" message="Error Text" type="error" show-icon />
+          </va-space>
+        </va-flex>
+      </va-card>
+    </va-config-provider>
+  </va-flex>
 </template>
 ```
 
@@ -1327,30 +1327,30 @@ _`theme.components.<组件>.primaryColor` 仅覆盖该组件的整套主色（�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     <span>componentPrimary:</span>
-    <ColorPicker style="width: 200px" v-model:value="componentPrimary" :show-alpha="false" />
-  </Space>
-  <Flex vertical gap="small">
+    <va-color-picker style="width: 200px" v-model:value="componentPrimary" :show-alpha="false" />
+  </va-space>
+  <va-flex vertical gap="small">
     <span class="theme-caption">默认 seed（Button / Slider / Progress 全部跟随）</span>
-    <Space align="center">
-      <Button type="primary">Primary Button</Button>
-      <Slider :value="40" style="width: 180px" />
-      <Progress :percent="60" style="width: 160px" />
-    </Space>
-  </Flex>
-  <Flex vertical gap="small">
+    <va-space align="center">
+      <va-button type="primary">Primary Button</va-button>
+      <va-slider :value="40" style="width: 180px" />
+      <va-progress :percent="60" style="width: 160px" />
+    </va-space>
+  </va-flex>
+  <va-flex vertical gap="small">
     <span class="theme-caption">theme.components（只改这三个组件）</span>
-    <ConfigProvider :abstract="false" :theme="componentTheme">
-      <Space align="center">
-        <Button type="primary">Primary Button</Button>
-        <Slider :value="40" style="width: 180px" />
-        <Progress :percent="60" style="width: 160px" />
-      </Space>
-    </ConfigProvider>
-  </Flex>
-</Flex>
+    <va-config-provider :abstract="false" :theme="componentTheme">
+      <va-space align="center">
+        <va-button type="primary">Primary Button</va-button>
+        <va-slider :value="40" style="width: 180px" />
+        <va-progress :percent="60" style="width: 160px" />
+      </va-space>
+    </va-config-provider>
+  </va-flex>
+</va-flex>
 
 - 组件配置优先于 `seed` 与外层祖先上的 `--va-primary-*`；运行期增删实时生效，删掉后回落到 `seed`；
 - 同一色值可同时配置多个组件（本节 `Button` / `Slider` / `Progress`），各自独立派生；
@@ -1374,30 +1374,30 @@ const componentTheme = computed<ConfigProviderTheme>(() => ({
 }))
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       <span>componentPrimary:</span>
-      <ColorPicker style="width: 200px" v-model:value="componentPrimary" :show-alpha="false" />
-    </Space>
-    <Flex vertical gap="small">
+      <va-color-picker style="width: 200px" v-model:value="componentPrimary" :show-alpha="false" />
+    </va-space>
+    <va-flex vertical gap="small">
       <span class="theme-caption">默认 seed（Button / Slider / Progress 全部跟随）</span>
-      <Space align="center">
-        <Button type="primary">Primary Button</Button>
-        <Slider :value="40" style="width: 180px" />
-        <Progress :percent="60" style="width: 160px" />
-      </Space>
-    </Flex>
-    <Flex vertical gap="small">
+      <va-space align="center">
+        <va-button type="primary">Primary Button</va-button>
+        <va-slider :value="40" style="width: 180px" />
+        <va-progress :percent="60" style="width: 160px" />
+      </va-space>
+    </va-flex>
+    <va-flex vertical gap="small">
       <span class="theme-caption">theme.components（只改这三个组件）</span>
-      <ConfigProvider :abstract="false" :theme="componentTheme">
-        <Space align="center">
-          <Button type="primary">Primary Button</Button>
-          <Slider :value="40" style="width: 180px" />
-          <Progress :percent="60" style="width: 160px" />
-        </Space>
-      </ConfigProvider>
-    </Flex>
-  </Flex>
+      <va-config-provider :abstract="false" :theme="componentTheme">
+        <va-space align="center">
+          <va-button type="primary">Primary Button</va-button>
+          <va-slider :value="40" style="width: 180px" />
+          <va-progress :percent="60" style="width: 160px" />
+        </va-space>
+      </va-config-provider>
+    </va-flex>
+  </va-flex>
 </template>
 ```
 
@@ -1411,13 +1411,13 @@ _`theme.components` 覆盖整套主色；仅调整单个视觉面（滑动条轨
 
 <div class="theme-demo">
   <div class="theme-demo-surface" :style="tokenStyle">
-    <Flex vertical>
-      <Space align="center">
-        <Button type="primary">Token Button</Button>
-        <Button>Default Button</Button>
-      </Space>
-      <Slider :value="60" />
-    </Flex>
+    <va-flex vertical>
+      <va-space align="center">
+        <va-button type="primary">Token Button</va-button>
+        <va-button>Default Button</va-button>
+      </va-space>
+      <va-slider :value="60" />
+    </va-flex>
   </div>
 </div>
 
@@ -1445,13 +1445,13 @@ const tokenStyle = {
 </script>
 <template>
   <div :style="tokenStyle">
-    <Flex vertical>
-      <Space align="center">
-        <Button type="primary">Token Button</Button>
-        <Button>Default Button</Button>
-      </Space>
-      <Slider :value="60" />
-    </Flex>
+    <va-flex vertical>
+      <va-space align="center">
+        <va-button type="primary">Token Button</va-button>
+        <va-button>Default Button</va-button>
+      </va-space>
+      <va-slider :value="60" />
+    </va-flex>
   </div>
 </template>
 ```
@@ -1464,34 +1464,34 @@ _典型场景：深色侧边栏、活动页局部换肤。在该区域外层再�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     <span>commonPrimaryColor:</span>
-    <ColorPicker style="width: 200px" v-model:value="commonPrimaryColor" :show-alpha="false" />
-  </Space>
-  <Space align="center">
+    <va-color-picker style="width: 200px" v-model:value="commonPrimaryColor" :show-alpha="false" />
+  </va-space>
+  <va-space align="center">
     <span>scopePrimaryColor:</span>
-    <ColorPicker style="width: 200px" v-model:value="scopePrimaryColor" :show-alpha="false" />
-  </Space>
-  <ConfigProvider :abstract="false" :theme="theme">
-    <Flex vertical>
-      <Space align="center">
+    <va-color-picker style="width: 200px" v-model:value="scopePrimaryColor" :show-alpha="false" />
+  </va-space>
+  <va-config-provider :abstract="false" :theme="theme">
+    <va-flex vertical>
+      <va-space align="center">
         <span class="theme-caption">外层作用域</span>
-        <Alert style="width: 180px" message="Outer Alert" type="info" show-icon />
-        <Button type="primary">Outer Button</Button>
-      </Space>
-      <ConfigProvider :abstract="false" :theme="{ seed: { primary: scopePrimaryColor } }">
-        <Flex vertical gap="small">
+        <va-alert style="width: 180px" message="Outer Alert" type="info" show-icon />
+        <va-button type="primary">Outer Button</va-button>
+      </va-space>
+      <va-config-provider :abstract="false" :theme="{ seed: { primary: scopePrimaryColor } }">
+        <va-flex vertical gap="small">
           <span class="theme-caption">子树作用域（仅影响本子树）</span>
-          <Space align="center">
-            <Alert style="width: 180px" message="Scoped Alert" type="info" show-icon />
-            <Button type="primary">Scoped Button</Button>
-          </Space>
-        </Flex>
-      </ConfigProvider>
-    </Flex>
-  </ConfigProvider>
-</Flex>
+          <va-space align="center">
+            <va-alert style="width: 180px" message="Scoped Alert" type="info" show-icon />
+            <va-button type="primary">Scoped Button</va-button>
+          </va-space>
+        </va-flex>
+      </va-config-provider>
+    </va-flex>
+  </va-config-provider>
+</va-flex>
 
 - 变量写在**包裹元素**上、靠 `CSS` 继承生效：子树内的组件与更内层的作用域都会取到它，兄弟节点不受影响；
 - 内层只传 `seed` 的部分字段时是整个替换（不逐字段合并），**没传的字段回落默认值**；完全不传 `seed` 才继承外层，`mode` 同理；
@@ -1515,34 +1515,34 @@ const theme = computed<ConfigProviderTheme>(() => ({
 }))
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       <span>commonPrimaryColor:</span>
-      <ColorPicker style="width: 200px" v-model:value="commonPrimaryColor" :show-alpha="false" />
-    </Space>
-    <Space align="center">
+      <va-color-picker style="width: 200px" v-model:value="commonPrimaryColor" :show-alpha="false" />
+    </va-space>
+    <va-space align="center">
       <span>scopePrimaryColor:</span>
-      <ColorPicker style="width: 200px" v-model:value="scopePrimaryColor" :show-alpha="false" />
-    </Space>
-    <ConfigProvider :abstract="false" :theme="theme">
-      <Flex vertical>
-        <Space align="center">
+      <va-color-picker style="width: 200px" v-model:value="scopePrimaryColor" :show-alpha="false" />
+    </va-space>
+    <va-config-provider :abstract="false" :theme="theme">
+      <va-flex vertical>
+        <va-space align="center">
           <span class="theme-caption">外层作用域</span>
-          <Alert style="width: 180px" message="Outer Alert" type="info" show-icon />
-          <Button type="primary">Outer Button</Button>
-        </Space>
-        <ConfigProvider :abstract="false" :theme="{ seed: { primary: scopePrimaryColor } }">
-          <Flex vertical gap="small">
+          <va-alert style="width: 180px" message="Outer Alert" type="info" show-icon />
+          <va-button type="primary">Outer Button</va-button>
+        </va-space>
+        <va-config-provider :abstract="false" :theme="{ seed: { primary: scopePrimaryColor } }">
+          <va-flex vertical gap="small">
             <span class="theme-caption">子树作用域（仅影响本子树）</span>
-            <Space align="center">
-              <Alert style="width: 180px" message="Scoped Alert" type="info" show-icon />
-              <Button type="primary">Scoped Button</Button>
-            </Space>
-          </Flex>
-        </ConfigProvider>
-      </Flex>
-    </ConfigProvider>
-  </Flex>
+            <va-space align="center">
+              <va-alert style="width: 180px" message="Scoped Alert" type="info" show-icon />
+              <va-button type="primary">Scoped Button</va-button>
+            </va-space>
+          </va-flex>
+        </va-config-provider>
+      </va-flex>
+    </va-config-provider>
+  </va-flex>
 </template>
 ```
 
@@ -1554,18 +1554,18 @@ _`theme` 支持响应式传入：以 `computed` 包装后，切换种子，已�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
-    <Switch v-model:value="overrideEnabled" />
+<va-flex vertical>
+  <va-space align="center">
+    <va-switch v-model:value="overrideEnabled" />
     <span>切换主色（#1677ff ↔ #18a058）</span>
-  </Space>
-  <ConfigProvider :abstract="false" :theme="overrideTheme">
-    <Space align="center">
-      <Alert style="width: 200px" message="Info Text" type="info" show-icon />
-      <Button type="primary">Primary Button</Button>
-    </Space>
-  </ConfigProvider>
-</Flex>
+  </va-space>
+  <va-config-provider :abstract="false" :theme="overrideTheme">
+    <va-space align="center">
+      <va-alert style="width: 200px" message="Info Text" type="info" show-icon />
+      <va-button type="primary">Primary Button</va-button>
+    </va-space>
+  </va-config-provider>
+</va-flex>
 
 - `theme` 为普通响应式数据：整体替换（`computed` 返回新对象）或就地改写 `seed.primary` 均生效；
 - 切换只重算 `CSS` 变量、不重建组件，因此输入内容与滚动位置不会丢失。
@@ -1593,18 +1593,18 @@ const overrideTheme = computed<ConfigProviderTheme>(() =>
 )
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
-      <Switch v-model:value="overrideEnabled" />
+  <va-flex vertical>
+    <va-space align="center">
+      <va-switch v-model:value="overrideEnabled" />
       <span>切换主色（#1677ff ↔ #18a058）</span>
-    </Space>
-    <ConfigProvider :abstract="false" :theme="overrideTheme">
-      <Space align="center">
-        <Alert style="width: 200px" message="Info Text" type="info" show-icon />
-        <Button type="primary">Primary Button</Button>
-      </Space>
-    </ConfigProvider>
-  </Flex>
+    </va-space>
+    <va-config-provider :abstract="false" :theme="overrideTheme">
+      <va-space align="center">
+        <va-alert style="width: 200px" message="Info Text" type="info" show-icon />
+        <va-button type="primary">Primary Button</va-button>
+      </va-space>
+    </va-config-provider>
+  </va-flex>
 </template>
 ```
 
@@ -1707,19 +1707,19 @@ _链接色由种子派生：`--va-link-color` / `-hover` / `-active` 随主色�
   }
 </style>
 
-<Flex vertical class="link-theme-demo">
-  <Space align="center">
-    linkPrimaryColor:<ColorPicker style="width: 200px" v-model:value="linkPrimaryColor" :show-alpha="false" />
-  </Space>
-  <ConfigProvider :abstract="false" :theme="{ seed: { primary: linkPrimaryColor } }">
-    <Card width="50%" title="链接颜色跟随主题">
+<va-flex vertical class="link-theme-demo">
+  <va-space align="center">
+    linkPrimaryColor:<va-color-picker style="width: 200px" v-model:value="linkPrimaryColor" :show-alpha="false" />
+  </va-space>
+  <va-config-provider :abstract="false" :theme="{ seed: { primary: linkPrimaryColor } }">
+    <va-card width="50%" title="链接颜色跟随主题">
       <template #extra>
         <a href="#">more</a>
       </template>
       <p>页面链接：<a href="#">Link 1</a> 与 <a href="#">Link 2</a></p>
-    </Card>
-  </ConfigProvider>
-</Flex>
+    </va-card>
+  </va-config-provider>
+</va-flex>
 
 - 链接基座为 `:where(a)`（特异性 `0`），宿主的 `a { color }` 可直接覆盖，无需 `!important`；
 - 只想改链接、不动主色时，单独覆盖 `--va-link-color` / `-hover` / `-active` 三个变量即可；
@@ -1734,19 +1734,19 @@ import { ref } from 'vue'
 const linkPrimaryColor = ref<string>('#1677ff')
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
-      linkPrimaryColor:<ColorPicker style="width: 200px" v-model:value="linkPrimaryColor" :show-alpha="false" />
-    </Space>
-    <ConfigProvider :abstract="false" :theme="{ seed: { primary: linkPrimaryColor } }">
-      <Card width="50%" title="链接颜色跟随主题">
+  <va-flex vertical>
+    <va-space align="center">
+      linkPrimaryColor:<va-color-picker style="width: 200px" v-model:value="linkPrimaryColor" :show-alpha="false" />
+    </va-space>
+    <va-config-provider :abstract="false" :theme="{ seed: { primary: linkPrimaryColor } }">
+      <va-card width="50%" title="链接颜色跟随主题">
         <template #extra>
           <a href="#">more</a>
         </template>
         <p>页面链接：<a href="#">Link 1</a> 与 <a href="#">Link 2</a></p>
-      </Card>
-    </ConfigProvider>
-  </Flex>
+      </va-card>
+    </va-config-provider>
+  </va-flex>
 </template>
 ```
 
@@ -1770,9 +1770,9 @@ _`abstract=false` 会渲染一层包裹元素，默认 `div`；`tag` 可改为 `
 
 <br/>
 
-<ConfigProvider :abstract="false" tag="span" :theme="{ seed: { primary: '#ff6900' } }">
-  <Button type="primary">Primary Button</Button>
-</ConfigProvider>
+<va-config-provider :abstract="false" tag="span" :theme="{ seed: { primary: '#ff6900' } }">
+  <va-button type="primary">Primary Button</va-button>
+</va-config-provider>
 
 - `tag` 只在 `abstract=false` 时有效；`abstract=true` 不渲染包裹元素，`tag` 会被忽略；
 - 包裹元素只承载变量与 `data-va-mode`，没有额外样式，因此不会影响原有布局；
@@ -1782,9 +1782,9 @@ _`abstract=false` 会渲染一层包裹元素，默认 `div`；`tag` 可改为 `
 
 ```vue
 <template>
-  <ConfigProvider :abstract="false" tag="span" :theme="{ seed: { primary: '#ff6900' } }">
-    <Button type="primary">Primary Button</Button>
-  </ConfigProvider>
+  <va-config-provider :abstract="false" tag="span" :theme="{ seed: { primary: '#ff6900' } }">
+    <va-button type="primary">Primary Button</va-button>
+  </va-config-provider>
 </template>
 ```
 
@@ -1807,13 +1807,13 @@ _不传 `configProviderProps`：浮层的 `CSS` 变量从 `<html>` 继承，跟�
 
 <br/>
 
-<Flex vertical>
-  <Space>
-    <Button type="primary" @click="onDiscreteMessage">Discrete Message</Button>
-    <Button type="primary" @click="onDiscreteNotification">Discrete Notification</Button>
-    <Button type="primary" @click="onDiscreteModal">Discrete Modal</Button>
-  </Space>
-</Flex>
+<va-flex vertical>
+  <va-space>
+    <va-button type="primary" @click="onDiscreteMessage">Discrete Message</va-button>
+    <va-button type="primary" @click="onDiscreteNotification">Discrete Notification</va-button>
+    <va-button type="primary" @click="onDiscreteModal">Discrete Modal</va-button>
+  </va-space>
+</va-flex>
 
 ::: details Show Code
 
@@ -1848,13 +1848,13 @@ function onDiscreteModal() {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <Button type="primary" @click="onDiscreteMessage">Discrete Message</Button>
-      <Button type="primary" @click="onDiscreteNotification">Discrete Notification</Button>
-      <Button type="primary" @click="onDiscreteModal">Discrete Modal</Button>
-    </Space>
-  </Flex>
+  <va-flex vertical>
+    <va-space>
+      <va-button type="primary" @click="onDiscreteMessage">Discrete Message</va-button>
+      <va-button type="primary" @click="onDiscreteNotification">Discrete Notification</va-button>
+      <va-button type="primary" @click="onDiscreteModal">Discrete Modal</va-button>
+    </va-space>
+  </va-flex>
 </template>
 ```
 
@@ -1868,17 +1868,17 @@ _传 `configProviderProps.theme`：浮层根节点内联该作用域的令牌与
 
 <br/>
 
-<Flex vertical gap="small">
-  <Space align="center">
+<va-flex vertical gap="small">
+  <va-space align="center">
     <span>customPrimary:</span>
-    <ColorPicker style="width: 200px" v-model:value="discreteCustomPrimary" :show-alpha="false" />
-  </Space>
-  <Space>
-    <Button type="primary" @click="onDiscreteCustomMessage">Custom Theme Message</Button>
-    <Button type="primary" @click="onDiscreteCustomNotification">Custom Theme Notification</Button>
-    <Button type="primary" @click="onDiscreteCustomModal">Custom Theme Modal</Button>
-  </Space>
-</Flex>
+    <va-color-picker style="width: 200px" v-model:value="discreteCustomPrimary" :show-alpha="false" />
+  </va-space>
+  <va-space>
+    <va-button type="primary" @click="onDiscreteCustomMessage">Custom Theme Message</va-button>
+    <va-button type="primary" @click="onDiscreteCustomNotification">Custom Theme Notification</va-button>
+    <va-button type="primary" @click="onDiscreteCustomModal">Custom Theme Modal</va-button>
+  </va-space>
+</va-flex>
 
 ::: details Show Code
 
@@ -1923,17 +1923,17 @@ function onDiscreteModal() {
 }
 </script>
 <template>
-  <Flex vertical gap="small">
-    <Space align="center">
+  <va-flex vertical gap="small">
+    <va-space align="center">
       <span>customPrimary:</span>
-      <ColorPicker style="width: 200px" v-model:value="discreteCustomPrimary" :show-alpha="false" />
-    </Space>
-    <Space>
-      <Button type="primary" @click="onDiscreteMessage">Custom Theme Message</Button>
-      <Button type="primary" @click="onDiscreteNotification">Custom Theme Notification</Button>
-      <Button type="primary" @click="onDiscreteModal">Custom Theme Modal</Button>
-    </Space>
-  </Flex>
+      <va-color-picker style="width: 200px" v-model:value="discreteCustomPrimary" :show-alpha="false" />
+    </va-space>
+    <va-space>
+      <va-button type="primary" @click="onDiscreteMessage">Custom Theme Message</va-button>
+      <va-button type="primary" @click="onDiscreteNotification">Custom Theme Notification</va-button>
+      <va-button type="primary" @click="onDiscreteModal">Custom Theme Modal</va-button>
+    </va-space>
+  </va-flex>
 </template>
 ```
 
@@ -1984,17 +1984,17 @@ _浮层层级需同时满足两点：弹窗内的下拉、提示不被遮罩覆�
 - 各组件自身的 `zIndex` `prop` 优先级最高；
 - **不传 `baseZIndex` 时各组件使用上表的默认层级**，可按需开启。
 
-<ConfigProvider :base-z-index="1000">
-  <Button type="primary" @click="layerOpen = true">Open Modal</Button>
-  <Modal v-model:open="layerOpen" title="弹窗内浮层">
-    <Space align="center">
-      <Tooltip tooltip="Vue Amazing UI">
-        <Button>Hover me</Button>
-      </Tooltip>
-      <Select :options="selectOptions" v-model:value="layerSelectedValue" :width="200" />
-    </Space>
-  </Modal>
-</ConfigProvider>
+<va-config-provider :base-z-index="1000">
+  <va-button type="primary" @click="layerOpen = true">Open Modal</va-button>
+  <va-modal v-model:open="layerOpen" title="弹窗内浮层">
+    <va-space align="center">
+      <va-tooltip tooltip="Vue Amazing UI">
+        <va-button>Hover me</va-button>
+      </va-tooltip>
+      <va-select :options="selectOptions" v-model:value="layerSelectedValue" :width="200" />
+    </va-space>
+  </va-modal>
+</va-config-provider>
 
 ::: details Show Code
 
@@ -2016,17 +2016,17 @@ const selectOptions: SelectOption[] = [
 ]
 </script>
 <template>
-  <ConfigProvider :base-z-index="1000">
-    <Button type="primary" @click="layerOpen = true">Open Modal</Button>
-    <Modal v-model:open="layerOpen" title="弹窗内浮层">
-      <Space align="center">
-        <Tooltip tooltip="Vue Amazing UI">
-          <Button>Hover me</Button>
-        </Tooltip>
-        <Select :options="selectOptions" v-model:value="layerSelectedValue" :width="200" />
-      </Space>
-    </Modal>
-  </ConfigProvider>
+  <va-config-provider :base-z-index="1000">
+    <va-button type="primary" @click="layerOpen = true">Open Modal</va-button>
+    <va-modal v-model:open="layerOpen" title="弹窗内浮层">
+      <va-space align="center">
+        <va-tooltip tooltip="Vue Amazing UI">
+          <va-button>Hover me</va-button>
+        </va-tooltip>
+        <va-select :options="selectOptions" v-model:value="layerSelectedValue" :width="200" />
+      </va-space>
+    </va-modal>
+  </va-config-provider>
 </template>
 ```
 

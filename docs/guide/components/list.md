@@ -148,16 +148,16 @@ const state = reactive({
 
 ## 基本使用
 
-<List>
-  <ListItem v-for="(data, index) in listData" :key="index" :title="data.title">
+<va-list>
+  <va-list-item v-for="(data, index) in listData" :key="index" :title="data.title">
     <template #avatar>
-      <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+      <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
     </template>
     <template #description>
       {{ data.description }}
     </template>
-  </ListItem>
-</List>
+  </va-list-item>
+</va-list>
 
 ::: details Show Code
 
@@ -188,16 +188,16 @@ const listData = ref([
 ])
 </script>
 <template>
-  <List>
-    <ListItem v-for="(data, index) in listData" :key="index" :title="data.title">
+  <va-list>
+    <va-list-item v-for="(data, index) in listData" :key="index" :title="data.title">
       <template #avatar>
-        <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+        <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
       </template>
       <template #description>
         {{ data.description }}
       </template>
-    </ListItem>
-  </List>
+    </va-list-item>
+  </va-list>
 </template>
 ```
 
@@ -205,16 +205,16 @@ const listData = ref([
 
 ## 隐藏分割线
 
-<List :split="false">
-  <ListItem v-for="(data, index) in listData" :key="index" :title="data.title">
+<va-list :split="false">
+  <va-list-item v-for="(data, index) in listData" :key="index" :title="data.title">
     <template #avatar>
-      <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+      <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
     </template>
     <template #description>
       {{ data.description }}
     </template>
-  </ListItem>
-</List>
+  </va-list-item>
+</va-list>
 
 ::: details Show Code
 
@@ -245,16 +245,16 @@ const listData = ref([
 ])
 </script>
 <template>
-  <List :split="false">
-    <ListItem v-for="(data, index) in listData" :key="index" :title="data.title">
+  <va-list :split="false">
+    <va-list-item v-for="(data, index) in listData" :key="index" :title="data.title">
       <template #avatar>
-        <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+        <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
       </template>
       <template #description>
         {{ data.description }}
       </template>
-    </ListItem>
-  </List>
+    </va-list-item>
+  </va-list>
 </template>
 ```
 
@@ -262,27 +262,27 @@ const listData = ref([
 
 ## 带边框列表
 
-<Flex vertical>
-  <Space align="center">
-    bordered:<Switch v-model:value="bordered" />
-  </Space>
-  <List :bordered="bordered">
+<va-flex vertical>
+  <va-space align="center">
+    bordered:<va-switch v-model:value="bordered" />
+  </va-space>
+  <va-list :bordered="bordered">
     <template #header>
       <div>Header</div>
     </template>
-    <ListItem v-for="(data, index) in listData" :key="index" :title="data.title">
+    <va-list-item v-for="(data, index) in listData" :key="index" :title="data.title">
       <template #avatar>
-        <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+        <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
       </template>
       <template #description>
         {{ data.description }}
       </template>
-    </ListItem>
+    </va-list-item>
     <template #footer>
       <div>Footer</div>
     </template>
-  </List>
-</Flex>
+  </va-list>
+</va-flex>
 
 ::: details Show Code
 
@@ -314,27 +314,27 @@ const listData = ref([
 const bordered = ref(true)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
-      bordered:<Switch v-model:value="bordered" />
-    </Space>
-    <List :bordered="bordered">
+  <va-flex vertical>
+    <va-space align="center">
+      bordered:<va-switch v-model:value="bordered" />
+    </va-space>
+    <va-list :bordered="bordered">
       <template #header>
         <div>Header</div>
       </template>
-      <ListItem v-for="(data, index) in listData" :key="index" :title="data.title">
+      <va-list-item v-for="(data, index) in listData" :key="index" :title="data.title">
         <template #avatar>
-          <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+          <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
         </template>
         <template #description>
           {{ data.description }}
         </template>
-      </ListItem>
+      </va-list-item>
       <template #footer>
         <div>Footer</div>
       </template>
-    </List>
-  </Flex>
+    </va-list>
+  </va-flex>
 </template>
 ```
 
@@ -342,14 +342,14 @@ const bordered = ref(true)
 
 ## 三种尺寸
 
-<Flex vertical>
-  <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-  <Row :gutter="32">
-    <Col :span="12">
-      <List bordered :size="size">
-        <ListItem v-for="(data, index) in simpleListData" :key="index">
+<va-flex vertical>
+  <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+  <va-row :gutter="32">
+    <va-col :span="12">
+      <va-list bordered :size="size">
+        <va-list-item v-for="(data, index) in simpleListData" :key="index">
           <template #avatar>
-            <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+            <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
           </template>
           <template #title>
             <a href="https://themusecatcher.github.io/vue-amazing-ui/">{{ data.title }}</a>
@@ -357,24 +357,24 @@ const bordered = ref(true)
           <template #description>
             {{ data.description }}
           </template>
-        </ListItem>
-      </List>
-    </Col>
-    <Col :span="12">
-      <List bordered :size="size">
+        </va-list-item>
+      </va-list>
+    </va-col>
+    <va-col :span="12">
+      <va-list bordered :size="size">
         <template #header>
           <div>Header</div>
         </template>
-        <ListItem v-for="(data, index) in simpleList" :key="index">
+        <va-list-item v-for="(data, index) in simpleList" :key="index">
           {{ data }}
-        </ListItem>
+        </va-list-item>
         <template #footer>
           <div>Footer</div>
         </template>
-      </List>
-    </Col>
-  </Row>
-</Flex>
+      </va-list>
+    </va-col>
+  </va-row>
+</va-flex>
 
 ::: details Show Code
 
@@ -427,14 +427,14 @@ const sizeOptions = [
 const size = ref('middle')
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-    <Row :gutter="32">
-      <Col :span="12">
-        <List bordered :size="size">
-          <ListItem v-for="(data, index) in simpleListData" :key="index">
+  <va-flex vertical>
+    <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+    <va-row :gutter="32">
+      <va-col :span="12">
+        <va-list bordered :size="size">
+          <va-list-item v-for="(data, index) in simpleListData" :key="index">
             <template #avatar>
-              <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+              <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
             </template>
             <template #title>
               <a href="https://themusecatcher.github.io/vue-amazing-ui/">{{ data.title }}</a>
@@ -442,24 +442,24 @@ const size = ref('middle')
             <template #description>
               {{ data.description }}
             </template>
-          </ListItem>
-        </List>
-      </Col>
-      <Col :span="12">
-        <List bordered :size="size">
+          </va-list-item>
+        </va-list>
+      </va-col>
+      <va-col :span="12">
+        <va-list bordered :size="size">
           <template #header>
             <div>Header</div>
           </template>
-          <ListItem v-for="(data, index) in simpleList" :key="index">
+          <va-list-item v-for="(data, index) in simpleList" :key="index">
             {{ data }}
-          </ListItem>
+          </va-list-item>
           <template #footer>
             <div>Footer</div>
           </template>
-        </List>
-      </Col>
-    </Row>
-  </Flex>
+        </va-list>
+      </va-col>
+    </va-row>
+  </va-flex>
 </template>
 ```
 
@@ -467,36 +467,36 @@ const size = ref('middle')
 
 ## 加载中
 
-<Flex vertical>
-  <Space align="center"> Loading state:<Switch v-model:value="loading" /> </Space>
-  <Row :gutter="32">
-    <Col :span="12">
-      <List bordered :loading="loading">
-        <ListItem v-for="(data, index) in simpleListData" :key="index" :title="data.title">
+<va-flex vertical>
+  <va-space align="center"> Loading state:<va-switch v-model:value="loading" /> </va-space>
+  <va-row :gutter="32">
+    <va-col :span="12">
+      <va-list bordered :loading="loading">
+        <va-list-item v-for="(data, index) in simpleListData" :key="index" :title="data.title">
           <template #avatar>
-            <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+            <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
           </template>
           <template #description>
             {{ data.description }}
           </template>
-        </ListItem>
-      </List>
-    </Col>
-    <Col :span="12">
-      <List bordered :loading="loading" :spin-props="{ indicator: 'dynamic-circle' }">
+        </va-list-item>
+      </va-list>
+    </va-col>
+    <va-col :span="12">
+      <va-list bordered :loading="loading" :spin-props="{ indicator: 'dynamic-circle' }">
         <template #header>
           <div>Header</div>
         </template>
-        <ListItem v-for="(data, index) in simpleList" :key="index">
+        <va-list-item v-for="(data, index) in simpleList" :key="index">
           {{ data }}
-        </ListItem>
+        </va-list-item>
         <template #footer>
           <div>Footer</div>
         </template>
-      </List>
-    </Col>
-  </Row>
-</Flex>
+      </va-list>
+    </va-col>
+  </va-row>
+</va-flex>
 
 ::: details Show Code
 
@@ -535,36 +535,36 @@ const simpleList = ref([
 const loading = ref(true)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center"> Loading state:<Switch v-model:value="loading" /> </Space>
-    <Row :gutter="32">
-      <Col :span="12">
-        <List bordered :loading="loading">
-          <ListItem v-for="(data, index) in simpleListData" :key="index" :title="data.title">
+  <va-flex vertical>
+    <va-space align="center"> Loading state:<va-switch v-model:value="loading" /> </va-space>
+    <va-row :gutter="32">
+      <va-col :span="12">
+        <va-list bordered :loading="loading">
+          <va-list-item v-for="(data, index) in simpleListData" :key="index" :title="data.title">
             <template #avatar>
-              <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+              <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
             </template>
             <template #description>
               {{ data.description }}
             </template>
-          </ListItem>
-        </List>
-      </Col>
-      <Col :span="12">
-        <List bordered :loading="loading" :spin-props="{ indicator: 'dynamic-circle' }">
+          </va-list-item>
+        </va-list>
+      </va-col>
+      <va-col :span="12">
+        <va-list bordered :loading="loading" :spin-props="{ indicator: 'dynamic-circle' }">
           <template #header>
             <div>Header</div>
           </template>
-          <ListItem v-for="(data, index) in simpleList" :key="index">
+          <va-list-item v-for="(data, index) in simpleList" :key="index">
             {{ data }}
-          </ListItem>
+          </va-list-item>
           <template #footer>
             <div>Footer</div>
           </template>
-        </List>
-      </Col>
-    </Row>
-  </Flex>
+        </va-list>
+      </va-col>
+    </va-row>
+  </va-flex>
 </template>
 ```
 
@@ -572,17 +572,17 @@ const loading = ref(true)
 
 ## 暂无数据
 
-<List>
-  <ListItem v-for="(data, index) in []" :key="index"></ListItem>
-</List>
+<va-list>
+  <va-list-item v-for="(data, index) in []" :key="index"></va-list-item>
+</va-list>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <List>
-    <ListItem v-for="(data, index) in []" :key="index"></ListItem>
-  </List>
+  <va-list>
+    <va-list-item v-for="(data, index) in []" :key="index"></va-list-item>
+  </va-list>
 </template>
 ```
 
@@ -590,33 +590,33 @@ const loading = ref(true)
 
 ## 显示悬浮样式
 
-<Row :gutter="32">
-  <Col :span="12">
-    <List bordered hoverable>
-      <ListItem v-for="(data, index) in simpleListData" :key="index" :title="data.title">
+<va-row :gutter="32">
+  <va-col :span="12">
+    <va-list bordered hoverable>
+      <va-list-item v-for="(data, index) in simpleListData" :key="index" :title="data.title">
         <template #avatar>
-          <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+          <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
         </template>
         <template #description>
           {{ data.description }}
         </template>
-      </ListItem>
-    </List>
-  </Col>
-  <Col :span="12">
-    <List bordered hoverable>
+      </va-list-item>
+    </va-list>
+  </va-col>
+  <va-col :span="12">
+    <va-list bordered hoverable>
       <template #header>
         <div>Header</div>
       </template>
-      <ListItem v-for="(data, index) in simpleList" :key="index">
+      <va-list-item v-for="(data, index) in simpleList" :key="index">
         {{ data }}
-      </ListItem>
+      </va-list-item>
       <template #footer>
         <div>Footer</div>
       </template>
-    </List>
-  </Col>
-</Row>
+    </va-list>
+  </va-col>
+</va-row>
 
 ::: details Show Code
 
@@ -654,33 +654,33 @@ const simpleList = ref([
 ])
 </script>
 <template>
-  <Row :gutter="32">
-    <Col :span="12">
-      <List bordered hoverable>
-        <ListItem v-for="(data, index) in simpleListData" :key="index" :title="data.title">
+  <va-row :gutter="32">
+    <va-col :span="12">
+      <va-list bordered hoverable>
+        <va-list-item v-for="(data, index) in simpleListData" :key="index" :title="data.title">
           <template #avatar>
-            <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+            <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
           </template>
           <template #description>
             {{ data.description }}
           </template>
-        </ListItem>
-      </List>
-    </Col>
-    <Col :span="12">
-      <List bordered hoverable>
+        </va-list-item>
+      </va-list>
+    </va-col>
+    <va-col :span="12">
+      <va-list bordered hoverable>
         <template #header>
           <div>Header</div>
         </template>
-        <ListItem v-for="(data, index) in simpleList" :key="index">
+        <va-list-item v-for="(data, index) in simpleList" :key="index">
           {{ data }}
-        </ListItem>
+        </va-list-item>
         <template #footer>
           <div>Footer</div>
         </template>
-      </List>
-    </Col>
-  </Row>
+      </va-list>
+    </va-col>
+  </va-row>
 </template>
 ```
 
@@ -688,10 +688,10 @@ const simpleList = ref([
 
 ## 列表添加操作项
 
-<List>
-  <ListItem v-for="(data, index) in listData" :key="index" :title="data.title">
+<va-list>
+  <va-list-item v-for="(data, index) in listData" :key="index" :title="data.title">
     <template #avatar>
-      <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+      <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
     </template>
     <template #description>
       {{ data.description }}
@@ -701,8 +701,8 @@ const simpleList = ref([
       <a>edit</a>
       <a>more</a>
     </template>
-  </ListItem>
-</List>
+  </va-list-item>
+</va-list>
 
 ::: details Show Code
 
@@ -733,10 +733,10 @@ const listData = ref([
 ])
 </script>
 <template>
-  <List>
-    <ListItem v-for="(data, index) in listData" :key="index" :title="data.title">
+  <va-list>
+    <va-list-item v-for="(data, index) in listData" :key="index" :title="data.title">
       <template #avatar>
-        <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+        <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
       </template>
       <template #description>
         {{ data.description }}
@@ -746,8 +746,8 @@ const listData = ref([
         <a>edit</a>
         <a>more</a>
       </template>
-    </ListItem>
-  </List>
+    </va-list-item>
+  </va-list>
 </template>
 ```
 
@@ -755,8 +755,8 @@ const listData = ref([
 
 ## 自定义样式
 
-<List>
-  <ListItem
+<va-list>
+  <va-list-item
     :avatar-props="{
       icon: () => h(UserOutlined),
       size: 56
@@ -786,8 +786,8 @@ const listData = ref([
         src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/2.jpg"
       />
     </template>
-  </ListItem>
-</List>
+  </va-list-item>
+</va-list>
 
 ::: details Show Code
 
@@ -819,8 +819,8 @@ const listData = ref([
 ])
 </script>
 <template>
-  <List>
-    <ListItem
+  <va-list>
+    <va-list-item
       :avatar-props="{
         icon: () => h(UserOutlined),
         size: 56
@@ -850,8 +850,8 @@ const listData = ref([
           src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/2.jpg"
         />
       </template>
-    </ListItem>
-  </List>
+    </va-list-item>
+  </va-list>
 </template>
 ```
 
@@ -859,13 +859,13 @@ const listData = ref([
 
 ## 竖排分页列表
 
-<List vertical size="large" show-pagination :pagination="pagination">
-  <ListItem v-for="(data, index) in paginationListData" :key="index">
+<va-list vertical size="large" show-pagination :pagination="pagination">
+  <va-list-item v-for="(data, index) in paginationListData" :key="index">
     <template #title>
       <a :href="data.href" target="_blank">{{ data.title }}</a>
     </template>
     <template #avatar>
-      <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+      <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
     </template>
     <template #description>
       {{ data.description }}
@@ -890,14 +890,14 @@ const listData = ref([
         src="https://gw.alipayobjects.com/zos/rmsportal/mqaQswcyDLcXyDKnZfES.png"
       />
     </template>
-  </ListItem>
+  </va-list-item>
   <template #footer>
     <div>
       <b>Vue Amazing UI</b>
       footer part
     </div>
   </template>
-</List>
+</va-list>
 
 <style lang="less" scoped>
 .extra-img {
@@ -938,13 +938,13 @@ const pagination = {
 }
 </script>
 <template>
-  <List vertical size="large" show-pagination :pagination="pagination">
-    <ListItem v-for="(data, index) in paginationListData" :key="index">
+  <va-list vertical size="large" show-pagination :pagination="pagination">
+    <va-list-item v-for="(data, index) in paginationListData" :key="index">
       <template #title>
         <a :href="data.href" target="_blank">{{ data.title }}</a>
       </template>
       <template #avatar>
-        <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+        <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
       </template>
       <template #description>
         {{ data.description }}
@@ -969,14 +969,14 @@ const pagination = {
           src="https://gw.alipayobjects.com/zos/rmsportal/mqaQswcyDLcXyDKnZfES.png"
         />
       </template>
-    </ListItem>
+    </va-list-item>
     <template #footer>
       <div>
         <b>Vue Amazing UI</b>
         footer part
       </div>
     </template>
-  </List>
+  </va-list>
 </template>
 <style lang="less" scoped>
 .extra-img {
@@ -990,48 +990,48 @@ const pagination = {
 
 ## 列表配置器
 
-<Flex gap="large" vertical>
-  <Row :gutter="[24, 12]">
-    <Col :span="6">
-      <Space gap="small" vertical> bordered:<Switch v-model:value="state.bordered" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> vertical:<Switch v-model:value="state.vertical" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> split:<Switch v-model:value="state.split" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        size:<Select :options="sizeOptions" v-model:value="state.size" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> loading:<Switch v-model:value="state.loading" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> hoverable:<Switch v-model:value="state.hoverable" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical> header:<Input v-model:value="state.header" placeholder="header" /> </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical> footer:<Input v-model:value="state.footer" placeholder="footer" /> </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical> extra:<Input v-model:value="state.extra" placeholder="extra" /> </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> showPagination:<Switch v-model:value="state.showPagination" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> showSizeChanger:<Switch v-model:value="state.pagination.showSizeChanger" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> showQuickJumper:<Switch v-model:value="state.pagination.showQuickJumper" /> </Space>
-    </Col>
-  </Row>
-  <List
+<va-flex gap="large" vertical>
+  <va-row :gutter="[24, 12]">
+    <va-col :span="6">
+      <va-space gap="small" vertical> bordered:<va-switch v-model:value="state.bordered" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> vertical:<va-switch v-model:value="state.vertical" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> split:<va-switch v-model:value="state.split" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        size:<va-select :options="sizeOptions" v-model:value="state.size" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> loading:<va-switch v-model:value="state.loading" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> hoverable:<va-switch v-model:value="state.hoverable" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical> header:<va-input v-model:value="state.header" placeholder="header" /> </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical> footer:<va-input v-model:value="state.footer" placeholder="footer" /> </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical> extra:<va-input v-model:value="state.extra" placeholder="extra" /> </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> showPagination:<va-switch v-model:value="state.showPagination" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> showSizeChanger:<va-switch v-model:value="state.pagination.showSizeChanger" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> showQuickJumper:<va-switch v-model:value="state.pagination.showQuickJumper" /> </va-space>
+    </va-col>
+  </va-row>
+  <va-list
     :bordered="state.bordered"
     :vertical="state.vertical"
     :split="state.split"
@@ -1043,20 +1043,20 @@ const pagination = {
     :showPagination="state.showPagination"
     :pagination="state.pagination"
   >
-    <ListItem v-for="(data, index) in configListData" :key="index" :extra="state.extra">
+    <va-list-item v-for="(data, index) in configListData" :key="index" :extra="state.extra">
       <template #title>
         <a :href="data.href" target="_blank">{{ data.title }}</a>
       </template>
       <template #avatar>
-        <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+        <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
       </template>
       <template #description>
         {{ data.description }}
       </template>
       {{ data.content }}
-    </ListItem>
-  </List>
-</Flex>
+    </va-list-item>
+  </va-list>
+</va-flex>
 
 ::: details Show Code
 
@@ -1111,48 +1111,48 @@ const state = reactive({
 })
 </script>
 <template>
-  <Flex gap="large" vertical>
-    <Row :gutter="[24, 12]">
-      <Col :span="6">
-        <Space gap="small" vertical> bordered:<Switch v-model:value="state.bordered" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> vertical:<Switch v-model:value="state.vertical" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> split:<Switch v-model:value="state.split" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          size:<Select :options="sizeOptions" v-model:value="state.size" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> loading:<Switch v-model:value="state.loading" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> hoverable:<Switch v-model:value="state.hoverable" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical> header:<Input v-model:value="state.header" placeholder="header" /> </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical> footer:<Input v-model:value="state.footer" placeholder="footer" /> </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical> extra:<Input v-model:value="state.extra" placeholder="extra" /> </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> showPagination:<Switch v-model:value="state.showPagination" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> showSizeChanger:<Switch v-model:value="state.pagination.showSizeChanger" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> showQuickJumper:<Switch v-model:value="state.pagination.showQuickJumper" /> </Space>
-      </Col>
-    </Row>
-    <List
+  <va-flex gap="large" vertical>
+    <va-row :gutter="[24, 12]">
+      <va-col :span="6">
+        <va-space gap="small" vertical> bordered:<va-switch v-model:value="state.bordered" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> vertical:<va-switch v-model:value="state.vertical" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> split:<va-switch v-model:value="state.split" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          size:<va-select :options="sizeOptions" v-model:value="state.size" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> loading:<va-switch v-model:value="state.loading" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> hoverable:<va-switch v-model:value="state.hoverable" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical> header:<va-input v-model:value="state.header" placeholder="header" /> </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical> footer:<va-input v-model:value="state.footer" placeholder="footer" /> </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical> extra:<va-input v-model:value="state.extra" placeholder="extra" /> </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> showPagination:<va-switch v-model:value="state.showPagination" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> showSizeChanger:<va-switch v-model:value="state.pagination.showSizeChanger" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> showQuickJumper:<va-switch v-model:value="state.pagination.showQuickJumper" /> </va-space>
+      </va-col>
+    </va-row>
+    <va-list
       :bordered="state.bordered"
       :vertical="state.vertical"
       :split="state.split"
@@ -1164,20 +1164,20 @@ const state = reactive({
       :showPagination="state.showPagination"
       :pagination="state.pagination"
     >
-      <ListItem v-for="(data, index) in configListData" :key="index" :extra="state.extra">
+      <va-list-item v-for="(data, index) in configListData" :key="index" :extra="state.extra">
         <template #title>
           <a :href="data.href" target="_blank">{{ data.title }}</a>
         </template>
         <template #avatar>
-          <Avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+          <va-avatar src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
         </template>
         <template #description>
           {{ data.description }}
         </template>
         {{ data.content }}
-      </ListItem>
-    </List>
-  </Flex>
+      </va-list-item>
+    </va-list>
+  </va-flex>
 </template>
 ```
 

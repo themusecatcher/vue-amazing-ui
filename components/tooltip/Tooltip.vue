@@ -76,7 +76,7 @@ type CrossAlign = 'start' | 'center' | 'end' // 次轴对齐方式
 const popupRef = ref<InstanceType<typeof Popup> | null>(null) // 浮层宿主引用：定位 / 显隐 / 层级 / 箭头 DOM 均由宿主承担
 const tooltipContentRef = ref<HTMLElement | null>(null) // tooltipContent 模板引用
 const tooltipCardRef = ref<HTMLElement | null>(null) // tooltipCard 模板引用
-// 锚点 = 触发元素（插槽内容的首个元素）；仅文本内容（无元素子节点）时退回包裹用的 .tooltip-content
+// 锚点 = 触发元素（插槽内容的首个元素）；仅文本内容（无元素子节点）时退回包裹用的 .va-tooltip-content
 // 定位全链路只认这一个锚点盒
 const anchorEl = ref<HTMLElement | null>(null)
 const anchorSize = ref<{ width: number; height: number }>({ width: 0, height: 0 })
@@ -115,7 +115,7 @@ const showTooltip = computed<boolean>(() => {
   // 结果可能为空串，直接参与 `&&` 会让下游拿到的显隐开关带上 `''`
   return Boolean(slotsExist.tooltip || props.tooltip)
 })
-// 锚点模式：使用方提供外部锚点，本组件不再渲染触发包裹层（.tooltip-wrap / .tooltip-content），
+// 锚点模式：使用方提供外部锚点，本组件不再渲染触发包裹层（.va-tooltip-wrap / .va-tooltip-content），
 // 触发监听与无障碍属性（tabindex / aria-describedby）直接写到锚点元素上；浮层只作为「指向该元素
 // 的独立层」存在，故使用方的 DOM 结构不随提示显隐变化
 const anchorMode = computed(() => Boolean(props.anchor))
@@ -130,7 +130,7 @@ const tooltipCardId = `va-tooltip-${getCurrentInstance()?.uid ?? 0}`
 const ariaDescribedby = computed(() =>
   showTooltip.value && tooltipVisible.value && props.describedBy ? tooltipCardId : undefined
 )
-// 箭头盒半宽（.tooltip-arrow 为 16×16）：贴边偏移 + 该值 = 箭头中心距面板对齐边的距离
+// 箭头盒半宽（.va-tooltip-arrow 为 16×16）：贴边偏移 + 该值 = 箭头中心距面板对齐边的距离
 const ARROW_HALF_SIZE = 8
 // 箭头贴边偏移的下限：卡片无圆角 / 尚未测到圆角（首帧）时保持的贴边偏移，圆角小于该值时不外推
 const ARROW_EDGE_MIN = 5
@@ -216,21 +216,20 @@ const tooltipPanelStyle = computed<CSSProperties>(() => ({
 // 面板类名：渲染箭头时才保留箭头槽；popupClassName 追加在末尾，
 // 供使用者在面板层（定位盒）自定义样式
 const tooltipPanelClass = computed(() =>
-  [props.arrow ? 'tooltip-card-container tooltip-has-arrow' : 'tooltip-card-container', props.popupClassName]
+  [props.arrow ? 'va-tooltip-card-container va-tooltip-has-arrow' : 'va-tooltip-card-container', props.popupClassName]
     .filter(Boolean)
     .join(' ')
 )
 // 过渡动画配置：宿主不含皮肤，动画名 / 各阶段类名由本组件提供（关键帧见下方样式）。
-// 类名与关键帧名统一带 `tooltip-` 前缀：面板由宿主编译（scope id 属宿主），这些规则只能落在**全局**
-// 样式块，用 `zoom-enter` / `zoomIn` 这类通用名会随库一起污染宿主页面（`zoomIn` 与 animate.css 同名）
+// 过渡类名统一带 `va-tooltip-` 前缀，避免全局裸名与宿主页面 / animate.css 撞名（`zoomIn` 与 animate.css 同名）。
 const tooltipTransitionProps: TransitionProps = {
-  name: 'tooltip-zoom',
-  enterFromClass: 'tooltip-zoom-enter',
-  enterActiveClass: 'tooltip-zoom-enter',
-  enterToClass: 'tooltip-zoom-enter tooltip-zoom-enter-active',
-  leaveFromClass: 'tooltip-zoom-leave',
-  leaveActiveClass: 'tooltip-zoom-leave tooltip-zoom-leave-active',
-  leaveToClass: 'tooltip-zoom-leave tooltip-zoom-leave-active'
+  name: 'va-tooltip-zoom',
+  enterFromClass: 'va-tooltip-zoom-enter',
+  enterActiveClass: 'va-tooltip-zoom-enter',
+  enterToClass: 'va-tooltip-zoom-enter va-tooltip-zoom-enter-active',
+  leaveFromClass: 'va-tooltip-zoom-leave',
+  leaveActiveClass: 'va-tooltip-zoom-leave va-tooltip-zoom-leave-active',
+  leaveToClass: 'va-tooltip-zoom-leave va-tooltip-zoom-leave-active'
 }
 // 浮层宿主绑定：包裹层模式与锚点模式共用同一份（两者只有触发元素来源不同）
 const popupBindings = computed(() => ({
@@ -245,7 +244,7 @@ const popupBindings = computed(() => ({
   shift: props.flip,
   offset: mainAxisGap.value,
   arrow: props.arrow,
-  arrowClass: 'tooltip-arrow',
+  arrowClass: 'va-tooltip-arrow',
   panelClass: tooltipPanelClass.value,
   panelStyle: tooltipPanelStyle.value,
   zIndex: props.zIndex,
@@ -280,7 +279,7 @@ watch(
 useContainerClose(() => onHide(true))
 /**
  * 测量锚点：定位内核按「单一 anchorRect」口径求解，锚点尺寸另供箭头中心让位使用。
- * 锚点模式直接以外部元素为锚点；包裹层模式取插槽内容的首个元素，仅文本内容时退回 .tooltip-content
+ * 锚点模式直接以外部元素为锚点；包裹层模式取插槽内容的首个元素，仅文本内容时退回 .va-tooltip-content
  */
 function measureAnchor(): void {
   const externalAnchor = props.anchor
@@ -495,7 +494,7 @@ function onFocus() {
 }
 function onBlur(e: FocusEvent) {
   if (!showTooltip.value || props.trigger !== 'focus') return
-  // 焦点仍在内容内部移动时（包裹层模式看 .tooltip-content，锚点模式看锚点子树）不隐藏，避免闪烁
+  // 焦点仍在内容内部移动时（包裹层模式看 .va-tooltip-content，锚点模式看锚点子树）不隐藏，避免闪烁
   const container = props.anchor ?? tooltipContentRef.value
   if (container?.contains(e.relatedTarget as Node | null)) return
   onHide()
@@ -619,7 +618,7 @@ onBeforeUnmount(() => {
 })
 /**
  * 焦点归还：把焦点送回触发元素。包裹层模式取「触发内容里的首个可聚焦元素」（触发器常是 Button，
- * 包裹用的 `.tooltip-content` 本身不可聚焦，聚焦它等于没还）；锚点模式直接聚焦使用方提供的锚点
+ * 包裹用的 `.va-tooltip-content` 本身不可聚焦，聚焦它等于没还）；锚点模式直接聚焦使用方提供的锚点
  */
 function focusTrigger(): void {
   const root = anchorMode.value ? anchorEl.value : tooltipContentRef.value
@@ -636,7 +635,7 @@ defineExpose({
 </script>
 <template>
   <!-- 包裹层模式（默认）：组件自持触发元素与两层包裹 DOM，$attrs 落到包裹层根节点 -->
-  <div v-if="!anchorMode" class="tooltip-wrap" @mouseenter="onEnterWrap" @mouseleave="onLeaveWrap" v-bind="$attrs">
+  <div v-if="!anchorMode" class="va-tooltip-wrap" @mouseenter="onEnterWrap" @mouseleave="onLeaveWrap" v-bind="$attrs">
     <!-- 浮层宿主承担 Teleport / 首帧优化 / Transition / 关闭语义 / 层级 / 箭头 DOM；
          面板级监听经宿主的 $attrs 落到面板上（宿主根节点是 Teleport，需显式透传） -->
     <Popup
@@ -651,7 +650,7 @@ defineExpose({
     >
       <div
         ref="tooltipCardRef"
-        class="tooltip-card"
+        class="va-tooltip-card"
         :role="tooltipRole"
         :aria-labelledby="tooltipLabelledby"
         :id="tooltipCardId"
@@ -663,7 +662,7 @@ defineExpose({
     </Popup>
     <span
       ref="tooltipContentRef"
-      class="tooltip-content"
+      class="va-tooltip-content"
       :class="contentClass"
       :style="contentStyle"
       :aria-describedby="ariaDescribedby"
@@ -693,7 +692,7 @@ defineExpose({
   >
     <div
       ref="tooltipCardRef"
-      class="tooltip-card"
+      class="va-tooltip-card"
       :role="tooltipRole"
       :aria-labelledby="tooltipLabelledby"
       :id="tooltipCardId"
@@ -704,15 +703,15 @@ defineExpose({
     </div>
   </Popup>
 </template>
-<style lang="less" scoped>
-.tooltip-wrap {
+<style lang="less">
+.va-tooltip-wrap {
   position: relative;
   display: inline-block;
 }
-.tooltip-content {
+.va-tooltip-content {
   display: inline-block;
 }
-.tooltip-card {
+.va-tooltip-card {
   min-width: 32px;
   max-width: var(--tooltip-max-width);
   min-height: 32px;
@@ -720,7 +719,7 @@ defineExpose({
   font-size: 14px;
   color: #fff;
   line-height: 1.5714285714285714;
-  text-align: justify;
+  text-align: start;
   word-break: break-word;
   background-color: var(--tooltip-background-color);
   border-radius: 6px;
@@ -729,42 +728,38 @@ defineExpose({
     0 3px 6px -4px rgba(0, 0, 0, 0.12),
     0 9px 28px 8px rgba(0, 0, 0, 0.05);
   cursor: auto;
-  svg {
-    fill: currentColor;
-  }
 }
-</style>
-<style lang="less">
-/* 仅「面板壳 + 箭头 + 动画」必须留在全局：三者作用于 <Popup> 宿主编译的面板（scope id 属宿主，
-   本组件 scoped 规则匹配不到），且 Teleport 到 body 后不在本组件 DOM 子树内，`:deep()` 同样选不中。
+
+/* 「面板壳 + 箭头 + 动画」样式按命名空间收口，避免外溢到宿主页面；
+   三者作用于 <Popup> 渲染并 Teleport 到 body 的面板节点。
    收口口径分两类，缺一即外溢到宿主页面：
-   ① 面板 / 箭头几何 —— 一律以 .tooltip-card-container 收口；
-   ② 动画类与关键帧 —— 类名由 <Transition> 落在面板上，无法用①收口，故类名与关键帧名统一加
-      `tooltip-` 前缀（见 tooltipTransitionProps），避免全局裸名与宿主页面 / animate.css 撞名 */
-.tooltip-card-container {
+   ① 面板 / 箭头几何 —— 一律以 .va-tooltip-card-container 收口；
+   ② 动画类 —— 类名由 <Transition> 落在面板上，无法用①收口，故类名统一加
+      `va-tooltip-` 前缀（见 tooltipTransitionProps），避免全局裸名与宿主页面 / animate.css 撞名 */
+.va-tooltip-card-container {
   width: max-content;
   outline: none;
-  &.tooltip-has-arrow.va-popup-placement-top,
-  &.tooltip-has-arrow.va-popup-placement-topLeft,
-  &.tooltip-has-arrow.va-popup-placement-topRight {
+  &.va-tooltip-has-arrow.va-popup-placement-top,
+  &.va-tooltip-has-arrow.va-popup-placement-topLeft,
+  &.va-tooltip-has-arrow.va-popup-placement-topRight {
     padding-bottom: 12px;
   }
-  &.tooltip-has-arrow.va-popup-placement-bottom,
-  &.tooltip-has-arrow.va-popup-placement-bottomLeft,
-  &.tooltip-has-arrow.va-popup-placement-bottomRight {
+  &.va-tooltip-has-arrow.va-popup-placement-bottom,
+  &.va-tooltip-has-arrow.va-popup-placement-bottomLeft,
+  &.va-tooltip-has-arrow.va-popup-placement-bottomRight {
     padding-top: 12px;
   }
-  &.tooltip-has-arrow.va-popup-placement-left,
-  &.tooltip-has-arrow.va-popup-placement-leftTop,
-  &.tooltip-has-arrow.va-popup-placement-leftBottom {
+  &.va-tooltip-has-arrow.va-popup-placement-left,
+  &.va-tooltip-has-arrow.va-popup-placement-leftTop,
+  &.va-tooltip-has-arrow.va-popup-placement-leftBottom {
     padding-right: 12px;
   }
-  &.tooltip-has-arrow.va-popup-placement-right,
-  &.tooltip-has-arrow.va-popup-placement-rightTop,
-  &.tooltip-has-arrow.va-popup-placement-rightBottom {
+  &.va-tooltip-has-arrow.va-popup-placement-right,
+  &.va-tooltip-has-arrow.va-popup-placement-rightTop,
+  &.va-tooltip-has-arrow.va-popup-placement-rightBottom {
     padding-left: 12px;
   }
-  .tooltip-arrow {
+  .va-tooltip-arrow {
     position: absolute;
     z-index: 9;
     display: block;
@@ -801,9 +796,9 @@ defineExpose({
       content: '';
     }
   }
-  &.va-popup-placement-top .tooltip-arrow,
-  &.va-popup-placement-topLeft .tooltip-arrow,
-  &.va-popup-placement-topRight .tooltip-arrow {
+  &.va-popup-placement-top .va-tooltip-arrow,
+  &.va-popup-placement-topLeft .va-tooltip-arrow,
+  &.va-popup-placement-topRight .va-tooltip-arrow {
     left: 50%;
     bottom: 12px;
     transform: translateX(-50%) translateY(100%) rotate(180deg);
@@ -818,9 +813,9 @@ defineExpose({
     }
   }
   /* 主轴 bottom：箭头贴面板上边缘 */
-  &.va-popup-placement-bottom .tooltip-arrow,
-  &.va-popup-placement-bottomLeft .tooltip-arrow,
-  &.va-popup-placement-bottomRight .tooltip-arrow {
+  &.va-popup-placement-bottom .va-tooltip-arrow,
+  &.va-popup-placement-bottomLeft .va-tooltip-arrow,
+  &.va-popup-placement-bottomRight .va-tooltip-arrow {
     left: 50%;
     top: 12px;
     transform: translateX(-50%) translateY(-100%) rotate(0deg);
@@ -835,9 +830,9 @@ defineExpose({
     }
   }
   /* 主轴 left：箭头贴面板右边缘 */
-  &.va-popup-placement-left .tooltip-arrow,
-  &.va-popup-placement-leftTop .tooltip-arrow,
-  &.va-popup-placement-leftBottom .tooltip-arrow {
+  &.va-popup-placement-left .va-tooltip-arrow,
+  &.va-popup-placement-leftTop .va-tooltip-arrow,
+  &.va-popup-placement-leftBottom .va-tooltip-arrow {
     top: 50%;
     right: 12px;
     transform: translateX(100%) translateY(-50%) rotate(90deg);
@@ -852,9 +847,9 @@ defineExpose({
     }
   }
   /* 主轴 right：箭头贴面板左边缘 */
-  &.va-popup-placement-right .tooltip-arrow,
-  &.va-popup-placement-rightTop .tooltip-arrow,
-  &.va-popup-placement-rightBottom .tooltip-arrow {
+  &.va-popup-placement-right .va-tooltip-arrow,
+  &.va-popup-placement-rightTop .va-tooltip-arrow,
+  &.va-popup-placement-rightBottom .va-tooltip-arrow {
     top: 50%;
     left: 12px;
     transform: translateX(-100%) translateY(-50%) rotate(-90deg);
@@ -871,65 +866,65 @@ defineExpose({
   /* 次轴对齐（复合方向）：Left / Top 后缀为次轴 start，Right / Bottom 为次轴 end； */
   /* 纯方向（top / bottom / left / right）不带次轴类，中心对齐由上面的主轴规则承担 */
   /* 水平主轴 (top/bottom)：箭头沿水平方向靠边 */
-  &.va-popup-placement-topLeft .tooltip-arrow,
-  &.va-popup-placement-bottomLeft .tooltip-arrow {
+  &.va-popup-placement-topLeft .va-tooltip-arrow,
+  &.va-popup-placement-bottomLeft .va-tooltip-arrow {
     left: var(--tooltip-arrow-edge);
   }
-  &.va-popup-placement-topRight .tooltip-arrow,
-  &.va-popup-placement-bottomRight .tooltip-arrow {
+  &.va-popup-placement-topRight .va-tooltip-arrow,
+  &.va-popup-placement-bottomRight .va-tooltip-arrow {
     left: auto;
     right: var(--tooltip-arrow-edge);
   }
-  &.va-popup-placement-topLeft .tooltip-arrow,
-  &.va-popup-placement-topRight .tooltip-arrow {
+  &.va-popup-placement-topLeft .va-tooltip-arrow,
+  &.va-popup-placement-topRight .va-tooltip-arrow {
     transform: translateX(0) translateY(100%) rotate(180deg);
   }
-  &.va-popup-placement-bottomLeft .tooltip-arrow,
-  &.va-popup-placement-bottomRight .tooltip-arrow {
+  &.va-popup-placement-bottomLeft .va-tooltip-arrow,
+  &.va-popup-placement-bottomRight .va-tooltip-arrow {
     transform: translateX(0) translateY(-100%) rotate(0deg);
   }
   /* 垂直主轴 (left/right)：箭头沿垂直方向靠边 */
-  &.va-popup-placement-leftTop .tooltip-arrow,
-  &.va-popup-placement-rightTop .tooltip-arrow {
+  &.va-popup-placement-leftTop .va-tooltip-arrow,
+  &.va-popup-placement-rightTop .va-tooltip-arrow {
     top: var(--tooltip-arrow-edge);
   }
-  &.va-popup-placement-leftBottom .tooltip-arrow,
-  &.va-popup-placement-rightBottom .tooltip-arrow {
+  &.va-popup-placement-leftBottom .va-tooltip-arrow,
+  &.va-popup-placement-rightBottom .va-tooltip-arrow {
     top: auto;
     bottom: var(--tooltip-arrow-edge);
   }
-  &.va-popup-placement-leftTop .tooltip-arrow,
-  &.va-popup-placement-leftBottom .tooltip-arrow {
+  &.va-popup-placement-leftTop .va-tooltip-arrow,
+  &.va-popup-placement-leftBottom .va-tooltip-arrow {
     transform: translateX(100%) translateY(0) rotate(90deg);
   }
-  &.va-popup-placement-rightTop .tooltip-arrow,
-  &.va-popup-placement-rightBottom .tooltip-arrow {
+  &.va-popup-placement-rightTop .va-tooltip-arrow,
+  &.va-popup-placement-rightBottom .va-tooltip-arrow {
     transform: translateX(-100%) translateY(0) rotate(-90deg);
   }
 }
-.tooltip-zoom-enter,
-.tooltip-zoom-leave {
+.va-tooltip-zoom-enter,
+.va-tooltip-zoom-leave {
   animation-duration: var(--tooltip-transition-duration);
   animation-fill-mode: both;
   animation-play-state: paused;
 }
-.tooltip-zoom-enter {
+.va-tooltip-zoom-enter {
   scale: none;
   opacity: 0;
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
 }
-.tooltip-zoom-enter-active {
-  animation-name: tooltip-zoom-in;
+.va-tooltip-zoom-enter-active {
+  animation-name: va-tooltip-zoom-in;
   animation-play-state: running;
 }
-.tooltip-zoom-leave {
+.va-tooltip-zoom-leave {
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.tooltip-zoom-leave-active {
-  animation-name: tooltip-zoom-out;
+.va-tooltip-zoom-leave-active {
+  animation-name: va-tooltip-zoom-out;
   animation-play-state: running;
 }
-@keyframes tooltip-zoom-in {
+@keyframes va-tooltip-zoom-in {
   0% {
     scale: 0.8;
     opacity: 0;
@@ -939,7 +934,7 @@ defineExpose({
     opacity: 1;
   }
 }
-@keyframes tooltip-zoom-out {
+@keyframes va-tooltip-zoom-out {
   0% {
     scale: 1;
     opacity: 1;

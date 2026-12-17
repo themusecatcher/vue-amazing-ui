@@ -36,13 +36,13 @@ async function flush(): Promise<void> {
 
 /** 第 index 段输入框 */
 function input(index = 0): HTMLInputElement {
-  return document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')[index]
+  return document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')[index]
 }
 
 /** 派发一次按键：面板键盘入口挂在触发器包裹层上（真实场景里事件自输入框冒泡上来） */
 function dispatchKey(key: string, init: KeyboardEventInit = {}): KeyboardEvent {
   const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init })
-  document.querySelector<HTMLElement>('.datepicker-wrap')?.dispatchEvent(event)
+  document.querySelector<HTMLElement>('.va-datepicker-wrap')?.dispatchEvent(event)
   return event
 }
 
@@ -53,12 +53,12 @@ async function press(key: string, init: KeyboardEventInit = {}): Promise<void> {
 
 /** 当前选中格（面板各层级共用同一套选中类名）的内层文本 */
 function selectedCellText(): string {
-  return document.querySelector('.picker-panel-cell-selected .picker-panel-cell-inner')?.textContent?.trim() ?? ''
+  return document.querySelector('.va-picker-panel-cell-selected .va-picker-panel-cell-inner')?.textContent?.trim() ?? ''
 }
 
 /** 按 title 定位日期格 */
 function findCell(dateText: string): HTMLElement | undefined {
-  return Array.from(document.querySelectorAll<HTMLElement>('.picker-panel-cell')).find(
+  return Array.from(document.querySelectorAll<HTMLElement>('.va-picker-panel-cell')).find(
     (cell) => cell.getAttribute('title') === dateText
   )
 }
@@ -132,7 +132,7 @@ describe('键盘导航：日期面板', () => {
     expect(input().readOnly).toBe(true)
 
     // 点击输入区把键盘收回文本输入态，插入光标随之恢复
-    document.querySelector<HTMLElement>('.picker-trigger')?.click()
+    document.querySelector<HTMLElement>('.va-picker-trigger')?.click()
     await flush()
     expect(input().readOnly).toBe(false)
   })
@@ -174,7 +174,7 @@ describe('键盘导航：日期面板', () => {
     await press('a')
     expect(wrapper.emitted('update:open')?.at(-1)).toEqual([true])
     // 未传 `open` 时由组件自持开合：面板必须真的渲染出来（只断言事件会漏掉「值已上报但界面不动」）
-    expect(document.querySelector('.picker-panel')).not.toBeNull()
+    expect(document.querySelector('.va-picker-panel')).not.toBeNull()
 
     await press('Escape')
     expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
@@ -228,9 +228,9 @@ describe('键盘导航：各面板层级的粒度', () => {
   it('十年面板左右为十年、上下为三十年', async () => {
     await mountPicker({ type: 'year' })
     // 从年面板头部下钻到十年面板
-    document.querySelector<HTMLElement>('.picker-panel-decade-btn')?.click()
+    document.querySelector<HTMLElement>('.va-picker-panel-decade-btn')?.click()
     await flush()
-    expect(document.querySelector('.picker-panel-decade-content')).not.toBeNull()
+    expect(document.querySelector('.va-picker-panel-decade-content')).not.toBeNull()
 
     await press('Tab')
     await press('ArrowLeft')
@@ -245,28 +245,28 @@ describe('键盘导航：带时间形态的活动区与时间列', () => {
     await mountPicker({ type: 'datetime' })
 
     // 未进入面板操作态：两区都不淡化
-    expect(document.querySelectorAll('.picker-datetime-panel-active').length).toBe(0)
+    expect(document.querySelectorAll('.va-picker-datetime-panel-active').length).toBe(0)
 
     await press('Tab')
-    expect(document.querySelectorAll('.picker-datetime-panel-active').length).toBe(0)
+    expect(document.querySelectorAll('.va-picker-datetime-panel-active').length).toBe(0)
 
     // 第一次 Tab（面板操作态内）落到日期区
     await press('Tab')
-    expect(document.querySelectorAll('.picker-datetime-panel-active').length).toBe(1)
-    expect(document.querySelectorAll('.picker-date-panel-main-active').length).toBe(1)
-    expect(document.querySelectorAll('.picker-time-panel-active').length).toBe(0)
+    expect(document.querySelectorAll('.va-picker-datetime-panel-active').length).toBe(1)
+    expect(document.querySelectorAll('.va-picker-date-panel-main-active').length).toBe(1)
+    expect(document.querySelectorAll('.va-picker-time-panel-active').length).toBe(0)
 
     // 第二次切到时间区
     await press('Tab')
-    expect(document.querySelectorAll('.picker-date-panel-main-active').length).toBe(0)
-    expect(document.querySelectorAll('.picker-time-panel-active').length).toBe(1)
+    expect(document.querySelectorAll('.va-picker-date-panel-main-active').length).toBe(0)
+    expect(document.querySelectorAll('.va-picker-time-panel-active').length).toBe(1)
 
     // 第三次回到「无活动区」，不阻止默认行为（焦点可移出）
     const tab = dispatchKey('Tab')
     await flush()
     expect(tab.defaultPrevented).toBe(false)
-    expect(document.querySelectorAll('.picker-date-panel-main-active').length).toBe(0)
-    expect(document.querySelectorAll('.picker-time-panel-active').length).toBe(0)
+    expect(document.querySelectorAll('.va-picker-date-panel-main-active').length).toBe(0)
+    expect(document.querySelectorAll('.va-picker-time-panel-active').length).toBe(0)
   })
 
   it('时间面板左右切换活动列、上下改当前列的值', async () => {
@@ -274,7 +274,7 @@ describe('键盘导航：带时间形态的活动区与时间列', () => {
     await press('Tab')
     await press('Tab')
     await press('Tab')
-    expect(document.querySelectorAll('.picker-time-panel-active').length).toBe(1)
+    expect(document.querySelectorAll('.va-picker-time-panel-active').length).toBe(1)
 
     // 首键只把键盘落到第一列（小时），不在该键上改值
     await press('ArrowDown')
@@ -286,7 +286,7 @@ describe('键盘导航：带时间形态的活动区与时间列', () => {
 
     // 左右键切列：切到分钟列后上下键改分钟（分钟列随之标出活动态）
     await press('ArrowRight')
-    expect(document.querySelectorAll('.picker-time-column-active').length).toBe(1)
+    expect(document.querySelectorAll('.va-picker-time-column-active').length).toBe(1)
     await press('ArrowDown')
     expect(input().value).toBe('2026-10-15 02:01:00')
 
@@ -348,13 +348,13 @@ describe('逐段禁用', () => {
     })
     expect(input(0).disabled).toBe(true)
     expect(input(1).disabled).toBe(false)
-    expect(document.querySelector('.picker-trigger')?.classList.contains('picker-trigger-disabled')).toBe(false)
+    expect(document.querySelector('.va-picker-trigger')?.classList.contains('va-picker-trigger-disabled')).toBe(false)
 
     await wrapper?.setProps({ disabled: [true, true] })
     await flush()
     expect(input(0).disabled).toBe(true)
     expect(input(1).disabled).toBe(true)
-    expect(document.querySelector('.picker-trigger')?.classList.contains('picker-trigger-disabled')).toBe(true)
+    expect(document.querySelector('.va-picker-trigger')?.classList.contains('va-picker-trigger-disabled')).toBe(true)
   })
 
   it('对端禁用时该段日期被对端的值锁死', async () => {
@@ -365,8 +365,8 @@ describe('逐段禁用', () => {
       disabled: [false, true]
     })
 
-    expect(findCell('2026-01-15')?.classList.contains('picker-panel-cell-disabled')).toBe(false)
-    expect(findCell('2026-01-25')?.classList.contains('picker-panel-cell-disabled')).toBe(true)
+    expect(findCell('2026-01-15')?.classList.contains('va-picker-panel-cell-disabled')).toBe(false)
+    expect(findCell('2026-01-25')?.classList.contains('va-picker-panel-cell-disabled')).toBe(true)
   })
 
   it('对端段被禁用时，选完可用段即收起面板（不再切到禁用段）', async () => {

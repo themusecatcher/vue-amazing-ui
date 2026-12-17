@@ -46,16 +46,16 @@ import { ref } from 'vue'
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">按钮类型</h2>
-    <Space>
+    <va-space>
       <!-- 组件示例 -->
-    </Space>
+    </va-space>
   </div>
 </template>
 ```
 
 - `h1`：页面标题（`$route.name` + `$route.meta.title`）。
 - `h2`：按功能分节（`mt30 mb10` 间距类）。
-- 示例用 `<Space>` 等布局组件包裹；「控制行在上、演示在下」一律用 `<Flex vertical>` 合并成一块（见下节「表单与演示的纵向布局」）。
+- 示例用 `<va-space>` 等布局组件包裹；「控制行在上、演示在下」一律用 `<va-flex vertical>` 合并成一块（见下节「表单与演示的纵向布局」）。
 
 ### 状态绑定（每个演示主题独立）
 
@@ -77,26 +77,26 @@ const disabledOptionValue = ref(5)
 
 ### 表单与演示的纵向布局（2026-11-05 新增）
 
-分节内出现「参数控制行在上、演示用例在下」时，两者必须包在**同一个** `<Flex vertical>` 里，纵向间距由 `Flex` 的默认 `gap`（`middle` = 16px）提供：
+分节内出现「参数控制行在上、演示用例在下」时，两者必须包在**同一个** `<va-flex vertical>` 里，纵向间距由 `Flex` 的默认 `gap`（`middle` = 16px）提供：
 
 ```vue
 <h2 class="mt30 mb10">大小</h2>
-<Flex vertical>
-  <Flex gap="small" align="center">
-    size：<RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-  </Flex>
-  <Tabs v-model:active-key="sizeActiveKey" :size="size">…</Tabs>
-  <Tabs v-model:active-key="sizeActiveKey" :size="size" type="card">…</Tabs>
-</Flex>
+<va-flex vertical>
+  <va-flex gap="small" align="center">
+    size：<va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+  </va-flex>
+  <va-tabs v-model:active-key="sizeActiveKey" :size="size">…</va-tabs>
+  <va-tabs v-model:active-key="sizeActiveKey" :size="size" type="card">…</va-tabs>
+</va-flex>
 ```
 
-- 控制行自身仍是水平行（`<Flex gap="small" align="center">` / `<Space align="center">`），外层再套 `<Flex vertical>` 与演示合成一个纵向块；同一行有多个控件时也用这个水平容器隔开，❌ 不用空 `<span class="demo-divider">` 之类靠 margin 撑位的占位元素。
+- 控制行自身仍是水平行（`<va-flex gap="small" align="center">` / `<va-space align="center">`），外层再套 `<va-flex vertical>` 与演示合成一个纵向块；同一行有多个控件时也用这个水平容器隔开，❌ 不用空 `<span class="demo-divider">` 之类靠 margin 撑位的占位元素。
 - ❌ 不用 `class="mb10"` / `<br /><br />` / `style="margin-bottom: 16px"` 手工撑「控制行 → 演示」的间距：控制行换行、演示组件自带外边距时会失配，也看不出两者的从属关系。
-- 同方向的多个演示（对照用例）一并放进这个 `<Flex vertical>`，与配置器（`<Flex gap="large" vertical>` 包 `Row` + 演示）保持同一形态。
-- 演示产生的结果文案（「最近操作：…」「最近事件：…」）留在 `<Flex vertical>` 之外，沿用 `class="mt10"`。
-- `docs/` 同源写法：控制行放进演示所在的 `<Flex vertical>` 内；`<br/>` 只用于「说明文字 → 演示」之间，不用于控制行与演示之间。
+- 同方向的多个演示（对照用例）一并放进这个 `<va-flex vertical>`，与配置器（`<va-flex gap="large" vertical>` 包 `Row` + 演示）保持同一形态。
+- 演示产生的结果文案（「最近操作：…」「最近事件：…」）留在 `<va-flex vertical>` 之外，沿用 `class="mt10"`。
+- `docs/` 同源写法：控制行放进演示所在的 `<va-flex vertical>` 内；`<br/>` 只用于「说明文字 → 演示」之间，不用于控制行与演示之间。
 - 存量用 `Space vertical` 包裹的老用例功能等价，不强制改造；新写或改动该分节时按本规范收敛。
-- **唯一例外：轮播图 Carousel**（`docs/guide/components/carousel.md` ↔ `src/views/carousel/Index.vue`）—— 文档用 `<Flex vertical>`、演示页用 `<Space vertical>`，两侧刻意不同。日常「docs ↔ views 用例代码对账」遇到本页时跳过该类名差异，不要互相同步；两侧文件顶部各有一行注释指向本条目。
+- **唯一例外：轮播图 Carousel**（`docs/guide/components/carousel.md` ↔ `src/views/carousel/Index.vue`）—— 文档用 `<va-flex vertical>`、演示页用 `<va-space vertical>`，两侧刻意不同。日常「docs ↔ views 用例代码对账」遇到本页时跳过该类名差异，不要互相同步；两侧文件顶部各有一行注释指向本条目。
 
 ### 同组面板的渲染内容必须可区分（2026-11-05 新增）
 
@@ -171,9 +171,9 @@ _七种类型_
 
 <br/>
 
-<Space>
-  <Button>Default Button</Button>
-</Space>
+<va-space>
+  <va-button>Default Button</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -240,10 +240,10 @@ _七种类型_
 - 可交互 demo 直接写在正文，用内联 `<script setup>` 提供响应式状态。
 - 每个示例后接 `::: details Show Code` 折叠块，展示可复制的完整代码。
 - **尾部章节顺序固定为：APIs → Slots → Events → Methods → CSS 变量（可选，仅组件暴露主题变量时）→ 在 setup 外使用（可选，仅离散 API 组件）**；正文示例（何时使用 → 基本使用 → 各示例）在尾部章节之前。章节可缺省（无插槽的组件就没有 `## Slots`），但**相对顺序不得变更**，由 `pnpm verify:docs` 强制校验，唯一标准见 §尾部章节顺序；表格一律**带首尾竖线**（`| 名称 | 说明 | 类型 | 默认值 |`；2026-10-23 修订：原「无首尾竖线的紧凑写法」在增删列时易错位，实测两种写法渲染一致；2026-10-24 全库 151 处存量旧式表已收敛，现无例外）；**全部表格首列统一「名称」**（❌ 不写「参数 / 字段 / 属性名」；内容性速查表不受此限，如「调用方式」「按键」等以语义维度为首列的说明表），详见 §表格规范速查。
-- `update:xxx` 属于 `v-model` 双向绑定的更新事件，**不写入 Events 表**；双向绑定统一在 APIs 表的参数名后标注 `<Tag color="cyan">v-model</Tag>`（如 `open <Tag color="cyan">v-model</Tag>`），避免同一语义在两处重复维护。
+- `update:xxx` 属于 `v-model` 双向绑定的更新事件，**不写入 Events 表**；双向绑定统一在 APIs 表的参数名后标注 `<va-tag color="cyan">v-model</va-tag>`（如 `open <va-tag color="cyan">v-model</va-tag>`），避免同一语义在两处重复维护。
 - **受控 / 非受控的写法**（2026-11-02 新增，对应 component-design.md 的「v-model 声明约定」）：`v-model` 参数行的说明里带上判据，统一句式「传入即受控，不传时由组件内部维护」；提供 `defaultXxx` 的组件改写为「（不传时组件自持，可用 `defaultXxx` 指定初值）」，并在**初值可观察时**补 `## 非受控模式` 示例（判据见下一条）或只在**对应字段所在 Props 表上方**补一行 `> **受控 / 非受控**：…` 契约（判据只在契约行展开一次，其余页面用参数行内句式即可；多组件页面如 `checkbox` / `radio` 必须写在**组**的 Props 表上方，写到 `## APIs` 之下会被读成约束单项组件）；面板开合类字段可在参数行内追加「内部触发只经 `update:open` / `openChange` 上报」。
 - **`## 非受控模式` 的唯一判据：初值可观察**（2026-11-04 修订，取代原「按字段类型」分档）：只有「不绑 `v-model`、仅给 `defaultXxx` 时渲染结果与受控版**有肉眼差异**」才值得单开章节——输入框里真有字（`Input` / `InputSearch` / `Textarea` / `InputNumber`）、上传列表真有文件（`Upload`）；静态默认值、外观与受控版完全一致（`Slider` / `Tabs` / `Collapse` / `Pagination` / `Calendar` / `ColorPicker` / `Cascader` 等）一律只留参数行句式 + `> **受控 / 非受控**` 契约行，❌ 不再新增示例章节（上述 7 个存量章节已于 2026-11-04 清理，不得回填）。判据只看**可观察性**、不看字段是否双模：能力写进 API 表，只有真能看出差异时才给 demo。该章节只演示可观察的预填值与「不绑 `v-model` 也能正常交互」，❌ 不写「内容不会丢 / 内部自持」这类**不可观察的实现承诺**（曾有 `input.md` 的 tip 因此被删除，不得回填）；章节名统一为 `## 非受控模式`（`## 非受控初值` / `## 默认值` 一律改名）。
-- **必填 prop 用 `required` 标签标识**（2026-10-23 新增）：`value <Tag color="red">required</Tag>`，与 `v-model` 标签同款；两者并存时顺序固定 `v-model` 在前、`required` 在后（`value <Tag color="cyan">v-model</Tag> <Tag color="red">required</Tag>`）。默认值列同时写 `—`（标签给扫读、`—` 给精确语义）。⚠️ 只在**真必填**时使用（源码 `required: true`，或缺该 prop 组件无法工作），可选 prop 即便业务上常用也 ❌ 不加，否则标签贬值。
+- **必填 prop 用 `required` 标签标识**（2026-10-23 新增）：`value <va-tag color="red">required</va-tag>`，与 `v-model` 标签同款；两者并存时顺序固定 `v-model` 在前、`required` 在后（`value <va-tag color="cyan">v-model</va-tag> <va-tag color="red">required</va-tag>`）。默认值列同时写 `—`（标签给扫读、`—` 给精确语义）。⚠️ 只在**真必填**时使用（源码 `required: true`，或缺该 prop 组件无法工作），可选 prop 即便业务上常用也 ❌ 不加，否则标签贬值。
 - APIs / Events / Methods 表中的类型引用一律写**组件入口重命名后的公开导出名**（如 `SliderMarks`、`TabsItem`、`SwiperImage`），确保读者可直接 `import type`，且与 IDE 类型提示一致；**类型章节标题同样使用该公开导出名**（如 `### SliderMarks Type`，锚点 `#slidermarks-type`），使目录、链接文字、`import type` 三者一致。⚠️ 2026-10-23 修订：原规定「标题保留 SFC 内定义名、锚点不随引用名变更」，实测导致 39 处类型标题与读者点击的链接文字不一致（占 87 个类型标题的 45%，如 `TabsItem` → `### Item Type`），且 `Item Type` / `Option Type` / `Image Type` 在多组件重复，目录树与页内查找无法定位；改名须同步该文件内全部 `#xxx-type` 锚点。文档自造的结构性类型（源码中无对应导出，如 ConfigProvider 的 `Config`、Scrollbar 的 `ScrollBehavior`）沿用文档内命名，但加组件前缀避免跨页重名。
 - **`## Slots` 表的「用法」列写插槽的实际用法**：默认插槽 `v-slot:default`、具名插槽 `v-slot:xxx`、带作用域参数写 `v-slot:xxx="{ a, b }"`；❌ 不写 `-` / `{ option: T }` 这类「参数」列形态。列头固定为「名称 | 说明 | 用法」，与 `docs/guide/template.md` 一致；该列表达的是插槽**用法**（消费侧语法），不要与 APIs / Methods / Events 表的「类型」列（TS 类型 / 签名）混写。
 - `## Slots` 表需与组件 `defineSlots` 的定义**逐项对应**（名称、是否有作用域参数）；插槽参数由 `v-bind` 动态展开、无法静态收窄时（如 `option`），用法列只写 `v-slot:option`。
@@ -277,7 +277,7 @@ _七种类型_
 
 | 表 | 列头 | 备注 |
 |:--|:--|:--|
-| 组件 Props（`### {组件名} Props`） | 名称 \| 说明 \| 类型 \| 默认值 | 名称列**不写 `?`**；必填用 `<Tag color="red">required</Tag>` 标签 + 默认值列 `—` 双标记 |
+| 组件 Props（`### {组件名} Props`） | 名称 \| 说明 \| 类型 \| 默认值 | 名称列**不写 `?`**；必填用 `<va-tag color="red">required</va-tag>` 标签 + 默认值列 `—` 双标记 |
 | 类型表 · 有字段（接口 / 对象结构 / 回调 / 实例信息） | 名称 \| 说明 \| 类型 | 可选字段名后加 `?`，与源码 `interface` 逐字段一致（含 `extends` 继承字段）；源码带索引签名（`[propName: string]: any`）时必须列出该行，名称与类型统一为 `[propName: string]` / `any`（2026-10-24 补齐 4 处，2026-10-25 源码侧统一名称与类型口径，见 component-design.md）；❌ 类型表不含「默认值」列（2026-10-23 修订二），缺省行为重要时写进说明列 |
 | 类型表 · 无字段（别名 / 联合 / 枚举） | 名称 \| 值 | ❌ 不硬套三列 / 四列（会留下恒空列）；逐取值的说明并入表前说明句（范式见 `DropdownTrigger` / `ScrollBehavior`） |
 | `## Slots` | 名称 \| 说明 \| 用法 | 用法列写 `v-slot:xxx` |
@@ -302,8 +302,8 @@ _七种类型_
 
 - **函数名与括号之间不留空格**：写 `function onClose(e: Event) {`，不写 `function onClose (e: Event) {`。
 - **不使用尾逗号**（与 `.prettierrc.json` 的 `trailingComma: "none"` 一致）：数组 / 对象的最后一项后不加 `,`。
-- **自闭合标签的 `/>` 前留一个空格**：写 `<ColorPicker :label="labelFormat" />`，不写 `<ColorPicker :label="labelFormat"/>`；**`<br>` 是唯一例外**，文档（md）内统一写 `<br/>`（不写 `<br />`）——源码 `.vue` 模板由 Prettier 格式化，仍是 `<br />`，无需手工调整。
-- **组件属性较多时每行一个属性**，便于阅读与复制（如 `<AutoComplete>` 的多属性写法）。
+- **自闭合标签的 `/>` 前留一个空格**：写 `<va-color-picker :label="labelFormat" />`，不写 `<va-color-picker :label="labelFormat"/>`；**`<br>` 是唯一例外**，文档（md）内统一写 `<br/>`（不写 `<br />`）——源码 `.vue` 模板由 Prettier 格式化，仍是 `<br />`，无需手工调整。
+- **组件属性较多时每行一个属性**，便于阅读与复制（如 `<va-auto-complete>` 的多属性写法）。
 - 其余写法与 `.prettierrc.json` 保持一致：二元运算符两侧留空格（`index === 2`）、十六进制颜色用小写（`#fff`）。
 
 ### 内联 demo 机制
@@ -376,7 +376,7 @@ _格式化日期为指定格式的工具函数_
 > `::: details Show Code` 是正文 demo 的**可复制等价物**，不是「另一份简化示例」。以下为硬约束，其中「自包含」与「跨分节绑定」由 `pnpm verify:docs` 第 ③ 项机械校验；「用例数量 / 数据规模 / 样式同源」依赖章节性质判断，脚本只把差异打印为提示（说明型章节常并排多段代码、Show Code 只覆盖其中一段，机械比较必然误报）。
 
 - **自包含**：块内模板引用的每个标识符都必须在块内 `<script setup>` 定义（`const` / `function` / `import`），❌ 依赖页面级 script 的变量——复制后直接报错。教训：`tabs` 的「新增按钮禁用」块内定义 `editActiveKey`，模板却引用页面级 `disabledAddActiveKey` 等 6 个标识符。
-- **用例数量一致**：正文的交互控件（开关 / 选择器 / 按钮）与用例数量，块内必须一一对应，❌ 只留主组件省掉控制项（如缺 `<Switch>` 导致状态无法切换）。
+- **用例数量一致**：正文的交互控件（开关 / 选择器 / 按钮）与用例数量，块内必须一一对应，❌ 只留主组件省掉控制项（如缺 `<va-switch>` 导致状态无法切换）。
 - **数据规模一致**：`v-for` 的数据项数、`slice(0, n)` 的 `n` 与正文一致，❌ 正文 6 个页签、块内只写 3 项。
 - **样式同源**：正文用 `tabClass` / 自定义类名时，页面级 `<style>` 必须有对应定义（` :deep()` 命中组件内部元素）；只在 Show Code 里写样式会造成「演示无样式、复制后有样式」。
 - **命名可局部化**：块内变量名可不同于页面级（`activeKey` vs `basicActiveKey`），但块内定义与引用必须同名自洽。
@@ -388,8 +388,8 @@ docs 站**没有** `mt10` / `mb10` 等全局间距类（这些只在演示站 `s
 | 场景 | 写法 | 说明 |
 | :-- | :-- | :-- |
 | 说明句 / 表格 ↔ 其后的 demo | `<br/>` | 两者是独立内容块，`<br/>` 制造一行空隙即可（范式：说明 → `<br/>` → 表格 → `<br/>` → demo） |
-| 参数控制行 + 其驱动的演示 | 同一个 `<Flex vertical>`（或 `<Space vertical>`） | 间距由容器 `gap` 提供，与「表单与演示的纵向布局」一致；❌ 用 `<br/>` 拼出「伪段落」 |
-| 并排多个对照用例 | `<Space>` / `<Flex gap="...">` | 横向间距交给容器 `gap`；❌ 连续 `<br/>` 或空段落堆叠 |
+| 参数控制行 + 其驱动的演示 | 同一个 `<va-flex vertical>`（或 `<va-space vertical>`） | 间距由容器 `gap` 提供，与「表单与演示的纵向布局」一致；❌ 用 `<br/>` 拼出「伪段落」 |
+| 并排多个对照用例 | `<va-space>` / `<va-flex gap="...">` | 横向间距交给容器 `gap`；❌ 连续 `<br/>` 或空段落堆叠 |
 | 节与节之间 | 不加 | `## ` 标题自带间距；❌ 在标题前后补 `<br/>` |
 
 - 判断口径：**结构关系用容器（`Flex` / `Space`），纯行间空隙用 `<br/>`**；同一段内容不要混用两种手段。

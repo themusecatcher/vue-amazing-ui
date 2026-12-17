@@ -82,7 +82,7 @@ describe('守卫上下文（app.runWithContext）内的离散实例', () => {
     api.loadingBar.start()
     await sleep(50)
 
-    const wrap = document.querySelector<HTMLElement>('.loading-bar-wrap')
+    const wrap = document.querySelector<HTMLElement>('.va-loading-bar-wrap')
     expect(wrap).not.toBeNull()
     // 精确值：唯一一层从 baseZIndex 起分配。未注入管理器时会回退 FLOATING_LAYER_Z_INDEX.loadingBar = 9999，
     // 故这里必须断言相等 —— 写成「≥ 5000」会让 9999 也算通过，失去守护意义
@@ -100,7 +100,7 @@ describe('守卫上下文（app.runWithContext）内的离散实例', () => {
     api.message.info({ content: '守卫上下文主题消息', duration: null })
     await sleep(50)
 
-    const wrap = document.querySelector<HTMLElement>('.message-wrap')
+    const wrap = document.querySelector<HTMLElement>('.va-message-wrap')
     expect(wrap).not.toBeNull()
     expect(wrap?.style.getPropertyValue('--va-primary-color')).toBe(
       derive({ primary: '#ff0000' }, 'light')['--va-primary-color']
@@ -122,7 +122,7 @@ describe('对照组：普通上下文的创建结果', () => {
     api.loadingBar.start()
     await sleep(50)
 
-    const loadingWrap = document.querySelector<HTMLElement>('.loading-bar-wrap')
+    const loadingWrap = document.querySelector<HTMLElement>('.va-loading-bar-wrap')
     expect(Number(readCssVar(loadingWrap?.getAttribute('style'), 'loading-bar-z-index'))).toBe(5000)
 
     api.dispose()
@@ -136,7 +136,7 @@ describe('对照组：普通上下文的创建结果', () => {
     api.message.info({ content: '普通上下文主题消息', duration: null })
     await sleep(50)
 
-    const messageWrap = document.querySelector<HTMLElement>('.message-wrap')
+    const messageWrap = document.querySelector<HTMLElement>('.va-message-wrap')
     expect(messageWrap?.style.getPropertyValue('--va-primary-color')).toBe(
       derive({ primary: '#ff0000' }, 'light')['--va-primary-color']
     )
@@ -166,7 +166,7 @@ describe('命名空间隔离：宿主 provide 的通用字符串键不再被库�
     await nextTick()
     await sleep(0)
 
-    const style = document.querySelector('.tooltip-card-container')?.getAttribute('style') ?? ''
+    const style = document.querySelector('.va-tooltip-card-container')?.getAttribute('style') ?? ''
     expect(style).toContain('z-index: 1070')
     // 宿主同名键若被当成库的键，层级会变成字符串触发 TypeError（Vue 在挂载钩子里捕获后打到 console.error）
     expect(errorSpy).not.toHaveBeenCalled()
@@ -189,7 +189,7 @@ describe('命名空间隔离：宿主 provide 的通用字符串键不再被库�
     })
     await nextTick()
 
-    expect(wrapper.findAll('.drawer-wrap').length).toBe(2)
+    expect(wrapper.findAll('.va-drawer-wrap').length).toBe(2)
     expect(errorSpy).not.toHaveBeenCalled()
     errorSpy.mockRestore()
   })

@@ -88,17 +88,17 @@ const presetClass = computed(() => {
   if (props.color) {
     if (presetColors.includes(props.color)) {
       if ((props.value !== undefined && props.value !== 0) || (props.showZero && props.value === 0)) {
-        return `color-${props.color} count-text`
+        return `va-badge-color-${props.color} va-badge-count-text`
       } else {
-        return `color-${props.color}`
+        return `va-badge-color-${props.color}`
       }
     }
   }
   if (props.status) {
     if ((props.value !== undefined && props.value !== 0) || (props.showZero && props.value === 0)) {
-      return `status-${props.status} count-text`
+      return `va-badge-status-${props.status} va-badge-count-text`
     } else {
-      return `status-${props.status}`
+      return `va-badge-status-${props.status}`
     }
   }
   return undefined
@@ -177,13 +177,17 @@ function handleOffset(value: string): string {
 </script>
 <template>
   <div
-    class="badge-wrap"
-    :class="{ 'badge-status-color': value === undefined && (color || status) }"
+    class="va-badge-wrap"
+    :class="{ 'va-badge-status-color': value === undefined && (color || status) }"
     :style="[`--badge-z-index: ${zIndex}`, value === undefined && !dot ? dotOffestStyle : null]"
   >
     <template v-if="value === undefined && !dot && (color || status)">
-      <span class="status-dot" :class="[presetClass, { 'dot-ripple': ripple }]" :style="customStyle"></span>
-      <span class="status-text">
+      <span
+        class="va-badge-status-dot"
+        :class="[presetClass, { 'va-badge-dot-ripple': ripple }]"
+        :style="customStyle"
+      ></span>
+      <span class="va-badge-status-text">
         <slot>{{ text }}</slot>
       </span>
     </template>
@@ -191,27 +195,27 @@ function handleOffset(value: string): string {
       <template v-if="showContent">
         <slot></slot>
       </template>
-      <span v-if="showValue" class="value" :class="{ 'only-number': !showContent }">
+      <span v-if="showValue" class="va-badge-slot-value" :class="{ 'va-badge-only-number': !showContent }">
         <slot name="value"></slot>
       </span>
       <Transition
-        name="zoom"
-        enter-from-class="zoom-enter"
-        enter-active-class="zoom-enter"
-        enter-to-class="zoom-enter"
-        leave-from-class="zoom-leave"
-        leave-active-class="zoom-leave"
-        leave-to-class="zoom-leave"
+        name="va-badge-zoom"
+        enter-from-class="va-badge-zoom-enter"
+        enter-active-class="va-badge-zoom-enter"
+        enter-to-class="va-badge-zoom-enter"
+        leave-from-class="va-badge-zoom-leave"
+        leave-active-class="va-badge-zoom-leave"
+        leave-to-class="va-badge-zoom-leave"
         v-else
       >
         <div
           v-if="showBadge"
-          class="badge-value"
+          class="va-badge-value"
           :class="[
             {
-              'small-num': String(renderedValue).length <= 1,
-              'only-number': !showContent,
-              'only-dot': renderedShowDot
+              'va-badge-small-num': String(renderedValue).length <= 1,
+              'va-badge-only-number': !showContent,
+              'va-badge-only-dot': renderedShowDot
             },
             presetClass
           ]"
@@ -232,13 +236,13 @@ function handleOffset(value: string): string {
     </template>
   </div>
 </template>
-<style lang="less" scoped>
-.zoom-enter {
+<style lang="less">
+.va-badge-zoom-enter {
   animation-duration: 0.3s;
   animation-timing-function: cubic-bezier(0.12, 0.4, 0.29, 1.46);
   animation-fill-mode: both;
-  animation-name: zoomBadgeIn;
-  @keyframes zoomBadgeIn {
+  animation-name: va-badge-zoom-in;
+  @keyframes va-badge-zoom-in {
     0% {
       transform: scale(0) translate(50%, -50%);
       opacity: 0;
@@ -248,12 +252,12 @@ function handleOffset(value: string): string {
     }
   }
 }
-.zoom-leave {
+.va-badge-zoom-leave {
   animation-duration: 0.3s;
   animation-timing-function: cubic-bezier(0.12, 0.4, 0.29, 1.46);
   animation-fill-mode: both;
-  animation-name: zoomBadgeOut;
-  @keyframes zoomBadgeOut {
+  animation-name: va-badge-zoom-out;
+  @keyframes va-badge-zoom-out {
     0% {
       transform: scale(1) translate(50%, -50%);
     }
@@ -265,9 +269,9 @@ function handleOffset(value: string): string {
 }
 /* 无外层内容（纯数字 / 圆点）时改用不带位移的缩放动画， */
 /* 避免 @keyframes 的 transform 覆盖静态定位 */
-.only-number.zoom-enter {
-  animation-name: noWrapperZoomBadgeIn;
-  @keyframes noWrapperZoomBadgeIn {
+.va-badge-only-number.va-badge-zoom-enter {
+  animation-name: va-badge-no-wrapper-zoom-in;
+  @keyframes va-badge-no-wrapper-zoom-in {
     0% {
       transform: scale(0);
       opacity: 0;
@@ -277,9 +281,9 @@ function handleOffset(value: string): string {
     }
   }
 }
-.only-number.zoom-leave {
-  animation-name: noWrapperZoomBadgeOut;
-  @keyframes noWrapperZoomBadgeOut {
+.va-badge-only-number.va-badge-zoom-leave {
+  animation-name: va-badge-no-wrapper-zoom-out;
+  @keyframes va-badge-no-wrapper-zoom-out {
     0% {
       transform: scale(1);
     }
@@ -289,14 +293,14 @@ function handleOffset(value: string): string {
     }
   }
 }
-.badge-wrap {
+.va-badge-wrap {
   position: relative;
   display: inline-block;
   width: fit-content;
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1;
-  .status-dot {
+  .va-badge-status-dot {
     position: relative;
     top: -1px;
     display: inline-block;
@@ -305,7 +309,7 @@ function handleOffset(value: string): string {
     height: 6px;
     border-radius: 50%;
   }
-  .dot-ripple {
+  .va-badge-dot-ripple {
     &::after {
       box-sizing: border-box;
       position: absolute;
@@ -317,13 +321,13 @@ function handleOffset(value: string): string {
       border-style: solid;
       border-color: inherit;
       border-radius: 50%;
-      animation-name: dotRipple;
+      animation-name: va-badge-dot-ripple;
       animation-duration: 1.2s;
       animation-iteration-count: infinite;
       animation-timing-function: ease-in-out;
       content: '';
     }
-    @keyframes dotRipple {
+    @keyframes va-badge-dot-ripple {
       0% {
         transform: scale(0.8);
         opacity: 0.5;
@@ -334,12 +338,12 @@ function handleOffset(value: string): string {
       }
     }
   }
-  .status-text {
+  .va-badge-status-text {
     margin-left: 8px;
     color: var(--va-text-color-1);
     font-size: 14px;
   }
-  .value {
+  .va-badge-slot-value {
     position: absolute;
     top: 0;
     z-index: var(--badge-z-index);
@@ -347,8 +351,8 @@ function handleOffset(value: string): string {
     transform: translate(50%, -50%);
     transform-origin: 100% 0%;
   }
-  .badge-value {
-    .value();
+  .va-badge-value {
+    .va-badge-slot-value();
     overflow: hidden;
     padding: 0 8px;
     min-width: 20px;
@@ -364,7 +368,7 @@ function handleOffset(value: string): string {
     /* 缺口环取容器色：暗色下若用白环会变成发光圈 */
     box-shadow: 0 0 0 1px var(--va-bg-container-color);
     transition: background 0.2s;
-    .number-value {
+    .va-badge-number-value {
       position: relative;
       display: inline-block;
       vertical-align: top;
@@ -374,7 +378,7 @@ function handleOffset(value: string): string {
       -webkit-transform-style: preserve-3d; // 设置元素的子元素是位于 3D 空间中还是平面中 flat | preserve-3d
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden; // 当元素背面朝向观察者时是否可见 hidden | visible
-      :deep(.number) {
+      .va-badge-number {
         display: block;
         height: 20px;
         margin: 0;
@@ -385,17 +389,17 @@ function handleOffset(value: string): string {
       }
     }
   }
-  .small-num {
+  .va-badge-small-num {
     padding: 0;
   }
-  .only-number {
+  .va-badge-only-number {
     position: relative;
     top: auto;
     display: block;
     transform-origin: 50% 50%;
     transform: none;
   }
-  .only-dot {
+  .va-badge-only-dot {
     width: 6px;
     min-width: 6px;
     height: 6px;
@@ -405,83 +409,83 @@ function handleOffset(value: string): string {
     padding: 0;
     transition: background 0.3s;
   }
-  .status-success {
+  .va-badge-status-success {
     color: var(--va-success-color);
     background-color: var(--va-success-color);
   }
-  .status-error {
+  .va-badge-status-error {
     color: var(--va-error-color);
     background-color: var(--va-error-color);
   }
-  .status-default {
+  .va-badge-status-default {
     color: var(--va-text-color-disabled);
     background-color: var(--va-text-color-disabled);
   }
-  .status-processing {
+  .va-badge-status-processing {
     color: var(--va-cp-badge-primary-color, var(--va-primary-color));
     background-color: var(--va-cp-badge-primary-color, var(--va-primary-color));
   }
-  .status-warning {
+  .va-badge-status-warning {
     color: var(--va-warning-color);
     background-color: var(--va-warning-color);
   }
-  .color-pink {
+  .va-badge-color-pink {
     color: #eb2f96;
     background-color: #eb2f96;
   }
-  .color-red {
+  .va-badge-color-red {
     color: #f5222d;
     background-color: #f5222d;
   }
-  .color-yellow {
+  .va-badge-color-yellow {
     color: #fadb14;
     background-color: #fadb14;
   }
-  .color-orange {
+  .va-badge-color-orange {
     color: #fa8c16;
     background-color: #fa8c16;
   }
-  .color-cyan {
+  .va-badge-color-cyan {
     color: #13c2c2;
     background-color: #13c2c2;
   }
-  .color-green {
+  .va-badge-color-green {
     color: #52c41a;
     background-color: #52c41a;
   }
-  .color-blue {
+  .va-badge-color-blue {
     color: #1677ff;
     background-color: #1677ff;
   }
-  .color-purple {
+  .va-badge-color-purple {
     color: #722ed1;
     background-color: #722ed1;
   }
-  .color-geekblue {
+  .va-badge-color-geekblue {
     color: #2f54eb;
     background-color: #2f54eb;
   }
-  .color-magenta {
+  .va-badge-color-magenta {
     color: #eb2f96;
     background-color: #eb2f96;
   }
-  .color-volcano {
+  .va-badge-color-volcano {
     color: #fa541c;
     background-color: #fa541c;
   }
-  .color-gold {
+  .va-badge-color-gold {
     color: #faad14;
     background-color: #faad14;
   }
-  .color-lime {
+  .va-badge-color-lime {
     color: #a0d911;
     background-color: #a0d911;
   }
-  .count-text {
+  .va-badge-count-text {
     color: var(--va-bg-container-color);
   }
 }
-.badge-status-color {
+.va-badge-status-color {
   line-height: inherit;
   vertical-align: baseline;
 }

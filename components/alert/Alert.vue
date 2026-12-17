@@ -76,10 +76,10 @@ function onAfterLeave() {
 <template>
   <Transition
     v-if="!closed"
-    name="alert-motion"
-    leave-from-class="alert-motion-leave"
-    leave-active-class="alert-motion-leave alert-motion-leave-active"
-    leave-to-class="alert-motion-leave alert-motion-leave-active"
+    name="va-alert-motion"
+    leave-from-class="va-alert-motion-leave"
+    leave-active-class="va-alert-motion-leave va-alert-motion-leave-active"
+    leave-to-class="va-alert-motion-leave va-alert-motion-leave-active"
     @before-leave="onBeforeLeave"
     @leave="onLeave"
     @after-leave="onAfterLeave"
@@ -87,22 +87,22 @@ function onAfterLeave() {
     <div
       v-show="!closing"
       ref="alertRef"
-      class="alert-wrap"
+      class="va-alert-wrap"
       :class="[
-        `alert-${type}`,
+        `va-alert-${type}`,
         {
-          'alert-borderless': !bordered,
-          'alert-width-description': showDesc
+          'va-alert-borderless': !bordered,
+          'va-alert-width-description': showDesc
         }
       ]"
     >
       <template v-if="showIcon && showSlotsIcon">
-        <span v-if="!showDesc" class="alert-icon">
+        <span v-if="!showDesc" class="va-alert-icon">
           <slot name="icon">
-            <img v-if="icon" :src="icon" class="icon-img" />
+            <img v-if="icon" :src="icon" class="va-alert-icon-img" />
             <svg
               v-else-if="type === 'info'"
-              class="icon-svg"
+              class="va-alert-icon-svg"
               focusable="false"
               data-icon="info-circle"
               width="1em"
@@ -117,7 +117,7 @@ function onAfterLeave() {
             </svg>
             <svg
               v-else-if="type === 'success'"
-              class="icon-svg"
+              class="va-alert-icon-svg"
               focusable="false"
               data-icon="check-circle"
               width="1em"
@@ -132,7 +132,7 @@ function onAfterLeave() {
             </svg>
             <svg
               v-else-if="type === 'warning'"
-              class="icon-svg"
+              class="va-alert-icon-svg"
               focusable="false"
               data-icon="exclamation-circle"
               width="1em"
@@ -147,7 +147,7 @@ function onAfterLeave() {
             </svg>
             <svg
               v-else-if="type === 'error'"
-              class="icon-svg"
+              class="va-alert-icon-svg"
               focusable="false"
               data-icon="close-circle"
               width="1em"
@@ -162,12 +162,12 @@ function onAfterLeave() {
             </svg>
           </slot>
         </span>
-        <span v-else class="big-icon">
+        <span v-else class="va-alert-big-icon">
           <slot name="icon">
-            <img v-if="icon" :src="icon" class="big-icon-img" />
+            <img v-if="icon" :src="icon" class="va-alert-big-icon-img" />
             <svg
               v-else-if="type === 'info'"
-              class="icon-svg"
+              class="va-alert-icon-svg"
               focusable="false"
               data-icon="info-circle"
               width="1em"
@@ -185,7 +185,7 @@ function onAfterLeave() {
             </svg>
             <svg
               v-else-if="type === 'success'"
-              class="icon-svg"
+              class="va-alert-icon-svg"
               focusable="false"
               data-icon="check-circle"
               width="1em"
@@ -203,7 +203,7 @@ function onAfterLeave() {
             </svg>
             <svg
               v-else-if="type === 'warning'"
-              class="icon-svg"
+              class="va-alert-icon-svg"
               focusable="false"
               data-icon="exclamation-circle"
               width="1em"
@@ -221,7 +221,7 @@ function onAfterLeave() {
             </svg>
             <svg
               v-else-if="type === 'error'"
-              class="icon-svg"
+              class="va-alert-icon-svg"
               focusable="false"
               data-icon="close-circle"
               width="1em"
@@ -240,23 +240,23 @@ function onAfterLeave() {
           </slot>
         </span>
       </template>
-      <div class="alert-content">
-        <div class="alert-message">
+      <div class="va-alert-content">
+        <div class="va-alert-message">
           <slot>{{ message }}</slot>
         </div>
-        <div v-if="showDesc" class="alert-description">
+        <div v-if="showDesc" class="va-alert-description">
           <slot name="description">{{ description }}</slot>
         </div>
       </div>
-      <div v-if="slotsExist.actions" class="alert-actions">
+      <div v-if="slotsExist.actions" class="va-alert-actions">
         <slot name="actions"></slot>
       </div>
-      <a v-if="closable" tabindex="0" class="alert-close" @click="onClose" @keydown.enter.prevent="onClose">
+      <a v-if="closable" tabindex="0" class="va-alert-close" @click="onClose" @keydown.enter.prevent="onClose">
         <slot name="closeText">
           <span v-if="closeText">{{ closeText }}</span>
           <svg
             v-else
-            class="alert-close"
+            class="va-alert-close"
             focusable="false"
             data-icon="close"
             width="1em"
@@ -274,8 +274,8 @@ function onAfterLeave() {
     </div>
   </Transition>
 </template>
-<style lang="less" scoped>
-.alert-wrap.alert-motion-leave {
+<style lang="less">
+.va-alert-wrap.va-alert-motion-leave {
   overflow: hidden;
   opacity: 1;
   transition:
@@ -285,14 +285,14 @@ function onAfterLeave() {
     padding-bottom 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86),
     margin-bottom 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.alert-wrap.alert-motion-leave-active {
+.va-alert-wrap.va-alert-motion-leave-active {
   max-height: 0;
   margin-bottom: 0 !important;
   padding-top: 0;
   padding-bottom: 0;
   opacity: 0;
 }
-.alert-wrap {
+.va-alert-wrap {
   padding: 8px 12px;
   color: var(--va-text-color-1);
   font-size: 14px;
@@ -302,37 +302,37 @@ function onAfterLeave() {
   align-items: center;
   word-break: break-word;
   border-radius: 8px;
-  .alert-icon {
+  .va-alert-icon {
     display: inline-block;
     margin-right: 8px;
     line-height: 0;
   }
-  .big-icon {
+  .va-alert-big-icon {
     margin-right: 12px;
     font-size: 24px;
     line-height: 0;
   }
-  .icon-img {
+  .va-alert-icon-img {
     display: inline-block;
     width: 14px;
     height: 14px;
   }
-  .big-icon-img {
+  .va-alert-big-icon-img {
     display: inline-block;
     width: 24px;
     height: 24px;
   }
-  .icon-svg {
+  .va-alert-icon-svg {
     display: inline-block;
   }
-  .alert-content {
+  .va-alert-content {
     flex: 1;
     min-width: 0;
   }
-  .alert-actions {
+  .va-alert-actions {
     margin-left: 8px;
   }
-  .alert-close {
+  .va-alert-close {
     margin-left: 8px;
     font-size: 12px;
     color: var(--va-text-color-3);
@@ -343,7 +343,7 @@ function onAfterLeave() {
     &:hover {
       color: var(--va-text-color-1);
     }
-    .alert-close {
+    .va-alert-close {
       display: inline-block;
       vertical-align: bottom;
       fill: var(--va-text-color-3);
@@ -354,80 +354,80 @@ function onAfterLeave() {
     }
   }
 }
-.alert-default {
+.va-alert-default {
   background-color: var(--va-alert-bg-color, var(--va-fill-color-1));
   border: 1px solid var(--va-alert-border-color, var(--va-border-color));
-  .alert-icon,
-  .big-icon {
+  .va-alert-icon,
+  .va-alert-big-icon {
     color: var(--va-text-color-1);
-    .icon-svg,
-    :deep(svg) {
+    .va-alert-icon-svg,
+    svg {
       fill: currentColor;
     }
   }
 }
-.alert-info {
+.va-alert-info {
   /* info 态优先跟随组件级主色桥，未配置时取 info 三件套（默认与 primary 同值，外观不变） */
   background-color: var(--va-cp-alert-primary-bg-color, var(--va-info-bg-color));
   border: 1px solid var(--va-cp-alert-primary-border-color, var(--va-info-border-color));
-  .alert-icon,
-  .big-icon {
+  .va-alert-icon,
+  .va-alert-big-icon {
     color: var(--va-cp-alert-primary-color, var(--va-info-color));
-    .icon-svg,
-    :deep(svg) {
+    .va-alert-icon-svg,
+    svg {
       fill: currentColor;
     }
   }
 }
-.alert-success {
+.va-alert-success {
   background-color: var(--va-success-bg-color);
   border: 1px solid var(--va-success-border-color);
-  .alert-icon,
-  .big-icon {
+  .va-alert-icon,
+  .va-alert-big-icon {
     color: var(--va-success-color);
-    .icon-svg,
-    :deep(svg) {
+    .va-alert-icon-svg,
+    svg {
       fill: currentColor;
     }
   }
 }
-.alert-warning {
+.va-alert-warning {
   background-color: var(--va-warning-bg-color);
   border: 1px solid var(--va-warning-border-color);
-  .alert-icon,
-  .big-icon {
+  .va-alert-icon,
+  .va-alert-big-icon {
     color: var(--va-warning-color);
-    .icon-svg,
-    :deep(svg) {
+    .va-alert-icon-svg,
+    svg {
       fill: currentColor;
     }
   }
 }
-.alert-error {
+.va-alert-error {
   background-color: var(--va-error-bg-color);
   border: 1px solid var(--va-error-border-color);
-  .alert-icon,
-  .big-icon {
+  .va-alert-icon,
+  .va-alert-big-icon {
     color: var(--va-error-color);
-    .icon-svg,
-    :deep(svg) {
+    .va-alert-icon-svg,
+    svg {
       fill: currentColor;
     }
   }
 }
-.alert-borderless {
+.va-alert-borderless {
   border: none;
 }
-.alert-width-description {
+.va-alert-width-description {
   align-items: flex-start;
   padding: 20px 24px;
-  .alert-message {
+  .va-alert-message {
     display: block;
     margin-bottom: 8px;
     color: var(--va-text-color-1);
     font-size: 16px;
   }
-  .alert-description {
+  .va-alert-description {
     display: block;
   }
 }

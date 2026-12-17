@@ -24,13 +24,13 @@ function mountNotification(attrs: Record<string, unknown> = {}) {
 describe('Notification 属性透传', () => {
   // 回归守护：根节点是 Teleport 时 Vue 无法自动继承 attrs，会丢弃 class / style 并告警；
   // 容器按弹出位置分组渲染，故类名会应用到每个位置的容器
-  it('组件级 class / style 透传到每个弹出位置的通知容器 .notification-wrap', async () => {
+  it('组件级 class / style 透传到每个弹出位置的通知容器 .va-notification-wrap', async () => {
     const { wrapper, api } = mountNotification({ class: 'custom-class', style: 'color: red;' })
     await flushPromises()
     api.open({ title: 'a', content: 'a', duration: null, placement: 'topRight' })
     api.open({ title: 'b', content: 'b', duration: null, placement: 'bottomLeft' })
     await flushPromises()
-    const wraps = Array.from(document.querySelectorAll<HTMLElement>('.notification-wrap'))
+    const wraps = Array.from(document.querySelectorAll<HTMLElement>('.va-notification-wrap'))
     expect(wraps).toHaveLength(2)
     wraps.forEach((wrap) => {
       expect(wrap.classList.contains('custom-class')).toBe(true)
@@ -44,7 +44,7 @@ describe('Notification 属性透传', () => {
     await flushPromises()
     api.open({ title: 'a', content: 'a', duration: null, class: 'per-notification', style: { color: 'red' } })
     await flushPromises()
-    const container = document.body.querySelector<HTMLElement>('.notification-container')
+    const container = document.body.querySelector<HTMLElement>('.va-notification-container')
     expect(container?.classList.contains('per-notification')).toBe(true)
     expect(container?.getAttribute('style')).toContain('color: red')
     wrapper.unmount()

@@ -387,18 +387,18 @@ function onReadCheckedData() {
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
     <p class="mb10">省市区三级联动，面板按列展示，选中回填完整路径</p>
-    <Cascader v-model:value="basicValue" placeholder="请选择" :options="options" @change="onChange" />
+    <va-cascader v-model:value="basicValue" placeholder="请选择" :options="options" @change="onChange" />
     <h2 class="mt30 mb10">可以自定义显示</h2>
     <p class="mb10">默认插槽替换整个触发器，选中结果由外部展示</p>
     <span>
       {{ customTriggerValue?.length ? '已选择' : '未选择' }} &nbsp;
-      <Cascader v-model:value="customTriggerValue" placeholder="请选择" :options="options" @change="onChange">
+      <va-cascader v-model:value="customTriggerValue" placeholder="请选择" :options="options" @change="onChange">
         <a href="#" @click.prevent>切换城市</a>
-      </Cascader>
+      </va-cascader>
     </span>
     <h2 class="mt30 mb10">移入展开</h2>
     <p class="mb10">通过 <code>expand-trigger="hover"</code> 把次级菜单的展开方式改为悬浮</p>
-    <Cascader
+    <va-cascader
       v-model:value="hoverValue"
       placeholder="请选择"
       :options="options"
@@ -407,12 +407,17 @@ function onReadCheckedData() {
     />
     <h2 class="mt30 mb10">禁用选项</h2>
     <p class="mb10">在 <code>options</code> 中给选项设置 <code>disabled</code> 即可禁用整棵子树</p>
-    <Cascader v-model:value="disabledOptionValue" placeholder="请选择" :options="disabledOptions" @change="onChange" />
+    <va-cascader
+      v-model:value="disabledOptionValue"
+      placeholder="请选择"
+      :options="disabledOptions"
+      @change="onChange"
+    />
     <h2 class="mt30 mb10">选择即改变</h2>
     <p class="mb10">
       <code>change-on-select</code> 打开后点选任意层级都会改变 <code>value</code>，面板保持展开供继续下钻
     </p>
-    <Cascader
+    <va-cascader
       v-model:value="changeOnSelectValue"
       placeholder="请选择"
       :options="options"
@@ -423,16 +428,16 @@ function onReadCheckedData() {
     <p class="mb10">
       打开 <code>multiple</code> 后面板每列出现复选按钮，勾选父级会连带全部子项；已选项以 tag 回填，可逐个移除
     </p>
-    <Cascader v-model:value="multipleValue" placeholder="请选择" :options="options" multiple @change="onChange" />
+    <va-cascader v-model:value="multipleValue" placeholder="请选择" :options="options" multiple @change="onChange" />
     <h2 class="mt30 mb10">三种大小</h2>
     <p class="mb10">通过 <code>size</code> 切换选择器尺寸</p>
-    <Space vertical>
-      <RadioGroup :options="sizeRadios" v-model:value="size" button button-style="solid" />
-      <Cascader v-model:value="sizeValue" placeholder="请选择" :options="options" :size="size" @change="onChange" />
-    </Space>
+    <va-space vertical>
+      <va-radio-group :options="sizeRadios" v-model:value="size" button button-style="solid" />
+      <va-cascader v-model:value="sizeValue" placeholder="请选择" :options="options" :size="size" @change="onChange" />
+    </va-space>
     <h2 class="mt30 mb10">自定义已选项</h2>
     <p class="mb10">通过 <code>#displayRender</code> 插槽接管回填内容，末级可附自定义信息</p>
-    <Cascader v-model:value="displayRenderValue" placeholder="请选择" :options="options" @change="onChange">
+    <va-cascader v-model:value="displayRenderValue" placeholder="请选择" :options="options" @change="onChange">
       <template #displayRender="{ labels, selectedOptions }">
         <span v-for="(label, index) in labels" :key="selectedOptions[index]?.value">
           <span v-if="index === labels.length - 1">
@@ -443,22 +448,22 @@ function onReadCheckedData() {
           <span v-else>{{ label }} /</span>
         </span>
       </template>
-    </Cascader>
+    </va-cascader>
     <h2 class="mt30 mb10">自定义选项内容</h2>
     <p class="mb10">通过 <code>#option</code> 插槽接管选项渲染，作用域参数为当前选项数据，自定义字段一并透传</p>
-    <Cascader v-model:value="optionSlotValue" placeholder="请选择" :options="options" @change="onChange">
+    <va-cascader v-model:value="optionSlotValue" placeholder="请选择" :options="options" @change="onChange">
       <template #option="{ label, code }">
         <span>{{ label }}</span>
         <span v-if="code" class="option-code">{{ code }}</span>
       </template>
-    </Cascader>
+    </va-cascader>
     <h2 class="mt30 mb10">搜索</h2>
     <p class="mb10">
       打开 <code>show-search</code> 后可直接输入关键词，结果按完整路径展示并高亮命中片段；传对象可自定义
       <code>filter</code> / <code>sort</code> / <code>limit</code> /
       <code>render</code>。多选下点选结果即切换该路径的勾选，搜索文本随之清空并回到该路径所在列
     </p>
-    <Cascader
+    <va-cascader
       v-model:value="searchValue"
       placeholder="请选择"
       :options="options"
@@ -471,7 +476,13 @@ function onReadCheckedData() {
       插槽接管搜索结果项的内容，作用域参数含输入文本、命中路径、已切分的高亮片段与 <code>disabled</code>；下方用例用
       <code>segments</code> 还原内置样式（<code> / </code> 分隔 + 命中的关键词标红 + 路径含禁用项时置灰）
     </p>
-    <Cascader v-model:value="searchRenderValue" placeholder="请选择" :options="options" show-search @change="onChange">
+    <va-cascader
+      v-model:value="searchRenderValue"
+      placeholder="请选择"
+      :options="options"
+      show-search
+      @change="onChange"
+    >
       <template #showSearchRender="{ segments, disabled }">
         <template v-for="(level, levelIndex) in segments" :key="levelIndex">
           <span v-if="levelIndex > 0" :class="{ 'search-disabled': disabled }"> / </span>
@@ -483,13 +494,13 @@ function onReadCheckedData() {
           >
         </template>
       </template>
-    </Cascader>
+    </va-cascader>
     <h2 class="mt30 mb10">动态加载选项</h2>
     <p class="mb10">
       通过 <code>loadData</code> 按需加载子级：父级先以 <code>isLeaf: false</code> 占位，展开时写入子项并解除
       <code>loading</code>；加载结果为空时把该选项的 <code>isLeaf</code> 置为 <code>true</code>，加载图标随之结束
     </p>
-    <Cascader
+    <va-cascader
       v-model:value="lazyValue"
       placeholder="请选择"
       :options="lazyOptions"
@@ -500,7 +511,7 @@ function onReadCheckedData() {
     <p class="mb10"
       >通过 <code>fieldNames</code> 指定 <code>label</code> / <code>value</code> / <code>children</code> 对应的字段</p
     >
-    <Cascader
+    <va-cascader
       v-model:value="fieldNameValue"
       placeholder="请选择"
       :options="customFieldOptions"
@@ -509,39 +520,39 @@ function onReadCheckedData() {
     />
     <h2 class="mt30 mb10">自定义 tag 内容</h2>
     <p class="mb10">通过 <code>#tagRender</code> 插槽接管多选 tag 的渲染，作用域参数含路径、文本与移除方法</p>
-    <Cascader v-model:value="tagRenderValue" placeholder="请选择" :options="options" multiple @change="onChange">
+    <va-cascader v-model:value="tagRenderValue" placeholder="请选择" :options="options" multiple @change="onChange">
       <template #tagRender="{ label, onClose }">
         <span class="custom-tag">
           {{ label }}
           <a @click="onClose">移除</a>
         </span>
       </template>
-    </Cascader>
+    </va-cascader>
     <h2 class="mt30 mb10">后缀图标</h2>
     <p class="mb10">通过 <code>#suffixIcon</code> 插槽或 <code>suffixIcon</code> 属性替换默认箭头</p>
-    <Space>
-      <Cascader v-model:value="suffixSlotValue" placeholder="请选择" :options="options" @change="onChange">
+    <va-space>
+      <va-cascader v-model:value="suffixSlotValue" placeholder="请选择" :options="options" @change="onChange">
         <template #suffixIcon>
           <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
             <path d="M8 12h8" stroke="currentColor" stroke-width="2" />
           </svg>
         </template>
-      </Cascader>
-      <Cascader
+      </va-cascader>
+      <va-cascader
         v-model:value="suffixIconValue"
         placeholder="请选择"
         :options="options"
         suffix-icon="ab"
         @change="onChange"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">禁用</h2>
     <p class="mb10">整体禁用时不响应点击，清除图标与面板均不可用</p>
-    <Cascader v-model:value="disabledValue" placeholder="请选择" :options="options" disabled @change="onChange" />
+    <va-cascader v-model:value="disabledValue" placeholder="请选择" :options="options" disabled @change="onChange" />
     <h2 class="mt30 mb10">支持清除</h2>
     <p class="mb10">悬浮时出现清除图标，点击回写空路径；<code>change</code> 收到空数组</p>
-    <Cascader v-model:value="clearValue" placeholder="请选择" :options="options" allow-clear @change="onChange" />
+    <va-cascader v-model:value="clearValue" placeholder="请选择" :options="options" allow-clear @change="onChange" />
     <h2 class="mt30 mb10">空数据</h2>
     <p class="mb10"
       >无选项或搜索无结果时展示 <code>Empty</code>，传 <code>notFoundContent: null</code> 时回落默认空态；<code
@@ -549,46 +560,46 @@ function onReadCheckedData() {
       >
       插槽可自定义空数据内容</p
     >
-    <Space>
-      <Cascader v-model:value="emptyOptionsValue" placeholder="请选择" :options="[]" />
-      <Cascader v-model:value="emptyFallbackValue" placeholder="请选择" :options="[]" :not-found-content="null" />
-      <Cascader
+    <va-space>
+      <va-cascader v-model:value="emptyOptionsValue" placeholder="请选择" :options="[]" />
+      <va-cascader v-model:value="emptyFallbackValue" placeholder="请选择" :options="[]" :not-found-content="null" />
+      <va-cascader
         v-model:value="emptySearchValue"
         placeholder="请选择"
         :options="[{ value: '1', label: '浙江', children: [] }]"
         show-search
       />
-      <Cascader v-model:value="emptySlotValue" placeholder="请选择" :options="[]">
+      <va-cascader v-model:value="emptySlotValue" placeholder="请选择" :options="[]">
         <template #notFoundContent>
           <span class="empty-slot-text">暂无数据</span>
         </template>
-      </Cascader>
-    </Space>
+      </va-cascader>
+    </va-space>
     <h2 class="mt30 mb10">自定义状态</h2>
     <p class="mb10">通过 <code>status</code> 设置校验状态，与 <code>Input</code> / <code>Select</code> 同一口径</p>
-    <Space>
-      <Cascader v-model:value="statusErrorValue" placeholder="请选择" :options="options" status="error" />
-      <Cascader v-model:value="statusWarningValue" placeholder="请选择" :options="options" status="warning" />
-      <Cascader v-model:value="statusBorderlessValue" placeholder="请选择" :options="options" :bordered="false" />
-    </Space>
+    <va-space>
+      <va-cascader v-model:value="statusErrorValue" placeholder="请选择" :options="options" status="error" />
+      <va-cascader v-model:value="statusWarningValue" placeholder="请选择" :options="options" status="warning" />
+      <va-cascader v-model:value="statusBorderlessValue" placeholder="请选择" :options="options" :bordered="false" />
+    </va-space>
     <h2 class="mt30 mb10">受控展开</h2>
     <p class="mb10">
       通过 <code>v-model:open</code> 控制面板显隐，配套 <code>open-change</code> 事件；<code>search-value</code>
       可受控搜索文本
     </p>
-    <Space vertical>
-      <Space>
-        <Cascader
+    <va-space vertical>
+      <va-space>
+        <va-cascader
           v-model:value="controlledValue"
           v-model:open="open"
           placeholder="请选择"
           :options="options"
           @change="onChange"
         />
-        <Button type="primary" @click="open = !open">{{ open ? '收起面板' : '展开面板' }}</Button>
-      </Space>
-      <Space>
-        <Cascader
+        <va-button type="primary" @click="open = !open">{{ open ? '收起面板' : '展开面板' }}</va-button>
+      </va-space>
+      <va-space>
+        <va-cascader
           v-model:value="controlledSearchValue"
           v-model:search-value="controlledKeyword"
           placeholder="请选择"
@@ -596,17 +607,25 @@ function onReadCheckedData() {
           show-search
           @change="onChange"
         />
-        <Button @click="controlledKeyword = 'hang'">设为 hang</Button>
-        <Button @click="controlledKeyword = ''">清空关键词</Button>
-      </Space>
-    </Space>
+        <a-cascader
+          v-model:value="controlledSearchValue"
+          v-model:search-value="controlledKeyword"
+          placeholder="请选择"
+          :options="options"
+          show-search
+          @change="onChange"
+        />
+        <va-button @click="controlledKeyword = 'hang'">设为 hang</va-button>
+        <va-button @click="controlledKeyword = ''">清空关键词</va-button>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">多选回填策略</h2>
     <p class="mb10">
       <code>show-checked-strategy</code> 决定父级全选时的回填形态：<code>SHOW_PARENT</code>（默认）只回填父级路径，
       <code>SHOW_CHILD</code> 只回填叶子路径
     </p>
-    <Space>
-      <Cascader
+    <va-space>
+      <va-cascader
         v-model:value="strategyValue"
         placeholder="请选择"
         :options="options"
@@ -614,7 +633,7 @@ function onReadCheckedData() {
         show-checked-strategy="SHOW_PARENT"
         @change="onChange"
       />
-      <Cascader
+      <va-cascader
         v-model:value="childStrategyValue"
         placeholder="请选择"
         :options="options"
@@ -622,19 +641,19 @@ function onReadCheckedData() {
         show-checked-strategy="SHOW_CHILD"
         @change="onChange"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">多选回填顺序</h2>
     <p class="mb10">
       已选内容的顺序跟随值中路径的先后：可折叠为父级的分支在首次出现的位置收敛成一条，其后的同级项并入该条
     </p>
-    <Cascader v-model:value="orderValue" placeholder="请选择" :options="options" multiple @change="onChange" />
+    <va-cascader v-model:value="orderValue" placeholder="请选择" :options="options" multiple @change="onChange" />
     <h2 class="mt30 mb10">最大 tag 数</h2>
     <p class="mb10">
       通过 <code>max-tag-count</code> 折叠超出数量的 tag（传 <code>'responsive'</code> 时按容器宽度自动折叠），
       <code>max-tag-placeholder</code> 属性或 <code>#maxTagPlaceholder</code> 插槽自定义折叠提示
     </p>
-    <Space>
-      <Cascader
+    <va-space>
+      <va-cascader
         v-model:value="maxTagCountValue"
         placeholder="请选择"
         :options="longOptions"
@@ -642,7 +661,7 @@ function onReadCheckedData() {
         :max-tag-count="3"
         @change="onChange"
       />
-      <Cascader
+      <va-cascader
         v-model:value="maxTagResponsiveValue"
         placeholder="请选择"
         :options="longOptions"
@@ -651,7 +670,7 @@ function onReadCheckedData() {
         :width="240"
         @change="onChange"
       />
-      <Cascader
+      <va-cascader
         v-model:value="maxTagSlotValue"
         placeholder="请选择"
         :options="longOptions"
@@ -660,19 +679,19 @@ function onReadCheckedData() {
         @change="onChange"
       >
         <template #maxTagPlaceholder="{ omittedValues }">+ {{ omittedValues.length }} 项</template>
-      </Cascader>
-    </Space>
+      </va-cascader>
+    </va-space>
     <h2 class="mt30 mb10">已勾选的数据</h2>
     <p class="mb10">通过实例方法 <code>getCheckedData()</code> 读取已勾选项的选项数据</p>
-    <Space>
-      <Cascader ref="checkedRef" v-model:value="checkedValue" placeholder="请选择" :options="options" multiple />
-      <Button type="primary" @click="onReadCheckedData">读取已勾选项</Button>
-    </Space>
+    <va-space>
+      <va-cascader ref="checkedRef" v-model:value="checkedValue" placeholder="请选择" :options="options" multiple />
+      <va-button type="primary" @click="onReadCheckedData">读取已勾选项</va-button>
+    </va-space>
     <div class="demo-checked-result">
       <template v-if="checkedData.length">
-        <Tag v-for="(path, index) in checkedData" :key="index" color="blue">
+        <va-tag v-for="(path, index) in checkedData" :key="index" color="blue">
           {{ path.map((option) => option.label).join(' / ') }}
-        </Tag>
+        </va-tag>
       </template>
       <span v-else class="demo-checked-result-empty">点击「读取已勾选项」查看返回值，同时输出到控制台</span>
     </div>
@@ -684,39 +703,51 @@ function onReadCheckedData() {
       >
       移除最后一个 tag
     </p>
-    <Cascader v-model:value="keyboardValue" placeholder="请选择" :options="options" multiple @change="onChange" />
+    <va-cascader v-model:value="keyboardValue" placeholder="请选择" :options="options" multiple @change="onChange" />
     <h2 class="mt30 mb10">面板位置</h2>
     <p class="mb10">通过 <code>placement</code> 指定面板展开方向，空间不足时 <code>flip</code> 会自动翻转</p>
-    <Space vertical>
-      <Space align="center"> placement: <Segmented v-model:value="placement" :options="placementOptions" /> </Space>
-      <Cascader
+    <va-space vertical>
+      <va-space align="center">
+        placement: <va-segmented v-model:value="placement" :options="placementOptions" />
+      </va-space>
+      <va-cascader
         v-model:value="placementValue"
         placeholder="请选择"
         :options="options"
         :placement="placement"
         @change="onChange"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">面板高度</h2>
     <p class="mb10">通过 <code>panelHeight</code> 调整每列高度，超出后列内滚动</p>
-    <Space>
-      <Cascader v-model:value="panelHeightSmallValue" placeholder="请选择" :options="longOptions" :panel-height="120" />
-      <Cascader v-model:value="panelHeightLargeValue" placeholder="请选择" :options="longOptions" :panel-height="240" />
-    </Space>
+    <va-space>
+      <va-cascader
+        v-model:value="panelHeightSmallValue"
+        placeholder="请选择"
+        :options="longOptions"
+        :panel-height="120"
+      />
+      <va-cascader
+        v-model:value="panelHeightLargeValue"
+        placeholder="请选择"
+        :options="longOptions"
+        :panel-height="240"
+      />
+    </va-space>
     <h2 class="mt30 mb10">长列表虚拟滚动</h2>
     <p class="mb10">
       省级 1000、每省 200 个市级的长列表，显式开启 <code>virtual</code> 后每列只渲染可视区；<code>option-height</code>
       需与选项实际行高一致，列宽按整列内容锁定，滚动时不变
     </p>
-    <Cascader v-model:value="virtualValue" placeholder="请选择" :options="manyOptions" virtual />
+    <va-cascader v-model:value="virtualValue" placeholder="请选择" :options="manyOptions" virtual />
     <h2 class="mt30 mb10">面板底部操作区</h2>
     <p class="mb10">通过 <code>#action</code> 插槽在面板底部加入自定义操作</p>
-    <Cascader ref="actionRef" v-model:value="actionValue" placeholder="请选择" :options="options" multiple>
+    <va-cascader ref="actionRef" v-model:value="actionValue" placeholder="请选择" :options="options" multiple>
       <template #action>
-        <Button size="small" @click="actionValue = []">重置</Button>
-        <Button size="small" type="primary" @click="onActionConfirm">确定</Button>
+        <va-button size="small" @click="actionValue = []">重置</va-button>
+        <va-button size="small" type="primary" @click="onActionConfirm">确定</va-button>
       </template>
-    </Cascader>
+    </va-cascader>
   </div>
 </template>
 <style lang="less" scoped>

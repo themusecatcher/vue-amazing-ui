@@ -48,9 +48,9 @@ const lineTypeOptions: { label: string; value: TimelineLineType }[] = [
 
 ## 基本使用
 
-<Timeline>
-  <TimelineItem v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
-</Timeline>
+<va-timeline>
+  <va-timeline-item v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
+</va-timeline>
 
 ::: details Show Code
 
@@ -66,9 +66,9 @@ const timelineItems: TimelineItemProps[] = [
 ]
 </script>
 <template>
-  <Timeline>
-    <TimelineItem v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
-  </Timeline>
+  <va-timeline>
+    <va-timeline-item v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
+  </va-timeline>
 </template>
 ```
 
@@ -76,30 +76,30 @@ const timelineItems: TimelineItemProps[] = [
 
 ## 圆圈颜色
 
-<Timeline>
-  <TimelineItem color="green" content="Create a services site 2025-06-24 10:10" />
-  <TimelineItem color="red">
+<va-timeline>
+  <va-timeline-item color="green" content="Create a services site 2025-06-24 10:10" />
+  <va-timeline-item color="red">
     <p>Solve initial network problems 1</p>
     <p>Solve initial network problems 2</p>
     <p>Solve initial network problems 3 2025-06-24 10:10</p>
-  </TimelineItem>
-  <TimelineItem>
+  </va-timeline-item>
+  <va-timeline-item>
     <p>Technical testing 1</p>
     <p>Technical testing 2</p>
     <p>Technical testing 3 2025-06-24 10:10</p>
-  </TimelineItem>
-  <TimelineItem color="gray">
+  </va-timeline-item>
+  <va-timeline-item color="gray">
     <p>Rolled back to 3.9.0</p>
     <p>Snapshot retained</p>
     <p>Cleanup finished 2025-06-24 10:10</p>
-  </TimelineItem>
-  <TimelineItem color="#00ccff">
+  </va-timeline-item>
+  <va-timeline-item color="#00ccff">
     <template #dot>
       <SmileOutlined />
     </template>
     <p>Custom color testing</p>
-  </TimelineItem>
-</Timeline>
+  </va-timeline-item>
+</va-timeline>
 
 ::: details Show Code
 
@@ -108,30 +108,30 @@ const timelineItems: TimelineItemProps[] = [
 import { SmileOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Timeline>
-    <TimelineItem color="green" content="Create a services site 2025-06-24 10:10" />
-    <TimelineItem color="red">
+  <va-timeline>
+    <va-timeline-item color="green" content="Create a services site 2025-06-24 10:10" />
+    <va-timeline-item color="red">
       <p>Solve initial network problems 1</p>
       <p>Solve initial network problems 2</p>
       <p>Solve initial network problems 3 2025-06-24 10:10</p>
-    </TimelineItem>
-    <TimelineItem>
+    </va-timeline-item>
+    <va-timeline-item>
       <p>Technical testing 1</p>
       <p>Technical testing 2</p>
       <p>Technical testing 3 2025-06-24 10:10</p>
-    </TimelineItem>
-    <TimelineItem color="gray">
+    </va-timeline-item>
+    <va-timeline-item color="gray">
       <p>Rolled back to 3.9.0</p>
       <p>Snapshot retained</p>
       <p>Cleanup finished 2025-06-24 10:10</p>
-    </TimelineItem>
-    <TimelineItem color="#00ccff">
+    </va-timeline-item>
+    <va-timeline-item color="#00ccff">
       <template #dot>
         <SmileOutlined />
       </template>
       <p>Custom color testing</p>
-    </TimelineItem>
-  </Timeline>
+    </va-timeline-item>
+  </va-timeline>
 </template>
 ```
 
@@ -143,26 +143,26 @@ _自定义轴点会盖住穿过它的连线，遮挡色默认取容器色；页�
 
 <br/>
 
-<Timeline>
-  <TimelineItem content="Create a services site 2025-06-24 10:10" />
-  <TimelineItem content="Custom dot">
+<va-timeline>
+  <va-timeline-item content="Create a services site 2025-06-24 10:10" />
+  <va-timeline-item content="Custom dot">
     <template #dot>
       <span class="big-dot"></span>
     </template>
-  </TimelineItem>
-  <TimelineItem content="Custom icon">
+  </va-timeline-item>
+  <va-timeline-item content="Custom icon">
     <template #dot>
       <ClockCircleOutlined class="dot-icon" />
     </template>
-  </TimelineItem>
-  <TimelineItem>
+  </va-timeline-item>
+  <va-timeline-item>
     <template #dot>
       <span class="big-dot"></span>
     </template>
     <p class="desc">Custom content</p>
     <p>Create a services site 2025-06-24 10:10</p>
-  </TimelineItem>
-</Timeline>
+  </va-timeline-item>
+</va-timeline>
 
 ::: details Show Code
 
@@ -171,26 +171,26 @@ _自定义轴点会盖住穿过它的连线，遮挡色默认取容器色；页�
 import { ClockCircleOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Timeline>
-    <TimelineItem content="Create a services site 2025-06-24 10:10" />
-    <TimelineItem content="Custom dot">
+  <va-timeline>
+    <va-timeline-item content="Create a services site 2025-06-24 10:10" />
+    <va-timeline-item content="Custom dot">
       <template #dot>
         <span class="big-dot"></span>
       </template>
-    </TimelineItem>
-    <TimelineItem content="Custom icon">
+    </va-timeline-item>
+    <va-timeline-item content="Custom icon">
       <template #dot>
         <ClockCircleOutlined class="dot-icon" />
       </template>
-    </TimelineItem>
-    <TimelineItem>
+    </va-timeline-item>
+    <va-timeline-item>
       <template #dot>
         <span class="big-dot"></span>
       </template>
       <p class="desc">Custom content</p>
       <p>Create a services site 2025-06-24 10:10</p>
-    </TimelineItem>
-  </Timeline>
+    </va-timeline-item>
+  </va-timeline>
 </template>
 <style lang="less" scoped>
 .big-dot {
@@ -220,25 +220,25 @@ _节点按 `title` / `content` / `time` 渲染为三段结构，分别可用 `ti
 
 <br/>
 
-<Timeline>
-  <TimelineItem content="Create a services site" color="success" />
-  <TimelineItem title="Success" content="Build completed" time="2025-06-24 10:10" color="success" />
-  <TimelineItem content="Integration test failed" time="2025-06-24 10:10" color="error" />
-  <TimelineItem title="Warning" content="Bundle size exceeds limit" time="2025-06-24 10:10" color="warning" />
-  <TimelineItem
+<va-timeline>
+  <va-timeline-item content="Create a services site" color="success" />
+  <va-timeline-item title="Success" content="Build completed" time="2025-06-24 10:10" color="success" />
+  <va-timeline-item content="Integration test failed" time="2025-06-24 10:10" color="error" />
+  <va-timeline-item title="Warning" content="Bundle size exceeds limit" time="2025-06-24 10:10" color="warning" />
+  <va-timeline-item
     title="Info"
     content="Release notes published"
     time="2025-06-24 10:10"
     color="info"
     line-type="dashed"
   />
-  <TimelineItem content="Release archived" color="gray" />
-</Timeline>
+  <va-timeline-item content="Release archived" color="gray" />
+</va-timeline>
 
 <br/>
 
-<Timeline>
-  <TimelineItem title="Build" time="2025-06-24" color="success">
+<va-timeline>
+  <va-timeline-item title="Build" time="2025-06-24" color="success">
     <template #title>
       <span class="slot-title">Build #128</span>
       <span class="slot-badge">已完成</span>
@@ -248,8 +248,8 @@ _节点按 `title` / `content` / `time` 渲染为三段结构，分别可用 `ti
       <ClockCircleOutlined class="slot-meta-icon" />
       <span>2025-06-24 10:10</span>
     </template>
-  </TimelineItem>
-  <TimelineItem
+  </va-timeline-item>
+  <va-timeline-item
     title="Deploy"
     content="Preview environment ready"
     time="2025-06-24 10:10"
@@ -257,8 +257,8 @@ _节点按 `title` / `content` / `time` 渲染为三段结构，分别可用 `ti
     line-type="dashed"
   >
     <template #footer>2 小时前</template>
-  </TimelineItem>
-</Timeline>
+  </va-timeline-item>
+</va-timeline>
 
 ::: details Show Code
 
@@ -267,23 +267,23 @@ _节点按 `title` / `content` / `time` 渲染为三段结构，分别可用 `ti
 import { ClockCircleOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Timeline>
-    <TimelineItem content="Create a services site" color="success" />
-    <TimelineItem title="Success" content="Build completed" time="2025-06-24 10:10" color="success" />
-    <TimelineItem content="Integration test failed" time="2025-06-24 10:10" color="error" />
-    <TimelineItem title="Warning" content="Bundle size exceeds limit" time="2025-06-24 10:10" color="warning" />
-    <TimelineItem
+  <va-timeline>
+    <va-timeline-item content="Create a services site" color="success" />
+    <va-timeline-item title="Success" content="Build completed" time="2025-06-24 10:10" color="success" />
+    <va-timeline-item content="Integration test failed" time="2025-06-24 10:10" color="error" />
+    <va-timeline-item title="Warning" content="Bundle size exceeds limit" time="2025-06-24 10:10" color="warning" />
+    <va-timeline-item
       title="Info"
       content="Release notes published"
       time="2025-06-24 10:10"
       color="info"
       line-type="dashed"
     />
-    <TimelineItem content="Release archived" color="gray" />
-  </Timeline>
+    <va-timeline-item content="Release archived" color="gray" />
+  </va-timeline>
   <br/>
-  <Timeline>
-    <TimelineItem title="Build" time="2025-06-24" color="success">
+  <va-timeline>
+    <va-timeline-item title="Build" time="2025-06-24" color="success">
       <template #title>
         <span class="slot-title">Build #128</span>
         <span class="slot-badge">已完成</span>
@@ -293,8 +293,8 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
         <ClockCircleOutlined class="slot-meta-icon" />
         <span>2025-06-24 10:10</span>
       </template>
-    </TimelineItem>
-    <TimelineItem
+    </va-timeline-item>
+    <va-timeline-item
       title="Deploy"
       content="Preview environment ready"
       time="2025-06-24 10:10"
@@ -302,8 +302,8 @@ import { ClockCircleOutlined } from '@ant-design/icons-vue'
       line-type="dashed"
     >
       <template #footer>2 小时前</template>
-    </TimelineItem>
-  </Timeline>
+    </va-timeline-item>
+  </va-timeline>
 </template>
 <style lang="less" scoped>
 .slot-title {
@@ -338,22 +338,22 @@ _任一节点提供 `label` 时整条时间轴切换为左右分栏，可用 `mo
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     mode:
-    <Segmented v-model:value="mode" :options="modeOptions" />
-  </Space>
-  <Timeline :mode="mode">
-    <TimelineItem label="2025-06-24 10:10" content="Create a services" />
-    <TimelineItem label="2025-06-24 10:10" content="Solve initial network problems" />
-    <TimelineItem content="Technical testing" />
-    <TimelineItem label="2025-06-24 10:10" content="Network problems being solved">
+    <va-segmented v-model:value="mode" :options="modeOptions" />
+  </va-space>
+  <va-timeline :mode="mode">
+    <va-timeline-item label="2025-06-24 10:10" content="Create a services" />
+    <va-timeline-item label="2025-06-24 10:10" content="Solve initial network problems" />
+    <va-timeline-item content="Technical testing" />
+    <va-timeline-item label="2025-06-24 10:10" content="Network problems being solved">
       <template #label>
         <strong class="label-strong">2025-06-24 10:10</strong>
       </template>
-    </TimelineItem>
-  </Timeline>
-</Flex>
+    </va-timeline-item>
+  </va-timeline>
+</va-flex>
 
 ::: details Show Code
 
@@ -370,22 +370,22 @@ const modeOptions: { label: string; value: TimelineMode }[] = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       mode:
-      <Segmented v-model:value="mode" :options="modeOptions" />
-    </Space>
-    <Timeline :mode="mode">
-      <TimelineItem label="2025-06-24 10:10" content="Create a services" />
-      <TimelineItem label="2025-06-24 10:10" content="Solve initial network problems" />
-      <TimelineItem content="Technical testing" />
-      <TimelineItem label="2025-06-24 10:10" content="Network problems being solved">
+      <va-segmented v-model:value="mode" :options="modeOptions" />
+    </va-space>
+    <va-timeline :mode="mode">
+      <va-timeline-item label="2025-06-24 10:10" content="Create a services" />
+      <va-timeline-item label="2025-06-24 10:10" content="Solve initial network problems" />
+      <va-timeline-item content="Technical testing" />
+      <va-timeline-item label="2025-06-24 10:10" content="Network problems being solved">
         <template #label>
           <strong class="label-strong">2025-06-24 10:10</strong>
         </template>
-      </TimelineItem>
-    </Timeline>
-  </Flex>
+      </va-timeline-item>
+    </va-timeline>
+  </va-flex>
 </template>
 <style lang="less" scoped>
 .label-strong {
@@ -398,44 +398,44 @@ const modeOptions: { label: string; value: TimelineMode }[] = [
 
 ## 尺寸
 
-<Flex gap="large" align="flex-start" wrap="wrap">
-  <Flex vertical gap="small" align="start">
+<va-flex gap="large" align="flex-start" wrap="wrap">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">small</span>
-    <Timeline size="small">
-      <TimelineItem content="Create a services site" color="success" />
-      <TimelineItem content="Network problems being solved" />
-    </Timeline>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-timeline size="small">
+      <va-timeline-item content="Create a services site" color="success" />
+      <va-timeline-item content="Network problems being solved" />
+    </va-timeline>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">middle</span>
-    <Timeline size="middle">
-      <TimelineItem content="Create a services site" color="success" />
-      <TimelineItem content="Network problems being solved" />
-    </Timeline>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-timeline size="middle">
+      <va-timeline-item content="Create a services site" color="success" />
+      <va-timeline-item content="Network problems being solved" />
+    </va-timeline>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">large</span>
-    <Timeline size="large">
-      <TimelineItem content="Create a services site" color="success" />
-      <TimelineItem content="Network problems being solved" />
-    </Timeline>
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-timeline size="large">
+      <va-timeline-item content="Create a services site" color="success" />
+      <va-timeline-item content="Network problems being solved" />
+    </va-timeline>
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">icon-size=20</span>
-    <Timeline :icon-size="20">
-      <TimelineItem content="Create a services site" color="success">
+    <va-timeline :icon-size="20">
+      <va-timeline-item content="Create a services site" color="success">
         <template #dot>
           <ClockCircleOutlined />
         </template>
-      </TimelineItem>
-      <TimelineItem content="Network problems being solved">
+      </va-timeline-item>
+      <va-timeline-item content="Network problems being solved">
         <template #dot>
           <ClockCircleOutlined />
         </template>
-      </TimelineItem>
-    </Timeline>
-  </Flex>
-</Flex>
+      </va-timeline-item>
+    </va-timeline>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -444,44 +444,44 @@ const modeOptions: { label: string; value: TimelineMode }[] = [
 import { ClockCircleOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Flex gap="large" align="flex-start" wrap="wrap">
-    <Flex vertical gap="small" align="start">
+  <va-flex gap="large" align="flex-start" wrap="wrap">
+    <va-flex vertical gap="small" align="start">
       <span class="demo-label">small</span>
-      <Timeline size="small">
-        <TimelineItem content="Create a services site" color="success" />
-        <TimelineItem content="Network problems being solved" />
-      </Timeline>
-    </Flex>
-    <Flex vertical gap="small" align="start">
+      <va-timeline size="small">
+        <va-timeline-item content="Create a services site" color="success" />
+        <va-timeline-item content="Network problems being solved" />
+      </va-timeline>
+    </va-flex>
+    <va-flex vertical gap="small" align="start">
       <span class="demo-label">middle</span>
-      <Timeline size="middle">
-        <TimelineItem content="Create a services site" color="success" />
-        <TimelineItem content="Network problems being solved" />
-      </Timeline>
-    </Flex>
-    <Flex vertical gap="small" align="start">
+      <va-timeline size="middle">
+        <va-timeline-item content="Create a services site" color="success" />
+        <va-timeline-item content="Network problems being solved" />
+      </va-timeline>
+    </va-flex>
+    <va-flex vertical gap="small" align="start">
       <span class="demo-label">large</span>
-      <Timeline size="large">
-        <TimelineItem content="Create a services site" color="success" />
-        <TimelineItem content="Network problems being solved" />
-      </Timeline>
-    </Flex>
-    <Flex vertical gap="small" align="start">
+      <va-timeline size="large">
+        <va-timeline-item content="Create a services site" color="success" />
+        <va-timeline-item content="Network problems being solved" />
+      </va-timeline>
+    </va-flex>
+    <va-flex vertical gap="small" align="start">
       <span class="demo-label">icon-size=20</span>
-      <Timeline :icon-size="20">
-        <TimelineItem content="Create a services site" color="success">
+      <va-timeline :icon-size="20">
+        <va-timeline-item content="Create a services site" color="success">
           <template #dot>
             <ClockCircleOutlined />
           </template>
-        </TimelineItem>
-        <TimelineItem content="Network problems being solved">
+        </va-timeline-item>
+        <va-timeline-item content="Network problems being solved">
           <template #dot>
             <ClockCircleOutlined />
           </template>
-        </TimelineItem>
-      </Timeline>
-    </Flex>
-  </Flex>
+        </va-timeline-item>
+      </va-timeline>
+    </va-flex>
+  </va-flex>
 </template>
 ```
 
@@ -493,15 +493,15 @@ _容器级 `line-type` 统一设置线型，节点级 `line-type` 可单独覆�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     line-type:
-    <Segmented v-model:value="lineType" :options="lineTypeOptions" />
-  </Space>
-  <Timeline :line-type="lineType">
-    <TimelineItem v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
-  </Timeline>
-</Flex>
+    <va-segmented v-model:value="lineType" :options="lineTypeOptions" />
+  </va-space>
+  <va-timeline :line-type="lineType">
+    <va-timeline-item v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
+  </va-timeline>
+</va-flex>
 
 ::: details Show Code
 
@@ -525,15 +525,15 @@ const lineTypeOptions: { label: string; value: TimelineLineType }[] = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       line-type:
-      <Segmented v-model:value="lineType" :options="lineTypeOptions" />
-    </Space>
-    <Timeline :line-type="lineType">
-      <TimelineItem v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
-    </Timeline>
-  </Flex>
+      <va-segmented v-model:value="lineType" :options="lineTypeOptions" />
+    </va-space>
+    <va-timeline :line-type="lineType">
+      <va-timeline-item v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
+    </va-timeline>
+  </va-flex>
 </template>
 ```
 
@@ -541,9 +541,9 @@ const lineTypeOptions: { label: string; value: TimelineLineType }[] = [
 
 ## 右侧时间轴点
 
-<Timeline mode="right">
-  <TimelineItem v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
-</Timeline>
+<va-timeline mode="right">
+  <va-timeline-item v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
+</va-timeline>
 
 ::: details Show Code
 
@@ -559,9 +559,9 @@ const timelineItems: TimelineItemProps[] = [
 ]
 </script>
 <template>
-  <Timeline mode="right">
-    <TimelineItem v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
-  </Timeline>
+  <va-timeline mode="right">
+    <va-timeline-item v-for="(item, index) in timelineItems" :key="index" v-bind="item" />
+  </va-timeline>
 </template>
 ```
 
@@ -573,19 +573,19 @@ _`alternate` 模式轴线居中、内容左右交替，`start` 决定首个内�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     start:
-    <Segmented v-model:value="start" :options="startOptions" />
-  </Space>
-  <Timeline mode="alternate" :start="start">
-    <TimelineItem v-for="(item, index) in timelineItems" :key="index" v-bind="item">
+    <va-segmented v-model:value="start" :options="startOptions" />
+  </va-space>
+  <va-timeline mode="alternate" :start="start">
+    <va-timeline-item v-for="(item, index) in timelineItems" :key="index" v-bind="item">
       <template #dot>
         <span class="big-dot" v-if="index === 2"></span>
       </template>
-    </TimelineItem>
-  </Timeline>
-</Flex>
+    </va-timeline-item>
+  </va-timeline>
+</va-flex>
 
 ::: details Show Code
 
@@ -608,19 +608,19 @@ const startOptions: { label: string; value: TimelineStart }[] = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       start:
-      <Segmented v-model:value="start" :options="startOptions" />
-    </Space>
-    <Timeline mode="alternate" :start="start">
-      <TimelineItem v-for="(item, index) in timelineItems" :key="index" v-bind="item">
+      <va-segmented v-model:value="start" :options="startOptions" />
+    </va-space>
+    <va-timeline mode="alternate" :start="start">
+      <va-timeline-item v-for="(item, index) in timelineItems" :key="index" v-bind="item">
         <template #dot>
           <span class="big-dot" v-if="index === 2"></span>
         </template>
-      </TimelineItem>
-    </Timeline>
-  </Flex>
+      </va-timeline-item>
+    </va-timeline>
+  </va-flex>
 </template>
 <style lang="less" scoped>
 .big-dot {
@@ -641,23 +641,23 @@ _`alternate` 模式下节点的 `position` 可单独指定内容所在侧，覆�
 
 <br/>
 
-<Timeline mode="alternate">
-  <TimelineItem content="Create a services site 2025-06-24 10:10" time="2025-06-24 10:10" color="success" />
-  <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" color="error" position="right" />
-  <TimelineItem content="Technical testing" time="2025-06-24 10:10" color="warning" position="left" />
-  <TimelineItem content="Network problems being solved" time="2025-06-24 10:10" color="info" />
-</Timeline>
+<va-timeline mode="alternate">
+  <va-timeline-item content="Create a services site 2025-06-24 10:10" time="2025-06-24 10:10" color="success" />
+  <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" color="error" position="right" />
+  <va-timeline-item content="Technical testing" time="2025-06-24 10:10" color="warning" position="left" />
+  <va-timeline-item content="Network problems being solved" time="2025-06-24 10:10" color="info" />
+</va-timeline>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Timeline mode="alternate">
-    <TimelineItem content="Create a services site 2025-06-24 10:10" time="2025-06-24 10:10" color="success" />
-    <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" color="error" position="right" />
-    <TimelineItem content="Technical testing" time="2025-06-24 10:10" color="warning" position="left" />
-    <TimelineItem content="Network problems being solved" time="2025-06-24 10:10" color="info" />
-  </Timeline>
+  <va-timeline mode="alternate">
+    <va-timeline-item content="Create a services site 2025-06-24 10:10" time="2025-06-24 10:10" color="success" />
+    <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" color="error" position="right" />
+    <va-timeline-item content="Technical testing" time="2025-06-24 10:10" color="warning" position="left" />
+    <va-timeline-item content="Network problems being solved" time="2025-06-24 10:10" color="info" />
+  </va-timeline>
 </template>
 ```
 
@@ -669,20 +669,20 @@ _水平排列，可与 `reverse` 倒序组合；内容超出时容器可横向�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     horizontal:
-    <Switch v-model:value="horizontal" />
+    <va-switch v-model:value="horizontal" />
     reverse:
-    <Switch v-model:value="horizontalReverse" />
-  </Space>
-  <Timeline :horizontal="horizontal" :reverse="horizontalReverse">
-    <TimelineItem title="Create" content="Create a services site" time="2025-06-24 10:10" color="success" />
-    <TimelineItem title="Error" content="Solve initial network problems" time="2025-06-24 10:10" color="error" />
-    <TimelineItem title="Warning" content="Technical testing" time="2025-06-24 10:10" color="warning" />
-    <TimelineItem title="Info" content="Network problems being solved" time="2025-06-24 10:10" color="info" />
-  </Timeline>
-</Flex>
+    <va-switch v-model:value="horizontalReverse" />
+  </va-space>
+  <va-timeline :horizontal="horizontal" :reverse="horizontalReverse">
+    <va-timeline-item title="Create" content="Create a services site" time="2025-06-24 10:10" color="success" />
+    <va-timeline-item title="Error" content="Solve initial network problems" time="2025-06-24 10:10" color="error" />
+    <va-timeline-item title="Warning" content="Technical testing" time="2025-06-24 10:10" color="warning" />
+    <va-timeline-item title="Info" content="Network problems being solved" time="2025-06-24 10:10" color="info" />
+  </va-timeline>
+</va-flex>
 
 ::: details Show Code
 
@@ -693,20 +693,20 @@ const horizontal = ref(true)
 const horizontalReverse = ref(false)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       horizontal:
-      <Switch v-model:value="horizontal" />
+      <va-switch v-model:value="horizontal" />
       reverse:
-      <Switch v-model:value="horizontalReverse" />
-    </Space>
-    <Timeline :horizontal="horizontal" :reverse="horizontalReverse">
-      <TimelineItem title="Create" content="Create a services site" time="2025-06-24 10:10" color="success" />
-      <TimelineItem title="Error" content="Solve initial network problems" time="2025-06-24 10:10" color="error" />
-      <TimelineItem title="Warning" content="Technical testing" time="2025-06-24 10:10" color="warning" />
-      <TimelineItem title="Info" content="Network problems being solved" time="2025-06-24 10:10" color="info" />
-    </Timeline>
-  </Flex>
+      <va-switch v-model:value="horizontalReverse" />
+    </va-space>
+    <va-timeline :horizontal="horizontal" :reverse="horizontalReverse">
+      <va-timeline-item title="Create" content="Create a services site" time="2025-06-24 10:10" color="success" />
+      <va-timeline-item title="Error" content="Solve initial network problems" time="2025-06-24 10:10" color="error" />
+      <va-timeline-item title="Warning" content="Technical testing" time="2025-06-24 10:10" color="warning" />
+      <va-timeline-item title="Info" content="Network problems being solved" time="2025-06-24 10:10" color="info" />
+    </va-timeline>
+  </va-flex>
 </template>
 ```
 
@@ -718,29 +718,29 @@ _嵌套在内容里的时间轴不保留整轴的收尾留白，末项内容也�
 
 <br/>
 
-<Timeline>
-  <TimelineItem title="Release" content="Create a services site" time="2025-06-24 10:10" color="success">
-    <Timeline>
-      <TimelineItem content="Technical testing 1" time="2025-06-24 10:10" />
-      <TimelineItem content="Technical testing 2" time="2025-06-24 10:10" color="error" />
-    </Timeline>
-  </TimelineItem>
-  <TimelineItem content="Network problems being solved" time="2025-06-24 10:10" color="warning" />
-</Timeline>
+<va-timeline>
+  <va-timeline-item title="Release" content="Create a services site" time="2025-06-24 10:10" color="success">
+    <va-timeline>
+      <va-timeline-item content="Technical testing 1" time="2025-06-24 10:10" />
+      <va-timeline-item content="Technical testing 2" time="2025-06-24 10:10" color="error" />
+    </va-timeline>
+  </va-timeline-item>
+  <va-timeline-item content="Network problems being solved" time="2025-06-24 10:10" color="warning" />
+</va-timeline>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Timeline>
-    <TimelineItem title="Release" content="Create a services site" time="2025-06-24 10:10" color="success">
-      <Timeline>
-        <TimelineItem content="Technical testing 1" time="2025-06-24 10:10" />
-        <TimelineItem content="Technical testing 2" time="2025-06-24 10:10" color="error" />
-      </Timeline>
-    </TimelineItem>
-    <TimelineItem content="Network problems being solved" time="2025-06-24 10:10" color="warning" />
-  </Timeline>
+  <va-timeline>
+    <va-timeline-item title="Release" content="Create a services site" time="2025-06-24 10:10" color="success">
+      <va-timeline>
+        <va-timeline-item content="Technical testing 1" time="2025-06-24 10:10" />
+        <va-timeline-item content="Technical testing 2" time="2025-06-24 10:10" color="error" />
+      </va-timeline>
+    </va-timeline-item>
+    <va-timeline-item content="Network problems being solved" time="2025-06-24 10:10" color="warning" />
+  </va-timeline>
 </template>
 ```
 
@@ -748,16 +748,16 @@ _嵌套在内容里的时间轴不保留整轴的收尾留白，末项内容也�
 
 ## 进行中与倒序
 
-<Flex vertical>
-  <Space>
-    <Button type="primary" @click="reverse = !reverse">Toggle Reverse</Button>
-  </Space>
-  <Timeline pending="Recording..." :reverse="reverse">
-    <TimelineItem content="Create a services site" time="2025-06-24 10:10" />
-    <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" />
-    <TimelineItem content="Technical testing" time="2025-06-24 10:10" />
-  </Timeline>
-</Flex>
+<va-flex vertical>
+  <va-space>
+    <va-button type="primary" @click="reverse = !reverse">Toggle Reverse</va-button>
+  </va-space>
+  <va-timeline pending="Recording..." :reverse="reverse">
+    <va-timeline-item content="Create a services site" time="2025-06-24 10:10" />
+    <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" />
+    <va-timeline-item content="Technical testing" time="2025-06-24 10:10" />
+  </va-timeline>
+</va-flex>
 
 ::: details Show Code
 
@@ -767,16 +767,16 @@ import { ref } from 'vue'
 const reverse = ref(false)
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <Button type="primary" @click="reverse = !reverse">Toggle Reverse</Button>
-    </Space>
-    <Timeline pending="Recording..." :reverse="reverse">
-      <TimelineItem content="Create a services site" time="2025-06-24 10:10" />
-      <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" />
-      <TimelineItem content="Technical testing" time="2025-06-24 10:10" />
-    </Timeline>
-  </Flex>
+  <va-flex vertical>
+    <va-space>
+      <va-button type="primary" @click="reverse = !reverse">Toggle Reverse</va-button>
+    </va-space>
+    <va-timeline pending="Recording..." :reverse="reverse">
+      <va-timeline-item content="Create a services site" time="2025-06-24 10:10" />
+      <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" />
+      <va-timeline-item content="Technical testing" time="2025-06-24 10:10" />
+    </va-timeline>
+  </va-flex>
 </template>
 ```
 
@@ -788,33 +788,33 @@ _`pending` 传 `true` 时只表示进行中、不渲染内容；`pendingDot` 属
 
 <br/>
 
-<Timeline :pending="true">
-  <TimelineItem content="Create a services site" time="2025-06-24 10:10" />
-  <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" />
-</Timeline>
+<va-timeline :pending="true">
+  <va-timeline-item content="Create a services site" time="2025-06-24 10:10" />
+  <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" />
+</va-timeline>
 
 <br/>
 
-<Timeline pending="Recording...">
-  <TimelineItem content="Create a services site" time="2025-06-24 10:10" />
-  <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" />
+<va-timeline pending="Recording...">
+  <va-timeline-item content="Create a services site" time="2025-06-24 10:10" />
+  <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" />
   <template #pendingDot>
     <ClockCircleOutlined class="dot-icon" />
   </template>
-</Timeline>
+</va-timeline>
 
 <br/>
 
-<Timeline pending="Recording...">
-  <TimelineItem content="Create a services site" time="2025-06-24 10:10" />
-  <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" />
+<va-timeline pending="Recording...">
+  <va-timeline-item content="Create a services site" time="2025-06-24 10:10" />
+  <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" />
   <template #pending>
     <span class="slot-pending">
       <ClockCircleOutlined class="slot-meta-icon" />
       Recording in progress
     </span>
   </template>
-</Timeline>
+</va-timeline>
 
 ::: details Show Code
 
@@ -823,29 +823,29 @@ _`pending` 传 `true` 时只表示进行中、不渲染内容；`pendingDot` 属
 import { ClockCircleOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Timeline :pending="true">
-    <TimelineItem content="Create a services site" time="2025-06-24 10:10" />
-    <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" />
-  </Timeline>
+  <va-timeline :pending="true">
+    <va-timeline-item content="Create a services site" time="2025-06-24 10:10" />
+    <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" />
+  </va-timeline>
   <br/>
-  <Timeline pending="Recording...">
-    <TimelineItem content="Create a services site" time="2025-06-24 10:10" />
-    <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" />
+  <va-timeline pending="Recording...">
+    <va-timeline-item content="Create a services site" time="2025-06-24 10:10" />
+    <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" />
     <template #pendingDot>
       <ClockCircleOutlined class="dot-icon" />
     </template>
-  </Timeline>
+  </va-timeline>
   <br/>
-  <Timeline pending="Recording...">
-    <TimelineItem content="Create a services site" time="2025-06-24 10:10" />
-    <TimelineItem content="Solve initial network problems" time="2025-06-24 10:10" />
+  <va-timeline pending="Recording...">
+    <va-timeline-item content="Create a services site" time="2025-06-24 10:10" />
+    <va-timeline-item content="Solve initial network problems" time="2025-06-24 10:10" />
     <template #pending>
       <span class="slot-pending">
         <ClockCircleOutlined class="slot-meta-icon" />
         Recording in progress
       </span>
     </template>
-  </Timeline>
+  </va-timeline>
 </template>
 <style lang="less" scoped>
 .dot-icon {

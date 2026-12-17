@@ -102,57 +102,57 @@ const customValue2 = ref<SegmentedProps['value']>(customOptions2[0].value)
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Segmented v-model:value="basicValue" :options="options" @change="onChange" />
+    <va-segmented v-model:value="basicValue" :options="options" @change="onChange" />
     <h2 class="mt30 mb10">禁用</h2>
-    <Space vertical>
-      <Segmented v-model:value="disabledValue" disabled :options="options" />
-      <Segmented v-model:value="value2" :options="optionsDisabled" />
-    </Space>
+    <va-space vertical>
+      <va-segmented v-model:value="disabledValue" disabled :options="options" />
+      <va-segmented v-model:value="value2" :options="optionsDisabled" />
+    </va-space>
     <h2 class="mt30 mb10">动态加载数据</h2>
-    <Space vertical>
-      <Segmented v-model:value="dynamicValue" :options="dynamicOptions" />
-      <Button type="primary" :loading="loading" :disabled="disabled" @click="loadMore">Load More</Button>
-    </Space>
+    <va-space vertical>
+      <va-segmented v-model:value="dynamicValue" :options="dynamicOptions" />
+      <va-button type="primary" :loading="loading" :disabled="disabled" @click="loadMore">Load More</va-button>
+    </va-space>
     <h2 class="mt30 mb10">block 分段控制器</h2>
-    <Space :width="600">
-      <Segmented v-model:value="blockValue" block :options="blockOptions" />
-    </Space>
+    <va-space :width="600">
+      <va-segmented v-model:value="blockValue" block :options="blockOptions" />
+    </va-space>
     <h2 class="mt30 mb10">自定义渲染</h2>
-    <Space vertical>
-      <Segmented v-model:value="customValue" :options="customOptions1">
+    <va-space vertical>
+      <va-segmented v-model:value="customValue" :options="customOptions1">
         <template #label="{ label, payload = {} }">
           <div style="padding: 4px">
             <template v-if="payload.icon">
-              <Avatar :style="payload.style">
+              <va-avatar :style="payload.style">
                 <template #icon>
                   <component :is="payload.icon" />
                 </template>
                 {{ payload.content }}
-              </Avatar>
+              </va-avatar>
             </template>
             <template v-else>
-              <Avatar :src="payload.src" :style="payload.style">
+              <va-avatar :src="payload.src" :style="payload.style">
                 {{ payload.content }}
-              </Avatar>
+              </va-avatar>
             </template>
             <div>{{ label }}</div>
           </div>
         </template>
-      </Segmented>
-      <Segmented v-model:value="customValue2" :options="customOptions2">
+      </va-segmented>
+      <va-segmented v-model:value="customValue2" :options="customOptions2">
         <template #label="{ payload }">
           <div style="padding: 4px 4px">
             <div>{{ payload.title }}</div>
             <div>{{ payload.subTitle }}</div>
           </div>
         </template>
-      </Segmented>
-    </Space>
+      </va-segmented>
+    </va-space>
     <h2 class="mt30 mb10">三种大小</h2>
-    <Space vertical>
-      <Segmented v-model:value="sizeValue" :options="options" size="large" />
-      <Segmented v-model:value="sizeValue" :options="options" />
-      <Segmented v-model:value="sizeValue" :options="options" size="small" />
-    </Space>
+    <va-space vertical>
+      <va-segmented v-model:value="sizeValue" :options="options" size="large" />
+      <va-segmented v-model:value="sizeValue" :options="options" />
+      <va-segmented v-model:value="sizeValue" :options="options" size="small" />
+    </va-space>
   </div>
 </template>

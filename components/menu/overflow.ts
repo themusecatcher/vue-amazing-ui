@@ -23,7 +23,7 @@ export function renderOverflowIndicator(): VNode {
   return h(
     'svg',
     {
-      class: 'menu-overflow-indicator',
+      class: 'va-menu-overflow-indicator',
       viewBox: '64 64 896 896',
       width: '1em',
       height: '1em',

@@ -18,13 +18,13 @@ function onClose(e: Event) {
 
 ## 基本使用
 
-<Alert message="Default Text" />
+<va-alert message="Default Text" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Alert message="Default Text" />
+  <va-alert message="Default Text" />
 </template>
 ```
 
@@ -32,23 +32,23 @@ function onClose(e: Event) {
 
 ## 不同类型
 
-<Flex vertical>
-  <Alert message="Info Text" type="info" />
-  <Alert message="Success Text" type="success" />
-  <Alert message="Warning Text" type="warning" />
-  <Alert message="Error Text" type="error" />
-</Flex>
+<va-flex vertical>
+  <va-alert message="Info Text" type="info" />
+  <va-alert message="Success Text" type="success" />
+  <va-alert message="Warning Text" type="warning" />
+  <va-alert message="Error Text" type="error" />
+</va-flex>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Flex vertical>
-    <Alert message="Info Text" type="info" />
-    <Alert message="Success Text" type="success" />
-    <Alert message="Warning Text" type="warning" />
-    <Alert message="Error Text" type="error" />
-  </Flex>
+  <va-flex vertical>
+    <va-alert message="Info Text" type="info" />
+    <va-alert message="Success Text" type="success" />
+    <va-alert message="Warning Text" type="warning" />
+    <va-alert message="Error Text" type="error" />
+  </va-flex>
 </template>
 ```
 
@@ -56,25 +56,25 @@ function onClose(e: Event) {
 
 ## 无边框
 
-<Flex vertical>
-  <Alert message="Default Text" :bordered="false" />
-  <Alert message="Info Text" type="info" :bordered="false" />
-  <Alert message="Success Text" type="success" :bordered="false" />
-  <Alert message="Warning Text" type="warning" :bordered="false" />
-  <Alert message="Error Text" type="error" :bordered="false" />
-</Flex>
+<va-flex vertical>
+  <va-alert message="Default Text" :bordered="false" />
+  <va-alert message="Info Text" type="info" :bordered="false" />
+  <va-alert message="Success Text" type="success" :bordered="false" />
+  <va-alert message="Warning Text" type="warning" :bordered="false" />
+  <va-alert message="Error Text" type="error" :bordered="false" />
+</va-flex>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Flex vertical>
-    <Alert message="Default Text" :bordered="false" />
-    <Alert message="Info Text" type="info" :bordered="false" />
-    <Alert message="Success Text" type="success" :bordered="false" />
-    <Alert message="Warning Text" type="warning" :bordered="false" />
-    <Alert message="Error Text" type="error" :bordered="false" />
-  </Flex>
+  <va-flex vertical>
+    <va-alert message="Default Text" :bordered="false" />
+    <va-alert message="Info Text" type="info" :bordered="false" />
+    <va-alert message="Success Text" type="success" :bordered="false" />
+    <va-alert message="Warning Text" type="warning" :bordered="false" />
+    <va-alert message="Error Text" type="error" :bordered="false" />
+  </va-flex>
 </template>
 ```
 
@@ -82,28 +82,28 @@ function onClose(e: Event) {
 
 ## 可关闭
 
-<Flex vertical>
-  <Alert
+<va-flex vertical>
+  <va-alert
     message="Warning Text Warning Text Warning Text Warning Text Warning Text Warning Text Warning Text"
     type="warning"
     closable
     @close="onClose"
   />
-  <Alert
+  <va-alert
     message="Error Text"
     description="Error Description Error Description Error Description Error Description Error Description"
     type="error"
     closable
     @close="onClose"
   />
-  <Alert
+  <va-alert
     :bordered="false"
     message="Info Text Info Text Info Text Info Text Info Text Info Text Info Text"
     type="info"
     closable
     @close="onClose"
   />
-  <Alert
+  <va-alert
     :bordered="false"
     message="Success Text"
     description="Success Description Success Description Success Description Success Description"
@@ -111,7 +111,7 @@ function onClose(e: Event) {
     closable
     @close="onClose"
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -122,28 +122,28 @@ function onClose(e: Event) {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Alert
+  <va-flex vertical>
+    <va-alert
       message="Warning Text Warning Text Warning Text Warning Text Warning Text Warning Text Warning Text"
       type="warning"
       closable
       @close="onClose"
     />
-    <Alert
+    <va-alert
       message="Error Text"
       description="Error Description Error Description Error Description Error Description Error Description"
       type="error"
       closable
       @close="onClose"
     />
-    <Alert
+    <va-alert
       :bordered="false"
       message="Info Text Info Text Info Text Info Text Info Text Info Text Info Text"
       type="info"
       closable
       @close="onClose"
     />
-    <Alert
+    <va-alert
       :bordered="false"
       message="Success Text"
       description="Success Description Success Description Success Description Success Description"
@@ -151,7 +151,7 @@ function onClose(e: Event) {
       closable
       @close="onClose"
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 
@@ -159,12 +159,12 @@ function onClose(e: Event) {
 
 ## 辅助性文字介绍
 
-<Flex vertical>
-  <Alert
+<va-flex vertical>
+  <va-alert
     message="Default Text"
     description="Default Description Default Description Default Description Default Description"
   />
-  <Alert type="success">
+  <va-alert type="success">
     Success Text
     <template #description>
       <p>
@@ -173,34 +173,34 @@ function onClose(e: Event) {
         Description Success Description
       </p>
     </template>
-  </Alert>
-  <Alert
+  </va-alert>
+  <va-alert
     message="Info Text"
     description="Info Description Info Description Info Description Info Description"
     type="info"
   />
-  <Alert
+  <va-alert
     message="Warning Text"
     description="Warning Description Warning Description Warning Description Warning Description"
     type="warning"
   />
-  <Alert
+  <va-alert
     message="Error Text"
     description="Error Description Error Description Error Description Error Description"
     type="error"
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Flex vertical>
-    <Alert
+  <va-flex vertical>
+    <va-alert
       message="Default Text"
       description="Default Description Default Description Default Description Default Description"
     />
-    <Alert type="success">
+    <va-alert type="success">
       Success Text
       <template #description>
         <p>
@@ -209,23 +209,23 @@ function onClose(e: Event) {
           Description Success Description
         </p>
       </template>
-    </Alert>
-    <Alert
+    </va-alert>
+    <va-alert
       message="Info Text"
       description="Info Description Info Description Info Description Info Description"
       type="info"
     />
-    <Alert
+    <va-alert
       message="Warning Text"
       description="Warning Description Warning Description Warning Description Warning Description"
       type="warning"
     />
-    <Alert
+    <va-alert
       message="Error Text"
       description="Error Description Error Description Error Description Error Description"
       type="error"
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 
@@ -233,17 +233,17 @@ function onClose(e: Event) {
 
 ## 辅助图标
 
-<Flex vertical>
-  <Alert message="Default Tips" show-icon>
+<va-flex vertical>
+  <va-alert message="Default Tips" show-icon>
     <template #icon>
       <AlertFilled />
     </template>
-  </Alert>
-  <Alert message="Success Tips" type="success" show-icon />
-  <Alert message="Informational Notes" type="info" show-icon />
-  <Alert message="Warning" type="warning" show-icon />
-  <Alert message="Error" type="error" show-icon />
-  <Alert
+  </va-alert>
+  <va-alert message="Success Tips" type="success" show-icon />
+  <va-alert message="Informational Notes" type="info" show-icon />
+  <va-alert message="Warning" type="warning" show-icon />
+  <va-alert message="Error" type="error" show-icon />
+  <va-alert
     message="Default Tips"
     description="Detailed description and advices about successful copywriting."
     show-icon
@@ -251,32 +251,32 @@ function onClose(e: Event) {
     <template #icon>
       <AlertOutlined />
     </template>
-  </Alert>
-  <Alert
+  </va-alert>
+  <va-alert
     message="Success Tips"
     description="Detailed description and advices about successful copywriting."
     type="success"
     show-icon
   />
-  <Alert
+  <va-alert
     message="Informational Notes"
     description="Additional description and informations about copywriting."
     type="info"
     show-icon
   />
-  <Alert
+  <va-alert
     message="Warning"
     description="This is a warning notice about copywriting."
     type="warning"
     show-icon
   />
-  <Alert
+  <va-alert
     message="Error"
     description="This is an error message about copywriting."
     type="error"
     show-icon
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -285,17 +285,17 @@ function onClose(e: Event) {
 import { AlertFilled, AlertOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Flex vertical>
-    <Alert message="Default Tips" show-icon>
+  <va-flex vertical>
+    <va-alert message="Default Tips" show-icon>
       <template #icon>
         <AlertFilled />
       </template>
-    </Alert>
-    <Alert message="Success Tips" type="success" show-icon />
-    <Alert message="Informational Notes" type="info" show-icon />
-    <Alert message="Warning" type="warning" show-icon />
-    <Alert message="Error" type="error" show-icon />
-    <Alert
+    </va-alert>
+    <va-alert message="Success Tips" type="success" show-icon />
+    <va-alert message="Informational Notes" type="info" show-icon />
+    <va-alert message="Warning" type="warning" show-icon />
+    <va-alert message="Error" type="error" show-icon />
+    <va-alert
       message="Default Tips"
       description="Detailed description and advices about successful copywriting."
       show-icon
@@ -303,32 +303,32 @@ import { AlertFilled, AlertOutlined } from '@ant-design/icons-vue'
       <template #icon>
         <AlertOutlined />
       </template>
-    </Alert>
-    <Alert
+    </va-alert>
+    <va-alert
       message="Success Tips"
       description="Detailed description and advices about successful copywriting."
       type="success"
       show-icon
     />
-    <Alert
+    <va-alert
       message="Informational Notes"
       description="Additional description and informations about copywriting."
       type="info"
       show-icon
     />
-    <Alert
+    <va-alert
       message="Warning"
       description="This is a warning notice about copywriting."
       type="warning"
       show-icon
     />
-    <Alert
+    <va-alert
       message="Error"
       description="This is an error message about copywriting."
       type="error"
       show-icon
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 
@@ -336,38 +336,38 @@ import { AlertFilled, AlertOutlined } from '@ant-design/icons-vue'
 
 ## 自定义图标
 
-<Flex vertical>
-  <Alert type="success" show-icon>
+<va-flex vertical>
+  <va-alert type="success" show-icon>
     <template #icon>
       <SmileOutlined />
     </template>
     Success Tips
-  </Alert>
-  <Alert type="info" show-icon>
+  </va-alert>
+  <va-alert type="info" show-icon>
     <template #icon>
       <SmileOutlined />
     </template>
     Informational Notes
-  </Alert>
-  <Alert type="warning" show-icon>
+  </va-alert>
+  <va-alert type="warning" show-icon>
     <template #icon>
       <SmileOutlined />
     </template>
     Warning
-  </Alert>
-  <Alert type="error" show-icon>
+  </va-alert>
+  <va-alert type="error" show-icon>
     <template #icon>
       <SmileOutlined />
     </template>
     Error
-  </Alert>
-  <Alert type="success" show-icon>
+  </va-alert>
+  <va-alert type="success" show-icon>
     <template #icon>
-      <Avatar size="small" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+      <va-avatar size="small" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
     </template>
     Success
-  </Alert>
-  <Alert
+  </va-alert>
+  <va-alert
     message="Success Tips"
     description="Detailed description and advices about successful copywriting."
     type="success"
@@ -376,8 +376,8 @@ import { AlertFilled, AlertOutlined } from '@ant-design/icons-vue'
     <template #icon>
       <smile-outlined />
     </template>
-  </Alert>
-  <Alert
+  </va-alert>
+  <va-alert
     message="Informational Notes"
     description="Additional description and informations about copywriting."
     type="info"
@@ -386,28 +386,28 @@ import { AlertFilled, AlertOutlined } from '@ant-design/icons-vue'
     <template #icon>
       <smile-outlined />
     </template>
-  </Alert>
-  <Alert message="Warning" description="This is a warning notice about copywriting." type="warning" show-icon>
+  </va-alert>
+  <va-alert message="Warning" description="This is a warning notice about copywriting." type="warning" show-icon>
     <template #icon>
       <smile-outlined />
     </template>
-  </Alert>
-  <Alert message="Error" description="This is an error message about copywriting." type="error" show-icon>
+  </va-alert>
+  <va-alert message="Error" description="This is an error message about copywriting." type="error" show-icon>
     <template #icon>
       <smile-outlined />
     </template>
-  </Alert>
-  <Alert
+  </va-alert>
+  <va-alert
     message="Info Tips"
     description="Detailed description and advices about successful copywriting."
     type="info"
     show-icon
   >
     <template #icon>
-      <Avatar size="large" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/2.jpg" />
+      <va-avatar size="large" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/2.jpg" />
     </template>
-  </Alert>
-</Flex>
+  </va-alert>
+</va-flex>
 
 ::: details Show Code
 
@@ -416,38 +416,38 @@ import { AlertFilled, AlertOutlined } from '@ant-design/icons-vue'
 import { SmileOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Flex vertical>
-    <Alert type="success" show-icon>
+  <va-flex vertical>
+    <va-alert type="success" show-icon>
       <template #icon>
         <SmileOutlined />
       </template>
       Success Tips
-    </Alert>
-    <Alert type="info" show-icon>
+    </va-alert>
+    <va-alert type="info" show-icon>
       <template #icon>
         <SmileOutlined />
       </template>
       Informational Notes
-    </Alert>
-    <Alert type="warning" show-icon>
+    </va-alert>
+    <va-alert type="warning" show-icon>
       <template #icon>
         <SmileOutlined />
       </template>
       Warning
-    </Alert>
-    <Alert type="error" show-icon>
+    </va-alert>
+    <va-alert type="error" show-icon>
       <template #icon>
         <SmileOutlined />
       </template>
       Error
-    </Alert>
-    <Alert type="success" show-icon>
+    </va-alert>
+    <va-alert type="success" show-icon>
       <template #icon>
-        <Avatar size="small" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
+        <va-avatar size="small" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/1.jpg" />
       </template>
       Success
-    </Alert>
-    <Alert
+    </va-alert>
+    <va-alert
       message="Success Tips"
       description="Detailed description and advices about successful copywriting."
       type="success"
@@ -456,8 +456,8 @@ import { SmileOutlined } from '@ant-design/icons-vue'
       <template #icon>
         <smile-outlined />
       </template>
-    </Alert>
-    <Alert
+    </va-alert>
+    <va-alert
       message="Informational Notes"
       description="Additional description and informations about copywriting."
       type="info"
@@ -466,28 +466,28 @@ import { SmileOutlined } from '@ant-design/icons-vue'
       <template #icon>
         <smile-outlined />
       </template>
-    </Alert>
-    <Alert message="Warning" description="This is a warning notice about copywriting." type="warning" show-icon>
+    </va-alert>
+    <va-alert message="Warning" description="This is a warning notice about copywriting." type="warning" show-icon>
       <template #icon>
         <smile-outlined />
       </template>
-    </Alert>
-    <Alert message="Error" description="This is an error message about copywriting." type="error" show-icon>
+    </va-alert>
+    <va-alert message="Error" description="This is an error message about copywriting." type="error" show-icon>
       <template #icon>
         <smile-outlined />
       </template>
-    </Alert>
-    <Alert
+    </va-alert>
+    <va-alert
       message="Info Tips"
       description="Detailed description and advices about successful copywriting."
       type="info"
       show-icon
     >
       <template #icon>
-        <Avatar size="large" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/2.jpg" />
+        <va-avatar size="large" src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.0.5/2.jpg" />
       </template>
-    </Alert>
-  </Flex>
+    </va-alert>
+  </va-flex>
 </template>
 ```
 
@@ -495,7 +495,7 @@ import { SmileOutlined } from '@ant-design/icons-vue'
 
 ## 自定义关闭文字
 
-<Alert message="Info Text" type="info" closable close-text="Close Now" @close="onClose" />
+<va-alert message="Info Text" type="info" closable close-text="Close Now" @close="onClose" />
 
 ::: details Show Code
 
@@ -506,7 +506,7 @@ function onClose(e: Event) {
 }
 </script>
 <template>
-  <Alert message="Info Text" type="info" closable close-text="Close Now" @close="onClose" />
+  <va-alert message="Info Text" type="info" closable close-text="Close Now" @close="onClose" />
 </template>
 ```
 
@@ -514,41 +514,41 @@ function onClose(e: Event) {
 
 ## 自定义操作项
 
-<Flex vertical>
-  <Alert message="Success Tips" type="success" show-icon closable>
+<va-flex vertical>
+  <va-alert message="Success Tips" type="success" show-icon closable>
     <template #actions>
-      <Button size="small" type="text">UNDO</Button>
+      <va-button size="small" type="text">UNDO</va-button>
     </template>
-  </Alert>
-  <Alert
+  </va-alert>
+  <va-alert
     message="Error Text"
     show-icon
     description="Error Description Error Description Error Description Error Description"
     type="error"
   >
     <template #actions>
-      <Button size="small" type="danger" ghost>Detail</Button>
+      <va-button size="small" type="danger" ghost>Detail</va-button>
     </template>
-  </Alert>
-  <Alert message="Warning Text" type="warning" closable>
+  </va-alert>
+  <va-alert message="Warning Text" type="warning" closable>
     <template #actions>
-      <Button size="small" type="text">Done</Button>
+      <va-button size="small" type="text">Done</va-button>
     </template>
-  </Alert>
-  <Alert
+  </va-alert>
+  <va-alert
     message="Info Text"
     description="Info Description Info Description Info Description Info Description"
     type="info"
     closable
   >
     <template #actions>
-      <Space vertical gap="small" align="center">
-        <Button size="small" type="primary">Accept</Button>
-        <Button size="small" type="danger" ghost>Decline</Button>
-      </Space>
+      <va-space vertical gap="small" align="center">
+        <va-button size="small" type="primary">Accept</va-button>
+        <va-button size="small" type="danger" ghost>Decline</va-button>
+      </va-space>
     </template>
-  </Alert>
-</Flex>
+  </va-alert>
+</va-flex>
 
 ::: details Show Code
 
@@ -559,41 +559,41 @@ function onClose(e: Event) {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Alert message="Success Tips" type="success" show-icon closable>
+  <va-flex vertical>
+    <va-alert message="Success Tips" type="success" show-icon closable>
       <template #actions>
-        <Button size="small" type="text">UNDO</Button>
+        <va-button size="small" type="text">UNDO</va-button>
       </template>
-    </Alert>
-    <Alert
+    </va-alert>
+    <va-alert
       message="Error Text"
       show-icon
       description="Error Description Error Description Error Description Error Description"
       type="error"
     >
       <template #actions>
-        <Button size="small" type="danger" ghost>Detail</Button>
+        <va-button size="small" type="danger" ghost>Detail</va-button>
       </template>
-    </Alert>
-    <Alert message="Warning Text" type="warning" closable>
+    </va-alert>
+    <va-alert message="Warning Text" type="warning" closable>
       <template #actions>
-        <Button size="small" type="text">Done</Button>
+        <va-button size="small" type="text">Done</va-button>
       </template>
-    </Alert>
-    <Alert
+    </va-alert>
+    <va-alert
       message="Info Text"
       description="Info Description Info Description Info Description Info Description"
       type="info"
       closable
     >
       <template #actions>
-        <Space vertical gap="small" align="center">
-          <Button size="small" type="primary">Accept</Button>
-          <Button size="small" type="danger" ghost>Decline</Button>
-        </Space>
+        <va-space vertical gap="small" align="center">
+          <va-button size="small" type="primary">Accept</va-button>
+          <va-button size="small" type="danger" ghost>Decline</va-button>
+        </va-space>
       </template>
-    </Alert>
-  </Flex>
+    </va-alert>
+  </va-flex>
 </template>
 ```
 

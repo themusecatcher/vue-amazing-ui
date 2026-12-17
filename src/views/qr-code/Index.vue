@@ -71,12 +71,12 @@ const downloadQRCode = () => {
       </li>
     </ul>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Space vertical>
-      <QRCode :value="basicValue" title="扫码查看当前内容" />
-      <Input v-model:value="basicValue" placeholder="-" :maxlength="60" />
-    </Space>
+    <va-space vertical>
+      <va-qr-code :value="basicValue" title="扫码查看当前内容" />
+      <va-input v-model:value="basicValue" placeholder="-" :maxlength="60" />
+    </va-space>
     <h2 class="mt30 mb10">带 Icon 的例子</h2>
-    <QRCode
+    <va-qr-code
       error-level="H"
       value="https://themusecatcher.blog.csdn.net"
       icon="https://themusecatcher.github.io/vue-amazing-ui/amazing-logo.svg"
@@ -89,15 +89,15 @@ const downloadQRCode = () => {
       >
       状态点击「点击刷新」时触发 <code>refresh</code> 事件
     </p>
-    <Space vertical align="center">
-      <Space>
-        <QRCode value="https://themusecatcher.blog.csdn.net" status="loading" />
-        <QRCode value="https://themusecatcher.blog.csdn.net" :status="status" @refresh="refreshStatus" />
-        <QRCode value="https://themusecatcher.blog.csdn.net" status="scanned" />
-      </Space>
-      <Segmented v-model:value="status" :options="['active', 'expired', 'loading', 'scanned']" />
-      <Button :icon="h(ReloadOutlined)" @click="refreshStatus">重新获取二维码</Button>
-    </Space>
+    <va-space vertical align="center">
+      <va-space>
+        <va-qr-code value="https://themusecatcher.blog.csdn.net" status="loading" />
+        <va-qr-code value="https://themusecatcher.blog.csdn.net" :status="status" @refresh="refreshStatus" />
+        <va-qr-code value="https://themusecatcher.blog.csdn.net" status="scanned" />
+      </va-space>
+      <va-segmented v-model:value="status" :options="['active', 'expired', 'loading', 'scanned']" />
+      <va-button :icon="h(ReloadOutlined)" @click="refreshStatus">重新获取二维码</va-button>
+    </va-space>
     <h2 class="mt30 mb10">自定义遮罩配色</h2>
     <p class="mb10"
       >状态遮罩的底色、不透明度与文案色由
@@ -109,28 +109,28 @@ const downloadQRCode = () => {
       >右侧示例取语义变量 <code>--va-warning-bg-color</code> 作为底色，遮罩会随浅色 /
       暗色主题自动切换，不会出现固定白色蒙层
     </p>
-    <Space>
-      <QRCode value="https://themusecatcher.blog.csdn.net" status="expired" />
-      <QRCode :style="maskStyle" value="https://themusecatcher.blog.csdn.net" status="expired" />
-    </Space>
+    <va-space>
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" status="expired" />
+      <va-qr-code :style="maskStyle" value="https://themusecatcher.blog.csdn.net" status="expired" />
+    </va-space>
     <h2 class="mt30 mb10">自定义渲染类型</h2>
     <p class="mb10"
       >通过设置 <code>type</code> 自定义渲染结果，可选 <code>svg</code>、<code>canvas</code>、<code>image</code>
       三种类型</p
     >
-    <Space>
-      <QRCode value="https://themusecatcher.blog.csdn.net" type="svg" />
-      <QRCode value="https://themusecatcher.blog.csdn.net" type="canvas" />
-      <QRCode value="https://themusecatcher.blog.csdn.net" type="image" />
-    </Space>
+    <va-space>
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" type="svg" />
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" type="canvas" />
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" type="image" />
+    </va-space>
     <h2 class="mt30 mb10">自定义尺寸</h2>
-    <Space vertical>
-      <Space>
-        <Button @click="decline" :icon="h(MinusOutlined)"> small </Button>
-        <Button @click="increase" :icon="h(PlusOutlined)"> large </Button>
-      </Space>
-      <QRCode :size="size" value="https://themusecatcher.blog.csdn.net" />
-    </Space>
+    <va-space vertical>
+      <va-space>
+        <va-button @click="decline" :icon="h(MinusOutlined)"> small </va-button>
+        <va-button @click="increase" :icon="h(PlusOutlined)"> large </va-button>
+      </va-space>
+      <va-qr-code :size="size" value="https://themusecatcher.blog.csdn.net" />
+    </va-space>
     <h2 class="mt30 mb10">自定义颜色</h2>
     <p class="mb10">通过设置 <code>color</code> 自定义二维码颜色，通过设置 <code>bgColor</code> 自定义背景颜色</p>
     <p class="mb10">
@@ -139,20 +139,20 @@ const downloadQRCode = () => {
       >（容器底色），因此深色主题下二维码会自动反色融入页面，不会出现刺眼的白块；需要固定「白底黑码」时显式传入
       <code>color="#000"</code> <code>bg-color="#FFF"</code> 即可
     </p>
-    <Space>
-      <QRCode value="https://themusecatcher.blog.csdn.net" color="#52c41a" />
-      <QRCode value="https://themusecatcher.blog.csdn.net" color="#1677FF" bg-color="#f5f5f5" />
-      <QRCode value="https://themusecatcher.blog.csdn.net" :color="color" :bg-color="bgColor" />
-      <Space vertical :width="164">
-        <ColorPicker v-model:value="color" :modes="['hex']" />
-        <ColorPicker v-model:value="bgColor" :modes="['hex']" />
-      </Space>
-    </Space>
+    <va-space>
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" color="#52c41a" />
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" color="#1677FF" bg-color="#f5f5f5" />
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" :color="color" :bg-color="bgColor" />
+      <va-space vertical :width="164">
+        <va-color-picker v-model:value="color" :modes="['hex']" />
+        <va-color-picker v-model:value="bgColor" :modes="['hex']" />
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">下载二维码</h2>
-    <Space vertical>
-      <QRCode ref="qrcodeRef" value="https://themusecatcher.blog.csdn.net" />
-      <Button type="primary" @click="downloadQRCode">Download</Button>
-    </Space>
+    <va-space vertical>
+      <va-qr-code ref="qrcodeRef" value="https://themusecatcher.blog.csdn.net" />
+      <va-button type="primary" @click="downloadQRCode">Download</va-button>
+    </va-space>
     <h2 class="mt30 mb10">纠错比例</h2>
     <p class="mb10">纠错等级也叫纠错率，就是指二维码可以被遮挡后还能正常扫描，而这个能被遮挡的最大面积就是纠错率。</p>
     <p class="mb10">
@@ -174,56 +174,56 @@ const downloadQRCode = () => {
         >https://www.qrcode.com/zh/about/error_correction.html</a
       >
     </p>
-    <Space vertical>
-      <QRCode value="https://themusecatcher.blog.csdn.net" :error-level="level" />
-      <Segmented v-model:value="level" :options="segmentedOptions" />
-    </Space>
+    <va-space vertical>
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" :error-level="level" />
+      <va-segmented v-model:value="level" :options="segmentedOptions" />
+    </va-space>
     <h2 class="mt30 mb10">高级用法</h2>
-    <Popover :tooltip-style="{ padding: 0 }">
+    <va-popover :tooltip-style="{ padding: 0 }">
       <template #content>
-        <QRCode value="https://themusecatcher.blog.csdn.net" :bordered="false" />
+        <va-qr-code value="https://themusecatcher.blog.csdn.net" :bordered="false" />
       </template>
       <img width="100" height="100" src="https://themusecatcher.github.io/vue-amazing-ui/amazing-logo.svg" />
-    </Popover>
+    </va-popover>
     <h2 class="mt30 mb10">自定义加载中</h2>
     <p class="mb10"
       >通过 <code>spinProps</code> 配置 <code>loading</code> 状态的指示符，参考
       <code>Spin</code> 组件属性；不传时按遮罩尺寸取 <code>small</code> 档
     </p>
     <p class="mb10"><strong>内置形态</strong>（<code>indicator</code>）：</p>
-    <Space vertical :gap="12">
-      <Segmented v-model:value="indicator" :options="indicatorOptions" />
-      <QRCode value="https://themusecatcher.blog.csdn.net" status="loading" :spin-props="{ indicator }" />
-    </Space>
+    <va-space vertical :gap="12">
+      <va-segmented v-model:value="indicator" :options="indicatorOptions" />
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" status="loading" :spin-props="{ indicator }" />
+    </va-space>
     <p class="mt30 mb10"><strong>自定义颜色与文案</strong>（<code>color</code> / <code>tip</code>）：</p>
-    <Space>
-      <QRCode
+    <va-space>
+      <va-qr-code
         value="https://themusecatcher.blog.csdn.net"
         status="loading"
         :spin-props="{ indicator: 'ring-circle', color: '#52c41a' }"
       />
-      <QRCode
+      <va-qr-code
         value="https://themusecatcher.blog.csdn.net"
         status="loading"
         :spin-props="{ indicator: 'dot-wheel', tip: '加载中' }"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">无边框</h2>
     <p class="mb10">通过设置 <code>bordered</code> 为 <code>false</code> 去掉外边框</p>
-    <QRCode value="https://themusecatcher.blog.csdn.net" :bordered="false" />
+    <va-qr-code value="https://themusecatcher.blog.csdn.net" :bordered="false" />
     <h2 class="mt30 mb10">自定义内边距</h2>
     <p class="mb10">通过设置 <code>padding</code> 调整容器内边距，二维码绘制区随内边距变化</p>
-    <Space vertical>
-      <Space align="center">
+    <va-space vertical>
+      <va-space align="center">
         <span>padding</span>
-        <Slider v-model:value="padding" :min="0" :max="48" :step="4" :width="260" :format-tooltip="formatPadding" />
-      </Space>
-      <QRCode value="https://themusecatcher.blog.csdn.net" :padding="padding" />
-    </Space>
+        <va-slider v-model:value="padding" :min="0" :max="48" :step="4" :width="260" :format-tooltip="formatPadding" />
+      </va-space>
+      <va-qr-code value="https://themusecatcher.blog.csdn.net" :padding="padding" />
+    </va-space>
     <h2 class="mt30 mb10">自定义生成二维码</h2>
-    <Space align="center" gap="large">
-      <QRCode :value="customValue" />
-      <Textarea v-model:value="customValue" :width="200" allowClear />
-    </Space>
+    <va-space align="center" gap="large">
+      <va-qr-code :value="customValue" />
+      <va-textarea v-model:value="customValue" :width="200" allowClear />
+    </va-space>
   </div>
 </template>

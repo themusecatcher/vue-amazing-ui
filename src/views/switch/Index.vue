@@ -20,29 +20,29 @@ function onChange(checked: boolean | string | number) {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Switch v-model:value="basicValue" @change="onChange" />
+    <va-switch v-model:value="basicValue" @change="onChange" />
     <h2 class="mt30 mb10">禁用开关</h2>
-    <Switch v-model:value="disabledValue" disabled />
+    <va-switch v-model:value="disabledValue" disabled />
     <h2 class="mt30 mb10">三种大小</h2>
-    <Space>
-      <Switch v-model:value="sizeValue" size="small" />
-      <Switch v-model:value="sizeValue" />
-      <Switch v-model:value="sizeValue" size="large" />
-    </Space>
+    <va-space>
+      <va-switch v-model:value="sizeValue" size="small" />
+      <va-switch v-model:value="sizeValue" />
+      <va-switch v-model:value="sizeValue" size="large" />
+    </va-space>
     <h2 class="mt30 mb10">加载中</h2>
-    <Space>
-      <Switch v-model:value="loadingValue" size="small" loading />
-      <Switch v-model:value="loadingValue" loading />
-      <Switch v-model:value="loadingValue" size="large" loading />
-    </Space>
+    <va-space>
+      <va-switch v-model:value="loadingValue" size="small" loading />
+      <va-switch v-model:value="loadingValue" loading />
+      <va-switch v-model:value="loadingValue" size="large" loading />
+    </va-space>
     <h2 class="mt30 mb10">带 文字 / 数字 / 字母 的开关</h2>
-    <Space>
-      <Switch v-model:value="textValue" checked="开" unchecked="关" />
-      <Switch v-model:value="textValue" checked="1" unchecked="0" />
-      <Switch v-model:value="textValue" checked="yes" unchecked="no" />
-    </Space>
+    <va-space>
+      <va-switch v-model:value="textValue" checked="开" unchecked="关" />
+      <va-switch v-model:value="textValue" checked="1" unchecked="0" />
+      <va-switch v-model:value="textValue" checked="yes" unchecked="no" />
+    </va-space>
     <h2 class="mt30 mb10">自定义图标和样式</h2>
-    <Switch
+    <va-switch
       class="theme-switch"
       v-model:value="themeValue"
       ripple-color="#faad14"
@@ -90,24 +90,24 @@ function onChange(checked: boolean | string | number) {
           ></path>
         </svg>
       </template>
-    </Switch>
+    </va-switch>
     <h2 class="mt30 mb10">自定义选中的值</h2>
-    <Space gap="large">
-      <Space vertical align="center">
-        <Switch v-model:value="customValue1" checked-value="on" unchecked-value="off">
+    <va-space gap="large">
+      <va-space vertical align="center">
+        <va-switch v-model:value="customValue1" checked-value="on" unchecked-value="off">
           <template #checked>on</template>
           <template #unchecked>off</template>
-        </Switch>
+        </va-switch>
         Current Value: {{ customValue1 }}
-      </Space>
-      <Space vertical align="center">
-        <Switch v-model:value="customValue2" :checked-value="1" :unchecked-value="2">
+      </va-space>
+      <va-space vertical align="center">
+        <va-switch v-model:value="customValue2" :checked-value="1" :unchecked-value="2">
           <template #checked>yes</template>
           <template #unchecked>no</template>
-        </Switch>
+        </va-switch>
         Current Value: {{ customValue2 }}
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
   </div>
 </template>
 <style lang="less" scoped>

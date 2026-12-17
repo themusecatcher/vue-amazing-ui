@@ -169,8 +169,8 @@ defineExpose({ handleKeydown })
 <template>
   <DatePanel
     ref="datePanelRef"
-    class="picker-datetime-panel"
-    :class="{ 'picker-datetime-panel-active': activeSection !== null }"
+    class="va-picker-datetime-panel"
+    :class="{ 'va-picker-datetime-panel-active': activeSection !== null }"
     :value="value"
     :active="active"
     :panel-active="activeSection === 'date'"
@@ -207,33 +207,33 @@ defineExpose({ handleKeydown })
       />
     </template>
     <template #footer>
-      <ul class="picker-panel-ranges">
-        <li v-if="showNow" class="picker-panel-now">
-          <a class="picker-panel-now-btn" @click="onNow">此刻</a>
+      <ul class="va-picker-panel-ranges">
+        <li v-if="showNow" class="va-picker-panel-now">
+          <a class="va-picker-panel-now-btn" @click="onNow">此刻</a>
         </li>
-        <li class="picker-panel-ok">
+        <li class="va-picker-panel-ok">
           <Button size="small" type="primary" :disabled="okDisabled" @click="onOk">确定</Button>
         </li>
       </ul>
     </template>
   </DatePanel>
 </template>
-<style lang="less" scoped>
-.picker-panel.picker-datetime-panel {
+<style lang="less">
+.va-picker-panel.va-picker-datetime-panel {
   width: auto;
-  .picker-time-panel {
+  .va-picker-time-panel {
     border-left: 1px solid var(--va-border-split-color);
   }
-  &.picker-datetime-panel-active {
-    .picker-time-panel {
+  &.va-picker-datetime-panel-active {
+    .va-picker-time-panel {
       opacity: 0.3;
-      &.picker-time-panel-active {
+      &.va-picker-time-panel-active {
         opacity: 1;
       }
     }
   }
 }
-.picker-panel-ranges {
+.va-picker-panel-ranges {
   display: flex;
   justify-content: space-between;
   margin: 0;
@@ -245,14 +245,14 @@ defineExpose({ handleKeydown })
     display: inline-block;
     margin: 0;
   }
-  .picker-panel-ok {
+  .va-picker-panel-ok {
     display: flex;
     align-items: center;
     height: 34px;
     margin-inline-start: auto;
   }
 }
-.picker-panel-now-btn {
+.va-picker-panel-now-btn {
   color: var(--picker-primary-color, var(--va-primary-color));
   font-weight: normal;
   text-decoration: none;

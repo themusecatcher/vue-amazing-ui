@@ -21,23 +21,23 @@ describe('Tabs 组件式用法', () => {
       props: { activeKey: '2' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'Content 1'), makeTab('2', 'Tab 2', 'Content 2')] }
     })
-    const items = wrapper.findAll('.tab-item')
+    const items = wrapper.findAll('.va-tab-item')
     expect(items.length).toBe(2)
     expect(items.map((item) => item.text())).toEqual(['Tab 1', 'Tab 2'])
-    expect(items[1].classes()).toContain('tab-line-active')
-    expect(wrapper.findAll('.tabs-content').length).toBe(2)
+    expect(items[1].classes()).toContain('va-tab-line-active')
+    expect(wrapper.findAll('.va-tabs-content').length).toBe(2)
     expect(wrapper.text()).toContain('Content 1')
     expect(wrapper.text()).toContain('Content 2')
     wrapper.unmount()
   })
 
-  it('card 类型点亮 tab-card-active', () => {
+  it('card 类型点亮 va-tab-card-active', () => {
     const wrapper = mount(Tabs, {
       props: { activeKey: '1', type: 'card' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'Content 1')] }
     })
-    expect(wrapper.find('.tab-item').classes()).toContain('tab-card-active')
-    expect(wrapper.find('.tab-bar').classes()).toContain('card-hidden')
+    expect(wrapper.find('.va-tab-item').classes()).toContain('va-tab-card-active')
+    expect(wrapper.find('.va-tab-bar').classes()).toContain('va-tabs-card-hidden')
     wrapper.unmount()
   })
 
@@ -46,7 +46,7 @@ describe('Tabs 组件式用法', () => {
       props: { activeKey: 1 },
       slots: { default: () => [makeTab(undefined, 'Tab 1', 'C1'), makeTab(undefined, 'Tab 2', 'C2')] }
     })
-    expect(wrapper.findAll('.tab-item')[1].classes()).toContain('tab-line-active')
+    expect(wrapper.findAll('.va-tab-item')[1].classes()).toContain('va-tab-line-active')
     wrapper.unmount()
   })
 
@@ -55,7 +55,7 @@ describe('Tabs 组件式用法', () => {
       props: { activeKey: '1' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
-    await wrapper.findAll('.tab-item')[1].trigger('click')
+    await wrapper.findAll('.va-tab-item')[1].trigger('click')
     expect(wrapper.emitted('update:activeKey')?.[0]).toEqual(['2'])
     expect(wrapper.emitted('change')?.[0]).toEqual(['2'])
     wrapper.unmount()
@@ -66,8 +66,8 @@ describe('Tabs 组件式用法', () => {
       props: { activeKey: '1' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2', true)] }
     })
-    const disabledItem = wrapper.findAll('.tab-item')[1]
-    expect(disabledItem.classes()).toContain('tab-disabled')
+    const disabledItem = wrapper.findAll('.va-tab-item')[1]
+    expect(disabledItem.classes()).toContain('va-tab-disabled')
     await disabledItem.trigger('click')
     expect(wrapper.emitted('update:activeKey')).toBeUndefined()
     wrapper.unmount()
@@ -80,7 +80,7 @@ describe('Tabs 组件式用法', () => {
         default: () => [h(TabPane, { key: '1', tab: '文字' }, { default: () => 'C1', tab: () => h('b', '自定义页签') })]
       }
     })
-    expect(wrapper.find('.tab-item').text()).toBe('自定义页签')
+    expect(wrapper.find('.va-tab-item').text()).toBe('自定义页签')
     wrapper.unmount()
   })
 
@@ -94,9 +94,9 @@ describe('Tabs 组件式用法', () => {
       props: { activeKey: 'b' },
       slots: { default: () => list.map((item) => makeTab(item.id, item.label, `${item.label} 内容`)) }
     })
-    const items = wrapper.findAll('.tab-item')
+    const items = wrapper.findAll('.va-tab-item')
     expect(items.length).toBe(3)
-    expect(items[1].classes()).toContain('tab-line-active')
+    expect(items[1].classes()).toContain('va-tab-line-active')
     wrapper.unmount()
   })
 
@@ -116,12 +116,12 @@ describe('Tabs 组件式用法', () => {
       }
     })
     const wrapper = mount(Parent)
-    expect(wrapper.find('.tab-item').text()).toBe('Tab 1')
+    expect(wrapper.find('.va-tab-item').text()).toBe('Tab 1')
     label.value = 'Tab 1 改名'
     content.value = '内容改名'
     await nextTick()
-    expect(wrapper.find('.tab-item').text()).toBe('Tab 1 改名')
-    expect(wrapper.find('.tabs-content').text()).toBe('内容改名')
+    expect(wrapper.find('.va-tab-item').text()).toBe('Tab 1 改名')
+    expect(wrapper.find('.va-tabs-content').text()).toBe('内容改名')
     wrapper.unmount()
   })
 })
@@ -132,9 +132,9 @@ describe('Tabs 增强能力', () => {
       props: { defaultActiveKey: '2' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
-    expect(wrapper.findAll('.tab-item')[1].classes()).toContain('tab-line-active')
-    await wrapper.findAll('.tab-item')[0].trigger('click')
-    expect(wrapper.findAll('.tab-item')[0].classes()).toContain('tab-line-active')
+    expect(wrapper.findAll('.va-tab-item')[1].classes()).toContain('va-tab-line-active')
+    await wrapper.findAll('.va-tab-item')[0].trigger('click')
+    expect(wrapper.findAll('.va-tab-item')[0].classes()).toContain('va-tab-line-active')
     wrapper.unmount()
   })
 
@@ -143,7 +143,7 @@ describe('Tabs 增强能力', () => {
       props: { activeKey: '1' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2', true)] }
     })
-    await wrapper.findAll('.tab-item')[1].trigger('click')
+    await wrapper.findAll('.va-tab-item')[1].trigger('click')
     expect(wrapper.emitted('tabClick')?.[0]?.[0]).toBe('2')
     expect(wrapper.emitted('change')).toBeUndefined()
     wrapper.unmount()
@@ -156,9 +156,9 @@ describe('Tabs 增强能力', () => {
         default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2', true), makeTab('3', 'Tab 3', 'C3')]
       }
     })
-    await wrapper.findAll('.tab-item')[0].trigger('keydown', { key: 'ArrowRight' })
+    await wrapper.findAll('.va-tab-item')[0].trigger('keydown', { key: 'ArrowRight' })
     expect(wrapper.emitted('change')?.[0]).toEqual(['3'])
-    await wrapper.findAll('.tab-item')[2].trigger('keydown', { key: 'Home' })
+    await wrapper.findAll('.va-tab-item')[2].trigger('keydown', { key: 'Home' })
     expect(wrapper.emitted('change')?.[1]).toEqual(['1'])
     wrapper.unmount()
   })
@@ -173,7 +173,7 @@ describe('Tabs 增强能力', () => {
         ]
       }
     })
-    const closeBtn = wrapper.find('.tab-close')
+    const closeBtn = wrapper.find('.va-tab-close')
     expect(closeBtn.exists()).toBe(true)
     await closeBtn.trigger('click')
     expect(wrapper.emitted('close')?.[0]).toEqual(['1'])
@@ -189,7 +189,7 @@ describe('Tabs 增强能力', () => {
         addIcon: () => h('i', { class: 'custom-add-icon' })
       }
     })
-    const addBtn = wrapper.find('.tab-add')
+    const addBtn = wrapper.find('.va-tab-add')
     expect(addBtn.exists()).toBe(true)
     expect(addBtn.find('.custom-add-icon').exists()).toBe(true)
     await addBtn.trigger('click')
@@ -202,7 +202,7 @@ describe('Tabs 增强能力', () => {
       props: { activeKey: '1', destroyInactiveTabPane: true },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
-    const panels = wrapper.findAll('.tabs-content')
+    const panels = wrapper.findAll('.va-tabs-content')
     expect(panels.length).toBe(2)
     expect(panels[0].text()).toBe('C1')
     expect(panels[1].text()).toBe('')
@@ -214,15 +214,15 @@ describe('Tabs 增强能力', () => {
       props: { activeKey: '2' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
-    const navList = wrapper.find('.tabs-nav-list')
+    const navList = wrapper.find('.va-tabs-nav-list')
     expect(navList.attributes('role')).toBe('tablist')
     expect(navList.attributes('aria-orientation')).toBe('horizontal')
-    const items = wrapper.findAll('.tab-item')
+    const items = wrapper.findAll('.va-tab-item')
     expect(items[0].attributes('role')).toBe('tab')
     expect(items[0].attributes('aria-selected')).toBe('false')
     expect(items[1].attributes('aria-selected')).toBe('true')
     expect(items[1].attributes('tabindex')).toBe('0')
-    const panel = wrapper.findAll('.tabs-content')[1]
+    const panel = wrapper.findAll('.va-tabs-content')[1]
     expect(panel.attributes('role')).toBe('tabpanel')
     expect(panel.attributes('aria-labelledby')).toBe(items[1].attributes('id'))
     expect(items[1].attributes('aria-controls')).toBe(panel.attributes('id'))
@@ -234,14 +234,14 @@ describe('Tabs 增强能力', () => {
     const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
       this: HTMLElement
     ) {
-      return this.classList.contains('tabs-nav-list') ? 200 : 100
+      return this.classList.contains('va-tabs-nav-list') ? 200 : 100
     })
     const wrapper = mount(Tabs, {
       props: { activeKey: '1' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
     await nextTick()
-    const nav = wrapper.find('.tabs-nav-list')
+    const nav = wrapper.find('.va-tabs-nav-list')
     /** 事件构造器不带 deltaX，需显式定义后再派发 */
     const fireWheel = (deltaX: number) => {
       const wheelEvent = new WheelEvent('wheel', { bubbles: true })
@@ -261,14 +261,14 @@ describe('Tabs 增强能力', () => {
     const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
       this: HTMLElement
     ) {
-      return this.classList.contains('tabs-nav-list') ? 200 : 100
+      return this.classList.contains('va-tabs-nav-list') ? 200 : 100
     })
     const wrapper = mount(Tabs, {
       props: { activeKey: '1' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
     await nextTick()
-    const nav = wrapper.find('.tabs-nav-list')
+    const nav = wrapper.find('.va-tabs-nav-list')
     const fireWheel = (deltaY: number) => {
       const wheelEvent = new WheelEvent('wheel', { bubbles: true })
       Object.defineProperty(wheelEvent, 'deltaY', { value: deltaY })
@@ -292,11 +292,11 @@ describe('Tabs 增强能力', () => {
           h('button', { class: 'custom-bar', onClick: () => change('2') }, '自定义页签头')
       }
     })
-    expect(wrapper.find('.tabs-nav-list').exists()).toBe(false)
+    expect(wrapper.find('.va-tabs-nav-list').exists()).toBe(false)
     expect(wrapper.find('.custom-bar').exists()).toBe(true)
     await wrapper.find('.custom-bar').trigger('click')
     expect(wrapper.emitted('change')?.[0]).toEqual(['2'])
-    expect(wrapper.findAll('.tabs-content').length).toBe(2)
+    expect(wrapper.findAll('.va-tabs-content').length).toBe(2)
     wrapper.unmount()
   })
 
@@ -305,10 +305,10 @@ describe('Tabs 增强能力', () => {
       props: { activeKey: '1' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
-    const panels = wrapper.findAll('.tabs-content')
+    const panels = wrapper.findAll('.va-tabs-content')
     expect(panels[0].attributes('style')).toBeUndefined()
     expect(panels[1].attributes('style')).toContain('display: none')
-    expect(wrapper.find('.tabs-content-animated').exists()).toBe(false)
+    expect(wrapper.find('.va-tabs-content-animated').exists()).toBe(false)
     wrapper.unmount()
   })
 
@@ -320,7 +320,7 @@ describe('Tabs 增强能力', () => {
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
     await nextTick()
-    expect(wheelListenerCount(addSpy, wrapper.find('.tabs-nav-list').element)).toBe(0)
+    expect(wheelListenerCount(addSpy, wrapper.find('.va-tabs-nav-list').element)).toBe(0)
     widthSpy.mockRestore()
     addSpy.mockRestore()
     wrapper.unmount()
@@ -331,14 +331,14 @@ describe('Tabs 增强能力', () => {
     const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
       this: HTMLElement
     ) {
-      return this.classList.contains('tabs-nav-list') ? 200 : 100
+      return this.classList.contains('va-tabs-nav-list') ? 200 : 100
     })
     const wrapper = mount(Tabs, {
       props: { activeKey: '1' },
       slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
     })
     await nextTick()
-    expect(wheelListenerCount(addSpy, wrapper.find('.tabs-nav-list').element)).toBe(1)
+    expect(wheelListenerCount(addSpy, wrapper.find('.va-tabs-nav-list').element)).toBe(1)
     widthSpy.mockRestore()
     addSpy.mockRestore()
     wrapper.unmount()
@@ -351,10 +351,10 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
   it('beforeLeave 同步返回 false 时取消切换', async () => {
     const beforeLeave = vi.fn(() => false)
     const wrapper = mount(Tabs, { props: { defaultActiveKey: '1', beforeLeave }, slots: { default: twoTabs } })
-    await wrapper.findAll('.tab-item')[1].trigger('click')
+    await wrapper.findAll('.va-tab-item')[1].trigger('click')
     expect(beforeLeave).toHaveBeenCalledWith('2', '1')
     expect(wrapper.emitted('change')).toBeUndefined()
-    expect(wrapper.findAll('.tab-item')[1].classes()).not.toContain('tab-line-active')
+    expect(wrapper.findAll('.va-tab-item')[1].classes()).not.toContain('va-tab-line-active')
     wrapper.unmount()
   })
 
@@ -363,7 +363,7 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
       props: { defaultActiveKey: '1', beforeLeave: () => Promise.resolve(false) },
       slots: { default: twoTabs }
     })
-    await deny.findAll('.tab-item')[1].trigger('click')
+    await deny.findAll('.va-tab-item')[1].trigger('click')
     await flushPromises()
     expect(deny.emitted('change')).toBeUndefined()
     deny.unmount()
@@ -372,7 +372,7 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
       props: { defaultActiveKey: '1', beforeLeave: () => Promise.resolve(true) },
       slots: { default: twoTabs }
     })
-    await allow.findAll('.tab-item')[1].trigger('click')
+    await allow.findAll('.va-tab-item')[1].trigger('click')
     await flushPromises()
     expect(allow.emitted('change')?.[0]).toEqual(['2'])
     allow.unmount()
@@ -388,7 +388,7 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
       },
       slots: { default: twoTabs }
     })
-    await wrapper.findAll('.tab-item')[1].trigger('click')
+    await wrapper.findAll('.va-tab-item')[1].trigger('click')
     await flushPromises()
     expect(wrapper.emitted('change')).toBeUndefined()
     wrapper.unmount()
@@ -401,7 +401,7 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
         resolvers.push(resolve)
       })
     const wrapper = mount(Tabs, { props: { defaultActiveKey: '1', beforeLeave }, slots: { default: twoTabs } })
-    const items = wrapper.findAll('.tab-item')
+    const items = wrapper.findAll('.va-tab-item')
     await items[1].trigger('click')
     await items[1].trigger('click')
     expect(resolvers.length).toBe(2)
@@ -425,7 +425,7 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
     })
     expect(wrapper.text()).toContain('C1')
     expect(wrapper.text()).not.toContain('C2')
-    await wrapper.findAll('.tab-item')[1].trigger('click')
+    await wrapper.findAll('.va-tab-item')[1].trigger('click')
     expect(wrapper.text()).toContain('C2')
     expect(wrapper.text()).not.toContain('C1')
     wrapper.unmount()
@@ -442,9 +442,9 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
       }
     })
     expect(wrapper.text()).not.toContain('C2')
-    await wrapper.findAll('.tab-item')[1].trigger('click')
+    await wrapper.findAll('.va-tab-item')[1].trigger('click')
     expect(wrapper.text()).toContain('C2')
-    await wrapper.findAll('.tab-item')[0].trigger('click')
+    await wrapper.findAll('.va-tab-item')[0].trigger('click')
     expect(wrapper.text()).toContain('C2')
     wrapper.unmount()
   })
@@ -454,14 +454,14 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
       props: { activeKey: '1', justifyContent: 'space-between' },
       slots: { default: twoTabs }
     })
-    expect(line.find('.tabs-nav-list').attributes('style')).toContain('justify-content: space-between')
+    expect(line.find('.va-tabs-nav-list').attributes('style')).toContain('justify-content: space-between')
     line.unmount()
 
     const card = mount(Tabs, {
       props: { activeKey: '1', type: 'card', justifyContent: 'space-between' },
       slots: { default: twoTabs }
     })
-    expect(card.find('.tabs-nav-list').attributes('style') ?? '').not.toContain('justify-content')
+    expect(card.find('.va-tabs-nav-list').attributes('style') ?? '').not.toContain('justify-content')
     card.unmount()
   })
 
@@ -470,14 +470,14 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
       props: { activeKey: '1', justifyContent: 'center' },
       slots: { default: twoTabs }
     })
-    expect(line.find('.tabs-nav-list').attributes('style')).toContain('justify-content: center')
+    expect(line.find('.va-tabs-nav-list').attributes('style')).toContain('justify-content: center')
     line.unmount()
 
     const card = mount(Tabs, {
       props: { activeKey: '1', type: 'card', justifyContent: 'center' },
       slots: { default: twoTabs }
     })
-    expect(card.find('.tabs-nav-wrap').classes()).toContain('tabs-center')
+    expect(card.find('.va-tabs-nav-wrap').classes()).toContain('va-tabs-center')
     card.unmount()
   })
 
@@ -486,15 +486,15 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
     const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
       this: HTMLElement
     ) {
-      return this.classList.contains('tabs-nav-list') ? 200 : 100
+      return this.classList.contains('va-tabs-nav-list') ? 200 : 100
     })
     const wrapper = mount(Tabs, {
       props: { activeKey: '1', justifyContent: 'center' },
       slots: { default: twoTabs }
     })
     await nextTick()
-    expect(wrapper.find('.tabs-nav-wrap').classes()).not.toContain('tabs-center')
-    expect(wrapper.find('.tabs-nav-list').attributes('style') ?? '').not.toContain('justify-content')
+    expect(wrapper.find('.va-tabs-nav-wrap').classes()).not.toContain('va-tabs-center')
+    expect(wrapper.find('.va-tabs-nav-list').attributes('style') ?? '').not.toContain('justify-content')
     widthSpy.mockRestore()
     wrapper.unmount()
   })
@@ -528,15 +528,15 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
     const sizeSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(60)
     const wrapper = mount(Tabs, { props: { activeKey: '2' }, slots: { default: twoTabs } })
     await nextTick()
-    expect(wrapper.find('.tab-bar').attributes('style')).toContain('left: 100px')
+    expect(wrapper.find('.va-tab-bar').attributes('style')).toContain('left: 100px')
     distributed = true
     await wrapper.setProps({ justifyContent: 'space-between' })
     await nextTick()
-    expect(wrapper.find('.tab-bar').attributes('style')).toContain('left: 140px')
+    expect(wrapper.find('.va-tab-bar').attributes('style')).toContain('left: 140px')
     distributed = false
     await wrapper.setProps({ justifyContent: 'center' })
     await nextTick()
-    expect(wrapper.find('.tab-bar').attributes('style')).toContain('left: 100px')
+    expect(wrapper.find('.va-tab-bar').attributes('style')).toContain('left: 100px')
     leftSpy.mockRestore()
     sizeSpy.mockRestore()
     wrapper.unmount()
@@ -547,10 +547,10 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
       props: { activeKey: '1', addable: { disabled: true } },
       slots: { default: twoTabs }
     })
-    const add = wrapper.find('.tab-add')
+    const add = wrapper.find('.va-tab-add')
     expect(add.exists()).toBe(true)
     expect(add.attributes('disabled')).toBeDefined()
-    expect(add.classes()).toContain('tab-add-disabled')
+    expect(add.classes()).toContain('va-tab-add-disabled')
     await add.trigger('click')
     expect(wrapper.emitted('add')).toBeUndefined()
     wrapper.unmount()
@@ -561,8 +561,8 @@ describe('Tabs 能力对齐（beforeLeave / displayDirective / justifyContent / 
       props: { activeKey: '1', tabClass: 'my-tab', contentClass: 'my-panel' },
       slots: { default: twoTabs }
     })
-    expect(wrapper.findAll('.tab-item')[0].classes()).toContain('my-tab')
-    expect(wrapper.findAll('.tabs-content')[0].classes()).toContain('my-panel')
+    expect(wrapper.findAll('.va-tab-item')[0].classes()).toContain('my-tab')
+    expect(wrapper.findAll('.va-tabs-content')[0].classes()).toContain('my-panel')
     wrapper.unmount()
   })
 
@@ -599,9 +599,9 @@ describe('Tabs 更多下拉的对齐方位', () => {
       vi.spyOn(HTMLElement.prototype, prop, 'get').mockImplementation(function (this: HTMLElement) {
         if (prop === 'offsetLeft' || prop === 'offsetTop') {
           const index = Array.from(this.parentElement?.children ?? []).indexOf(this)
-          return this.classList.contains('tab-item') && index > 0 ? 300 : 0
+          return this.classList.contains('va-tab-item') && index > 0 ? 300 : 0
         }
-        return this.classList.contains('tabs-nav-list') ? 200 : 100
+        return this.classList.contains('va-tabs-nav-list') ? 200 : 100
       })
     const spies = [stub('offsetWidth'), stub('offsetHeight'), stub('offsetLeft'), stub('offsetTop')]
     const cases = [
@@ -617,7 +617,7 @@ describe('Tabs 更多下拉的对齐方位', () => {
         slots: { default: () => [makeTab('1', 'Tab 1', 'C1'), makeTab('2', 'Tab 2', 'C2')] }
       })
       await nextTick()
-      expect(wrapper.find('.tab-more').exists()).toBe(true)
+      expect(wrapper.find('.va-tab-more').exists()).toBe(true)
       expect(wrapper.findComponent(Dropdown).props('placement')).toBe(item.placement)
       wrapper.unmount()
     }

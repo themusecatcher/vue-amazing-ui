@@ -51,7 +51,7 @@ function customDownload(url: string, fileName?: string) {
 <template>
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
-    <Alert class="mt10 mb10" type="warning" message="关于示例图片的下载功能" show-icon>
+    <va-alert class="mt10 mb10" type="warning" message="关于示例图片的下载功能" show-icon>
       <template #description>
         <p>示例图片以 <code>cdn.jsdelivr.net</code> 为入口，默认的「下载」按钮会失效，原因如下：</p>
         <p class="mb10 mt10"
@@ -68,40 +68,41 @@ function customDownload(url: string, fileName?: string) {
           <code>download</code> 属性强制下载，不受上述限制。</p
         >
       </template>
-    </Alert>
+    </va-alert>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
+    <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
     <h2 class="mt30 mb10">多张图片预览</h2>
     <p class="mb10"
       >可循环切换图片，并支持键盘 (<code>left</code> / <code>right</code> / <code>up</code> / <code>down</code>)
       按键切换</p
     >
-    <Image :src="images" loop />
+    <va-image :src="images" loop />
     <h2 class="mt30 mb10">禁用预览</h2>
-    <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" disabled />
+    <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" disabled />
     <h2 class="mt30 mb10">自定义样式</h2>
     <p class="mb10">自定义宽高；同时图片覆盖容器；预览文本设为 <code>preview</code></p>
-    <Image :src="images" :width="[100, 200, 100, 200, 100]" :space-props="{ width: 416 }" fit="cover" loop>
+    <va-image :src="images" :width="[100, 200, 100, 200, 100]" :space-props="{ width: 416 }" fit="cover" loop>
       <template #preview>
         <p class="preview-txt">preview</p>
       </template>
-    </Image>
+    </va-image>
     <h2 class="mt30 mb10">自定义预览图片样式</h2>
-    <Image :src="images" :preview-image-style="{ background: '#fff', padding: '12px', borderRadius: '8px' }" loop />
+    <va-image :src="images" :preview-image-style="{ background: '#fff', padding: '12px', borderRadius: '8px' }" loop />
     <h2 class="mt30 mb10">自定义排列方式 & 加载中样式</h2>
-    <Image
+    <va-image
       :src="images"
       :space-props="{ width: 332, gap: 16 }"
       :spin-props="{ tip: 'loading', indicator: 'line-wheel', color: '#fadb14' }"
+      :preview-spin-props="{ tip: 'loading', indicator: 'line-wheel', color: '#fadb14' }"
       loop
     />
     <h2 class="mt30 mb10">无边框</h2>
-    <Image :src="images" :bordered="false" fit="cover" loop />
+    <va-image :src="images" :bordered="false" fit="cover" loop />
     <h2 class="mt30 mb10">相册模式</h2>
-    <Image :src="images" album loop />
+    <va-image :src="images" album loop />
     <h2 class="mt30 mb10">自定义预览配置</h2>
     <p class="mb10">更改缩放比率和最大最小缩放比例</p>
-    <Image
+    <va-image
       :zoom-ratio="0.2"
       :min-zoom-scale="0.5"
       :max-zoom-scale="2"
@@ -112,10 +113,10 @@ function customDownload(url: string, fileName?: string) {
       通过 <code>zIndex</code> 指定预览遮罩层级（预览容器取该值 <code>+ 10</code>），未传入时由
       <code>ConfigProvider</code> 的 <code>baseZIndex</code> 统一分配
     </p>
-    <Space>
-      <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/2.jpg" />
-      <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/3.jpg" :z-index="3000" />
-    </Space>
+    <va-space>
+      <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/2.jpg" />
+      <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/3.jpg" :z-index="3000" />
+    </va-space>
     <h2 class="mt30 mb10">下载配置</h2>
     <p class="mb10">
       通过 <code>downloadOptions</code> 配置内置下载策略（<code>anchor</code> / <code>iframe</code>）与打开方式 （<code
@@ -127,7 +128,7 @@ function customDownload(url: string, fileName?: string) {
       下方示例强制 <code>anchor</code> 策略并设 <code>target="_blank"</code>，跨域下
       <code>download</code> 属性失效，点击后在新窗口打开图片。
     </p>
-    <Image album :src="images" :download-options="{ strategy: 'anchor', target: '_blank' }" loop />
+    <va-image album :src="images" :download-options="{ strategy: 'anchor', target: '_blank' }" loop />
     <h2 class="mt30 mb10">自定义下载</h2>
     <p class="mb10"
       >跨域图床（如设置 <code>X-Frame-Options</code> 拒绝 <code>iframe</code> 的 CDN）下载受限时，内置
@@ -135,7 +136,7 @@ function customDownload(url: string, fileName?: string) {
       <code>customDownload</code> 提供完全自定义的下载方法。
     </p>
     <p class="mb10"> 下方示例演示了用 XHR + Blob 绕过<code>X-Frame-Options</code> 限制下载跨域图床图片 </p>
-    <Image album :src="images" :custom-download="customDownload" loop />
+    <va-image album :src="images" :custom-download="customDownload" loop />
   </div>
 </template>
 <style lang="less" scoped>

@@ -105,7 +105,7 @@ const customValue2 = ref<SegmentedProps['value']>(customOptions2[0].value)
 
 ## 基本使用
 
-<Segmented v-model:value="basicValue" :options="options" @change="onChange" />
+<va-segmented v-model:value="basicValue" :options="options" @change="onChange" />
 
 ::: details Show Code
 
@@ -120,7 +120,7 @@ const onChange = (value: string | number) => {
 }
 </script>
 <template>
-  <Segmented v-model:value="value" :options="options" @change="onChange" />
+  <va-segmented v-model:value="value" :options="options" @change="onChange" />
 </template>
 ```
 
@@ -128,10 +128,10 @@ const onChange = (value: string | number) => {
 
 ## 禁用
 
-<Space vertical>
-  <Segmented v-model:value="disabledValue" disabled :options="options" />
-  <Segmented v-model:value="value2" :options="optionsDisabled" />
-</Space>
+<va-space vertical>
+  <va-segmented v-model:value="disabledValue" disabled :options="options" />
+  <va-segmented v-model:value="value2" :options="optionsDisabled" />
+</va-space>
 
 ::: details Show Code
 
@@ -151,10 +151,10 @@ const value = ref<SegmentedProps['value']>(options[0])
 const value2 = ref<SegmentedProps['value']>('Daily')
 </script>
 <template>
-  <Space vertical>
-    <Segmented v-model:value="value" disabled :options="options" />
-    <Segmented v-model:value="value2" :options="optionsDisabled" />
-  </Space>
+  <va-space vertical>
+    <va-segmented v-model:value="value" disabled :options="options" />
+    <va-segmented v-model:value="value2" :options="optionsDisabled" />
+  </va-space>
 </template>
 ```
 
@@ -162,10 +162,10 @@ const value2 = ref<SegmentedProps['value']>('Daily')
 
 ## 动态加载数据
 
-<Space vertical>
-  <Segmented v-model:value="dynamicValue" :options="dynamicOptions" />
-  <Button type="primary" :loading="loading" :disabled="disabled" @click="loadMore">Load More</Button>
-</Space>
+<va-space vertical>
+  <va-segmented v-model:value="dynamicValue" :options="dynamicOptions" />
+  <va-button type="primary" :loading="loading" :disabled="disabled" @click="loadMore">Load More</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -187,10 +187,10 @@ const loadMore = () => {
 }
 </script>
 <template>
-  <Space vertical>
-    <Segmented v-model:value="dynamicValue" :options="dynamicOptions" />
-    <Button type="primary" :loading="loading" :disabled="disabled" @click="loadMore">Load More</Button>
-  </Space>
+  <va-space vertical>
+    <va-segmented v-model:value="dynamicValue" :options="dynamicOptions" />
+    <va-button type="primary" :loading="loading" :disabled="disabled" @click="loadMore">Load More</va-button>
+  </va-space>
 </template>
 ```
 
@@ -198,7 +198,7 @@ const loadMore = () => {
 
 ## block 分段控制器
 
-<Segmented v-model:value="blockValue" block :options="blockOptions" />
+<va-segmented v-model:value="blockValue" block :options="blockOptions" />
 
 ::: details Show Code
 
@@ -210,7 +210,7 @@ const blockOptions = reactive<string[]>(['Daily', 'Weekly', 'Monthly', 'Quarterl
 const value = ref<SegmentedProps['value']>(blockOptions[0])
 </script>
 <template>
-  <Segmented v-model:value="value" block :options="blockOptions" />
+  <va-segmented v-model:value="value" block :options="blockOptions" />
 </template>
 ```
 
@@ -218,36 +218,36 @@ const value = ref<SegmentedProps['value']>(blockOptions[0])
 
 ## 自定义渲染
 
-<Space vertical>
-  <Segmented v-model:value="customValue" :options="customOptions1">
+<va-space vertical>
+  <va-segmented v-model:value="customValue" :options="customOptions1">
     <template #label="{ label, payload = {} }">
       <div style="padding: 4px">
         <template v-if="payload.icon">
-          <Avatar :style="payload.style">
+          <va-avatar :style="payload.style">
             <template #icon>
               <component :is="payload.icon" />
             </template>
             {{ payload.content }}
-          </Avatar>
+          </va-avatar>
         </template>
         <template v-else>
-          <Avatar :src="payload.src" :style="payload.style">
+          <va-avatar :src="payload.src" :style="payload.style">
             {{ payload.content }}
-          </Avatar>
+          </va-avatar>
         </template>
         <div>{{ label }}</div>
       </div>
     </template>
-  </Segmented>
-  <Segmented v-model:value="customValue2" :options="customOptions2">
+  </va-segmented>
+  <va-segmented v-model:value="customValue2" :options="customOptions2">
     <template #label="{ payload }">
       <div style="padding: 4px 4px">
         <div>{{ payload.title }}</div>
         <div>{{ payload.subTitle }}</div>
       </div>
     </template>
-  </Segmented>
-</Space>
+  </va-segmented>
+</va-space>
 
 ::: details Show Code
 
@@ -316,36 +316,36 @@ const customOptions2 = reactive<SegmentedOption[]>([
 const customValue2 = ref<SegmentedProps['value']>(customOptions2[0].value)
 </script>
 <template>
-  <Space vertical>
-    <Segmented v-model:value="customValue" :options="customOptions1">
+  <va-space vertical>
+    <va-segmented v-model:value="customValue" :options="customOptions1">
       <template #label="{ label, payload = {} }">
         <div style="padding: 4px">
           <template v-if="payload.icon">
-            <Avatar :style="payload.style">
+            <va-avatar :style="payload.style">
               <template #icon>
                 <component :is="payload.icon" />
               </template>
               {{ payload.content }}
-            </Avatar>
+            </va-avatar>
           </template>
           <template v-else>
-            <Avatar :src="payload.src" :style="payload.style">
+            <va-avatar :src="payload.src" :style="payload.style">
               {{ payload.content }}
-            </Avatar>
+            </va-avatar>
           </template>
           <div>{{ label }}</div>
         </div>
       </template>
-    </Segmented>
-    <Segmented v-model:value="customValue2" :options="customOptions2">
+    </va-segmented>
+    <va-segmented v-model:value="customValue2" :options="customOptions2">
       <template #label="{ payload }">
         <div style="padding: 4px 4px">
           <div>{{ payload.title }}</div>
           <div>{{ payload.subTitle }}</div>
         </div>
       </template>
-    </Segmented>
-  </Space>
+    </va-segmented>
+  </va-space>
 </template>
 ```
 
@@ -353,11 +353,11 @@ const customValue2 = ref<SegmentedProps['value']>(customOptions2[0].value)
 
 ## 三种大小
 
-<Space vertical>
-  <Segmented v-model:value="sizeValue" :options="options" size="large" />
-  <Segmented v-model:value="sizeValue" :options="options" />
-  <Segmented v-model:value="sizeValue" :options="options" size="small" />
-</Space>
+<va-space vertical>
+  <va-segmented v-model:value="sizeValue" :options="options" size="large" />
+  <va-segmented v-model:value="sizeValue" :options="options" />
+  <va-segmented v-model:value="sizeValue" :options="options" size="small" />
+</va-space>
 
 ::: details Show Code
 
@@ -369,11 +369,11 @@ const options = reactive<string[]>(['Daily', 'Weekly', 'Monthly', 'Quarterly', '
 const value = ref<SegmentedProps['value']>(options[0])
 </script>
 <template>
-  <Space vertical>
-    <Segmented v-model:value="value" :options="options" size="large" />
-    <Segmented v-model:value="value" :options="options" />
-    <Segmented v-model:value="value" :options="options" size="small" />
-  </Space>
+  <va-space vertical>
+    <va-segmented v-model:value="value" :options="options" size="large" />
+    <va-segmented v-model:value="value" :options="options" />
+    <va-segmented v-model:value="value" :options="options" size="small" />
+  </va-space>
 </template>
 ```
 
@@ -391,7 +391,7 @@ const value = ref<SegmentedProps['value']>(options[0])
 | disabled | 是否禁用 | boolean | false |
 | options | 选项数据 | (string &#124; number &#124; [SegmentedOption](#segmentedoption-type))[] | [] |
 | size | 控件尺寸 | 'small' &#124; 'middle' &#124; 'large' | 'middle' |
-| value <Tag color="cyan">v-model</Tag> | 当前选中的值；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值） | string &#124; number | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 当前选中的值；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值） | string &#124; number | undefined |
 | defaultValue | 非受控初始值，未绑 `v-model:value` 时生效 | string &#124; number | undefined |
 
 ### SegmentedOption Type

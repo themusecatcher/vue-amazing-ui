@@ -189,35 +189,38 @@ defineExpose({ focus, blur })
 </script>
 <template>
   <div
-    class="input-wrap"
+    class="va-input-wrap"
     :style="`
       --input-width: ${inputWidth};
     `"
   >
-    <span v-if="showBefore" class="input-addon" :class="{ 'addon-before': showBefore }">
+    <span v-if="showBefore" class="va-input-addon" :class="{ 'va-input-addon-before': showBefore }">
       <slot name="addonBefore">{{ addonBefore }}</slot>
     </span>
     <div
-      class="input-container"
+      class="va-input-container"
       :class="[
-        `input-${size}`,
+        `va-input-${size}`,
         {
-          'input-before': showBefore,
-          'input-after': showAfter,
-          'input-disabled': disabled
+          'va-input-before': showBefore,
+          'va-input-after': showAfter,
+          'va-input-disabled': disabled
         }
       ]"
       @mouseenter="onMouseEnter"
       @mouseleave="onMouseLeave"
     >
-      <div class="input-border"></div>
-      <div class="input-border-state" :class="{ 'input-hover': inputWrapHover, 'input-focus': inputFocus }"></div>
-      <span v-if="showPrefix" class="input-prefix">
+      <div class="va-input-border"></div>
+      <div
+        class="va-input-border-state"
+        :class="{ 'va-input-hover': inputWrapHover, 'va-input-focus': inputFocus }"
+      ></div>
+      <span v-if="showPrefix" class="va-input-prefix">
         <slot name="prefix">{{ prefix }}</slot>
       </span>
       <input
         ref="inputRef"
-        class="input-item"
+        class="va-input-item"
         :type="password && !showPassword ? 'password' : 'text'"
         :value="innerValue"
         :placeholder="placeholder"
@@ -231,10 +234,15 @@ defineExpose({ focus, blur })
         @change="onChange"
         @keydown.enter.prevent="onEnter"
       />
-      <span v-if="showInputSuffix" class="input-suffix">
-        <span v-if="showClear" class="input-actions" :class="{ 'clear-hidden': !innerValue }" @click="onClear">
+      <span v-if="showInputSuffix" class="va-input-suffix">
+        <span
+          v-if="showClear"
+          class="va-input-actions"
+          :class="{ 'va-input-clear-hidden': !innerValue }"
+          @click="onClear"
+        >
           <svg
-            class="clear-svg"
+            class="va-input-clear-svg"
             focusable="false"
             data-icon="close-circle"
             width="1em"
@@ -248,10 +256,10 @@ defineExpose({ focus, blur })
             ></path>
           </svg>
         </span>
-        <span v-if="password" class="input-actions" @click="onPassword">
+        <span v-if="password" class="va-input-actions" @click="onPassword">
           <svg
             v-show="showPassword"
-            class="eye-svg"
+            class="va-input-eye-svg"
             focusable="false"
             data-icon="eye"
             width="1em"
@@ -266,7 +274,7 @@ defineExpose({ focus, blur })
           </svg>
           <svg
             v-show="!showPassword"
-            class="eye-svg"
+            class="va-input-eye-svg"
             focusable="false"
             data-icon="eye-invisible"
             width="1em"
@@ -283,26 +291,26 @@ defineExpose({ focus, blur })
             ></path>
           </svg>
         </span>
-        <span v-if="showCount" class="input-count">{{ showCountNum }}</span>
-        <span v-if="showSuffix" class="suffix-item">
+        <span v-if="showCount" class="va-input-count">{{ showCountNum }}</span>
+        <span v-if="showSuffix" class="va-input-suffix-item">
           <slot name="suffix">{{ suffix }}</slot>
         </span>
       </span>
     </div>
-    <span v-if="showAfter" class="input-addon" :class="{ 'addon-after': showAfter }">
+    <span v-if="showAfter" class="va-input-addon" :class="{ 'va-input-addon-after': showAfter }">
       <slot name="addonAfter">{{ addonAfter }}</slot>
     </span>
   </div>
 </template>
-<style lang="less" scoped>
-.input-wrap {
+<style lang="less">
+.va-input-wrap {
   width: var(--input-width);
   text-align: start;
   position: relative;
   display: inline-table;
   border-collapse: separate;
   border-spacing: 0;
-  .input-addon {
+  .va-input-addon {
     position: relative;
     padding: 0 11px;
     color: var(--va-input-text-color, var(--va-text-color-1));
@@ -318,21 +326,21 @@ defineExpose({ focus, blur })
     white-space: nowrap;
     vertical-align: middle;
     transition: all 0.3s;
-    :deep(svg) {
+    svg {
       fill: currentColor;
     }
   }
-  .addon-before {
+  .va-input-addon-before {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
     border-right: 0;
   }
-  .addon-after {
+  .va-input-addon-after {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     border-left: 0;
   }
-  .input-container {
+  .va-input-container {
     position: relative;
     font-size: 14px;
     color: var(--va-input-text-color, var(--va-text-color-1));
@@ -347,7 +355,7 @@ defineExpose({ focus, blur })
       font-size 0.2s,
       line-height 0.2s,
       border-radius 0.2s;
-    .input-border {
+    .va-input-border {
       position: absolute;
       left: 0;
       right: 0;
@@ -357,7 +365,7 @@ defineExpose({ focus, blur })
       border-radius: inherit;
       border: 1px solid var(--va-input-border-color, var(--va-border-color));
     }
-    .input-border-state {
+    .va-input-border-state {
       position: absolute;
       z-index: 1;
       left: 0;
@@ -370,23 +378,23 @@ defineExpose({ focus, blur })
       border-color: transparent;
       transition: all 0.2s;
     }
-    .input-hover {
+    .va-input-hover {
       border: 1px solid var(--va-cp-input-primary-color-hover, var(--va-primary-color-hover));
     }
-    .input-focus {
+    .va-input-focus {
       border: 1px solid var(--va-cp-input-primary-color-hover, var(--va-primary-color-hover));
       box-shadow: var(--va-cp-input-focus-shadow, var(--va-focus-shadow));
     }
-    .input-prefix {
+    .va-input-prefix {
       margin-right: 4px;
       display: inline-flex;
       flex: none;
       align-items: center;
-      :deep(svg) {
+      svg {
         fill: currentColor;
       }
     }
-    .input-item {
+    .va-input-item {
       font-size: 14px;
       color: var(--va-input-text-color, var(--va-text-color-1));
       line-height: 1.5714285714285714;
@@ -400,9 +408,9 @@ defineExpose({ focus, blur })
       text-overflow: ellipsis;
       transition: all 0.2s;
     }
-    .input-item:-webkit-autofill,
-    .input-item:-webkit-autofill:hover,
-    .input-item:-webkit-autofill:focus {
+    .va-input-item:-webkit-autofill,
+    .va-input-item:-webkit-autofill:hover,
+    .va-input-item:-webkit-autofill:focus {
       -webkit-text-fill-color: var(--va-input-text-color, var(--va-text-color-1));
       caret-color: var(--va-input-text-color, var(--va-text-color-1));
       box-shadow: 0 0 0 1000px var(--va-input-bg-color, var(--va-bg-container-color)) inset;
@@ -420,17 +428,17 @@ defineExpose({ focus, blur })
     input:-ms-input-placeholder {
       color: var(--va-input-placeholder-color, var(--va-text-color-disabled));
     }
-    .input-suffix {
+    .va-input-suffix {
       margin-left: 4px;
       display: inline-flex;
       flex: none;
       gap: 8px;
       align-items: center;
-      .input-actions {
+      .va-input-actions {
         display: inline-flex;
         align-items: center;
         cursor: pointer;
-        .clear-svg {
+        .va-input-clear-svg {
           display: inline-block;
           font-size: 12px;
           color: var(--va-text-color-disabled);
@@ -439,7 +447,7 @@ defineExpose({ focus, blur })
             color: var(--va-text-color-3);
           }
         }
-        .eye-svg {
+        .va-input-eye-svg {
           display: inline-block;
           font-size: 14px;
           color: var(--va-text-color-3);
@@ -449,60 +457,60 @@ defineExpose({ focus, blur })
           }
         }
       }
-      .clear-hidden {
+      .va-input-clear-hidden {
         visibility: hidden;
       }
-      .input-count {
+      .va-input-count {
         color: var(--va-text-color-3);
       }
-      .suffix-item {
+      .va-input-suffix-item {
         display: flex;
         flex: none;
         align-items: center;
-        :deep(svg) {
+        svg {
           fill: currentColor;
         }
       }
     }
   }
-  .input-small {
+  .va-input-small {
     padding: 1px 7px;
     border-radius: 4px;
   }
-  .input-middle {
+  .va-input-middle {
     padding: 5px 11px;
     border-radius: 6px;
   }
-  .input-large {
+  .va-input-large {
     padding: 8px 11px;
     font-size: 16px;
     line-height: 1.5;
     border-radius: 8px;
-    .input-item {
+    .va-input-item {
       font-size: 16px;
       line-height: 1.5;
     }
   }
-  .input-before {
+  .va-input-before {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
-  .input-after {
+  .va-input-after {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
-  .input-disabled {
+  .va-input-disabled {
     color: var(--va-text-color-disabled);
     background-color: var(--va-fill-color-1);
     cursor: not-allowed;
-    .input-hover {
+    .va-input-hover {
       border-color: var(--va-border-color);
     }
-    .input-focus {
+    .va-input-focus {
       border-color: var(--va-border-color);
       box-shadow: none;
     }
-    .input-item {
+    .va-input-item {
       color: var(--va-text-color-disabled);
       background-color: transparent;
       cursor: not-allowed;

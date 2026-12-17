@@ -14,16 +14,18 @@ description: 组件库的按需引入（Tree Shaking）用法与手动引入写�
 
 ```vue
 <script setup lang="ts">
-import { Button, Tag } from 'vue-amazing-ui'
+import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
 // 每个组件一个样式入口（推荐写法）：内含全局默认样式 + 组件自身样式 + 其依赖组件样式（无需手动列举）
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 </script>
 <template>
-  <Button>button</Button>
-  <Tag>tag</Tag>
+  <va-button>button</va-button>
+  <va-tag>tag</va-tag>
 </template>
 ```
+
+> 局部注册按导出名解析：`<script setup>` 中导入的绑定名可自行指定，例如 `Button as VaButton` 后模板写 `<va-button>`；不改别名直接以导出名 `Button` 作为模板标签同样有效。
 
 ### 全局注册
 
@@ -31,16 +33,18 @@ import 'vue-amazing-ui/es/tag/style'
 // main.ts
 import { createApp } from 'vue'
 import App from './App.vue'
-import { Button, Tag } from 'vue-amazing-ui'
+import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
 // 每个组件一个样式入口（推荐写法）：内含全局默认样式 + 组件自身样式 + 其依赖组件样式
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 
 const app = createApp(App)
-app.use(Button).use(Tag)
+app.use(VaButton).use(VaTag)
 app.mount('#app')
 ```
 
+> `app.use(VaButton)` 注册的全局名为 `VaButton`（模板统一写 `<va-button>`），`app.use(VaTag)` 注册 `VaTag`；组件导出名仍是 `Button` / `Tag`，导入时起别名只是为了与全局注册名保持一致，不再提供 `Button` / `Tag` 的全局名。
+>
 > 样式入口也支持（更显式的）文件写法 `import 'vue-amazing-ui/es/button/style/index.js'`。
 
 ## 自动按需引入（强烈推荐）
@@ -83,7 +87,8 @@ export default defineConfig({
       resolvers: [
         // auto import components from VueAmazingUI
         VueAmazingUIResolver({
-          cjs: false // whether use commonjs build, default false
+          cjs: false, // whether use commonjs build, default false
+          prefix: 'Va' // 组件标签前缀（PascalCase），默认 'Va'；仅作用于自动按需引入
         })
       ]
     })
@@ -95,7 +100,11 @@ export default defineConfig({
 
 ```vue
 <template>
-  <Button>button</Button>
-  <Tag>tag</Tag>
+  <va-button>button</va-button>
+  <va-tag>tag</va-tag>
 </template>
 ```
+
+> 自动按需引入的 resolver 默认只识别 `Va` 前缀的组件名（`<va-button>`）；未带前缀的 `Button` 标签不会被解析，Vue 会报 `Failed to resolve component: Button`。
+>
+> 可通过 `prefix` 选项自定义自动按需引入的标签前缀（按 PascalCase 传入，如 `prefix: 'My'` 后可写 `<MyButton>` / `<my-button>`，插件仍会按短导出名 `Button` 生成局部导入）；空串等假值回退默认 `'Va'`。该选项只影响自动按需引入：全局注册仍只注册 `VaXxx`，导出名不变，`GlobalComponents` 静态类型声明不包含自定义前缀标签，CSS 前缀仍固定为 `va-`。

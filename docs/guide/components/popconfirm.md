@@ -35,15 +35,15 @@ const placement = ref('top')
 
 ## 基本使用
 
-<Popconfirm
+<va-popconfirm
   title="Are you sure delete this task ?"
   description="This will have other effects..."
   @ok="confirm"
   @cancel="cancel"
   @open-change="openChange"
 >
-  <Button type="danger">Delete Confirm</Button>
-</Popconfirm>
+  <va-button type="danger">Delete Confirm</va-button>
+</va-popconfirm>
 
 ::: details Show Code
 
@@ -64,15 +64,15 @@ const openChange = (open: boolean) => {
 }
 </script>
 <template>
-  <Popconfirm
+  <va-popconfirm
     title="Are you sure delete this task ?"
     description="This will have other effects..."
     @ok="confirm"
     @cancel="cancel"
     @open-change="openChange"
   >
-    <Button type="danger">Delete Confirm</Button>
-  </Popconfirm>
+    <va-button type="danger">Delete Confirm</va-button>
+  </va-popconfirm>
 </template>
 ```
 
@@ -80,14 +80,14 @@ const openChange = (open: boolean) => {
 
 ## 隐藏取消按钮
 
-<Popconfirm
+<va-popconfirm
   title="It's friendly reminder ..."
   :show-cancel="false"
   icon="info"
   @ok="confirm"
 >
-  <Button type="primary">Hidden Cancel Btn</Button>
-</Popconfirm>
+  <va-button type="primary">Hidden Cancel Btn</va-button>
+</va-popconfirm>
 
 ::: details Show Code
 
@@ -101,14 +101,14 @@ const confirm = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Popconfirm
+  <va-popconfirm
     title="It's friendly reminder ..."
     :show-cancel="false"
     icon="info"
     @ok="confirm"
   >
-    <Button type="primary">Hidden Cancel Btn</Button>
-  </Popconfirm>
+    <va-button type="primary">Hidden Cancel Btn</va-button>
+  </va-popconfirm>
 </template>
 ```
 
@@ -116,7 +116,7 @@ const confirm = (e: MouseEvent) => {
 
 ## 自定义样式
 
-<Popconfirm
+<va-popconfirm
   :max-width="280"
   :show-cancel="false"
   :title-style="{ fontSize: '16px', fontWeight: 'bold', color: '#1677ff' }"
@@ -136,8 +136,8 @@ const confirm = (e: MouseEvent) => {
   <template #icon>
     <FireFilled style="color: #d4380d" />
   </template>
-  <Button type="primary">Vue Amazing UI</Button>
-</Popconfirm>
+  <va-button type="primary">Vue Amazing UI</va-button>
+</va-popconfirm>
 
 ::: details Show Code
 
@@ -156,7 +156,7 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Popconfirm
+  <va-popconfirm
     :max-width="280"
     :show-cancel="false"
     :title-style="{ fontSize: '16px', fontWeight: 'bold', color: '#1677ff' }"
@@ -176,8 +176,8 @@ const cancel = (e: MouseEvent) => {
     <template #icon>
       <FireFilled style="color: #d4380d" />
     </template>
-    <Button type="primary">Vue Amazing UI</Button>
-  </Popconfirm>
+    <va-button type="primary">Vue Amazing UI</va-button>
+  </va-popconfirm>
 </template>
 ```
 
@@ -189,20 +189,20 @@ _通过 `placement` 指定方向；复合方向（如 `topLeft`）配合 `arrowP
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     placement:
-    <Segmented v-model:value="placement" :options="placements" />
-  </Space>
-  <Popconfirm
+    <va-segmented v-model:value="placement" :options="placements" />
+  </va-space>
+  <va-popconfirm
     :placement="placement"
     title="It's friendly reminder ..."
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Adjust Placement</Button>
-  </Popconfirm>
-</Flex>
+    <va-button type="primary">Adjust Placement</va-button>
+  </va-popconfirm>
+</va-flex>
 
 ::: details Show Code
 
@@ -223,20 +223,20 @@ const placements = ['topLeft', 'top', 'topRight', 'bottomLeft', 'bottom', 'botto
 const placement = ref('top')
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       placement:
-      <Segmented v-model:value="placement" :options="placements" />
-    </Space>
-    <Popconfirm
+      <va-segmented v-model:value="placement" :options="placements" />
+    </va-space>
+    <va-popconfirm
       :placement="placement"
       title="It's friendly reminder ..."
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Adjust Placement</Button>
-    </Popconfirm>
-  </Flex>
+      <va-button type="primary">Adjust Placement</va-button>
+    </va-popconfirm>
+  </va-flex>
 </template>
 ```
 
@@ -248,14 +248,14 @@ _设置 `arrowPointAtCenter` 后，箭头将指向目标元素中心，仅当 `p
 
 <br/>
 
-<Space>
-  <Popconfirm placement="topLeft" title="Are you sure ?" @ok="confirm" @cancel="cancel">
-    <Button type="primary">Align edge</Button>
-  </Popconfirm>
-  <Popconfirm placement="topLeft" arrow-point-at-center title="Are you sure ?" @ok="confirm" @cancel="cancel">
-    <Button type="primary">Arrow points to center</Button>
-  </Popconfirm>
-</Space>
+<va-space>
+  <va-popconfirm placement="topLeft" title="Are you sure ?" @ok="confirm" @cancel="cancel">
+    <va-button type="primary">Align edge</va-button>
+  </va-popconfirm>
+  <va-popconfirm placement="topLeft" arrow-point-at-center title="Are you sure ?" @ok="confirm" @cancel="cancel">
+    <va-button type="primary">Arrow points to center</va-button>
+  </va-popconfirm>
+</va-space>
 
 ::: details Show Code
 
@@ -273,14 +273,14 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Space>
-    <Popconfirm placement="topLeft" title="Are you sure ?" @ok="confirm" @cancel="cancel">
-      <Button type="primary">Align edge</Button>
-    </Popconfirm>
-    <Popconfirm placement="topLeft" arrow-point-at-center title="Are you sure ?" @ok="confirm" @cancel="cancel">
-      <Button type="primary">Arrow points to center</Button>
-    </Popconfirm>
-  </Space>
+  <va-space>
+    <va-popconfirm placement="topLeft" title="Are you sure ?" @ok="confirm" @cancel="cancel">
+      <va-button type="primary">Align edge</va-button>
+    </va-popconfirm>
+    <va-popconfirm placement="topLeft" arrow-point-at-center title="Are you sure ?" @ok="confirm" @cancel="cancel">
+      <va-button type="primary">Arrow points to center</va-button>
+    </va-popconfirm>
+  </va-space>
 </template>
 ```
 
@@ -288,17 +288,17 @@ const cancel = (e: MouseEvent) => {
 
 ## 自定义按钮
 
-<Space>
-  <Popconfirm
+<va-space>
+  <va-popconfirm
     title="Are you sure ?"
     ok-text="Yes"
     cancel-text="No"
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="danger">Delete Confirm</Button>
-  </Popconfirm>
-  <Popconfirm
+    <va-button type="danger">Delete Confirm</va-button>
+  </va-popconfirm>
+  <va-popconfirm
     title="Are you sure ?"
     ok-text="Yes"
     :ok-props="{ ghost: true }"
@@ -307,9 +307,9 @@ const cancel = (e: MouseEvent) => {
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="danger">Delete Confirm</Button>
-  </Popconfirm>
-  <Popconfirm
+    <va-button type="danger">Delete Confirm</va-button>
+  </va-popconfirm>
+  <va-popconfirm
     title="Are you sure ?"
     ok-text="Yes"
     ok-type="danger"
@@ -318,9 +318,9 @@ const cancel = (e: MouseEvent) => {
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="danger">Delete Confirm</Button>
-  </Popconfirm>
-</Space>
+    <va-button type="danger">Delete Confirm</va-button>
+  </va-popconfirm>
+</va-space>
 
 ::: details Show Code
 
@@ -338,17 +338,17 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Space>
-    <Popconfirm
+  <va-space>
+    <va-popconfirm
       title="Are you sure ?"
       ok-text="Yes"
       cancel-text="No"
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="danger">Delete Confirm</Button>
-    </Popconfirm>
-    <Popconfirm
+      <va-button type="danger">Delete Confirm</va-button>
+    </va-popconfirm>
+    <va-popconfirm
       title="Are you sure ?"
       ok-text="Yes"
       :ok-props="{ ghost: true }"
@@ -357,9 +357,9 @@ const cancel = (e: MouseEvent) => {
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="danger">Delete Confirm</Button>
-    </Popconfirm>
-    <Popconfirm
+      <va-button type="danger">Delete Confirm</va-button>
+    </va-popconfirm>
+    <va-popconfirm
       title="Are you sure ?"
       ok-text="Yes"
       ok-type="danger"
@@ -368,9 +368,9 @@ const cancel = (e: MouseEvent) => {
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="danger">Delete Confirm</Button>
-    </Popconfirm>
-  </Space>
+      <va-button type="danger">Delete Confirm</va-button>
+    </va-popconfirm>
+  </va-space>
 </template>
 ```
 
@@ -378,39 +378,39 @@ const cancel = (e: MouseEvent) => {
 
 ## 预置四种图标
 
-<Space>
-  <Popconfirm
+<va-space>
+  <va-popconfirm
     title="Are you sure delete this task ?"
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Warning Confirm</Button>
-  </Popconfirm>
-  <Popconfirm
+    <va-button type="primary">Warning Confirm</va-button>
+  </va-popconfirm>
+  <va-popconfirm
     title="Are you sure delete this task ?"
     icon="info"
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Info Confirm</Button>
-  </Popconfirm>
-  <Popconfirm
+    <va-button type="primary">Info Confirm</va-button>
+  </va-popconfirm>
+  <va-popconfirm
     title="Are you sure delete this task ?"
     icon="success"
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Success Confirm</Button>
-  </Popconfirm>
-  <Popconfirm
+    <va-button type="primary">Success Confirm</va-button>
+  </va-popconfirm>
+  <va-popconfirm
     title="Are you sure delete this task ?"
     icon="danger"
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Danger Confirm</Button>
-  </Popconfirm>
-</Space>
+    <va-button type="primary">Danger Confirm</va-button>
+  </va-popconfirm>
+</va-space>
 
 ::: details Show Code
 
@@ -428,39 +428,39 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Space>
-    <Popconfirm
+  <va-space>
+    <va-popconfirm
       title="Are you sure delete this task ?"
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Warning Confirm</Button>
-    </Popconfirm>
-    <Popconfirm
+      <va-button type="primary">Warning Confirm</va-button>
+    </va-popconfirm>
+    <va-popconfirm
       title="Are you sure delete this task ?"
       icon="info"
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Info Confirm</Button>
-    </Popconfirm>
-    <Popconfirm
+      <va-button type="primary">Info Confirm</va-button>
+    </va-popconfirm>
+    <va-popconfirm
       title="Are you sure delete this task ?"
       icon="success"
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Success Confirm</Button>
-    </Popconfirm>
-    <Popconfirm
+      <va-button type="primary">Success Confirm</va-button>
+    </va-popconfirm>
+    <va-popconfirm
       title="Are you sure delete this task ?"
       icon="danger"
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Danger Confirm</Button>
-    </Popconfirm>
-  </Space>
+      <va-button type="primary">Danger Confirm</va-button>
+    </va-popconfirm>
+  </va-space>
 </template>
 ```
 
@@ -468,16 +468,16 @@ const cancel = (e: MouseEvent) => {
 
 ## 自定义图标
 
-<Space>
-  <Popconfirm
+<va-space>
+  <va-popconfirm
     title="Are you sure ?"
     :icon="() => h(QuestionCircleFilled, { style: 'color: #ff4d4f' })"
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="danger">Delete Confirm</Button>
-  </Popconfirm>
-  <Popconfirm
+    <va-button type="danger">Delete Confirm</va-button>
+  </va-popconfirm>
+  <va-popconfirm
     title="Are you sure ?"
     @ok="confirm"
     @cancel="cancel"
@@ -485,9 +485,9 @@ const cancel = (e: MouseEvent) => {
     <template #icon>
       <SoundFilled style="color: #faad14" />
     </template>
-    <Button type="primary">Notification Confirm</Button>
-  </Popconfirm>
-</Space>
+    <va-button type="primary">Notification Confirm</va-button>
+  </va-popconfirm>
+</va-space>
 
 ::: details Show Code
 
@@ -507,16 +507,16 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Space>
-    <Popconfirm
+  <va-space>
+    <va-popconfirm
       title="Are you sure ?"
       :icon="() => h(QuestionCircleFilled, { style: 'color: #ff4d4f' })"
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="danger">Delete Confirm</Button>
-    </Popconfirm>
-    <Popconfirm
+      <va-button type="danger">Delete Confirm</va-button>
+    </va-popconfirm>
+    <va-popconfirm
       title="Are you sure ?"
       @ok="confirm"
       @cancel="cancel"
@@ -524,9 +524,9 @@ const cancel = (e: MouseEvent) => {
       <template #icon>
         <SoundFilled style="color: #faad14" />
       </template>
-      <Button type="primary">Notification Confirm</Button>
-    </Popconfirm>
-  </Space>
+      <va-button type="primary">Notification Confirm</va-button>
+    </va-popconfirm>
+  </va-space>
 </template>
 ```
 
@@ -538,23 +538,23 @@ _默认点击触发器展开，再次点击触发器或点击浮层之外收起�
 
 <br/>
 
-<Space>
-  <Popconfirm
+<va-space>
+  <va-popconfirm
     title="It's friendly reminder ..."
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Click Me Confirm</Button>
-  </Popconfirm>
-  <Popconfirm
+    <va-button type="primary">Click Me Confirm</va-button>
+  </va-popconfirm>
+  <va-popconfirm
     title="It's friendly reminder ..."
     trigger="hover"
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Hover Me Confirm</Button>
-  </Popconfirm>
-</Space>
+    <va-button type="primary">Hover Me Confirm</va-button>
+  </va-popconfirm>
+</va-space>
 
 ::: details Show Code
 
@@ -572,23 +572,23 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Space>
-    <Popconfirm
+  <va-space>
+    <va-popconfirm
       title="It's friendly reminder ..."
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Click Me Confirm</Button>
-    </Popconfirm>
-    <Popconfirm
+      <va-button type="primary">Click Me Confirm</va-button>
+    </va-popconfirm>
+    <va-popconfirm
       title="It's friendly reminder ..."
       trigger="hover"
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Hover Me Confirm</Button>
-    </Popconfirm>
-  </Space>
+      <va-button type="primary">Hover Me Confirm</va-button>
+    </va-popconfirm>
+  </va-space>
 </template>
 ```
 
@@ -600,15 +600,15 @@ _使用 `v-model:open` 控制显隐；`openControl` 为真时 `trigger: hover` �
 
 <br/>
 
-<Space vertical :gap="12">
-  <Space>
-    <Popconfirm v-model:open="controlledOpen" title="It's friendly reminder ..." @ok="confirm" @cancel="cancel">
-      <Button>Controlled: {{ controlledOpen }}</Button>
-    </Popconfirm>
-    <Button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</Button>
-  </Space>
-  <Space>
-    <Popconfirm
+<va-space vertical :gap="12">
+  <va-space>
+    <va-popconfirm v-model:open="controlledOpen" title="It's friendly reminder ..." @ok="confirm" @cancel="cancel">
+      <va-button>Controlled: {{ controlledOpen }}</va-button>
+    </va-popconfirm>
+    <va-button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</va-button>
+  </va-space>
+  <va-space>
+    <va-popconfirm
       v-model:open="openControlOpen"
       open-control
       trigger="hover"
@@ -616,11 +616,11 @@ _使用 `v-model:open` 控制显隐；`openControl` 为真时 `trigger: hover` �
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button>Hover (openControl)</Button>
-    </Popconfirm>
-    <Button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</Button>
-  </Space>
-</Space>
+      <va-button>Hover (openControl)</va-button>
+    </va-popconfirm>
+    <va-button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</va-button>
+  </va-space>
+</va-space>
 
 ::: details Show Code
 
@@ -641,15 +641,15 @@ const controlledOpen = ref(false)
 const openControlOpen = ref(false)
 </script>
 <template>
-  <Space vertical :gap="12">
-    <Space>
-      <Popconfirm v-model:open="controlledOpen" title="It's friendly reminder ..." @ok="confirm" @cancel="cancel">
-        <Button>Controlled: {{ controlledOpen }}</Button>
-      </Popconfirm>
-      <Button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</Button>
-    </Space>
-    <Space>
-      <Popconfirm
+  <va-space vertical :gap="12">
+    <va-space>
+      <va-popconfirm v-model:open="controlledOpen" title="It's friendly reminder ..." @ok="confirm" @cancel="cancel">
+        <va-button>Controlled: {{ controlledOpen }}</va-button>
+      </va-popconfirm>
+      <va-button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</va-button>
+    </va-space>
+    <va-space>
+      <va-popconfirm
         v-model:open="openControlOpen"
         open-control
         trigger="hover"
@@ -657,11 +657,11 @@ const openControlOpen = ref(false)
         @ok="confirm"
         @cancel="cancel"
       >
-        <Button>Hover (openControl)</Button>
-      </Popconfirm>
-      <Button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</Button>
-    </Space>
-  </Space>
+        <va-button>Hover (openControl)</va-button>
+      </va-popconfirm>
+      <va-button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</va-button>
+    </va-space>
+  </va-space>
 </template>
 ```
 
@@ -669,9 +669,9 @@ const openControlOpen = ref(false)
 
 ## 自定义过渡动画时间
 
-<Popconfirm title="Transition Duration 300ms" :transition-duration="300" @ok="confirm" @cancel="cancel">
-  <Button type="primary">Transition Duration 300ms</Button>
-</Popconfirm>
+<va-popconfirm title="Transition Duration 300ms" :transition-duration="300" @ok="confirm" @cancel="cancel">
+  <va-button type="primary">Transition Duration 300ms</va-button>
+</va-popconfirm>
 
 ::: details Show Code
 
@@ -689,9 +689,9 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Popconfirm title="Transition Duration 300ms" :transition-duration="300" @ok="confirm" @cancel="cancel">
-    <Button type="primary">Transition Duration 300ms</Button>
-  </Popconfirm>
+  <va-popconfirm title="Transition Duration 300ms" :transition-duration="300" @ok="confirm" @cancel="cancel">
+    <va-button type="primary">Transition Duration 300ms</va-button>
+  </va-popconfirm>
 </template>
 ```
 
@@ -699,8 +699,8 @@ const cancel = (e: MouseEvent) => {
 
 ## 延迟显示隐藏
 
-<Space>
-  <Popconfirm
+<va-space>
+  <va-popconfirm
     :show-delay="300"
     :hide-delay="300"
     title="Are you confirm ?"
@@ -708,9 +708,9 @@ const cancel = (e: MouseEvent) => {
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Delay 300ms Confirm</Button>
-  </Popconfirm>
-  <Popconfirm
+    <va-button type="primary">Delay 300ms Confirm</va-button>
+  </va-popconfirm>
+  <va-popconfirm
     :show-delay="500"
     :hide-delay="500"
     title="Are you confirm ?"
@@ -718,9 +718,9 @@ const cancel = (e: MouseEvent) => {
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Delay 500ms Confirm</Button>
-  </Popconfirm>
-</Space>
+    <va-button type="primary">Delay 500ms Confirm</va-button>
+  </va-popconfirm>
+</va-space>
 
 ::: details Show Code
 
@@ -738,8 +738,8 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Space>
-    <Popconfirm
+  <va-space>
+    <va-popconfirm
       :show-delay="300"
       :hide-delay="300"
       title="Are you confirm ?"
@@ -747,9 +747,9 @@ const cancel = (e: MouseEvent) => {
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Delay 300ms Confirm</Button>
-    </Popconfirm>
-    <Popconfirm
+      <va-button type="primary">Delay 300ms Confirm</va-button>
+    </va-popconfirm>
+    <va-popconfirm
       :show-delay="500"
       :hide-delay="500"
       title="Are you confirm ?"
@@ -757,9 +757,9 @@ const cancel = (e: MouseEvent) => {
       @ok="confirm"
       @cancel="cancel"
     >
-      <Button type="primary">Delay 500ms Confirm</Button>
-    </Popconfirm>
-  </Space>
+      <va-button type="primary">Delay 500ms Confirm</va-button>
+    </va-popconfirm>
+  </va-space>
 </template>
 ```
 
@@ -771,14 +771,14 @@ _设置 `destroyOnHide` 后，浮层在离开动画结束时卸载 `DOM`，再�
 
 <br/>
 
-<Space>
-  <Popconfirm title="Are you sure ?" destroy-on-hide @ok="confirm" @cancel="cancel">
-    <Button type="primary">Click (destroyOnHide)</Button>
-  </Popconfirm>
-  <Popconfirm title="Are you sure ?" @ok="confirm" @cancel="cancel">
-    <Button>Click (default)</Button>
-  </Popconfirm>
-</Space>
+<va-space>
+  <va-popconfirm title="Are you sure ?" destroy-on-hide @ok="confirm" @cancel="cancel">
+    <va-button type="primary">Click (destroyOnHide)</va-button>
+  </va-popconfirm>
+  <va-popconfirm title="Are you sure ?" @ok="confirm" @cancel="cancel">
+    <va-button>Click (default)</va-button>
+  </va-popconfirm>
+</va-space>
 
 ::: details Show Code
 
@@ -796,14 +796,14 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Space>
-    <Popconfirm title="Are you sure ?" destroy-on-hide @ok="confirm" @cancel="cancel">
-      <Button type="primary">Click (destroyOnHide)</Button>
-    </Popconfirm>
-    <Popconfirm title="Are you sure ?" @ok="confirm" @cancel="cancel">
-      <Button>Click (default)</Button>
-    </Popconfirm>
-  </Space>
+  <va-space>
+    <va-popconfirm title="Are you sure ?" destroy-on-hide @ok="confirm" @cancel="cancel">
+      <va-button type="primary">Click (destroyOnHide)</va-button>
+    </va-popconfirm>
+    <va-popconfirm title="Are you sure ?" @ok="confirm" @cancel="cancel">
+      <va-button>Click (default)</va-button>
+    </va-popconfirm>
+  </va-space>
 </template>
 ```
 
@@ -811,14 +811,14 @@ const cancel = (e: MouseEvent) => {
 
 ## 隐藏箭头
 
-<Popconfirm
+<va-popconfirm
   :arrow="false"
   title="My arrow is hidden"
   @ok="confirm"
   @cancel="cancel"
 >
-  <Button type="primary">Hide Arrow Confirm</Button>
-</Popconfirm>
+  <va-button type="primary">Hide Arrow Confirm</va-button>
+</va-popconfirm>
 
 ::: details Show Code
 
@@ -836,14 +836,14 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Popconfirm
+  <va-popconfirm
     :arrow="false"
     title="My arrow is hidden"
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Hide Arrow Confirm</Button>
-  </Popconfirm>
+    <va-button type="primary">Hide Arrow Confirm</va-button>
+  </va-popconfirm>
 </template>
 ```
 
@@ -857,14 +857,14 @@ _面板语义为 `alertdialog`，可访问名称取标题；打开后焦点落�
 
 <br/>
 
-<Popconfirm
+<va-popconfirm
   title="Are you sure delete this task ?"
   description="This will have other effects..."
   @ok="confirm"
   @cancel="cancel"
 >
-  <Button type="primary">Keyboard Confirm</Button>
-</Popconfirm>
+  <va-button type="primary">Keyboard Confirm</va-button>
+</va-popconfirm>
 
 ::: details Show Code
 
@@ -882,14 +882,14 @@ const cancel = (e: MouseEvent) => {
 }
 </script>
 <template>
-  <Popconfirm
+  <va-popconfirm
     title="Are you sure delete this task ?"
     description="This will have other effects..."
     @ok="confirm"
     @cancel="cancel"
   >
-    <Button type="primary">Keyboard Confirm</Button>
-  </Popconfirm>
+    <va-button type="primary">Keyboard Confirm</va-button>
+  </va-popconfirm>
 </template>
 ```
 
@@ -924,7 +924,7 @@ const cancel = (e: MouseEvent) => {
 
 <br/>
 
-`Popconfirm` 完整继承 [Tooltip Props](./tooltip.md#tooltip-props) 及对应的 `Events` / `Methods`（类型 `PopconfirmProps` 即 `Omit<TooltipProps, …>` 叠加自有字段），`<Popconfirm trigger="hover">` 这类写法与 `<Tooltip trigger="hover">` 等价。
+`Popconfirm` 完整继承 [Tooltip Props](./tooltip.md#tooltip-props) 及对应的 `Events` / `Methods`（类型 `PopconfirmProps` 即 `Omit<TooltipProps, …>` 叠加自有字段），`<va-popconfirm trigger="hover">` 这类写法与 `<va-tooltip trigger="hover">` 等价。
 
 下表只列与 `Tooltip` 不同的部分，其余属性、事件与方法见 [文字提示 Tooltip](./tooltip.md)：
 

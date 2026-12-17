@@ -52,7 +52,7 @@ async function flush(): Promise<void> {
 
 /** 面板改由 Popup 宿主承载后，定位参照容器即宿主的 .va-popup-container（原 .auto-complete-panel-wrapper 已消失） */
 const queryWrapperEl = (): HTMLElement | null => document.querySelector('.va-popup-container')
-const queryPanel = (): HTMLElement | null => document.querySelector('.auto-complete-panel')
+const queryPanel = (): HTMLElement | null => document.querySelector('.va-auto-complete-panel')
 
 let wrapper: ReturnType<typeof mount> | null = null
 let originalGetBoundingClientRect: typeof HTMLElement.prototype.getBoundingClientRect
@@ -63,8 +63,8 @@ beforeEach(() => {
   anchorRect = domRect(400, 300, TRIGGER_WIDTH, 40)
   originalGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect
   HTMLElement.prototype.getBoundingClientRect = function getBoundingClientRect(): DOMRect {
-    if (this.classList?.contains('auto-complete-content')) return anchorRect
-    if (this.classList?.contains('auto-complete-panel')) return domRect(0, 0, panelSize.width, panelSize.height)
+    if (this.classList?.contains('va-auto-complete-content')) return anchorRect
+    if (this.classList?.contains('va-auto-complete-panel')) return domRect(0, 0, panelSize.width, panelSize.height)
     return viewportRect
   }
   originalOffsetWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth')
@@ -72,13 +72,13 @@ beforeEach(() => {
   Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
     configurable: true,
     get(this: HTMLElement): number {
-      return this.classList?.contains('auto-complete-panel') ? panelSize.width : 0
+      return this.classList?.contains('va-auto-complete-panel') ? panelSize.width : 0
     }
   })
   Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
     configurable: true,
     get(this: HTMLElement): number {
-      return this.classList?.contains('auto-complete-panel') ? panelSize.height : 0
+      return this.classList?.contains('va-auto-complete-panel') ? panelSize.height : 0
     }
   })
 })
@@ -193,7 +193,7 @@ describe('AutoComplete · 浮层字体承接', () => {
     wrapper = localWrapper
     await flush()
 
-    const anchor = document.querySelector('.auto-complete-content') as HTMLElement
+    const anchor = document.querySelector('.va-auto-complete-content') as HTMLElement
     anchor.style.fontFamily = 'Georgia'
     await localWrapper.setProps({ open: true })
     await flush()
@@ -210,7 +210,7 @@ describe('AutoComplete · 浮层字体承接', () => {
     wrapper = localWrapper
     await flush()
 
-    const anchor = document.querySelector('.auto-complete-content') as HTMLElement
+    const anchor = document.querySelector('.va-auto-complete-content') as HTMLElement
     anchor.style.fontFamily = 'monospace'
     await localWrapper.setProps({ open: false })
     await flush()
@@ -247,9 +247,9 @@ describe('AutoComplete 面板关闭时内嵌浮层收起', () => {
     await flush()
 
     const tooltipPanel = (): HTMLElement | null =>
-      document.querySelector<HTMLElement>('.auto-complete-panel .va-popup-container .va-popup-panel')
+      document.querySelector<HTMLElement>('.va-auto-complete-panel .va-popup-container .va-popup-panel')
     // 打开态：插槽内的 Tooltip 正常显示
-    ;(document.querySelector('.auto-complete-panel .tooltip-wrap') as HTMLElement).dispatchEvent(
+    ;(document.querySelector('.va-auto-complete-panel .va-tooltip-wrap') as HTMLElement).dispatchEvent(
       new MouseEvent('mouseenter')
     )
     await flush()

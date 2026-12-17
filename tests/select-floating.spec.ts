@@ -52,7 +52,7 @@ async function flush(): Promise<void> {
 
 /** 面板改由 Popup 宿主承载后，定位参照容器即宿主的 .va-popup-container（原 .select-panel-wrapper 已消失） */
 const queryWrapperEl = (): HTMLElement | null => document.querySelector('.va-popup-container')
-const queryPanel = (): HTMLElement | null => document.querySelector('.select-panel-container')
+const queryPanel = (): HTMLElement | null => document.querySelector('.va-select-panel-container')
 
 let wrapper: ReturnType<typeof mount> | null = null
 let originalGetBoundingClientRect: typeof HTMLElement.prototype.getBoundingClientRect
@@ -63,8 +63,8 @@ beforeEach(() => {
   anchorRect = domRect(400, 300, 100, 40)
   originalGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect
   HTMLElement.prototype.getBoundingClientRect = function getBoundingClientRect(): DOMRect {
-    if (this.classList?.contains('select-content-container')) return anchorRect
-    if (this.classList?.contains('select-panel-container')) return domRect(0, 0, panelSize.width, panelSize.height)
+    if (this.classList?.contains('va-select-content-container')) return anchorRect
+    if (this.classList?.contains('va-select-panel-container')) return domRect(0, 0, panelSize.width, panelSize.height)
     return viewportRect
   }
   originalOffsetWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth')
@@ -72,13 +72,13 @@ beforeEach(() => {
   Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
     configurable: true,
     get(this: HTMLElement): number {
-      return this.classList?.contains('select-panel-container') ? panelSize.width : 0
+      return this.classList?.contains('va-select-panel-container') ? panelSize.width : 0
     }
   })
   Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
     configurable: true,
     get(this: HTMLElement): number {
-      return this.classList?.contains('select-panel-container') ? panelSize.height : 0
+      return this.classList?.contains('va-select-panel-container') ? panelSize.height : 0
     }
   })
 })
@@ -112,7 +112,7 @@ async function mountAndOpen(props: Partial<SelectProps> = {}): Promise<void> {
   await flush()
   // 首帧优化：未打开前不渲染任何浮层 DOM
   expect(queryWrapperEl()).toBeNull()
-  await wrapper.find('.select-wrap').trigger('click')
+  await wrapper.find('.va-select-wrap').trigger('click')
   await flush()
 }
 
@@ -181,14 +181,14 @@ describe('Select 定位内核接入（L1 旁路）', () => {
 describe('Select 面板的公开覆盖入口（popupClassName / dropdownMenuStyle / zIndex）', () => {
   /*
    * 面板改由 Popup 宿主承载后，两层结构升级为 `.va-popup-container` + `.va-popup-panel`（面板根仍挂
-   * `select-panel-container`），`body > .xxx` / 直接子代选择器等 DOM 结构依赖会失效，故面板样式
+   * `va-select-panel-container`），`body > .xxx` / 直接子代选择器等 DOM 结构依赖会失效，故面板样式
    * 必须提供公开入口。
    */
   it('popupClassName 落在面板根元素上，且不覆盖组件自有类名', async () => {
     await mountAndOpen({ popupClassName: 'my-panel' })
     const panel = queryPanel() as HTMLElement
     expect(panel.classList.contains('my-panel')).toBe(true)
-    expect(panel.classList.contains('select-panel-container')).toBe(true)
+    expect(panel.classList.contains('va-select-panel-container')).toBe(true)
   })
 
   it('dropdownMenuStyle 在内核定位之后合并，可覆盖定位', async () => {
@@ -216,9 +216,9 @@ describe('Select · 浮层字体承接', () => {
     wrapper = localWrapper
     await flush()
 
-    const anchor = document.querySelector('.select-content-container') as HTMLElement
+    const anchor = document.querySelector('.va-select-content-container') as HTMLElement
     anchor.style.fontFamily = 'Georgia'
-    await localWrapper.find('.select-wrap').trigger('click')
+    await localWrapper.find('.va-select-wrap').trigger('click')
     await flush()
 
     expect(queryWrapperEl()?.style.fontFamily).toBe('Georgia')
@@ -226,9 +226,9 @@ describe('Select · 浮层字体承接', () => {
 
   it('每次重新展开都刷新承接值（锚点字体可变）', async () => {
     await mountAndOpen()
-    const anchor = document.querySelector('.select-content-container') as HTMLElement
+    const anchor = document.querySelector('.va-select-content-container') as HTMLElement
     anchor.style.fontFamily = 'monospace'
-    const trigger = document.querySelector('.select-wrap') as HTMLElement
+    const trigger = document.querySelector('.va-select-wrap') as HTMLElement
 
     trigger.click() // 关闭
     await flush()

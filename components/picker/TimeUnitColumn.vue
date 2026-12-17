@@ -110,32 +110,32 @@ function onCellClick(unit: PickerTimeUnit): void {
 }
 </script>
 <template>
-  <div ref="columnRef" class="picker-time-column" :class="{ 'picker-time-column-active': columnActive }">
+  <div ref="columnRef" class="va-picker-time-column" :class="{ 'va-picker-time-column-active': columnActive }">
     <Scrollbar ref="scrollbarRef">
-      <ul class="picker-time-list" role="listbox">
+      <ul class="va-picker-time-list" role="listbox">
         <template v-for="unit in units" :key="unit.value">
           <li
             v-if="!(hideDisabledOptions && unit.disabled)"
             :ref="(element) => setCellRef(unit.value, element)"
-            class="picker-time-cell"
+            class="va-picker-time-cell"
             :class="{
-              'picker-time-cell-selected': unit.value === value,
-              'picker-time-cell-disabled': unit.disabled
+              'va-picker-time-cell-selected': unit.value === value,
+              'va-picker-time-cell-disabled': unit.disabled
             }"
             role="option"
             :aria-selected="unit.value === value"
             :aria-disabled="unit.disabled"
             @click="onCellClick(unit)"
           >
-            <div class="picker-time-cell-inner">{{ unit.label }}</div>
+            <div class="va-picker-time-cell-inner">{{ unit.label }}</div>
           </li>
         </template>
       </ul>
     </Scrollbar>
   </div>
 </template>
-<style lang="less" scoped>
-.picker-time-column {
+<style lang="less">
+.va-picker-time-column {
   /* 分隔线与活动列底纹都由本列的绝对定位伪元素绘制，故须成为它们的定位祖先； */
   /* isolation 让底纹的 z-index: -1 留在本列之内，否则会沉到面板底色之下而看不见 */
   position: relative;
@@ -143,7 +143,7 @@ function onCellClick(unit: PickerTimeUnit): void {
   flex: 1 0 auto;
   width: 56px;
   margin: 4px 0;
-  :deep(.scrollbar-container) {
+  .va-scrollbar-container {
     position: relative;
     /* 滚到边界不带动页面：时间列常被触控板惯性推到顶 / 底，滚动链会带着整页跳走（与 Select 面板同一处理；
        须用 none 而非 contain —— contain 只切断滚动链，元素自身的弹性回弹仍会把列表带出滚动区露出空白） */
@@ -161,7 +161,7 @@ function onCellClick(unit: PickerTimeUnit): void {
       content: '';
     }
   }
-  &.picker-time-column-active {
+  &.va-picker-time-column-active {
     &::before {
       position: absolute;
       inset: 0 2px;
@@ -170,11 +170,11 @@ function onCellClick(unit: PickerTimeUnit): void {
       border-radius: 4px;
       content: '';
     }
-    .picker-time-cell:not(.picker-time-cell-selected) .picker-time-cell-inner:hover {
+    .va-picker-time-cell:not(.va-picker-time-cell-selected) .va-picker-time-cell-inner:hover {
       background: var(--va-fill-color-2);
     }
   }
-  .picker-time-list {
+  .va-picker-time-list {
     margin: 0;
     padding: 0;
     text-align: start;
@@ -186,10 +186,10 @@ function onCellClick(unit: PickerTimeUnit): void {
       content: '';
     }
   }
-  .picker-time-cell {
+  .va-picker-time-cell {
     margin: 0 4px;
     padding: 0;
-    .picker-time-cell-inner {
+    .va-picker-time-cell-inner {
       display: block;
       width: 48px;
       height: 28px;
@@ -203,12 +203,12 @@ function onCellClick(unit: PickerTimeUnit): void {
         background: var(--va-fill-color-1);
       }
     }
-    &.picker-time-cell-selected .picker-time-cell-inner {
+    &.va-picker-time-cell-selected .va-picker-time-cell-inner {
       background: var(--picker-primary-color-bg, var(--va-primary-bg-color));
     }
-    &.picker-time-cell-disabled {
+    &.va-picker-time-cell-disabled {
       pointer-events: none;
-      .picker-time-cell-inner {
+      .va-picker-time-cell-inner {
         color: var(--va-text-color-disabled);
         background: transparent;
         cursor: not-allowed;

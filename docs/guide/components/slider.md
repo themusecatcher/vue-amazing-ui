@@ -211,7 +211,7 @@ function formatter(value: number) {
 
 ## 基本使用
 
-<Slider v-model:value="singleValue" @change="onChange" />
+<va-slider v-model:value="singleValue" @change="onChange" />
 
 ::: details Show Code
 
@@ -227,7 +227,7 @@ function onChange(value: number | number[]) {
 }
 </script>
 <template>
-  <Slider v-model:value="singleValue" @change="onChange" />
+  <va-slider v-model:value="singleValue" @change="onChange" />
 </template>
 ```
 
@@ -235,7 +235,7 @@ function onChange(value: number | number[]) {
 
 ## 双滑块
 
-<Slider range v-model:value="doubleValue" @change="onChange" />
+<va-slider range v-model:value="doubleValue" @change="onChange" />
 
 ::: details Show Code
 
@@ -251,7 +251,7 @@ function onChange(value: number | number[]) {
 }
 </script>
 <template>
-  <Slider range v-model:value="doubleValue" @change="onChange" />
+  <va-slider range v-model:value="doubleValue" @change="onChange" />
 </template>
 ```
 
@@ -259,10 +259,10 @@ function onChange(value: number | number[]) {
 
 ## 禁用
 
-<Flex vertical gap="large">
-  <Slider v-model:value="disabledSingleValue" disabled />
-  <Slider v-model:value="disabledDoubleValue" range disabled />
-</Flex>
+<va-flex vertical gap="large">
+  <va-slider v-model:value="disabledSingleValue" disabled />
+  <va-slider v-model:value="disabledDoubleValue" range disabled />
+</va-flex>
 
 ::: details Show Code
 
@@ -273,10 +273,10 @@ const disabledSingleValue = ref<number>(20)
 const disabledDoubleValue = ref<number[]>([20, 80])
 </script>
 <template>
-  <Flex vertical gap="large">
-    <Slider v-model:value="disabledSingleValue" disabled />
-    <Slider v-model:value="disabledDoubleValue" range disabled />
-  </Flex>
+  <va-flex vertical gap="large">
+    <va-slider v-model:value="disabledSingleValue" disabled />
+    <va-slider v-model:value="disabledDoubleValue" range disabled />
+  </va-flex>
 </template>
 ```
 
@@ -284,10 +284,10 @@ const disabledDoubleValue = ref<number[]>([20, 80])
 
 ## 自定义数值范围
 
-<Flex vertical gap="large">
-  <Slider :min="-10" :max="10" v-model:value="customScaleSingleValue" />
-  <Slider :min="-10" :max="10" range v-model:value="customScaleDoubleValue" />
-</Flex>
+<va-flex vertical gap="large">
+  <va-slider :min="-10" :max="10" v-model:value="customScaleSingleValue" />
+  <va-slider :min="-10" :max="10" range v-model:value="customScaleDoubleValue" />
+</va-flex>
 
 ::: details Show Code
 
@@ -304,10 +304,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical gap="large">
-    <Slider :min="-10" :max="10" v-model:value="customScaleSingleValue" />
-    <Slider :min="-10" :max="10" range v-model:value="customScaleDoubleValue" />
-  </Flex>
+  <va-flex vertical gap="large">
+    <va-slider :min="-10" :max="10" v-model:value="customScaleSingleValue" />
+    <va-slider :min="-10" :max="10" range v-model:value="customScaleDoubleValue" />
+  </va-flex>
 </template>
 ```
 
@@ -315,10 +315,10 @@ watchEffect(() => {
 
 ## 自定义步长
 
-<Flex vertical gap="large">
-  <Slider :step="5" v-model:value="customStepSingleValue" />
-  <Slider range :step="5" v-model:value="customStepDoubleValue" />
-</Flex>
+<va-flex vertical gap="large">
+  <va-slider :step="5" v-model:value="customStepSingleValue" />
+  <va-slider range :step="5" v-model:value="customStepDoubleValue" />
+</va-flex>
 
 ::: details Show Code
 
@@ -335,10 +335,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical gap="large">
-    <Slider :step="5" v-model:value="customStepSingleValue" />
-    <Slider range :step="5" v-model:value="customStepDoubleValue" />
-  </Flex>
+  <va-flex vertical gap="large">
+    <va-slider :step="5" v-model:value="customStepSingleValue" />
+    <va-slider range :step="5" v-model:value="customStepDoubleValue" />
+  </va-flex>
 </template>
 ```
 
@@ -350,70 +350,70 @@ _使用 `marks` 属性可以添加刻度标记_
 
 <br/>
 
-<Flex vertical>
-  <Slider v-model:value="markSingleValue1" :marks="marks">
+<va-flex vertical>
+  <va-slider v-model:value="markSingleValue1" :marks="marks">
     <template #mark="{ label, value }">
       <template v-if="value === 100">
         <strong>{{ label }}</strong>
       </template>
       <template v-else>{{ label }}</template>
     </template>
-  </Slider>
-  <Slider range v-model:value="markDoubleValue1" :marks="marks">
+  </va-slider>
+  <va-slider range v-model:value="markDoubleValue1" :marks="marks">
     <template #mark="{ label, value }">
       <template v-if="value === 100">
         <strong>{{ label }}</strong>
       </template>
       <template v-else>{{ label }}</template>
     </template>
-  </Slider>
-</Flex>
+  </va-slider>
+</va-flex>
 
 <br/>
 
 _同时设置 `marks` & `step` 属性_
 
-<Flex vertical>
-  <Slider v-model:value="markSingleValue2" :marks="marks" :step="10">
+<va-flex vertical>
+  <va-slider v-model:value="markSingleValue2" :marks="marks" :step="10">
     <template #mark="{ label, value }">
       <template v-if="value === 100">
         <FireFilled />
       </template>
       <template v-else>{{ label }}</template>
     </template>
-  </Slider>
-  <Slider range v-model:value="markDoubleValue2" :marks="marks" :step="10">
+  </va-slider>
+  <va-slider range v-model:value="markDoubleValue2" :marks="marks" :step="10">
     <template #mark="{ label, value }">
       <template v-if="value === 100">
         <FireFilled />
       </template>
       <template v-else>{{ label }}</template>
     </template>
-  </Slider>
-</Flex>
+  </va-slider>
+</va-flex>
 
 <br/>
 
 _设置 `step` 为 `'mark'`，此时 `Slider` 的可选值仅有 `marks` 标记的部分_
 
-<Flex vertical>
-  <Slider v-model:value="markSingleValue3" :marks="marks" step="mark">
+<va-flex vertical>
+  <va-slider v-model:value="markSingleValue3" :marks="marks" step="mark">
     <template #mark="{ label, value }">
       <template v-if="value === 100">
         <strong>{{ label }}</strong>
       </template>
       <template v-else>{{ label }}</template>
     </template>
-  </Slider>
-  <Slider range v-model:value="markDoubleValue3" :marks="marks" step="mark">
+  </va-slider>
+  <va-slider range v-model:value="markDoubleValue3" :marks="marks" step="mark">
     <template #mark="{ label, value }">
       <template v-if="value === 100">
         <strong>{{ label }}</strong>
       </template>
       <template v-else>{{ label }}</template>
     </template>
-  </Slider>
-</Flex>
+  </va-slider>
+</va-flex>
 
 ::: details Show Code
 
@@ -460,62 +460,62 @@ watchEffect(() => {
 </script>
 <template>
   <p>使用 <code>marks</code> 属性可以添加刻度标记</p>
-  <Flex vertical>
-    <Slider v-model:value="markSingleValue1" :marks="marks">
+  <va-flex vertical>
+    <va-slider v-model:value="markSingleValue1" :marks="marks">
       <template #mark="{ label, value }">
         <template v-if="value === 100">
           <strong>{{ label }}</strong>
         </template>
         <template v-else>{{ label }}</template>
       </template>
-    </Slider>
-    <Slider range v-model:value="markDoubleValue1" :marks="marks">
+    </va-slider>
+    <va-slider range v-model:value="markDoubleValue1" :marks="marks">
       <template #mark="{ label, value }">
         <template v-if="value === 100">
           <strong>{{ label }}</strong>
         </template>
         <template v-else>{{ label }}</template>
       </template>
-    </Slider>
-  </Flex>
+    </va-slider>
+  </va-flex>
   <p>同时设置 <code>marks</code> & <code>step</code> 属性</p>
-  <Flex vertical>
-    <Slider v-model:value="markSingleValue2" :marks="marks" :step="10">
+  <va-flex vertical>
+    <va-slider v-model:value="markSingleValue2" :marks="marks" :step="10">
       <template #mark="{ label, value }">
         <template v-if="value === 100">
           <FireFilled />
         </template>
         <template v-else>{{ label }}</template>
       </template>
-    </Slider>
-    <Slider range v-model:value="markDoubleValue2" :marks="marks" :step="10">
+    </va-slider>
+    <va-slider range v-model:value="markDoubleValue2" :marks="marks" :step="10">
       <template #mark="{ label, value }">
         <template v-if="value === 100">
           <FireFilled />
         </template>
         <template v-else>{{ label }}</template>
       </template>
-    </Slider>
-  </Flex>
+    </va-slider>
+  </va-flex>
   <p>设置 <code>step</code> 为 <code>'mark'</code>，此时 <code>Slider</code> 的可选值仅有 <code>marks</code> 标记的部分</p>
-  <Flex vertical>
-    <Slider v-model:value="markSingleValue3" :marks="marks" step="mark">
+  <va-flex vertical>
+    <va-slider v-model:value="markSingleValue3" :marks="marks" step="mark">
       <template #mark="{ label, value }">
         <template v-if="value === 100">
           <strong>{{ label }}</strong>
         </template>
         <template v-else>{{ label }}</template>
       </template>
-    </Slider>
-    <Slider range v-model:value="markDoubleValue3" :marks="marks" step="mark">
+    </va-slider>
+    <va-slider range v-model:value="markDoubleValue3" :marks="marks" step="mark">
       <template #mark="{ label, value }">
         <template v-if="value === 100">
           <strong>{{ label }}</strong>
         </template>
         <template v-else>{{ label }}</template>
       </template>
-    </Slider>
-  </Flex>
+    </va-slider>
+  </va-flex>
 </template>
 ```
 
@@ -523,19 +523,19 @@ watchEffect(() => {
 
 ## 垂直模式
 
-<Space :gap="36" style="height: 300px">
-  <Slider vertical v-model:value="verticalSingleValue" />
-  <Slider range vertical v-model:value="verticalDoubleValue" />
-  <Slider vertical v-model:value="markVerticalSingleValue" :marks="marks" />
-  <Slider vertical range v-model:value="markVerticalDoubleValue1" :marks="marks" />
-  <Slider vertical range v-model:value="markVerticalDoubleValue2" :marks="verticalMarks" :step="10" />
-  <Slider vertical range v-model:value="markVerticalDoubleValue3" :marks="verticalMarks" step="mark">
+<va-space :gap="36" style="height: 300px">
+  <va-slider vertical v-model:value="verticalSingleValue" />
+  <va-slider range vertical v-model:value="verticalDoubleValue" />
+  <va-slider vertical v-model:value="markVerticalSingleValue" :marks="marks" />
+  <va-slider vertical range v-model:value="markVerticalDoubleValue1" :marks="marks" />
+  <va-slider vertical range v-model:value="markVerticalDoubleValue2" :marks="verticalMarks" :step="10" />
+  <va-slider vertical range v-model:value="markVerticalDoubleValue3" :marks="verticalMarks" step="mark">
     <template #mark="{ label, value }">
       <template v-if="isVNode(label)"> {{ value }}°C </template>
       <template v-else>{{ label }}</template>
     </template>
-  </Slider>
-</Space>
+  </va-slider>
+</va-space>
 
 ::: details Show Code
 
@@ -593,19 +593,19 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Space :gap="36" style="height: 300px">
-    <Slider vertical v-model:value="verticalSingleValue" />
-    <Slider range vertical v-model:value="verticalDoubleValue" />
-    <Slider vertical v-model:value="markVerticalSingleValue" :marks="marks" />
-    <Slider vertical range v-model:value="markVerticalDoubleValue1" :marks="marks" />
-    <Slider vertical range v-model:value="markVerticalDoubleValue2" :marks="verticalMarks" :step="10" />
-    <Slider vertical range v-model:value="markVerticalDoubleValue3" :marks="verticalMarks" step="mark">
+  <va-space :gap="36" style="height: 300px">
+    <va-slider vertical v-model:value="verticalSingleValue" />
+    <va-slider range vertical v-model:value="verticalDoubleValue" />
+    <va-slider vertical v-model:value="markVerticalSingleValue" :marks="marks" />
+    <va-slider vertical range v-model:value="markVerticalDoubleValue1" :marks="marks" />
+    <va-slider vertical range v-model:value="markVerticalDoubleValue2" :marks="verticalMarks" :step="10" />
+    <va-slider vertical range v-model:value="markVerticalDoubleValue3" :marks="verticalMarks" step="mark">
       <template #mark="{ label, value }">
         <template v-if="isVNode(label)"> {{ value }}°C </template>
         <template v-else>{{ label }}</template>
       </template>
-    </Slider>
-  </Space>
+    </va-slider>
+  </va-space>
 </template>
 ```
 
@@ -613,20 +613,20 @@ watchEffect(() => {
 
 ## 带输入框的滑块
 
-<Row :gutter="[24, 16]">
-  <Col :span="18">
-    <Slider v-model:value="inputSingleValue" />
-  </Col>
-  <Col :span="6">
-    <InputNumber v-model:value="inputSingleValue" :min="0" :max="100" />
-  </Col>
-  <Col :span="18">
-    <Slider v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
-  </Col>
-  <Col :span="6">
-    <InputNumber v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
-  </Col>
-</Row>
+<va-row :gutter="[24, 16]">
+  <va-col :span="18">
+    <va-slider v-model:value="inputSingleValue" />
+  </va-col>
+  <va-col :span="6">
+    <va-input-number v-model:value="inputSingleValue" :min="0" :max="100" />
+  </va-col>
+  <va-col :span="18">
+    <va-slider v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
+  </va-col>
+  <va-col :span="6">
+    <va-input-number v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
+  </va-col>
+</va-row>
 
 ::: details Show Code
 
@@ -643,20 +643,20 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Row :gutter="[24, 16]">
-    <Col :span="18">
-      <Slider v-model:value="inputSingleValue" />
-    </Col>
-    <Col :span="6">
-      <InputNumber v-model:value="inputSingleValue" :min="0" :max="100" />
-    </Col>
-    <Col :span="18">
-      <Slider v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
-    </Col>
-    <Col :span="6">
-      <InputNumber v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
-    </Col>
-  </Row>
+  <va-row :gutter="[24, 16]">
+    <va-col :span="18">
+      <va-slider v-model:value="inputSingleValue" />
+    </va-col>
+    <va-col :span="6">
+      <va-input-number v-model:value="inputSingleValue" :min="0" :max="100" />
+    </va-col>
+    <va-col :span="18">
+      <va-slider v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
+    </va-col>
+    <va-col :span="6">
+      <va-input-number v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
+    </va-col>
+  </va-row>
 </template>
 ```
 
@@ -664,10 +664,10 @@ watchEffect(() => {
 
 ## 格式化 tooltip
 
-<Flex vertical gap="large">
-  <Slider :format-tooltip="formatter" v-model:value="formatSingleValue" />
-  <Slider range :format-tooltip="formatter" v-model:value="formatDoubleValue" />
-</Flex>
+<va-flex vertical gap="large">
+  <va-slider :format-tooltip="formatter" v-model:value="formatSingleValue" />
+  <va-slider range :format-tooltip="formatter" v-model:value="formatDoubleValue" />
+</va-flex>
 
 ::: details Show Code
 
@@ -687,10 +687,10 @@ function formatter(value: number) {
 }
 </script>
 <template>
-  <Flex vertical gap="large">
-    <Slider :format-tooltip="formatter" v-model:value="formatSingleValue" />
-    <Slider range :format-tooltip="formatter" v-model:value="formatDoubleValue" />
-  </Flex>
+  <va-flex vertical gap="large">
+    <va-slider :format-tooltip="formatter" v-model:value="formatSingleValue" />
+    <va-slider range :format-tooltip="formatter" v-model:value="formatDoubleValue" />
+  </va-flex>
 </template>
 ```
 
@@ -698,10 +698,10 @@ function formatter(value: number) {
 
 ## 隐藏 tooltip
 
-<Flex vertical gap="large">
-  <Slider :tooltip="false" v-model:value="hideTooltipSingleValue" />
-  <Slider range :tooltip="false" v-model:value="hideTooltipDoubleValue" />
-</Flex>
+<va-flex vertical gap="large">
+  <va-slider :tooltip="false" v-model:value="hideTooltipSingleValue" />
+  <va-slider range :tooltip="false" v-model:value="hideTooltipDoubleValue" />
+</va-flex>
 
 ::: details Show Code
 
@@ -718,10 +718,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical gap="large">
-    <Slider :tooltip="false" v-model:value="hideTooltipSingleValue" />
-    <Slider range :tooltip="false" v-model:value="hideTooltipDoubleValue" />
-  </Flex>
+  <va-flex vertical gap="large">
+    <va-slider :tooltip="false" v-model:value="hideTooltipSingleValue" />
+    <va-slider range :tooltip="false" v-model:value="hideTooltipDoubleValue" />
+  </va-flex>
 </template>
 ```
 
@@ -729,10 +729,10 @@ watchEffect(() => {
 
 ## 始终显示 Tooltip
 
-<Flex vertical :gap="36">
-  <Slider tooltip-open v-model:value="tooltipOpenSingleValue" />
-  <Slider range tooltip-open v-model:value="tooltipOpenDoubleValue" />
-</Flex>
+<va-flex vertical :gap="36">
+  <va-slider tooltip-open v-model:value="tooltipOpenSingleValue" />
+  <va-slider range tooltip-open v-model:value="tooltipOpenDoubleValue" />
+</va-flex>
 
 ::: details Show Code
 
@@ -749,10 +749,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical :gap="36">
-    <Slider tooltip-open v-model:value="tooltipOpenSingleValue" />
-    <Slider range tooltip-open v-model:value="tooltipOpenDoubleValue" />
-  </Flex>
+  <va-flex vertical :gap="36">
+    <va-slider tooltip-open v-model:value="tooltipOpenSingleValue" />
+    <va-slider range tooltip-open v-model:value="tooltipOpenDoubleValue" />
+  </va-flex>
 </template>
 ```
 
@@ -763,12 +763,12 @@ watchEffect(() => {
 _默认水平模式在滑块上方、垂直模式在滑块右侧，可用 `tooltipPlacement` 指定为四个方向之一；若该方向空间不足会自动翻转到对侧_
 
 <div class="placement-rect">
-  <Slider :width="488" tooltip-placement="top" v-model:value="placementTopValue" />
+  <va-slider :width="488" tooltip-placement="top" v-model:value="placementTopValue" />
   <div class="rect-body">
-    <Slider vertical :height="120" tooltip-placement="left" v-model:value="placementLeftValue" />
-    <Slider vertical :height="120" tooltip-placement="right" v-model:value="placementRightValue" />
+    <va-slider vertical :height="120" tooltip-placement="left" v-model:value="placementLeftValue" />
+    <va-slider vertical :height="120" tooltip-placement="right" v-model:value="placementRightValue" />
   </div>
-  <Slider :width="488" tooltip-placement="bottom" v-model:value="placementBottomValue" />
+  <va-slider :width="488" tooltip-placement="bottom" v-model:value="placementBottomValue" />
 </div>
 
 <style lang="less" scoped>
@@ -802,12 +802,12 @@ const placementRightValue = ref<number>(80)
 </script>
 <template>
   <div class="placement-rect">
-    <Slider :width="488" tooltip-placement="top" v-model:value="placementTopValue" />
+    <va-slider :width="488" tooltip-placement="top" v-model:value="placementTopValue" />
     <div class="rect-body">
-      <Slider vertical :height="120" tooltip-placement="left" v-model:value="placementLeftValue" />
-      <Slider vertical :height="120" tooltip-placement="right" v-model:value="placementRightValue" />
+      <va-slider vertical :height="120" tooltip-placement="left" v-model:value="placementLeftValue" />
+      <va-slider vertical :height="120" tooltip-placement="right" v-model:value="placementRightValue" />
     </div>
-    <Slider :width="488" tooltip-placement="bottom" v-model:value="placementBottomValue" />
+    <va-slider :width="488" tooltip-placement="bottom" v-model:value="placementBottomValue" />
   </div>
 </template>
 <style lang="less" scoped>
@@ -836,11 +836,11 @@ const placementRightValue = ref<number>(80)
 
 _通过 `tooltip` 插槽自定义气泡内容（`value` 为格式化后的当前值），配合 `tooltipClass` 用外部样式类定制外观_
 
-<Slider v-model:value="customTooltipValue" tooltip-class="custom-slider-tooltip">
+<va-slider v-model:value="customTooltipValue" tooltip-class="custom-slider-tooltip">
   <template #tooltip="{ value }">
     <strong>{{ value }}</strong> °C
   </template>
-</Slider>
+</va-slider>
 
 <style lang="less">
 /* 全局样式（非 scoped）：气泡位于组件内部，scoped 选择器命中不到 */
@@ -861,11 +861,11 @@ import { ref } from 'vue'
 const customTooltipValue = ref<number>(37)
 </script>
 <template>
-  <Slider v-model:value="customTooltipValue" tooltip-class="custom-slider-tooltip">
+  <va-slider v-model:value="customTooltipValue" tooltip-class="custom-slider-tooltip">
     <template #tooltip="{ value }">
       <strong>{{ value }}</strong> °C
     </template>
-  </Slider>
+  </va-slider>
 </template>
 <style lang="less">
 .custom-slider-tooltip {
@@ -884,10 +884,10 @@ const customTooltipValue = ref<number>(37)
 
 _通过修改样式变量可以自定义滑动输入条样式、标记样式、`Tooltip` 样式_
 
-<Flex vertical gap="large">
-  <Slider :style="singleCustomStyle" v-model:value="customStyleSingleValue" />
-  <Slider :style="rangeCustomStyle" range v-model:value="customStyleDoubleValue" :marks="marks" :tooltip-style="tooltipStyle" />
-</Flex>
+<va-flex vertical gap="large">
+  <va-slider :style="singleCustomStyle" v-model:value="customStyleSingleValue" />
+  <va-slider :style="rangeCustomStyle" range v-model:value="customStyleDoubleValue" :marks="marks" :tooltip-style="tooltipStyle" />
+</va-flex>
 
 ::: details Show Code
 
@@ -948,10 +948,10 @@ watchEffect(() => {
 })
 </script>
 <template>
-  <Flex vertical gap="large">
-    <Slider :style="singleCustomStyle" v-model:value="customStyleSingleValue" />
-    <Slider :style="rangeCustomStyle" range v-model:value="customStyleDoubleValue" :marks="marks" :tooltip-style="tooltipStyle" />
-  </Flex>
+  <va-flex vertical gap="large">
+    <va-slider :style="singleCustomStyle" v-model:value="customStyleSingleValue" />
+    <va-slider :style="rangeCustomStyle" range v-model:value="customStyleDoubleValue" :marks="marks" :tooltip-style="tooltipStyle" />
+  </va-flex>
 </template>
 ```
 
@@ -980,7 +980,7 @@ watchEffect(() => {
 | tooltipClass | 自定义 `Tooltip` 类名 | string | - |
 | tooltipPlacement | `Tooltip` 弹出位置，默认为水平模式 `top`、垂直模式 `right` | 'top' &#124; 'bottom' &#124; 'left' &#124; 'right' | - |
 | formatTooltip | `Slider` 会把当前值传给 `formatTooltip`，并在 `Tooltip` 中显示 `formatTooltip` 的返回值 | (value: number) => string &#124; number | (value: number) => value |
-| value <Tag color="cyan">v-model</Tag> | 设置当前取值，`range` 为 `false` 时为单个值，否则为区间值（不传时组件自持，可用 `defaultValue` 指定初值，未传时从 `0` 起算） | number &#124; number[] | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 设置当前取值，`range` 为 `false` 时为单个值，否则为区间值（不传时组件自持，可用 `defaultValue` 指定初值，未传时从 `0` 起算） | number &#124; number[] | undefined |
 | defaultValue | 非受控时的初始取值，未绑 `v-model:value` 时生效；`range` 模式下缺省为 `[min, min]` | number &#124; number[] | undefined |
 
 ### SliderMarks Type

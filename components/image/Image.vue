@@ -167,6 +167,7 @@ async function onPreview(index: number): Promise<void> {
   rotate.value = 0
   dragX.value = 0
   dragY.value = 0
+  previewCompleted.value = []
   showPreview.value = true
   previewIndex.value = index
   await nextTick()
@@ -326,16 +327,16 @@ function onSwitchRight(): void {
 }
 </script>
 <template>
-  <div class="image-wrap" :style="``">
+  <div class="va-image-wrap" :style="``">
     <Space gap="small" v-bind="spaceProps">
       <div
         v-for="(image, index) in images"
         :key="index"
         v-show="!album || (album && index === 0)"
-        class="image-container"
+        class="va-image-container"
         :class="{
-          'image-bordered': bordered,
-          'image-hover-mask': !disabled && (imagesCompleted[index] || imagesRef[index]?.naturalWidth)
+          'va-image-bordered': bordered,
+          'va-image-hover-mask': !disabled && (imagesCompleted[index] || imagesRef[index]?.naturalWidth)
         }"
         :style="`width: ${getImageSize(props.width, index)}; height: ${getImageSize(props.height, index)};`"
       >
@@ -348,17 +349,17 @@ function onSwitchRight(): void {
         >
           <img
             ref="imagesRef"
-            class="image-item"
+            class="va-image-item"
             :style="`object-fit: ${fit};`"
             @load="onImageLoaded(index)"
             :src="image.src"
             :alt="getImageName(image)"
           />
         </Spin>
-        <div v-if="!disabled" class="image-mask" @click="onPreview(index)">
-          <div class="image-mask-info">
+        <div v-if="!disabled" class="va-image-mask" @click="onPreview(index)">
+          <div class="va-image-mask-info">
             <svg
-              class="eye-svg"
+              class="va-image-eye-svg"
               focusable="false"
               data-icon="eye"
               width="1em"
@@ -371,7 +372,7 @@ function onSwitchRight(): void {
                 d="M942.2 486.2C847.4 286.5 704.1 186 512 186c-192.2 0-335.4 100.5-430.2 300.3a60.3 60.3 0 000 51.5C176.6 737.5 319.9 838 512 838c192.2 0 335.4-100.5 430.2-300.3 7.7-16.2 7.7-35 0-51.5zM512 766c-161.3 0-279.4-81.8-362.7-254C232.6 339.8 350.7 258 512 258c161.3 0 279.4 81.8 362.7 254C791.5 684.2 673.4 766 512 766zm-4-430c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176-78.8-176-176-176zm0 288c-61.9 0-112-50.1-112-112s50.1-112 112-112 112 50.1 112 112-50.1 112-112 112z"
               ></path>
             </svg>
-            <p class="mask-pre">
+            <p class="va-image-mask-pre">
               <slot name="preview">{{ preview }}</slot>
             </p>
           </div>
@@ -379,29 +380,29 @@ function onSwitchRight(): void {
       </div>
     </Space>
     <Transition
-      name="fade"
-      enter-from-class="fade-enter"
-      enter-active-class="fade-enter"
-      enter-to-class="fade-enter fade-enter-active"
-      leave-from-class="fade-leave"
-      leave-active-class="fade-leave fade-leave-active"
-      leave-to-class="fade-leave fade-leave-active"
+      name="va-image-fade"
+      enter-from-class="va-image-fade-enter"
+      enter-active-class="va-image-fade-enter"
+      enter-to-class="va-image-fade-enter va-image-fade-enter-active"
+      leave-from-class="va-image-fade-leave"
+      leave-active-class="va-image-fade-leave va-image-fade-leave-active"
+      leave-to-class="va-image-fade-leave va-image-fade-leave-active"
     >
-      <div v-show="showPreview" class="preview-mask" :style="{ zIndex: previewZIndex }"></div>
+      <div v-show="showPreview" class="va-image-preview-mask" :style="{ zIndex: previewZIndex }"></div>
     </Transition>
     <Transition
-      name="zoom"
-      enter-from-class="zoom-enter"
-      enter-active-class="zoom-enter"
-      enter-to-class="zoom-enter zoom-enter-active"
-      leave-from-class="zoom-leave"
-      leave-active-class="zoom-leave zoom-leave-active"
-      leave-to-class="zoom-leave zoom-leave-active"
+      name="va-image-zoom"
+      enter-from-class="va-image-zoom-enter"
+      enter-active-class="va-image-zoom-enter"
+      enter-to-class="va-image-zoom-enter va-image-zoom-enter-active"
+      leave-from-class="va-image-zoom-leave"
+      leave-active-class="va-image-zoom-leave va-image-zoom-leave-active"
+      leave-to-class="va-image-zoom-leave va-image-zoom-leave-active"
     >
       <div
         v-show="showPreview"
         ref="previewRef"
-        class="preview-container"
+        class="va-image-preview-container"
         :style="{ zIndex: previewZIndex + 10 }"
         tabindex="-1"
         @click.self="onClose"
@@ -409,20 +410,22 @@ function onSwitchRight(): void {
         @keydown="onKeyboard"
         @keydown.esc="onClose"
       >
-        <div class="preview-body">
-          <div class="preview-operations">
+        <div class="va-image-preview-body">
+          <div class="va-image-preview-operations">
             <a
-              class="preview-name"
+              class="va-image-preview-name"
               :href="images[previewIndex].src"
               target="_blank"
               :title="getImageName(images[previewIndex])"
             >
               {{ getImageName(images[previewIndex]) }}
             </a>
-            <p class="preview-progress" v-show="Array.isArray(src)">{{ previewIndex + 1 }} / {{ imageAmount }}</p>
-            <div class="preview-operation" title="关闭" @click="onClose">
+            <p class="va-image-preview-progress" v-show="Array.isArray(src)"
+              >{{ previewIndex + 1 }} / {{ imageAmount }}</p
+            >
+            <div class="va-image-preview-operation" title="关闭" @click="onClose">
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 focusable="false"
                 data-icon="close"
                 width="1em"
@@ -437,13 +440,13 @@ function onSwitchRight(): void {
               </svg>
             </div>
             <div
-              class="preview-operation"
-              :class="{ 'operation-disabled': scale === maxZoomScale }"
+              class="va-image-preview-operation"
+              :class="{ 'va-image-operation-disabled': scale === maxZoomScale }"
               title="下载"
               @click="onDownload"
             >
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 focusable="false"
                 data-icon="download"
                 width="1em"
@@ -458,13 +461,13 @@ function onSwitchRight(): void {
               </svg>
             </div>
             <div
-              class="preview-operation"
-              :class="{ 'operation-disabled': scale === maxZoomScale }"
+              class="va-image-preview-operation"
+              :class="{ 'va-image-operation-disabled': scale === maxZoomScale }"
               title="放大"
               @click="onZoomin"
             >
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 focusable="false"
                 data-icon="zoom-in"
                 width="1em"
@@ -479,13 +482,13 @@ function onSwitchRight(): void {
               </svg>
             </div>
             <div
-              class="preview-operation"
-              :class="{ 'operation-disabled': scale === minZoomScale }"
+              class="va-image-preview-operation"
+              :class="{ 'va-image-operation-disabled': scale === minZoomScale }"
               title="缩小"
               @click="onZoomout"
             >
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 focusable="false"
                 data-icon="zoom-out"
                 width="1em"
@@ -499,9 +502,9 @@ function onSwitchRight(): void {
                 ></path>
               </svg>
             </div>
-            <div class="preview-operation" title="还原" @click="onResetOrigin">
+            <div class="va-image-preview-operation" title="还原" @click="onResetOrigin">
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 focusable="false"
                 data-icon="expand"
                 width="1em"
@@ -515,9 +518,9 @@ function onSwitchRight(): void {
                 ></path>
               </svg>
             </div>
-            <div class="preview-operation" title="向右旋转" @click="onClockwiseRotate">
+            <div class="va-image-preview-operation" title="向右旋转" @click="onClockwiseRotate">
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 focusable="false"
                 data-icon="rotate-right"
                 width="1em"
@@ -534,9 +537,9 @@ function onSwitchRight(): void {
                 ></path>
               </svg>
             </div>
-            <div class="preview-operation" title="向左旋转" @click="onAnticlockwiseRotate">
+            <div class="va-image-preview-operation" title="向左旋转" @click="onAnticlockwiseRotate">
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 focusable="false"
                 data-icon="rotate-left"
                 width="1em"
@@ -553,9 +556,9 @@ function onSwitchRight(): void {
                 ></path>
               </svg>
             </div>
-            <div class="preview-operation" title="水平镜像" @click="onHorizontalMirror">
+            <div class="va-image-preview-operation" title="水平镜像" @click="onHorizontalMirror">
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 focusable="false"
                 data-icon="swap"
                 width="1em"
@@ -569,9 +572,9 @@ function onSwitchRight(): void {
                 ></path>
               </svg>
             </div>
-            <div class="preview-operation" title="垂直镜像" @click="onVerticalMirror">
+            <div class="va-image-preview-operation" title="垂直镜像" @click="onVerticalMirror">
               <svg
-                class="icon-svg"
+                class="va-image-icon-svg"
                 style="transform: rotate(90deg)"
                 focusable="false"
                 data-icon="swap"
@@ -587,38 +590,44 @@ function onSwitchRight(): void {
               </svg>
             </div>
           </div>
-          <div
-            v-for="(image, index) in images"
-            :key="index"
-            v-show="previewIndex === index"
-            class="preview-image-container"
-            :style="`--image-drag-transition-duration: ${dragTransitionDuration}; transform: translate3d(${dragX}px, ${dragY}px, 0px);`"
-          >
-            <Spin
-              :spinning="!(previewCompleted[index] || previewImagesRef[index]?.naturalWidth)"
-              color="var(--va-cp-image-primary-color, var(--va-primary-color))"
-              indicator="dynamic-circle"
-              v-bind="previewSpinProps"
+          <template v-if="showPreview">
+            <div
+              v-for="(image, index) in images"
+              :key="index"
+              v-show="previewIndex === index"
+              class="va-image-preview-image-container"
+              :style="`--image-drag-transition-duration: ${dragTransitionDuration}; transform: translate3d(${dragX}px, ${dragY}px, 0px);`"
             >
-              <img
-                ref="previewImagesRef"
-                class="preview-image"
-                :style="[
-                  previewImageStyle,
-                  `transform: scale3d(${swapX * scale}, ${swapY * scale}, 1) rotate(${rotate}deg);`
-                ]"
-                @load="onPreviewLoaded(index)"
-                :src="image.src"
-                :alt="getImageName(image)"
-                @pointerdown.prevent="handlePointerDown"
-                @dblclick="resetOnDbclick ? onResetOrigin() : () => false"
-              />
-            </Spin>
-          </div>
+              <Spin
+                :spinning="!previewCompleted[index]"
+                color="var(--va-cp-image-primary-color, var(--va-primary-color))"
+                indicator="dynamic-circle"
+                v-bind="previewSpinProps"
+              >
+                <img
+                  ref="previewImagesRef"
+                  class="va-image-preview-image"
+                  :style="[
+                    previewImageStyle,
+                    `transform: scale3d(${swapX * scale}, ${swapY * scale}, 1) rotate(${rotate}deg);`
+                  ]"
+                  @load="onPreviewLoaded(index)"
+                  :src="image.src"
+                  :alt="getImageName(image)"
+                  @pointerdown.prevent="handlePointerDown"
+                  @dblclick="resetOnDbclick ? onResetOrigin() : () => false"
+                />
+              </Spin>
+            </div>
+          </template>
           <template v-if="imageAmount > 1">
-            <div class="switch-left" :class="{ 'switch-disabled': previewIndex === 0 && !loop }" @click="onSwitchLeft">
+            <div
+              class="va-image-switch-left"
+              :class="{ 'va-image-switch-disabled': previewIndex === 0 && !loop }"
+              @click="onSwitchLeft"
+            >
               <svg
-                class="switch-svg"
+                class="va-image-switch-svg"
                 focusable="false"
                 data-icon="left"
                 width="1em"
@@ -633,12 +642,12 @@ function onSwitchRight(): void {
               </svg>
             </div>
             <div
-              class="switch-right"
-              :class="{ 'switch-disabled': previewIndex === imageAmount - 1 && !loop }"
+              class="va-image-switch-right"
+              :class="{ 'va-image-switch-disabled': previewIndex === imageAmount - 1 && !loop }"
               @click="onSwitchRight"
             >
               <svg
-                class="switch-svg"
+                class="va-image-switch-svg"
                 focusable="false"
                 data-icon="right"
                 width="1em"
@@ -658,18 +667,18 @@ function onSwitchRight(): void {
     </Transition>
   </div>
 </template>
-<style lang="less" scoped>
-.fade-enter {
+<style lang="less">
+.va-image-fade-enter {
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
   opacity: 0;
   animation-timing-function: linear;
 }
-.fade-enter-active {
-  animation-name: fadeIn;
+.va-image-fade-enter-active {
+  animation-name: va-image-fade-in;
   animation-play-state: running;
-  @keyframes fadeIn {
+  @keyframes va-image-fade-in {
     0% {
       opacity: 0;
     }
@@ -678,17 +687,17 @@ function onSwitchRight(): void {
     }
   }
 }
-.fade-leave {
+.va-image-fade-leave {
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
   animation-timing-function: linear;
 }
-.fade-leave-active {
-  animation-name: fadeOut;
+.va-image-fade-leave-active {
+  animation-name: va-image-fade-out;
   animation-play-state: running;
   pointer-events: none;
-  @keyframes fadeOut {
+  @keyframes va-image-fade-out {
     0% {
       opacity: 1;
     }
@@ -697,7 +706,7 @@ function onSwitchRight(): void {
     }
   }
 }
-.zoom-enter {
+.va-image-zoom-enter {
   transform: scale(0);
   opacity: 0;
   animation-duration: 0.2s;
@@ -705,10 +714,10 @@ function onSwitchRight(): void {
   animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
   animation-play-state: paused;
 }
-.zoom-enter-active {
-  animation-name: zoomIn;
+.va-image-zoom-enter-active {
+  animation-name: va-image-zoom-in;
   animation-play-state: running;
-  @keyframes zoomIn {
+  @keyframes va-image-zoom-in {
     0% {
       transform: scale(0.2);
       opacity: 0;
@@ -719,17 +728,17 @@ function onSwitchRight(): void {
     }
   }
 }
-.zoom-leave {
+.va-image-zoom-leave {
   animation-duration: 0.2s;
   animation-fill-mode: both;
   animation-play-state: paused;
   animation-timing-function: cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.zoom-leave-active {
-  animation-name: zoomOut;
+.va-image-zoom-leave-active {
+  animation-name: va-image-zoom-out;
   animation-play-state: running;
   pointer-events: none;
-  @keyframes zoomOut {
+  @keyframes va-image-zoom-out {
     0% {
       transform: scale(1);
     }
@@ -740,29 +749,29 @@ function onSwitchRight(): void {
   }
 }
 
-.image-wrap {
+.va-image-wrap {
   display: inline-block;
-  .image-hover-mask {
+  .va-image-hover-mask {
     &:hover {
-      .image-mask {
+      .va-image-mask {
         opacity: 1;
         pointer-events: auto;
       }
     }
   }
-  .image-container {
+  .va-image-container {
     position: relative;
     display: inline-block;
     vertical-align: top;
     border-radius: 8px;
     overflow: hidden;
-    .image-item {
+    .va-image-item {
       display: inline-block;
       width: 100%;
       height: 100%;
       vertical-align: bottom;
     }
-    .image-mask {
+    .va-image-mask {
       /* top right bottom left 简写为 inset: 0 */
       /* insert 无论元素的书写模式、行内方向和文本朝向如何，其所定义的都不是逻辑偏移而是实体偏移 */
       position: absolute;
@@ -776,29 +785,30 @@ function onSwitchRight(): void {
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s;
-      .image-mask-info {
+      .va-image-mask-info {
         display: inline-flex;
         align-items: center;
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
         padding: 0 4px;
-        .eye-svg {
+        .va-image-eye-svg {
           margin-right: 4px;
           font-size: 14px;
           color: var(--va-text-color-solid);
         }
-        .mask-pre {
+        .va-image-mask-pre {
           display: inline-block;
+          margin: 0;
           color: var(--va-text-color-solid);
         }
       }
     }
   }
-  .image-bordered {
+  .va-image-bordered {
     border: 1px solid var(--va-border-color);
   }
-  .preview-mask {
+  .va-image-preview-mask {
     position: fixed;
     inset: 0;
     /* 默认层级与 useZIndex 的回退值一致；ConfigProvider 传入 baseZIndex 时由内联样式覆盖 */
@@ -806,7 +816,7 @@ function onSwitchRight(): void {
     height: 100%;
     background-color: var(--va-mask-color);
   }
-  .preview-container {
+  .va-image-preview-container {
     position: fixed;
     top: 0;
     left: 0;
@@ -818,12 +828,12 @@ function onSwitchRight(): void {
     z-index: 1080;
     height: 100%;
     text-align: center;
-    .preview-body {
+    .va-image-preview-body {
       position: absolute;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
-      .preview-operations {
+      .va-image-preview-operations {
         position: fixed;
         width: 100%;
         z-index: 9;
@@ -833,7 +843,7 @@ function onSwitchRight(): void {
         background: rgba(0, 0, 0, 0.1);
         height: 42px;
         pointer-events: auto;
-        .preview-name {
+        .va-image-preview-name {
           position: absolute;
           left: 12px;
           font-size: 14px;
@@ -848,15 +858,16 @@ function onSwitchRight(): void {
             color: var(--va-cp-image-primary-color, var(--va-primary-color));
           }
         }
-        .preview-progress {
+        .va-image-preview-progress {
           position: absolute;
           left: 50%;
+          margin: 0;
           transform: translateX(-50%);
           font-size: 14px;
           color: var(--va-text-color-solid);
           line-height: 1.57;
         }
-        .preview-operation {
+        .va-image-preview-operation {
           display: flex;
           justify-content: center;
           align-items: center;
@@ -872,30 +883,30 @@ function onSwitchRight(): void {
           &:hover {
             background: var(--va-text-color-disabled);
           }
-          .icon-svg {
+          .va-image-icon-svg {
             font-size: 18px;
             color: var(--va-text-color-solid);
           }
         }
-        .operation-disabled {
+        .va-image-operation-disabled {
           color: rgba(255, 255, 255, 0.25);
           pointer-events: none;
-          .icon-svg {
+          .va-image-icon-svg {
             color: rgba(255, 255, 255, 0.25);
           }
         }
       }
-      .preview-image-container {
+      .va-image-preview-image-container {
         position: absolute;
         z-index: 3;
         inset: 0;
         transition: transform var(--image-drag-transition-duration) cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
-        :deep(.spin-content) {
+        .va-spin-content {
           display: flex;
           justify-content: center;
           align-items: center;
         }
-        .preview-image {
+        .va-image-preview-image {
           display: inline-block;
           vertical-align: middle;
           max-width: 100%;
@@ -907,7 +918,7 @@ function onSwitchRight(): void {
           touch-action: none;
         }
       }
-      .switch-left {
+      .va-image-switch-left {
         left: 12px;
         position: fixed;
         top: 50%;
@@ -930,12 +941,12 @@ function onSwitchRight(): void {
         &:hover {
           background: rgba(0, 0, 0, 0.2);
         }
-        .switch-svg {
+        .va-image-switch-svg {
           font-size: 18px;
           color: var(--va-text-color-solid);
         }
       }
-      .switch-right {
+      .va-image-switch-right {
         right: 12px;
         position: fixed;
         top: 50%;
@@ -957,19 +968,19 @@ function onSwitchRight(): void {
         &:hover {
           background: rgba(0, 0, 0, 0.2);
         }
-        .switch-svg {
+        .va-image-switch-svg {
           font-size: 18px;
           color: var(--va-text-color-solid);
         }
       }
-      .switch-disabled {
+      .va-image-switch-disabled {
         color: rgba(255, 255, 255, 0.25);
         background: transparent;
         cursor: not-allowed;
         &:hover {
           background: transparent;
         }
-        .switch-svg {
+        .va-image-switch-svg {
           color: rgba(255, 255, 255, 0.25);
         }
       }

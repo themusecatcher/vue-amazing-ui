@@ -112,11 +112,11 @@ function queryAll(selector: string): Element[] {
 }
 
 function panelEl(): HTMLElement | null {
-  return wrapper?.element.querySelector('.dropdown-overlay') ?? null
+  return wrapper?.element.querySelector('.va-dropdown-overlay') ?? null
 }
 
 function submenuPanels(): HTMLElement[] {
-  return queryAll('.dropdown-submenu-overlay') as HTMLElement[]
+  return queryAll('.va-dropdown-submenu-overlay') as HTMLElement[]
 }
 
 describe('Dropdown · 配置式菜单渲染', () => {
@@ -124,22 +124,22 @@ describe('Dropdown · 配置式菜单渲染', () => {
     mountDropdown({ menus, open: true })
     await flush()
 
-    expect(queryAll('.dropdown-menu').length).toBe(1)
+    expect(queryAll('.va-dropdown-menu').length).toBe(1)
     // 5 个菜单项（2 普通 + 1 禁用 + 1 危险 + 1 加载中）、1 条分割线
-    expect(queryAll('.dropdown-menu-item').length).toBe(5)
-    expect(queryAll('.dropdown-menu-divider').length).toBe(1)
-    expect(queryAll('.dropdown-menu-item-disabled').length).toBe(1)
-    expect(queryAll('.dropdown-menu-item-danger').length).toBe(1)
-    expect(queryAll('.dropdown-menu-item-loading').length).toBe(1)
+    expect(queryAll('.va-dropdown-menu-item').length).toBe(5)
+    expect(queryAll('.va-dropdown-menu-divider').length).toBe(1)
+    expect(queryAll('.va-dropdown-menu-item-disabled').length).toBe(1)
+    expect(queryAll('.va-dropdown-menu-item-danger').length).toBe(1)
+    expect(queryAll('.va-dropdown-menu-item-loading').length).toBe(1)
   })
 
   it('type 为 group 时渲染分组标题与分组子项', async () => {
     mountDropdown({ menus: groupMenus, open: true })
     await flush()
 
-    expect(queryAll('.dropdown-menu-group').length).toBe(1)
-    expect(wrapper?.element.querySelector('.dropdown-menu-group-title')?.textContent?.trim()).toBe('Group 1')
-    expect(queryAll('.dropdown-menu-group-list .dropdown-menu-item').length).toBe(2)
+    expect(queryAll('.va-dropdown-menu-group').length).toBe(1)
+    expect(wrapper?.element.querySelector('.va-dropdown-menu-group-title')?.textContent?.trim()).toBe('Group 1')
+    expect(queryAll('.va-dropdown-menu-group-list .va-dropdown-menu-item').length).toBe(2)
   })
 
   it('overlay 插槽优先于 menus', async () => {
@@ -147,13 +147,13 @@ describe('Dropdown · 配置式菜单渲染', () => {
     await flush()
 
     expect(queryAll('.custom-overlay').length).toBe(1)
-    expect(queryAll('.dropdown-menu').length).toBe(0)
+    expect(queryAll('.va-dropdown-menu').length).toBe(0)
   })
 
   it('menus 为空且无 overlay 插槽时不可展开（无浮层内容时不弹出）', async () => {
     mountDropdown({ menus: [] })
     await flush()
-    await wrapper!.find('.dropdown-trigger').trigger('mouseenter')
+    await wrapper!.find('.va-dropdown-trigger').trigger('mouseenter')
     await flush()
 
     expect(panelEl()).toBeNull()
@@ -166,7 +166,7 @@ describe('Dropdown · 配置式菜单渲染', () => {
     )
     await flush()
 
-    expect(wrapper?.element.querySelector('.dropdown-menu-item-label .custom-label')?.textContent).toBe('#1')
+    expect(wrapper?.element.querySelector('.va-dropdown-menu-item-label .custom-label')?.textContent).toBe('#1')
   })
 })
 
@@ -175,13 +175,13 @@ describe('Dropdown · 递归子菜单', () => {
     mountDropdown({ menus: nestedMenus, open: true })
     await flush()
 
-    const submenuTitle = wrapper!.element.querySelector('.dropdown-menu-item-submenu .dropdown-menu-item-content')
+    const submenuTitle = wrapper!.element.querySelector('.va-dropdown-menu-item-submenu .va-dropdown-menu-item-content')
     expect(submenuTitle).not.toBeNull()
-    expect(submenuTitle?.querySelector('.dropdown-menu-item-arrow')).not.toBeNull()
+    expect(submenuTitle?.querySelector('.va-dropdown-menu-item-arrow')).not.toBeNull()
     // 回归守护：标题内容层只有一层（曾误包成两层同 class，导致内边距叠加）
-    expect(wrapper?.element.querySelectorAll('.dropdown-menu-item-submenu > .dropdown-menu-item-content').length).toBe(
-      1
-    )
+    expect(
+      wrapper?.element.querySelectorAll('.va-dropdown-menu-item-submenu > .va-dropdown-menu-item-content').length
+    ).toBe(1)
     // 未展开时子菜单面板不渲染
     expect(submenuPanels().length).toBe(0)
 
@@ -190,7 +190,7 @@ describe('Dropdown · 递归子菜单', () => {
 
     const submenuPanel = submenuPanels()[0]
     expect(submenuPanel).toBeDefined()
-    expect(submenuPanel.querySelector('.dropdown-menu-item')?.textContent).toContain('3rd menu item')
+    expect(submenuPanel.querySelector('.va-dropdown-menu-item')?.textContent).toContain('3rd menu item')
   })
 
   it('递归渲染任意层级：三级子菜单标题出现在二级面板内，展开后生成第三个浮层', async () => {
@@ -198,12 +198,13 @@ describe('Dropdown · 递归子菜单', () => {
     await flush()
 
     wrapper?.element
-      .querySelector('.dropdown-menu-item-submenu .dropdown-menu-item-content')
+      .querySelector('.va-dropdown-menu-item-submenu .va-dropdown-menu-item-content')
       ?.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
 
-    const nestedTitle = submenuPanels()[0]?.querySelector('.dropdown-menu-item-submenu .dropdown-menu-item-content') as
-      HTMLElement | undefined
+    const nestedTitle = submenuPanels()[0]?.querySelector(
+      '.va-dropdown-menu-item-submenu .va-dropdown-menu-item-content'
+    ) as HTMLElement | undefined
     expect(nestedTitle?.textContent).toContain('nested sub menu')
 
     nestedTitle?.dispatchEvent(new MouseEvent('mouseenter'))
@@ -221,7 +222,7 @@ describe('Dropdown · 递归子菜单', () => {
     await flush()
 
     wrapper?.element
-      .querySelector('.dropdown-menu-item-submenu .dropdown-menu-item-content')
+      .querySelector('.va-dropdown-menu-item-submenu .va-dropdown-menu-item-content')
       ?.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
 
@@ -232,7 +233,7 @@ describe('Dropdown · 递归子菜单', () => {
     mountDropdown({ menus: nestedMenus, open: true })
     await flush()
     wrapper?.element
-      .querySelector('.dropdown-menu-item-submenu .dropdown-menu-item-content')
+      .querySelector('.va-dropdown-menu-item-submenu .va-dropdown-menu-item-content')
       ?.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
     expect(submenuPanels().length).toBe(1)
@@ -249,7 +250,7 @@ describe('Dropdown · 菜单项点击', () => {
     const onMenuClick = vi.fn()
     mountDropdown({ menus, open: true, onMenuClick })
     await flush()
-    queryAll('.dropdown-menu-item')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    queryAll('.va-dropdown-menu-item')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
 
     expect(onMenuClick).toHaveBeenCalledTimes(1)
@@ -262,10 +263,10 @@ describe('Dropdown · 菜单项点击', () => {
     mountDropdown({ menus, open: true, onMenuClick })
     await flush()
 
-    queryAll('.dropdown-menu-item-disabled')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    queryAll('.va-dropdown-menu-item-disabled')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
     wrapper?.element
-      .querySelector('.dropdown-menu-item-loading')
-      ?.closest('.dropdown-menu-item')
+      .querySelector('.va-dropdown-menu-item-loading')
+      ?.closest('.va-dropdown-menu-item')
       ?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
 
@@ -277,12 +278,12 @@ describe('Dropdown · 菜单项点击', () => {
     mountDropdown({ menus, trigger: 'click', onOpenChange })
     await flush()
 
-    await wrapper!.find('.dropdown-trigger').trigger('click')
+    await wrapper!.find('.va-dropdown-trigger').trigger('click')
     await flush()
     expect(onOpenChange).toHaveBeenCalledTimes(1)
     expect(onOpenChange).toHaveBeenLastCalledWith(true)
 
-    queryAll('.dropdown-menu-item')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    queryAll('.va-dropdown-menu-item')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
     // 回归守护：明示「点击菜单项导致的消失不会触发 openChange」，故仍为 1 次
     expect(onOpenChange).toHaveBeenCalledTimes(1)
@@ -292,11 +293,11 @@ describe('Dropdown · 菜单项点击', () => {
     const onOpenChange = vi.fn()
     mountDropdown({ menus, open: true, onOpenChange })
     await flush()
-    queryAll('.dropdown-menu-item')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    queryAll('.va-dropdown-menu-item')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
 
     expect(onOpenChange).not.toHaveBeenCalled()
-    expect(wrapper?.element.querySelector('.dropdown-menu')).not.toBeNull()
+    expect(wrapper?.element.querySelector('.va-dropdown-menu')).not.toBeNull()
   })
 })
 
@@ -306,12 +307,12 @@ describe('Dropdown · 触发语义', () => {
     mountDropdown({ menus, trigger: 'click', onOpenChange })
     await flush()
 
-    await wrapper!.find('.dropdown-trigger').trigger('click')
+    await wrapper!.find('.va-dropdown-trigger').trigger('click')
     await flush()
     expect(onOpenChange).toHaveBeenCalledTimes(1)
     expect(onOpenChange).toHaveBeenLastCalledWith(true)
 
-    await wrapper!.find('.dropdown-trigger').trigger('click')
+    await wrapper!.find('.va-dropdown-trigger').trigger('click')
     await flush()
     expect(onOpenChange).toHaveBeenCalledTimes(2)
     expect(onOpenChange).toHaveBeenLastCalledWith(false)
@@ -321,7 +322,7 @@ describe('Dropdown · 触发语义', () => {
     const onOpenChange = vi.fn()
     mountDropdown({ menus, trigger: 'click', onOpenChange })
     await flush()
-    await wrapper!.find('.dropdown-trigger').trigger('click')
+    await wrapper!.find('.va-dropdown-trigger').trigger('click')
     await flush()
 
     // 外点判定挂在 mousedown，click 不再触发关闭
@@ -335,7 +336,7 @@ describe('Dropdown · 触发语义', () => {
     const onOpenChange = vi.fn()
     mountDropdown({ menus, mouseEnterDelay: 40, onOpenChange })
     await flush()
-    await wrapper!.find('.dropdown-trigger').trigger('mouseenter')
+    await wrapper!.find('.va-dropdown-trigger').trigger('mouseenter')
     await flush()
 
     expect(onOpenChange).not.toHaveBeenCalled()
@@ -350,8 +351,8 @@ describe('Dropdown · 触发语义', () => {
     mountDropdown({ menus, trigger: 'hover', mouseEnterDelay: 40, onOpenChange })
     await flush()
 
-    await wrapper!.find('.dropdown-trigger').trigger('mouseenter')
-    await wrapper!.find('.dropdown-trigger').trigger('mouseleave')
+    await wrapper!.find('.va-dropdown-trigger').trigger('mouseenter')
+    await wrapper!.find('.va-dropdown-trigger').trigger('mouseleave')
 
     await new Promise((resolve) => setTimeout(resolve, 60))
     await flush()
@@ -365,11 +366,11 @@ describe('Dropdown · 触发语义', () => {
     mountDropdown({ menus, trigger: ['hover', 'click'], onOpenChange })
     await flush()
 
-    await wrapper!.find('.dropdown-trigger').trigger('mouseenter')
+    await wrapper!.find('.va-dropdown-trigger').trigger('mouseenter')
     await flush()
     expect(onOpenChange).toHaveBeenLastCalledWith(true)
 
-    await wrapper!.find('.dropdown-trigger').trigger('click')
+    await wrapper!.find('.va-dropdown-trigger').trigger('click')
     await flush()
     expect(onOpenChange).toHaveBeenLastCalledWith(false)
   })
@@ -379,7 +380,7 @@ describe('Dropdown · 触发语义', () => {
     mountDropdown({ menus, trigger: 'contextmenu', onOpenChange })
     await flush()
 
-    const trigger = wrapper!.find('.dropdown-trigger').element as HTMLElement
+    const trigger = wrapper!.find('.va-dropdown-trigger').element as HTMLElement
     // jsdom 无布局：桩出触发器矩形，右键点落在触发区内偏右下
     const triggerRect = { left: 100, top: 200, right: 340, bottom: 400, width: 240, height: 200 }
     const rectSpy = vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(triggerRect as unknown as DOMRect)
@@ -406,10 +407,10 @@ describe('Dropdown · 触发语义', () => {
     const onOpenChange = vi.fn()
     mountDropdown({ menus, trigger: 'click', onOpenChange })
     await flush()
-    await wrapper!.find('.dropdown-trigger').trigger('click')
+    await wrapper!.find('.va-dropdown-trigger').trigger('click')
     await flush()
 
-    await wrapper!.find('.dropdown-trigger').trigger('keydown', { key: 'Escape' })
+    await wrapper!.find('.va-dropdown-trigger').trigger('keydown', { key: 'Escape' })
     await flush()
 
     expect(onOpenChange).toHaveBeenLastCalledWith(false)
@@ -420,9 +421,9 @@ describe('Dropdown · 触发语义', () => {
     mountDropdown({ menus, disabled: true, trigger: ['click', 'hover', 'contextmenu'], onOpenChange })
     await flush()
 
-    await wrapper!.find('.dropdown-trigger').trigger('click')
-    await wrapper!.find('.dropdown-trigger').trigger('mouseenter')
-    wrapper!.find('.dropdown-trigger').element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))
+    await wrapper!.find('.va-dropdown-trigger').trigger('click')
+    await wrapper!.find('.va-dropdown-trigger').trigger('mouseenter')
+    wrapper!.find('.va-dropdown-trigger').element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))
     await flush()
 
     expect(onOpenChange).not.toHaveBeenCalled()
@@ -433,7 +434,7 @@ describe('Dropdown · 触发语义', () => {
 describe('Dropdown · 浮层能力接线', () => {
   it('菜单宽度不小于触发器宽度（matchTriggerWidth: minWidth），contextmenu 时不拉伸', async () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-      if (this.classList.contains('dropdown-trigger')) {
+      if (this.classList.contains('va-dropdown-trigger')) {
         return { left: 200, top: 100, right: 440, bottom: 130, width: 240, height: 30, x: 200, y: 100 } as DOMRect
       }
       return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0 } as DOMRect
@@ -453,16 +454,16 @@ describe('Dropdown · 浮层能力接线', () => {
   it('arrow 为 false 时不渲染箭头，传对象形态时渲染（含 pointAtCenter 的面板让位）', async () => {
     mountDropdown({ menus, open: true, arrow: false })
     await flush()
-    expect(queryAll('.dropdown-arrow').length).toBe(0)
+    expect(queryAll('.va-dropdown-arrow').length).toBe(0)
 
     wrapper?.unmount()
     vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
-      return this.classList.contains('dropdown-trigger') ? 240 : 0
+      return this.classList.contains('va-dropdown-trigger') ? 240 : 0
     })
     mountDropdown({ menus, open: true, placement: 'bottomLeft', arrow: { pointAtCenter: true } })
     await flush()
 
-    expect(queryAll('.dropdown-arrow').length).toBe(1)
+    expect(queryAll('.va-dropdown-arrow').length).toBe(1)
     // 让位量 = 锚点半宽(120) − 箭头中心距对齐边(14)：面板左边缘内移，使箭头中心落在触发器中心
     expect(panelEl()?.style.marginLeft).toBe('106px')
   })
@@ -477,7 +478,7 @@ describe('Dropdown · 浮层能力接线', () => {
     await flush()
 
     const popup = wrapper!.findComponent(Popup)
-    expect(popup.props('transitionProps')?.name).toBe('dropdown-slide')
+    expect(popup.props('transitionProps')?.name).toBe('va-dropdown-slide')
     expect(popup.props('defaultZIndex')).toBe(1050)
     const panel = panelEl()
     expect(panel?.classList.contains('my-overlay')).toBe(true)
@@ -503,10 +504,10 @@ describe('DropdownButton', () => {
     await flush()
 
     // 根类名即 wrapper.element，querySelectorAll 不含自身，故用 find / findAll
-    expect(wrapper.find('.dropdown-button-wrap').exists()).toBe(true)
-    expect(wrapper.findAll('.dropdown-button-left').length).toBe(1)
-    expect(wrapper.findAll('.dropdown-button-right').length).toBe(1)
-    expect(wrapper.findAll('.dropdown-button-right [data-icon="ellipsis"]').length).toBe(1)
+    expect(wrapper.find('.va-dropdown-button-wrap').exists()).toBe(true)
+    expect(wrapper.findAll('.va-dropdown-button-left').length).toBe(1)
+    expect(wrapper.findAll('.va-dropdown-button-right').length).toBe(1)
+    expect(wrapper.findAll('.va-dropdown-button-right [data-icon="ellipsis"]').length).toBe(1)
   })
 
   it('#icon 插槽优先于 icon prop', async () => {
@@ -517,8 +518,8 @@ describe('DropdownButton', () => {
     })
     await flush()
 
-    expect(queryAll('.dropdown-button-right .icon-slot').length).toBe(1)
-    expect(queryAll('.dropdown-button-right .icon-prop').length).toBe(0)
+    expect(queryAll('.va-dropdown-button-right .icon-slot').length).toBe(1)
+    expect(queryAll('.va-dropdown-button-right .icon-prop').length).toBe(0)
   })
 
   it('左按钮 loading 时右按钮同步置灰', async () => {
@@ -529,7 +530,7 @@ describe('DropdownButton', () => {
     })
     await flush()
 
-    expect(wrapper.find('.dropdown-button-wrap.dropdown-button-loading').exists()).toBe(true)
+    expect(wrapper.find('.va-dropdown-button-wrap.va-dropdown-button-loading').exists()).toBe(true)
   })
 
   it('展开态只透传一次 openChange / update:open（回归守护：曾因同时监听两个事件而重复透传）', async () => {
@@ -540,7 +541,7 @@ describe('DropdownButton', () => {
     })
     await flush()
 
-    await wrapper.find('.dropdown-trigger').trigger('click')
+    await wrapper.find('.va-dropdown-trigger').trigger('click')
     await flush()
 
     expect(wrapper.emitted('openChange')?.length).toBe(1)

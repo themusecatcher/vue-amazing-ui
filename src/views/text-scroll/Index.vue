@@ -71,28 +71,28 @@ const state = reactive({
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">水平文字滚动</h2>
-    <TextScroll :items="scrollItems" @click="onClick" />
+    <va-text-scroll :items="scrollItems" @click="onClick" />
     <h2 class="mt30 mb10">垂直文字滚动</h2>
-    <TextScroll vertical :items="scrollItems" @click="onClick" />
+    <va-text-scroll vertical :items="scrollItems" @click="onClick" />
     <h2 class="mt30 mb10">单条文字滚动</h2>
-    <Flex vertical>
-      <TextScroll
+    <va-flex vertical>
+      <va-text-scroll
         :items="singleItem"
         single
         :width="300"
         :item-style="{ fontSize: '24px', fontWeight: 600, color: 'darkred' }"
         @click="onClick"
       />
-      <TextScroll
+      <va-text-scroll
         :items="[singleItem]"
         vertical
         :width="300"
         :item-style="{ fontSize: '24px', fontWeight: 600, color: 'darkred' }"
         @click="onClick"
       />
-    </Flex>
+    </va-flex>
     <h2 class="mt30 mb10">自定义样式</h2>
-    <TextScroll
+    <va-text-scroll
       style="background-color: #e6f4ff; border-radius: 12px"
       :items="scrollItems"
       :item-style="{ fontSize: '20px', fontWeight: 500, color: '#FF9800' }"
@@ -100,133 +100,139 @@ const state = reactive({
       @click="onClick"
     />
     <h2 class="mt30 mb10">链接悬浮色</h2>
-    <TextScroll :items="scrollItems" href-hover-color="#ff6900" @click="onClick" />
+    <va-text-scroll :items="scrollItems" href-hover-color="#ff6900" @click="onClick" />
     <h2 class="mt30 mb10">展示条数和间距</h2>
-    <Flex vertical>
-      <TextScroll :items="scrollItems" :amount="3" :gap="30" @click="onClick" />
-      <TextScroll :items="scrollItems" :amount="false" :gap="30" @click="onClick" />
-    </Flex>
+    <va-flex vertical>
+      <va-text-scroll :items="scrollItems" :amount="3" :gap="30" @click="onClick" />
+      <va-text-scroll :items="scrollItems" :amount="false" :gap="30" @click="onClick" />
+    </va-flex>
     <h2 class="mt30 mb10">滚动速度</h2>
-    <Flex vertical>
-      <TextScroll :items="scrollItems" :speed="72" @click="onClick" />
-      <TextScroll :items="scrollItems" vertical :duration="800" :interval="2000" @click="onClick" />
-    </Flex>
+    <va-flex vertical>
+      <va-text-scroll :items="scrollItems" :speed="72" @click="onClick" />
+      <va-text-scroll :items="scrollItems" vertical :duration="800" :interval="2000" @click="onClick" />
+    </va-flex>
     <h2 class="mt30 mb10">文本省略弹出提示</h2>
-    <Flex vertical>
-      <TextScroll :items="scrollItems" ellipsis pause-on-mouse-enter @click="onClick" />
-      <TextScroll :items="scrollItems" ellipsis pause-on-mouse-enter vertical @click="onClick" />
-    </Flex>
+    <va-flex vertical>
+      <va-text-scroll :items="scrollItems" ellipsis pause-on-mouse-enter @click="onClick" />
+      <va-text-scroll :items="scrollItems" ellipsis pause-on-mouse-enter vertical @click="onClick" />
+    </va-flex>
     <h2 class="mt30 mb10">鼠标移入暂停</h2>
-    <Flex vertical>
-      <TextScroll :items="scrollItems" pause-on-mouse-enter @click="onClick" />
-      <TextScroll :items="scrollItems" vertical pause-on-mouse-enter @click="onClick" />
-    </Flex>
+    <va-flex vertical>
+      <va-text-scroll :items="scrollItems" pause-on-mouse-enter @click="onClick" />
+      <va-text-scroll :items="scrollItems" vertical pause-on-mouse-enter @click="onClick" />
+    </va-flex>
     <h2 class="mt30 mb10">使用 Methods</h2>
-    <Flex vertical>
-      <Space vertical>
-        <Space align="center">
+    <va-flex vertical>
+      <va-space vertical>
+        <va-space align="center">
           vertical:
-          <Switch v-model:value="vertical" />
+          <va-switch v-model:value="vertical" />
           ellipsis:
-          <Switch v-model:value="ellipsis" />
-        </Space>
-        <Space>
-          <Button type="primary" :disabled="disabled" @click="handleStart">开始</Button>
-          <Button @click="handleStop">暂停</Button>
-          <Button type="primary" ghost @click="handleReset">重置</Button>
-        </Space>
-      </Space>
-      <TextScroll ref="textScrollRef" :vertical="vertical" :ellipsis="ellipsis" :items="scrollItems" @click="onClick" />
-    </Flex>
+          <va-switch v-model:value="ellipsis" />
+        </va-space>
+        <va-space>
+          <va-button type="primary" :disabled="disabled" @click="handleStart">开始</va-button>
+          <va-button @click="handleStop">暂停</va-button>
+          <va-button type="primary" ghost @click="handleReset">重置</va-button>
+        </va-space>
+      </va-space>
+      <va-text-scroll
+        ref="textScrollRef"
+        :vertical="vertical"
+        :ellipsis="ellipsis"
+        :items="scrollItems"
+        @click="onClick"
+      />
+    </va-flex>
     <h2 class="mt30 mb10">文字滚动配置器</h2>
-    <Flex vertical>
-      <Row :gutter="[24, 12]">
-        <Col :span="6">
-          <Flex gap="small" vertical>
+    <va-flex vertical>
+      <va-row :gutter="[24, 12]">
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             height:
-            <Slider v-model:value="state.height" :min="6" :max="180" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-slider v-model:value="state.height" :min="6" :max="180" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             fontSize:
-            <Slider v-model:value="state.fontSize" :min="6" :max="180" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-slider v-model:value="state.fontSize" :min="6" :max="180" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             fontWeight:
-            <InputNumber v-model:value="state.fontWeight" :step="100" :min="100" :max="1000" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-input-number v-model:value="state.fontWeight" :step="100" :min="100" :max="1000" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             color:
-            <ColorPicker v-model:value="state.color" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-color-picker v-model:value="state.color" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             backgroundColor:
-            <ColorPicker v-model:value="state.backgroundColor" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-color-picker v-model:value="state.backgroundColor" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             hrefHoverColor:
-            <ColorPicker v-model:value="state.hrefHoverColor" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-color-picker v-model:value="state.hrefHoverColor" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             amount:
-            <Slider v-model:value="state.amount" :min="1" :max="scrollItems.length" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-slider v-model:value="state.amount" :min="1" :max="scrollItems.length" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             gap:
-            <Slider v-model:value="state.gap" :min="10" :max="100" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-slider v-model:value="state.gap" :min="10" :max="100" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             speed:
-            <Slider v-model:value="state.speed" :min="10" :max="100" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Space gap="small" vertical>
+            <va-slider v-model:value="state.speed" :min="10" :max="100" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-space gap="small" vertical>
             vertical:
-            <Switch v-model:value="state.vertical" />
-          </Space>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-switch v-model:value="state.vertical" />
+          </va-space>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             duration:
-            <Slider v-model:value="state.duration" :min="100" :step="100" :max="3000" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
+            <va-slider v-model:value="state.duration" :min="100" :step="100" :max="3000" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
             interval:
-            <Slider v-model:value="state.interval" :min="1000" :step="100" :max="10000" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Space gap="small" vertical>
+            <va-slider v-model:value="state.interval" :min="1000" :step="100" :max="10000" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-space gap="small" vertical>
             ellipsis:
-            <Switch v-model:value="state.ellipsis" />
-          </Space>
-        </Col>
-        <Col :span="6">
-          <Space gap="small" vertical>
+            <va-switch v-model:value="state.ellipsis" />
+          </va-space>
+        </va-col>
+        <va-col :span="6">
+          <va-space gap="small" vertical>
             pauseOnMouseEnter:
-            <Switch v-model:value="state.pauseOnMouseEnter" />
-          </Space>
-        </Col>
-      </Row>
-      <TextScroll
+            <va-switch v-model:value="state.pauseOnMouseEnter" />
+          </va-space>
+        </va-col>
+      </va-row>
+      <va-text-scroll
         :style="`background-color: ${state.backgroundColor}`"
         :items="scrollItems"
         :single="state.single"
@@ -247,6 +253,6 @@ const state = reactive({
         :pause-on-mouse-enter="state.pauseOnMouseEnter"
         @click="onClick"
       />
-    </Flex>
+    </va-flex>
   </div>
 </template>

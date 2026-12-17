@@ -89,26 +89,26 @@ const showContent = computed(() => {
     @animationend="emits('animationend', $event)"
   >
     <template #tooltip>
-      <div v-if="showTitle" class="popover-title" :class="{ mb8: showContent }" :style="titleStyle">
+      <div v-if="showTitle" class="va-popover-title" :class="{ 'va-popover-mb8': showContent }" :style="titleStyle">
         <slot name="title">{{ title }}</slot>
       </div>
-      <div v-if="showContent" class="popover-content" :style="contentStyle">
+      <div v-if="showContent" class="va-popover-content" :style="contentStyle">
         <slot name="content">{{ content }}</slot>
       </div>
     </template>
     <slot></slot>
   </Tooltip>
 </template>
-<style lang="less" scoped>
-.popover-title {
+<style lang="less">
+.va-popover-title {
   min-width: 176px;
   color: var(--va-text-color-1);
   font-weight: 600;
 }
-.mb8 {
+.va-popover-mb8 {
   margin-bottom: 8px;
 }
-.popover-content {
+.va-popover-content {
   color: var(--va-text-color-1);
 }
 </style>

@@ -117,21 +117,21 @@ function getOptionLabel(option: string | number | Option) {
 </script>
 <template>
   <div
-    class="segmented-wrap"
+    class="va-segmented-wrap"
     :class="{
-      'segmented-small': size == 'small',
-      'segmented-large': size == 'large',
-      'segmented-block': block
+      'va-segmented-small': size == 'small',
+      'va-segmented-large': size == 'large',
+      'va-segmented-block': block
     }"
   >
-    <div ref="segmentedGroupRef" class="segmented-group">
+    <div ref="segmentedGroupRef" class="va-segmented-group">
       <div
         ref="segmentedItemRef"
-        class="segmented-item"
+        class="va-segmented-item"
         :class="{
-          'segmented-item-selected': valueModel === getOptionValue(option),
-          'segmented-item-disabled': disabled || getOptionDisabled(option),
-          'segmented-item-block': block
+          'va-segmented-item-selected': valueModel === getOptionValue(option),
+          'va-segmented-item-disabled': disabled || getOptionDisabled(option),
+          'va-segmented-item-block': block
         }"
         v-for="(option, index) in options"
         :key="index"
@@ -139,12 +139,12 @@ function getOptionLabel(option: string | number | Option) {
       >
         <input
           type="radio"
-          class="segmented-item-input"
+          class="va-segmented-item-input"
           :checked="valueModel === getOptionValue(option)"
           :disabled="disabled || getOptionDisabled(option)"
         />
         <div
-          class="segmented-item-label"
+          class="va-segmented-item-label"
           :title="typeof option === 'object' && option.payload ? undefined : String(getOptionLabel(option))"
         >
           <slot
@@ -162,8 +162,8 @@ function getOptionLabel(option: string | number | Option) {
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.segmented-wrap {
+<style lang="less">
+.va-segmented-wrap {
   display: inline-block;
   padding: 2px;
   color: var(--va-text-color-2);
@@ -172,13 +172,13 @@ function getOptionLabel(option: string | number | Option) {
   background-color: var(--va-bg-layout-color);
   border-radius: 6px;
   transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
-  .segmented-group {
+  .va-segmented-group {
     position: relative;
     display: flex;
     align-items: stretch;
     justify-items: flex-start;
     width: 100%;
-    .segmented-item {
+    .va-segmented-item {
       position: relative;
       z-index: 1;
       text-align: center;
@@ -186,7 +186,7 @@ function getOptionLabel(option: string | number | Option) {
       -webkit-tap-highlight-color: transparent;
       transition: color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
       border-radius: 4px;
-      &:hover:not(.segmented-item-selected):not(.segmented-item-disabled) {
+      &:hover:not(.va-segmented-item-selected):not(.va-segmented-item-disabled) {
         color: var(--va-text-color-1);
         &::after {
           background-color: var(--va-fill-color-2);
@@ -203,7 +203,7 @@ function getOptionLabel(option: string | number | Option) {
         pointer-events: none;
         content: '';
       }
-      .segmented-item-input {
+      .va-segmented-item-input {
         position: absolute;
         top: 0;
         left: 0;
@@ -212,46 +212,46 @@ function getOptionLabel(option: string | number | Option) {
         opacity: 0;
         pointer-events: none;
       }
-      .segmented-item-label {
+      .va-segmented-item-label {
         min-height: 28px;
         line-height: 28px;
         padding: 0 11px;
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-        :deep(svg) {
+        svg {
           fill: currentColor;
         }
-        :deep(.avatar-wrap) {
+        .va-avatar-wrap {
           cursor: pointer;
         }
       }
     }
-    .segmented-item-selected {
+    .va-segmented-item-selected {
       color: var(--va-text-color-1);
     }
-    .segmented-item-disabled {
+    .va-segmented-item-disabled {
       color: var(--va-text-color-disabled);
       cursor: not-allowed;
     }
   }
 }
-.segmented-small {
+.va-segmented-small {
   border-radius: 4px;
-  .segmented-group .segmented-item {
+  .va-segmented-group .va-segmented-item {
     border-radius: 2px;
-    .segmented-item-label {
+    .va-segmented-item-label {
       min-height: 20px;
       line-height: 20px;
       padding: 0 7px;
     }
   }
 }
-.segmented-large {
+.va-segmented-large {
   border-radius: 8px;
-  .segmented-group .segmented-item {
+  .va-segmented-group .va-segmented-item {
     border-radius: 6px;
-    .segmented-item-label {
+    .va-segmented-item-label {
       min-height: 36px;
       line-height: 36px;
       padding: 0 11px;
@@ -259,10 +259,10 @@ function getOptionLabel(option: string | number | Option) {
     }
   }
 }
-.segmented-block {
+.va-segmented-block {
   display: flex;
   width: 100%;
-  .segmented-group .segmented-item {
+  .va-segmented-group .va-segmented-item {
     flex: 1;
     min-width: 0;
   }

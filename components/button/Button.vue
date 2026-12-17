@@ -45,7 +45,7 @@ const props = withDefaults(defineProps<Props>(), {
 defineSlots<ButtonSlots>()
 const { wave, waveKey, startWave, endWave } = useWave()
 // 禁用时波纹节点被移除，`animationend` 也就不会再回来复位；若置为禁用发生在动画结束前，
-// `wave` 会一直残留到重新启用，元素重新挂载时 `wave-active` 会让波纹凭空播一次（没有点击来源）。
+// `wave` 会一直残留到重新启用，元素重新挂载时 `va-btn-wave-active` 会让波纹凭空播一次（没有点击来源）。
 // 故在进入禁用态时主动复位。
 watch(
   () => props.disabled,
@@ -71,7 +71,7 @@ const buttonThemeStyle = computed<Record<string, string>>(() => {
     '--va-button-primary-color-active': states.active,
     '--va-button-solid-text-color': states.solid
   }
-  // 文字 / 链接按钮的波纹固定透明（见 .btn-text / .btn-link）；其余类型显式写一份，才能让实例色压过 .btn-danger 声明的波纹色
+  // 文字 / 链接按钮的波纹固定透明（见 .va-btn-text / .va-btn-link）；其余类型显式写一份，才能让实例色压过 .va-btn-danger 声明的波纹色
   if (props.type !== 'text' && props.type !== 'link') {
     style['--button-ripple-color'] = states.base
   }
@@ -97,18 +97,18 @@ function onKeyboard(e: KeyboardEvent) {
   <component
     :is="href ? 'a' : 'div'"
     tabindex="0"
-    class="btn-wrap"
+    class="va-btn-wrap"
     :class="[
-      `btn-${type} btn-${size}`,
+      `va-btn-${type} va-btn-${size}`,
       {
-        [`loading-${size}`]: !href && loading,
-        'btn-icon-only': showIconOnly,
-        'btn-circle': shape === 'circle',
-        'btn-round': shape === 'round',
-        'btn-loading-blur': !href && loading,
-        'btn-ghost': ghost,
-        'btn-block': block,
-        'btn-disabled': disabled
+        [`va-btn-loading-${size}`]: !href && loading,
+        'va-btn-icon-only': showIconOnly,
+        'va-btn-circle': shape === 'circle',
+        'va-btn-round': shape === 'round',
+        'va-btn-loading-blur': !href && loading,
+        'va-btn-ghost': ghost,
+        'va-btn-block': block,
+        'va-btn-disabled': disabled
       },
       buttonClass
     ]"
@@ -118,42 +118,42 @@ function onKeyboard(e: KeyboardEvent) {
     @click="disabled || loading ? () => false : onClick($event)"
     @keydown.enter.prevent="keyboard && !disabled && !loading ? onKeyboard($event) : () => false"
   >
-    <div v-if="loading || !showIcon" class="btn-loading">
-      <div v-if="!href && loadingType === 'static'" class="static-circle">
-        <svg class="circle" width="1em" height="1em" fill="currentColor" viewBox="0 0 100 100">
+    <div v-if="loading || !showIcon" class="va-btn-loading">
+      <div v-if="!href && loadingType === 'static'" class="va-btn-static-circle">
+        <svg class="va-btn-loading-circle" width="1em" height="1em" fill="currentColor" viewBox="0 0 100 100">
           <path
             d="M 50,50 m 0,-45 a 45,45 0 1 1 0,90 a 45,45 0 1 1 0,-90"
             stroke-linecap="round"
-            class="path"
+            class="va-btn-loading-path"
             fill-opacity="0"
           ></path>
         </svg>
       </div>
-      <div v-if="!href && loadingType === 'dynamic'" class="dynamic-circle">
-        <svg class="circle" viewBox="0 0 50 50" width="1em" height="1em" fill="currentColor">
-          <circle class="path" cx="25" cy="25" r="20" fill="none"></circle>
+      <div v-if="!href && loadingType === 'dynamic'" class="va-btn-dynamic-circle">
+        <svg class="va-btn-loading-circle" viewBox="0 0 50 50" width="1em" height="1em" fill="currentColor">
+          <circle class="va-btn-loading-path" cx="25" cy="25" r="20" fill="none"></circle>
         </svg>
       </div>
     </div>
-    <span v-if="!loading && showIcon" class="btn-icon">
+    <span v-if="!loading && showIcon" class="va-btn-icon">
       <slot name="icon">
         <component v-if="icon" :is="icon" />
       </slot>
     </span>
-    <span v-if="slotsExist.default" class="btn-content">
+    <span v-if="slotsExist.default" class="va-btn-content">
       <slot></slot>
     </span>
     <div
       v-if="!disabled"
       :key="waveKey"
-      class="button-wave"
-      :class="{ 'wave-active': wave }"
+      class="va-button-wave"
+      :class="{ 'va-btn-wave-active': wave }"
       @animationend="endWave"
     ></div>
   </component>
 </template>
-<style lang="less" scoped>
-.btn-wrap {
+<style lang="less">
+.va-btn-wrap {
   /* 文本按钮的悬浮 / 按下底色跟随 fill 令牌，无「只改这个按钮」的独立意图，故保持私有 */
   --button-text-color-hover: var(--va-fill-color-1);
   --button-text-color-active: var(--va-fill-color-2);
@@ -173,7 +173,7 @@ function onKeyboard(e: KeyboardEvent) {
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
-  .btn-loading {
+  .va-btn-loading {
     display: inline-flex;
     align-items: center;
     overflow: hidden;
@@ -183,37 +183,37 @@ function onKeyboard(e: KeyboardEvent) {
       margin-right 0.3s cubic-bezier(0.645, 0.045, 0.355, 1),
       width 0.3s cubic-bezier(0.645, 0.045, 0.355, 1),
       opacity 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-    .static-circle,
-    .dynamic-circle {
+    .va-btn-static-circle,
+    .va-btn-dynamic-circle {
       display: inline-flex;
       justify-content: start;
-      .circle .path {
+      .va-btn-loading-circle .va-btn-loading-path {
         stroke: currentColor;
       }
     }
-    .static-circle {
-      .circle {
-        animation: spinCircle 0.8s linear infinite;
-        -webkit-animation: spinCircle 0.8s linear infinite;
-        .path {
+    .va-btn-static-circle {
+      .va-btn-loading-circle {
+        animation: va-btn-spin-circle 0.8s linear infinite;
+        -webkit-animation: va-btn-spin-circle 0.8s linear infinite;
+        .va-btn-loading-path {
           stroke-width: 10;
           stroke-dashoffset: 0;
           stroke-dasharray: 84.82px, 282.74px;
         }
       }
     }
-    .dynamic-circle {
-      .circle {
-        animation: spinCircle 2s linear infinite;
-        -webkit-animation: spinCircle 2s linear infinite;
-        .path {
+    .va-btn-dynamic-circle {
+      .va-btn-loading-circle {
+        animation: va-btn-spin-circle 2s linear infinite;
+        -webkit-animation: va-btn-spin-circle 2s linear infinite;
+        .va-btn-loading-path {
           stroke-width: 5;
           stroke-dasharray: 90, 150;
           stroke-dashoffset: 0;
           stroke-linecap: round;
-          animation: loadingDash 1.5s ease-in-out infinite;
-          -webkit-animation: loadingDash 1.5s ease-in-out infinite;
-          @keyframes loadingDash {
+          animation: va-btn-loading-dash 1.5s ease-in-out infinite;
+          -webkit-animation: va-btn-loading-dash 1.5s ease-in-out infinite;
+          @keyframes va-btn-loading-dash {
             0% {
               stroke-dasharray: 1, 200;
               stroke-dashoffset: 0;
@@ -230,21 +230,21 @@ function onKeyboard(e: KeyboardEvent) {
         }
       }
     }
-    @keyframes spinCircle {
+    @keyframes va-btn-spin-circle {
       100% {
         transform: rotate(360deg);
       }
     }
   }
-  .btn-icon,
-  .btn-content {
+  .va-btn-icon,
+  .va-btn-content {
     display: inline-flex;
     align-items: center;
-    :deep(svg) {
+    svg {
       fill: currentColor;
     }
   }
-  .button-wave {
+  .va-button-wave {
     position: absolute;
     pointer-events: none;
     top: -1px;
@@ -257,10 +257,10 @@ function onKeyboard(e: KeyboardEvent) {
     animation-fill-mode: forwards;
     border-radius: inherit;
   }
-  .wave-active {
+  .va-btn-wave-active {
     z-index: 1;
-    animation-name: waveSpread, waveOpacity;
-    @keyframes waveSpread {
+    animation-name: va-btn-wave-spread, va-btn-wave-opacity;
+    @keyframes va-btn-wave-spread {
       from {
         box-shadow: 0 0 0 0 var(--button-ripple-color, var(--va-button-primary-color, var(--va-primary-color)));
       }
@@ -268,7 +268,7 @@ function onKeyboard(e: KeyboardEvent) {
         box-shadow: 0 0 0 6px var(--button-ripple-color, var(--va-button-primary-color, var(--va-primary-color)));
       }
     }
-    @keyframes waveOpacity {
+    @keyframes va-btn-wave-opacity {
       from {
         opacity: 0.2;
       }
@@ -277,11 +277,11 @@ function onKeyboard(e: KeyboardEvent) {
       }
     }
   }
-  & > .btn-icon + .btn-content {
+  & > .va-btn-icon + .va-btn-content {
     margin-left: 8px;
   }
 }
-.btn-default {
+.va-btn-default {
   background-color: var(--va-bg-container-color);
   border-color: var(--va-border-color);
   &:hover {
@@ -292,14 +292,14 @@ function onKeyboard(e: KeyboardEvent) {
     color: var(--va-button-primary-color-active, var(--va-primary-color-active)) !important;
     border-color: var(--va-button-primary-color-active, var(--va-primary-color-active));
   }
-  .btn-icon {
-    :deep(svg) {
+  .va-btn-icon {
+    svg {
       transition: fill 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
     }
   }
 }
-.btn-reverse {
-  .btn-default();
+.va-btn-reverse {
+  .va-btn-default();
   &:hover {
     color: var(--va-button-solid-text-color, var(--va-text-color-solid)) !important;
     background-color: var(--va-button-primary-color, var(--va-primary-color));
@@ -311,7 +311,7 @@ function onKeyboard(e: KeyboardEvent) {
     border-color: var(--va-button-primary-color-active, var(--va-primary-color-active));
   }
 }
-.btn-primary {
+.va-btn-primary {
   color: var(--va-button-solid-text-color, var(--va-text-color-solid));
   background-color: var(--va-button-primary-color, var(--va-primary-color));
   border-color: var(--va-button-primary-color, var(--va-primary-color));
@@ -326,7 +326,7 @@ function onKeyboard(e: KeyboardEvent) {
     border-color: var(--va-button-primary-color-active, var(--va-primary-color-active));
   }
 }
-.btn-danger {
+.va-btn-danger {
   /* 波纹跟随危险色：波纹的回落链默认取主色，不声明会在这里显示成蓝色 */
   --button-ripple-color: var(--va-button-danger-color, var(--va-error-color));
   color: var(--va-button-solid-text-color, var(--va-text-color-solid));
@@ -343,11 +343,11 @@ function onKeyboard(e: KeyboardEvent) {
     border-color: var(--va-button-danger-color-active, var(--va-button-danger-color, var(--va-error-color)));
   }
 }
-.btn-dashed {
-  .btn-default();
+.va-btn-dashed {
+  .va-btn-default();
   border-style: dashed;
 }
-.btn-text {
+.va-btn-text {
   --button-ripple-color: transparent;
   &:hover {
     background-color: var(--button-text-color-hover);
@@ -356,7 +356,7 @@ function onKeyboard(e: KeyboardEvent) {
     background-color: var(--button-text-color-active);
   }
 }
-.btn-link {
+.va-btn-link {
   --button-ripple-color: transparent;
   color: var(--va-button-primary-color, var(--va-primary-color));
   &:hover {
@@ -365,110 +365,110 @@ function onKeyboard(e: KeyboardEvent) {
   &:active {
     color: var(--va-button-primary-color-active, var(--va-primary-color-active));
   }
-  .btn-icon {
-    :deep(svg) {
+  .va-btn-icon {
+    svg {
       transition: color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
     }
   }
 }
-.btn-small {
+.va-btn-small {
   font-size: 14px;
   height: 24px;
   padding: 0 7px;
   border-radius: 4px;
 }
-.btn-middle {
+.va-btn-middle {
   font-size: 14px;
   height: 32px;
   padding: 4px 15px;
   border-radius: 6px;
 }
-.btn-large {
+.va-btn-large {
   font-size: 16px;
   height: 40px;
   padding: 6.428571428571429px 15px;
   border-radius: 8px;
 }
-.loading-small,
-.loading-middle {
-  .btn-loading {
+.va-btn-loading-small,
+.va-btn-loading-middle {
+  .va-btn-loading {
     margin-right: 8px;
     width: 1em;
     opacity: 1;
   }
 }
-.loading-large {
-  .btn-loading {
+.va-btn-loading-large {
+  .va-btn-loading {
     margin-right: 8px;
     width: 1em;
     opacity: 1;
   }
 }
-.btn-icon-only {
+.va-btn-icon-only {
   width: 32px;
   padding-left: 0;
   padding-right: 0;
-  .btn-loading,
-  .btn-icon {
+  .va-btn-loading,
+  .va-btn-icon {
     transform: scale(1.143);
   }
-  .btn-loading {
+  .va-btn-loading {
     margin-right: 0;
   }
 }
-.btn-small.btn-icon-only {
+.va-btn-small.va-btn-icon-only {
   width: 24px;
   padding-left: 0;
   padding-right: 0;
 }
-.btn-large.btn-icon-only {
+.va-btn-large.va-btn-icon-only {
   width: 40px;
   padding-left: 0;
   padding-right: 0;
 }
-.btn-circle {
+.va-btn-circle {
   min-width: 32px;
   padding-left: 0;
   padding-right: 0;
   border-radius: 50%;
 }
-.btn-small.btn-circle {
+.va-btn-small.va-btn-circle {
   min-width: 24px;
   padding-left: 0;
   padding-left: 0;
   border-radius: 50%;
 }
-.btn-large.btn-circle {
+.va-btn-large.va-btn-circle {
   min-width: 40px;
   padding-left: 0;
   padding-right: 0;
   border-radius: 50%;
 }
-.btn-round {
+.va-btn-round {
   border-radius: 32px;
   padding-left: 16px;
   padding-right: 16px;
 }
-.btn-small.btn-round {
+.va-btn-small.va-btn-round {
   border-radius: 24px;
   padding-left: 12px;
   padding-right: 12px;
 }
-.btn-large.btn-round {
+.va-btn-large.va-btn-round {
   border-radius: 40px;
   padding-left: 20px;
   padding-right: 20px;
 }
-.btn-icon-only.btn-round,
-.btn-small.btn-icon-only.btn-round,
-.btn-large.btn-icon-only.btn-round {
+.va-btn-icon-only.va-btn-round,
+.va-btn-small.va-btn-icon-only.va-btn-round,
+.va-btn-large.va-btn-icon-only.va-btn-round {
   width: auto;
 }
-.btn-loading-blur {
+.va-btn-loading-blur {
   opacity: 0.65;
   pointer-events: none;
 }
-.btn-primary.btn-ghost:not(.btn-disabled) {
+.va-btn-primary.va-btn-ghost:not(.va-btn-disabled) {
   color: var(--va-button-primary-color, var(--va-primary-color));
   border-color: var(--va-button-primary-color, var(--va-primary-color));
   background-color: transparent;
@@ -480,13 +480,13 @@ function onKeyboard(e: KeyboardEvent) {
     color: var(--va-button-primary-color-active, var(--va-primary-color-active));
     border-color: var(--va-button-primary-color-active, var(--va-primary-color-active));
   }
-  .btn-icon {
-    :deep(svg) {
+  .va-btn-icon {
+    svg {
       transition: color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
     }
   }
 }
-.btn-danger.btn-ghost:not(.btn-disabled) {
+.va-btn-danger.va-btn-ghost:not(.va-btn-disabled) {
   color: var(--va-button-danger-color, var(--va-error-color));
   border-color: var(--va-button-danger-color, var(--va-error-color));
   background-color: transparent;
@@ -498,34 +498,34 @@ function onKeyboard(e: KeyboardEvent) {
     color: var(--va-button-danger-color-active, var(--va-button-danger-color, var(--va-error-color)));
     border-color: var(--va-button-danger-color-active, var(--va-button-danger-color, var(--va-error-color)));
   }
-  .btn-icon {
-    :deep(svg) {
+  .va-btn-icon {
+    svg {
       transition: color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
     }
   }
 }
-.btn-block {
+.va-btn-block {
   width: 100%;
 }
-.btn-disabled {
+.va-btn-disabled {
   color: var(--va-text-color-disabled);
   cursor: not-allowed;
-  &:not(.btn-text, .btn-link) {
+  &:not(.va-btn-text, .va-btn-link) {
     border-color: var(--va-border-color);
     background-color: var(--va-fill-color-1);
   }
-  &:not(.btn-text, .btn-link):hover,
-  &:not(.btn-text, .btn-link):active {
+  &:not(.va-btn-text, .va-btn-link):hover,
+  &:not(.va-btn-text, .va-btn-link):active {
     border-color: var(--va-border-color);
     color: var(--va-text-color-disabled) !important;
     background-color: var(--va-fill-color-1);
   }
-  &.btn-text:hover,
-  &.btn-text:active {
+  &.va-btn-text:hover,
+  &.va-btn-text:active {
     background-color: transparent;
   }
-  &.btn-link:hover,
-  &.btn-link:active {
+  &.va-btn-link:hover,
+  &.va-btn-link:active {
     color: var(--va-text-color-disabled);
   }
 }

@@ -30,7 +30,7 @@ async function flush(): Promise<void> {
 
 /** 输入框（范围形态取起点段） */
 function input(): HTMLInputElement {
-  return document.querySelector('.picker-trigger-input-inner') as HTMLInputElement
+  return document.querySelector('.va-picker-trigger-input-inner') as HTMLInputElement
 }
 
 /** 在输入框上派发一次按键：真实场景里事件自输入框冒泡到包裹层，两个消费者按同一顺序执行 */
@@ -43,7 +43,9 @@ async function press(key: string, options: KeyboardEventInit = {}): Promise<Keyb
 
 /** 派发一次失焦：`relatedTarget` 为焦点落点（`null` 表示取不到落点，如点击页面空白） */
 async function focusout(relatedTarget: Node | null): Promise<void> {
-  document.querySelector('.picker-trigger')?.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget }))
+  document
+    .querySelector('.va-picker-trigger')
+    ?.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget }))
   await flush()
 }
 
@@ -96,7 +98,7 @@ describe('TimePicker 键盘操作', () => {
       props: { open: true, value: BASE }
     })
     await flush()
-    ;(document.querySelectorAll('.picker-time-cell')[10] as HTMLElement).click()
+    ;(document.querySelectorAll('.va-picker-time-cell')[10] as HTMLElement).click()
     await flush()
 
     await press('Escape')
@@ -112,7 +114,7 @@ describe('TimePicker 键盘操作', () => {
       props: { open: true, value: BASE }
     })
     await flush()
-    ;(document.querySelectorAll('.picker-time-cell')[10] as HTMLElement).click()
+    ;(document.querySelectorAll('.va-picker-time-cell')[10] as HTMLElement).click()
     await flush()
 
     await press('Tab')
@@ -168,7 +170,7 @@ describe('TimePicker 键盘操作', () => {
     await flush()
 
     // 焦点落到面板内的按钮（面板经 Teleport 挂在 body 下，不在包裹层子树里）不算离开
-    await focusout(document.querySelector('.timepicker-panel-ok'))
+    await focusout(document.querySelector('.va-timepicker-panel-ok'))
     expect(openEvents()).toEqual([])
 
     const outside = outsideElement()

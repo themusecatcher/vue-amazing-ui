@@ -4,7 +4,7 @@
 
 _一组轮播的区域_
 
-<!-- 本页的演示外壳刻意与 src/views/carousel/Index.vue 不同：本文件用 `<Flex vertical>`，演示页用 `<Space vertical>`。
+<!-- 本页的演示外壳刻意与 src/views/carousel/Index.vue 不同：本文件用 `<va-flex vertical>`，演示页用 `<va-space vertical>`。
      两者是既定例外，改动任何一侧都不要顺手同步另一侧（见 development/demo-doc-guide.md「表单与演示的纵向布局」）。 -->
 
 ## 何时使用
@@ -266,7 +266,7 @@ _当焦点在 `Arrow` 或 `Dots` 上时，可以通过键盘上、下、左、�
 
 <br>
 
-<Carousel :images="images" :height="450" @click="clickImage" />
+<va-carousel :images="images" :height="450" @click="clickImage" />
 
 ::: details Show Code
 
@@ -304,7 +304,7 @@ function clickImage(image: CarouselImage) {
 }
 </script>
 <template>
-  <Carousel :images="images" :height="450" @click="clickImage" />
+  <va-carousel :images="images" :height="450" @click="clickImage" />
 </template>
 ```
 
@@ -312,12 +312,12 @@ function clickImage(image: CarouselImage) {
 
 ## 箭头
 
-<Flex vertical>
-  <Space align="center">
-    showArrow: <Switch v-model:value="showArrow" />
-  </Space>
-  <Carousel :images="images" :height="450" :show-arrow="showArrow" @click="clickImage" />
-</Flex>
+<va-flex vertical>
+  <va-space align="center">
+    showArrow: <va-switch v-model:value="showArrow" />
+  </va-space>
+  <va-carousel :images="images" :height="450" :show-arrow="showArrow" @click="clickImage" />
+</va-flex>
 
 ::: details Show Code
 
@@ -356,12 +356,12 @@ function clickImage(image: CarouselImage) {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
-      showArrow: <Switch v-model:value="showArrow" />
-    </Space>
-    <Carousel :images="images" :height="450" :show-arrow="showArrow" @click="clickImage" />
-  </Flex>
+  <va-flex vertical>
+    <va-space align="center">
+      showArrow: <va-switch v-model:value="showArrow" />
+    </va-space>
+    <va-carousel :images="images" :height="450" :show-arrow="showArrow" @click="clickImage" />
+  </va-flex>
 </template>
 ```
 
@@ -369,7 +369,7 @@ function clickImage(image: CarouselImage) {
 
 ## 自动轮播
 
-<Carousel :images="images" :height="450" autoplay @click="clickImage" />
+<va-carousel :images="images" :height="450" autoplay @click="clickImage" />
 
 ::: details Show Code
 
@@ -407,7 +407,7 @@ function clickImage(image: CarouselImage) {
 }
 </script>
 <template>
-  <Carousel :images="images" :height="450" autoplay @click="clickImage" />
+  <va-carousel :images="images" :height="450" autoplay @click="clickImage" />
 </template>
 ```
 
@@ -415,10 +415,10 @@ function clickImage(image: CarouselImage) {
 
 ## 指示点位置
 
-<Flex vertical>
-  <RadioGroup :options="positionOptions" v-model:value="dotPosition" button button-style="solid" />
-  <Carousel :images="images" :height="450" autoplay :dotPosition="dotPosition" />
-</Flex>
+<va-flex vertical>
+  <va-radio-group :options="positionOptions" v-model:value="dotPosition" button button-style="solid" />
+  <va-carousel :images="images" :height="450" autoplay :dotPosition="dotPosition" />
+</va-flex>
 
 ::: details Show Code
 
@@ -472,10 +472,10 @@ const positionOptions = [
 const dotPosition = ref<CarouselProps['dotPosition']>('top')
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="positionOptions" v-model:value="dotPosition" button button-style="solid" />
-    <Carousel :images="images" :height="450" autoplay :dotPosition="dotPosition" />
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="positionOptions" v-model:value="dotPosition" button button-style="solid" />
+    <va-carousel :images="images" :height="450" autoplay :dotPosition="dotPosition" />
+  </va-flex>
 </template>
 ```
 
@@ -483,7 +483,7 @@ const dotPosition = ref<CarouselProps['dotPosition']>('top')
 
 ## 垂直
 
-<Carousel :images="images" :height="450" autoplay dotPosition="right" />
+<va-carousel :images="images" :height="450" autoplay dotPosition="right" />
 
 ::: details Show Code
 
@@ -518,7 +518,7 @@ const images = ref<CarouselImage[]>([
 ])
 </script>
 <template>
-  <Carousel :images="images" :height="450" autoplay dotPosition="right" />
+  <va-carousel :images="images" :height="450" autoplay dotPosition="right" />
 </template>
 ```
 
@@ -526,7 +526,7 @@ const images = ref<CarouselImage[]>([
 
 ## 移入暂停
 
-<Carousel :images="images" :height="450" autoplay pause-on-mouse-enter dotPosition="right" />
+<va-carousel :images="images" :height="450" autoplay pause-on-mouse-enter dotPosition="right" />
 
 ::: details Show Code
 
@@ -561,7 +561,7 @@ const images = ref<CarouselImage[]>([
 ])
 </script>
 <template>
-  <Carousel :images="images" :height="450" autoplay pause-on-mouse-enter dotPosition="right" />
+  <va-carousel :images="images" :height="450" autoplay pause-on-mouse-enter dotPosition="right" />
 </template>
 ```
 
@@ -569,10 +569,10 @@ const images = ref<CarouselImage[]>([
 
 ## 过渡效果
 
-<Flex vertical>
-  <RadioGroup :options="effectOptions" v-model:value="effect" button button-style="solid" />
-  <Carousel :images="images" :height="450" :effect="effect" :fade-duration="1500" />
-</Flex>
+<va-flex vertical>
+  <va-radio-group :options="effectOptions" v-model:value="effect" button button-style="solid" />
+  <va-carousel :images="images" :height="450" :effect="effect" :fade-duration="1500" />
+</va-flex>
 
 ::: details Show Code
 
@@ -618,10 +618,10 @@ const effectOptions = [
 const effect = ref<CarouselProps['effect']>('fade')
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="effectOptions" v-model:value="effect" button button-style="solid" />
-    <Carousel :images="images" :height="450" :effect="effect" :fade-duration="1500" />
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="effectOptions" v-model:value="effect" button button-style="solid" />
+    <va-carousel :images="images" :height="450" :effect="effect" :fade-duration="1500" />
+  </va-flex>
 </template>
 ```
 
@@ -629,10 +629,10 @@ const effect = ref<CarouselProps['effect']>('fade')
 
 ## 鼠标经过指示点切换轮播图
 
-<Flex vertical>
-  <RadioGroup :options="triggerOptions" v-model:value="dotTrigger" button button-style="solid" />
-  <Carousel :images="images" :height="450" :dot-trigger="dotTrigger" />
-</Flex>
+<va-flex vertical>
+  <va-radio-group :options="triggerOptions" v-model:value="dotTrigger" button button-style="solid" />
+  <va-carousel :images="images" :height="450" :dot-trigger="dotTrigger" />
+</va-flex>
 
 ::: details Show Code
 
@@ -678,10 +678,10 @@ const triggerOptions = [
 const dotTrigger = ref<CarouselProps['dotTrigger']>('hover')
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="triggerOptions" v-model:value="dotTrigger" button button-style="solid" />
-    <Carousel :images="images" :height="450" :dot-trigger="dotTrigger" />
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="triggerOptions" v-model:value="dotTrigger" button button-style="solid" />
+    <va-carousel :images="images" :height="450" :dot-trigger="dotTrigger" />
+  </va-flex>
 </template>
 ```
 
@@ -693,21 +693,21 @@ _`slideFunction` 支持缓动预设名、三次贝塞尔控制点数组与缓动
 
 <br/>
 
-<Flex vertical>
-  <Space>
-    <RadioGroup :options="slideEasingTypeOptions" v-model:value="slideEasingType" button button-style="solid" />
-    <Select
+<va-flex vertical>
+  <va-space>
+    <va-radio-group :options="slideEasingTypeOptions" v-model:value="slideEasingType" button button-style="solid" />
+    <va-select
       v-if="slideEasingType === 'preset'"
       :options="slideEasingPresetOptions"
       v-model:value="slideEasingPreset"
       width="200"
       show-search
     />
-  </Space>
-  <Space v-if="slideEasingType === 'bezier'" align="center">
+  </va-space>
+  <va-space v-if="slideEasingType === 'bezier'" align="center">
     <template v-for="point in bezierPointControls" :key="point.key">
       <span>{{ point.key }}</span>
-      <InputNumber
+      <va-input-number
         :value="slideEasingBezier[point.key]"
         :min="point.min"
         :max="point.max"
@@ -715,10 +715,10 @@ _`slideFunction` 支持缓动预设名、三次贝塞尔控制点数组与缓动
         @update:value="updateBezierPoint(point.key, $event)"
       />
     </template>
-  </Space>
+  </va-space>
   <p v-else-if="slideEasingType === 'function'">缓动函数：<code>t => t * t * (3 - 2 * t)</code></p>
-  <Carousel :images="images" :height="450" :slide-duration="800" :slide-function="slideEasing" />
-</Flex>
+  <va-carousel :images="images" :height="450" :slide-duration="800" :slide-function="slideEasing" />
+</va-flex>
 
 ::: details Show Code
 
@@ -791,21 +791,21 @@ const slideEasing = computed<CarouselProps['slideFunction']>(() => {
 })
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <RadioGroup :options="slideEasingTypeOptions" v-model:value="slideEasingType" button button-style="solid" />
-      <Select
+  <va-flex vertical>
+    <va-space>
+      <va-radio-group :options="slideEasingTypeOptions" v-model:value="slideEasingType" button button-style="solid" />
+      <va-select
         v-if="slideEasingType === 'preset'"
         :options="slideEasingPresetOptions"
         v-model:value="slideEasingPreset"
         width="200"
         show-search
       />
-    </Space>
-    <Space v-if="slideEasingType === 'bezier'" align="center">
+    </va-space>
+    <va-space v-if="slideEasingType === 'bezier'" align="center">
       <template v-for="point in bezierPointControls" :key="point.key">
         <span>{{ point.key }}</span>
-        <InputNumber
+        <va-input-number
           :value="slideEasingBezier[point.key]"
           :min="point.min"
           :max="point.max"
@@ -813,10 +813,10 @@ const slideEasing = computed<CarouselProps['slideFunction']>(() => {
           @update:value="updateBezierPoint(point.key, $event)"
         />
       </template>
-    </Space>
+    </va-space>
     <p v-else-if="slideEasingType === 'function'">缓动函数：<code>t => t * t * (3 - 2 * t)</code></p>
-    <Carousel :images="images" :height="450" :slide-duration="800" :slide-function="slideEasing" />
-  </Flex>
+    <va-carousel :images="images" :height="450" :slide-duration="800" :slide-function="slideEasing" />
+  </va-flex>
 </template>
 ```
 
@@ -828,10 +828,10 @@ _`fadeFunction` 可传四个三次贝塞尔控制点（自动转为 `CSS` [`cubi
 
 <br/>
 
-<Flex vertical>
-  <RadioGroup :options="fadeEasingTypeOptions" v-model:value="fadeEasingType" button button-style="solid" />
-  <Carousel :images="images" :height="450" effect="fade" :fade-duration="1500" :fade-function="fadeEasing" />
-</Flex>
+<va-flex vertical>
+  <va-radio-group :options="fadeEasingTypeOptions" v-model:value="fadeEasingType" button button-style="solid" />
+  <va-carousel :images="images" :height="450" effect="fade" :fade-duration="1500" :fade-function="fadeEasing" />
+</va-flex>
 
 ::: details Show Code
 
@@ -875,10 +875,10 @@ const fadeEasing = computed<CarouselProps['fadeFunction']>(() =>
 )
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="fadeEasingTypeOptions" v-model:value="fadeEasingType" button button-style="solid" />
-    <Carousel :images="images" :height="450" effect="fade" :fade-duration="1500" :fade-function="fadeEasing" />
-  </Flex>
+  <va-flex vertical>
+    <va-radio-group :options="fadeEasingTypeOptions" v-model:value="fadeEasingType" button button-style="solid" />
+    <va-carousel :images="images" :height="450" effect="fade" :fade-duration="1500" :fade-function="fadeEasing" />
+  </va-flex>
 </template>
 ```
 
@@ -886,7 +886,7 @@ const fadeEasing = computed<CarouselProps['fadeFunction']>(() =>
 
 ## 自定义样式
 
-<Carousel
+<va-carousel
   :images="images"
   :height="450"
   arrow-color="#13C2C2"
@@ -930,7 +930,7 @@ const images = ref<CarouselImage[]>([
 ])
 </script>
 <template>
-  <Carousel
+  <va-carousel
     :images="images"
     :height="450"
     arrow-color="#13C2C2"
@@ -951,10 +951,10 @@ _关闭 `loop` 后到达首尾时，该方向的切换（箭头、键盘、滚�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center"> loop: <Switch v-model:value="loop" /> </Space>
-  <Carousel :images="images" :height="450" :loop="loop" />
-</Flex>
+<va-flex vertical>
+  <va-space align="center"> loop: <va-switch v-model:value="loop" /> </va-space>
+  <va-carousel :images="images" :height="450" :loop="loop" />
+</va-flex>
 
 ::: details Show Code
 
@@ -990,10 +990,10 @@ const images = ref<CarouselImage[]>([
 const loop = ref<boolean>(true)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center"> loop: <Switch v-model:value="loop" /> </Space>
-    <Carousel :images="images" :height="450" :loop="loop" />
-  </Flex>
+  <va-flex vertical>
+    <va-space align="center"> loop: <va-switch v-model:value="loop" /> </va-space>
+    <va-carousel :images="images" :height="450" :loop="loop" />
+  </va-flex>
 </template>
 ```
 
@@ -1005,7 +1005,7 @@ _图片只有一张时不渲染箭头，也不会自动轮播或响应键盘、�
 
 <br/>
 
-<Carousel :images="singleImage" :height="450" />
+<va-carousel :images="singleImage" :height="450" />
 
 ::: details Show Code
 
@@ -1021,7 +1021,7 @@ const singleImage = ref<CarouselImage[]>([
 ])
 </script>
 <template>
-  <Carousel :images="singleImage" :height="450" />
+  <va-carousel :images="singleImage" :height="450" />
 </template>
 ```
 
@@ -1033,12 +1033,12 @@ _通过 `initial-index` 指定初始展示的图片下标，仅在初始化时�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
-    initialIndex: <InputNumber :min="1" :max="images.length" v-model:value="initialIndex" />
-  </Space>
-  <Carousel :key="initialIndex" :images="images" :height="450" :initial-index="initialIndex" />
-</Flex>
+<va-flex vertical>
+  <va-space align="center">
+    initialIndex: <va-input-number :min="1" :max="images.length" v-model:value="initialIndex" />
+  </va-space>
+  <va-carousel :key="initialIndex" :images="images" :height="450" :initial-index="initialIndex" />
+</va-flex>
 
 ::: details Show Code
 
@@ -1074,12 +1074,12 @@ const images = ref<CarouselImage[]>([
 const initialIndex = ref<number>(3)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
-      initialIndex: <InputNumber :min="1" :max="images.length" v-model:value="initialIndex" />
-    </Space>
-    <Carousel :key="initialIndex" :images="images" :height="450" :initial-index="initialIndex" />
-  </Flex>
+  <va-flex vertical>
+    <va-space align="center">
+      initialIndex: <va-input-number :min="1" :max="images.length" v-model:value="initialIndex" />
+    </va-space>
+    <va-carousel :key="initialIndex" :images="images" :height="450" :initial-index="initialIndex" />
+  </va-flex>
 </template>
 ```
 
@@ -1091,14 +1091,14 @@ _通过 `v-model:current-index` 双向绑定当前页：外部改值即可跳转
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
-    当前页：<InputNumber :min="1" :max="images.length" v-model:value="controlledIndex" />
-    <Button @click="controlledIndex = 1">跳转到第 1 张</Button>
-    <Button @click="controlledIndex = images.length">跳转到最后一张</Button>
-  </Space>
-  <Carousel v-model:current-index="controlledIndex" :images="images" :height="450" />
-</Flex>
+<va-flex vertical>
+  <va-space align="center">
+    当前页：<va-input-number :min="1" :max="images.length" v-model:value="controlledIndex" />
+    <va-button @click="controlledIndex = 1">跳转到第 1 张</va-button>
+    <va-button @click="controlledIndex = images.length">跳转到最后一张</va-button>
+  </va-space>
+  <va-carousel v-model:current-index="controlledIndex" :images="images" :height="450" />
+</va-flex>
 
 ::: details Show Code
 
@@ -1134,14 +1134,14 @@ const images = ref<CarouselImage[]>([
 const controlledIndex = ref<number>(1)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
-      当前页：<InputNumber :min="1" :max="images.length" v-model:value="controlledIndex" />
-      <Button @click="controlledIndex = 1">跳转到第 1 张</Button>
-      <Button @click="controlledIndex = images.length">跳转到最后一张</Button>
-    </Space>
-    <Carousel v-model:current-index="controlledIndex" :images="images" :height="450" />
-  </Flex>
+  <va-flex vertical>
+    <va-space align="center">
+      当前页：<va-input-number :min="1" :max="images.length" v-model:value="controlledIndex" />
+      <va-button @click="controlledIndex = 1">跳转到第 1 张</va-button>
+      <va-button @click="controlledIndex = images.length">跳转到最后一张</va-button>
+    </va-space>
+    <va-carousel v-model:current-index="controlledIndex" :images="images" :height="450" />
+  </va-flex>
 </template>
 ```
 
@@ -1153,10 +1153,10 @@ _`beforeChange` 在切换开始时触发，`afterChange` 在切换结束后触�
 
 <br/>
 
-<Flex vertical>
-  <Space align="center"> 最近一次： {{ beforeChangeInfo }} / {{ afterChangeInfo }} </Space>
-  <Carousel :images="images" :height="450" @before-change="onBeforeChange" @after-change="onAfterChange" />
-</Flex>
+<va-flex vertical>
+  <va-space align="center"> 最近一次： {{ beforeChangeInfo }} / {{ afterChangeInfo }} </va-space>
+  <va-carousel :images="images" :height="450" @before-change="onBeforeChange" @after-change="onAfterChange" />
+</va-flex>
 
 ::: details Show Code
 
@@ -1199,10 +1199,10 @@ function onAfterChange(current: number) {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center"> 最近一次： {{ beforeChangeInfo }} / {{ afterChangeInfo }} </Space>
-    <Carousel :images="images" :height="450" @before-change="onBeforeChange" @after-change="onAfterChange" />
-  </Flex>
+  <va-flex vertical>
+    <va-space align="center"> 最近一次： {{ beforeChangeInfo }} / {{ afterChangeInfo }} </va-space>
+    <va-carousel :images="images" :height="450" @before-change="onBeforeChange" @after-change="onAfterChange" />
+  </va-flex>
 </template>
 ```
 
@@ -1214,12 +1214,12 @@ _与 `CSS` 同名属性一致，默认 `fill` 拉伸填满容器_
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
-    objectFit: <Select :options="objectFitOptions" v-model:value="objectFit" style="width: 160px" />
-  </Space>
-  <Carousel :images="images" :height="450" :object-fit="objectFit" />
-</Flex>
+<va-flex vertical>
+  <va-space align="center">
+    objectFit: <va-select :options="objectFitOptions" v-model:value="objectFit" style="width: 160px" />
+  </va-space>
+  <va-carousel :images="images" :height="450" :object-fit="objectFit" />
+</va-flex>
 
 ::: details Show Code
 
@@ -1277,12 +1277,12 @@ const objectFitOptions = [
 const objectFit = ref<CarouselProps['objectFit']>('fill')
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
-      objectFit: <Select :options="objectFitOptions" v-model:value="objectFit" style="width: 160px" />
-    </Space>
-    <Carousel :images="images" :height="450" :object-fit="objectFit" />
-  </Flex>
+  <va-flex vertical>
+    <va-space align="center">
+      objectFit: <va-select :options="objectFitOptions" v-model:value="objectFit" style="width: 160px" />
+    </va-space>
+    <va-carousel :images="images" :height="450" :object-fit="objectFit" />
+  </va-flex>
 </template>
 ```
 
@@ -1294,10 +1294,10 @@ _开启 `draggable` 后支持鼠标与触摸拖拽，位移超过容器宽度一
 
 <br/>
 
-<Flex vertical>
-  <Space align="center"> draggable: <Switch v-model:value="draggable" /> </Space>
-  <Carousel :images="images" :height="450" :draggable="draggable" />
-</Flex>
+<va-flex vertical>
+  <va-space align="center"> draggable: <va-switch v-model:value="draggable" /> </va-space>
+  <va-carousel :images="images" :height="450" :draggable="draggable" />
+</va-flex>
 
 ::: details Show Code
 
@@ -1333,10 +1333,10 @@ const images = ref<CarouselImage[]>([
 const draggable = ref<boolean>(true)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center"> draggable: <Switch v-model:value="draggable" /> </Space>
-    <Carousel :images="images" :height="450" :draggable="draggable" />
-  </Flex>
+  <va-flex vertical>
+    <va-space align="center"> draggable: <va-switch v-model:value="draggable" /> </va-space>
+    <va-carousel :images="images" :height="450" :draggable="draggable" />
+  </va-flex>
 </template>
 ```
 
@@ -1348,10 +1348,10 @@ _开启 `mousewheel` 后滚轮切换，单次滚动量需超过 `10`_
 
 <br/>
 
-<Flex vertical>
-  <Space align="center"> mousewheel: <Switch v-model:value="mousewheel" /> </Space>
-  <Carousel :images="images" :height="450" :mousewheel="mousewheel" />
-</Flex>
+<va-flex vertical>
+  <va-space align="center"> mousewheel: <va-switch v-model:value="mousewheel" /> </va-space>
+  <va-carousel :images="images" :height="450" :mousewheel="mousewheel" />
+</va-flex>
 
 ::: details Show Code
 
@@ -1387,10 +1387,10 @@ const images = ref<CarouselImage[]>([
 const mousewheel = ref<boolean>(true)
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center"> mousewheel: <Switch v-model:value="mousewheel" /> </Space>
-    <Carousel :images="images" :height="450" :mousewheel="mousewheel" />
-  </Flex>
+  <va-flex vertical>
+    <va-space align="center"> mousewheel: <va-switch v-model:value="mousewheel" /> </va-space>
+    <va-carousel :images="images" :height="450" :mousewheel="mousewheel" />
+  </va-flex>
 </template>
 ```
 
@@ -1402,7 +1402,7 @@ _通过 `prevArrow`、`nextArrow` 插槽自定义箭头，插槽内容仅负责�
 
 <br/>
 
-<Carousel :images="images" :height="450">
+<va-carousel :images="images" :height="450">
   <template #prevArrow="{ isPrevDisabled }">
     <span class="custom-arrow" :class="{ 'custom-arrow-disabled': isPrevDisabled }">
       <LeftOutlined />
@@ -1413,7 +1413,7 @@ _通过 `prevArrow`、`nextArrow` 插槽自定义箭头，插槽内容仅负责�
       <RightOutlined />
     </span>
   </template>
-</Carousel>
+</va-carousel>
 
 <style lang="less" scoped>
 .custom-arrow {
@@ -1467,7 +1467,7 @@ const images = ref<CarouselImage[]>([
 ])
 </script>
 <template>
-  <Carousel :images="images" :height="450">
+  <va-carousel :images="images" :height="450">
     <template #prevArrow="{ isPrevDisabled }">
       <span class="custom-arrow" :class="{ 'custom-arrow-disabled': isPrevDisabled }">
         <LeftOutlined />
@@ -1478,7 +1478,7 @@ const images = ref<CarouselImage[]>([
         <RightOutlined />
       </span>
     </template>
-  </Carousel>
+  </va-carousel>
 </template>
 <style lang="less" scoped>
 .custom-arrow {
@@ -1507,7 +1507,7 @@ _通过 `dots` 插槽自定义指示点，需自行调用 `to(n)` 切换_
 
 <br/>
 
-<Carousel :images="images" :height="450">
+<va-carousel :images="images" :height="450">
   <template #dots="{ to, total, currentIndex }">
     <span
       class="custom-dot"
@@ -1517,7 +1517,7 @@ _通过 `dots` 插槽自定义指示点，需自行调用 `to(n)` 切换_
       @click="to(n)"
     ></span>
   </template>
-</Carousel>
+</va-carousel>
 
 <style lang="less" scoped>
 .custom-dot {
@@ -1567,7 +1567,7 @@ const images = ref<CarouselImage[]>([
 ])
 </script>
 <template>
-  <Carousel :images="images" :height="450">
+  <va-carousel :images="images" :height="450">
     <template #dots="{ to, total, currentIndex }">
       <span
         class="custom-dot"
@@ -1577,7 +1577,7 @@ const images = ref<CarouselImage[]>([
         @click="to(n)"
       ></span>
     </template>
-  </Carousel>
+  </va-carousel>
 </template>
 <style lang="less" scoped>
 .custom-dot {
@@ -1599,17 +1599,17 @@ const images = ref<CarouselImage[]>([
 
 ## 使用 Methods
 
-<Flex vertical>
-  <Space>
-    <InputNumber :min="1" :max="images.length" v-model:value="toIndex" />
-    <Button @click="carousel?.to(toIndex)">跳转到</Button>
-    <Button @click="carousel?.to(toIndex, true)">跳转到（无动画）</Button>
-    <Button @click="carousel?.prev()">前一页</Button>
-    <Button @click="carousel?.next()">后一页</Button>
-    <Button @click="getCurrentIndex">获取当前页：{{ currentIndex }}</Button>
-  </Space>
-  <Carousel ref="carousel" :images="images" :height="450" />
-</Flex>
+<va-flex vertical>
+  <va-space>
+    <va-input-number :min="1" :max="images.length" v-model:value="toIndex" />
+    <va-button @click="carousel?.to(toIndex)">跳转到</va-button>
+    <va-button @click="carousel?.to(toIndex, true)">跳转到（无动画）</va-button>
+    <va-button @click="carousel?.prev()">前一页</va-button>
+    <va-button @click="carousel?.next()">后一页</va-button>
+    <va-button @click="getCurrentIndex">获取当前页：{{ currentIndex }}</va-button>
+  </va-space>
+  <va-carousel ref="carousel" :images="images" :height="450" />
+</va-flex>
 
 ::: details Show Code
 
@@ -1651,17 +1651,17 @@ function getCurrentIndex() {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <InputNumber :min="1" :max="images.length" v-model:value="toIndex" />
-      <Button @click="carousel?.to(toIndex)">跳转到</Button>
-      <Button @click="carousel?.to(toIndex, true)">跳转到（无动画）</Button>
-      <Button @click="carousel?.prev()">前一页</Button>
-      <Button @click="carousel?.next()">后一页</Button>
-      <Button @click="getCurrentIndex">获取当前页：{{ currentIndex }}</Button>
-    </Space>
-    <Carousel ref="carousel" :images="images" :height="450" />
-  </Flex>
+  <va-flex vertical>
+    <va-space>
+      <va-input-number :min="1" :max="images.length" v-model:value="toIndex" />
+      <va-button @click="carousel?.to(toIndex)">跳转到</va-button>
+      <va-button @click="carousel?.to(toIndex, true)">跳转到（无动画）</va-button>
+      <va-button @click="carousel?.prev()">前一页</va-button>
+      <va-button @click="carousel?.next()">后一页</va-button>
+      <va-button @click="getCurrentIndex">获取当前页：{{ currentIndex }}</va-button>
+    </va-space>
+    <va-carousel ref="carousel" :images="images" :height="450" />
+  </va-flex>
 </template>
 ```
 
@@ -1671,122 +1671,122 @@ function getCurrentIndex() {
 
 _`currentIndex` 为受控属性，留空时由组件自行维护当前页，设置后进入受控模式_
 
-<Flex gap="large" vertical>
-  <Row :gutter="[24, 12]">
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        width：<Input v-model:value="widthInput" placeholder="800 / 100% / 80vw" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+<va-flex gap="large" vertical>
+  <va-row :gutter="[24, 12]">
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        width：<va-input v-model:value="widthInput" placeholder="800 / 100% / 80vw" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         height：
-        <InputNumber :value="state.height" :min="100" :max="800" :step="10" @update:value="onHeightChange" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> autoplay：<Switch v-model:value="state.autoplay" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> pauseOnMouseEnter：<Switch v-model:value="state.pauseOnMouseEnter" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
-        effect：<RadioGroup :options="effectOptions" v-model:value="state.effect" button button-style="solid" />
-      </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        interval：<Slider v-model:value="state.interval" :min="100" :step="10" :max="10000" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> loop：<Switch v-model:value="state.loop" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        initialIndex：<InputNumber :min="1" :max="images.length" v-model:value="state.initialIndex" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        currentIndex：<InputNumber :min="1" :max="images.length" v-model:value="state.currentIndex" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> showArrow：<Switch v-model:value="state.showArrow" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        arrowColor：<ColorPicker v-model:value="state.arrowColor" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical> arrowSize：<Slider v-model:value="state.arrowSize" :min="1" /> </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> dots：<Switch v-model:value="state.dots" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        dotSize：<Slider v-model:value="state.dotSize" :min="4" :max="64" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        dotColor：<ColorPicker v-model:value="state.dotColor" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        dotActiveColor：<ColorPicker v-model:value="state.dotActiveColor" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
+        <va-input-number :value="state.height" :min="100" :max="800" :step="10" @update:value="onHeightChange" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> autoplay：<va-switch v-model:value="state.autoplay" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> pauseOnMouseEnter：<va-switch v-model:value="state.pauseOnMouseEnter" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
+        effect：<va-radio-group :options="effectOptions" v-model:value="state.effect" button button-style="solid" />
+      </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        interval：<va-slider v-model:value="state.interval" :min="100" :step="10" :max="10000" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> loop：<va-switch v-model:value="state.loop" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        initialIndex：<va-input-number :min="1" :max="images.length" v-model:value="state.initialIndex" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        currentIndex：<va-input-number :min="1" :max="images.length" v-model:value="state.currentIndex" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> showArrow：<va-switch v-model:value="state.showArrow" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        arrowColor：<va-color-picker v-model:value="state.arrowColor" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical> arrowSize：<va-slider v-model:value="state.arrowSize" :min="1" /> </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> dots：<va-switch v-model:value="state.dots" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        dotSize：<va-slider v-model:value="state.dotSize" :min="4" :max="64" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        dotColor：<va-color-picker v-model:value="state.dotColor" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        dotActiveColor：<va-color-picker v-model:value="state.dotActiveColor" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
         dotPosition：
-        <Select :options="positionOptions" v-model:value="state.dotPosition" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical>
+        <va-select :options="positionOptions" v-model:value="state.dotPosition" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical>
         dotTrigger：
-        <RadioGroup :options="triggerOptions" v-model:value="state.dotTrigger" button button-style="solid" />
-      </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        objectFit：<Select :options="objectFitOptions" v-model:value="state.objectFit" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> draggable：<Switch v-model:value="state.draggable" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Space gap="small" vertical> mousewheel：<Switch v-model:value="state.mousewheel" /> </Space>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        fadeDuration：<Slider v-model:value="state.fadeDuration" :min="100" :step="10" :max="10000" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        fadeFunction：<Select :options="fadeFunctionOptions" v-model:value="state.fadeFunction" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        slideDuration：<Slider v-model:value="state.slideDuration" :min="100" :step="10" :max="10000" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex gap="small" vertical>
-        slideFunction：<Select :options="slideFunctionOptions" v-model:value="slideFunctionName" />
-      </Flex>
-    </Col>
-  </Row>
-  <Carousel
+        <va-radio-group :options="triggerOptions" v-model:value="state.dotTrigger" button button-style="solid" />
+      </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        objectFit：<va-select :options="objectFitOptions" v-model:value="state.objectFit" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> draggable：<va-switch v-model:value="state.draggable" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-space gap="small" vertical> mousewheel：<va-switch v-model:value="state.mousewheel" /> </va-space>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        fadeDuration：<va-slider v-model:value="state.fadeDuration" :min="100" :step="10" :max="10000" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        fadeFunction：<va-select :options="fadeFunctionOptions" v-model:value="state.fadeFunction" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        slideDuration：<va-slider v-model:value="state.slideDuration" :min="100" :step="10" :max="10000" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex gap="small" vertical>
+        slideFunction：<va-select :options="slideFunctionOptions" v-model:value="slideFunctionName" />
+      </va-flex>
+    </va-col>
+  </va-row>
+  <va-carousel
     :key="state.initialIndex"
     v-model:current-index="state.currentIndex"
     :images="images"
@@ -1794,7 +1794,7 @@ _`currentIndex` 为受控属性，留空时由组件自行维护当前页，设�
     :slide-function="slideFunction"
     v-bind="state"
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -1964,122 +1964,122 @@ watch(
 )
 </script>
 <template>
-  <Flex gap="large" vertical>
-    <Row :gutter="[24, 12]">
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          width：<Input v-model:value="widthInput" placeholder="800 / 100% / 80vw" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+  <va-flex gap="large" vertical>
+    <va-row :gutter="[24, 12]">
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          width：<va-input v-model:value="widthInput" placeholder="800 / 100% / 80vw" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           height：
-          <InputNumber :value="state.height" :min="100" :max="800" :step="10" @update:value="onHeightChange" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> autoplay：<Switch v-model:value="state.autoplay" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> pauseOnMouseEnter：<Switch v-model:value="state.pauseOnMouseEnter" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
-          effect：<RadioGroup :options="effectOptions" v-model:value="state.effect" button button-style="solid" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          interval：<Slider v-model:value="state.interval" :min="100" :step="10" :max="10000" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> loop：<Switch v-model:value="state.loop" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          initialIndex：<InputNumber :min="1" :max="images.length" v-model:value="state.initialIndex" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          currentIndex：<InputNumber :min="1" :max="images.length" v-model:value="state.currentIndex" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> showArrow：<Switch v-model:value="state.showArrow" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          arrowColor：<ColorPicker v-model:value="state.arrowColor" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical> arrowSize：<Slider v-model:value="state.arrowSize" :min="1" /> </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> dots：<Switch v-model:value="state.dots" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          dotSize：<Slider v-model:value="state.dotSize" :min="4" :max="64" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          dotColor：<ColorPicker v-model:value="state.dotColor" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          dotActiveColor：<ColorPicker v-model:value="state.dotActiveColor" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
+          <va-input-number :value="state.height" :min="100" :max="800" :step="10" @update:value="onHeightChange" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> autoplay：<va-switch v-model:value="state.autoplay" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> pauseOnMouseEnter：<va-switch v-model:value="state.pauseOnMouseEnter" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
+          effect：<va-radio-group :options="effectOptions" v-model:value="state.effect" button button-style="solid" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          interval：<va-slider v-model:value="state.interval" :min="100" :step="10" :max="10000" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> loop：<va-switch v-model:value="state.loop" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          initialIndex：<va-input-number :min="1" :max="images.length" v-model:value="state.initialIndex" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          currentIndex：<va-input-number :min="1" :max="images.length" v-model:value="state.currentIndex" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> showArrow：<va-switch v-model:value="state.showArrow" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          arrowColor：<va-color-picker v-model:value="state.arrowColor" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical> arrowSize：<va-slider v-model:value="state.arrowSize" :min="1" /> </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> dots：<va-switch v-model:value="state.dots" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          dotSize：<va-slider v-model:value="state.dotSize" :min="4" :max="64" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          dotColor：<va-color-picker v-model:value="state.dotColor" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          dotActiveColor：<va-color-picker v-model:value="state.dotActiveColor" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
           dotPosition：
-          <Select :options="positionOptions" v-model:value="state.dotPosition" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-select :options="positionOptions" v-model:value="state.dotPosition" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           dotTrigger：
-          <RadioGroup :options="triggerOptions" v-model:value="state.dotTrigger" button button-style="solid" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          objectFit：<Select :options="objectFitOptions" v-model:value="state.objectFit" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> draggable：<Switch v-model:value="state.draggable" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical> mousewheel：<Switch v-model:value="state.mousewheel" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          fadeDuration：<Slider v-model:value="state.fadeDuration" :min="100" :step="10" :max="10000" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          fadeFunction：<Select :options="fadeFunctionOptions" v-model:value="state.fadeFunction" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          slideDuration：<Slider v-model:value="state.slideDuration" :min="100" :step="10" :max="10000" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          slideFunction：<Select :options="slideFunctionOptions" v-model:value="slideFunctionName" />
-        </Flex>
-      </Col>
-    </Row>
-    <Carousel
+          <va-radio-group :options="triggerOptions" v-model:value="state.dotTrigger" button button-style="solid" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          objectFit：<va-select :options="objectFitOptions" v-model:value="state.objectFit" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> draggable：<va-switch v-model:value="state.draggable" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical> mousewheel：<va-switch v-model:value="state.mousewheel" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          fadeDuration：<va-slider v-model:value="state.fadeDuration" :min="100" :step="10" :max="10000" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          fadeFunction：<va-select :options="fadeFunctionOptions" v-model:value="state.fadeFunction" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          slideDuration：<va-slider v-model:value="state.slideDuration" :min="100" :step="10" :max="10000" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          slideFunction：<va-select :options="slideFunctionOptions" v-model:value="slideFunctionName" />
+        </va-flex>
+      </va-col>
+    </va-row>
+    <va-carousel
       :key="state.initialIndex"
       v-model:current-index="state.currentIndex"
       :images="images"
@@ -2087,7 +2087,7 @@ watch(
       :slide-function="slideFunction"
       v-bind="state"
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 
@@ -2108,7 +2108,7 @@ watch(
 | interval | 自动轮播间隔，单位 `ms` | number | 3000 |
 | loop | 是否循环切换，为 `false` 时首尾不再回绕，到达边界后该方向的切换（箭头、键盘、滚轮、拖拽、自动轮播）失效、该方向的箭头置灰 | boolean | true |
 | initialIndex | 初始展示的图片下标，从 `1` 开始，仅在初始化时生效 | number | 1 |
-| currentIndex <Tag color="cyan">v-model</Tag> | 当前展示的图片下标（受控），从 `1` 开始，配合 `v-model:current-index` 使用 | number | undefined |
+| currentIndex <va-tag color="cyan">v-model</va-tag> | 当前展示的图片下标（受控），从 `1` 开始，配合 `v-model:current-index` 使用 | number | undefined |
 | showArrow | 是否显示箭头，图片数量大于 `1` 时才渲染 | boolean | true |
 | arrowColor | 箭头颜色 | string | '#FFF' |
 | arrowSize | 箭头大小，单位 `px` | number | 36 |

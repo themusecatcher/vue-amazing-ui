@@ -13,15 +13,28 @@
 <template>
   <!-- 模板 -->
 </template>
-<style lang="less" scoped>
+<style lang="less">
 /* 样式 */
 </style>
 ```
 
 - `<script setup lang="ts">`：组合式 API，全量 TypeScript。
-- `<style lang="less" scoped>`：Less 预处理器，scoped 作用域。
+- `<style lang="less">`：Less 预处理器，全局命名空间（类名统一带 `va-` 前缀，不使用 `scoped`）。
 
 **模板必须保持单一根节点**：根位置多出任何节点（HTML 注释 `<!-- -->`、`<template>` 包裹层、并列元素）都会让组件退化为 `Fragment`，`$attrs`（`class` / `style` / `role` / `tabindex` / 原生事件）不再自动落到根元素 —— 包装型组件（如 `CheckableTag` → `Tag`）会**静默丢掉样式与无障碍属性且不报错**。说明性文字写在 `<script>` 注释里或属性行上方，不要写在根节点之前；确需多根时（浮层 / Provider）必须显式 `inheritAttrs: false` 并手动绑定 `$attrs`。
+
+## 命名空间约定
+
+组件库对外暴露的全局名字统一带库前缀，避免与宿主应用或其它组件库撞名。当前维护两类前缀：全局组件名用大写 `Va`（`components/utils/type.ts` 的 `COMPONENT_PREFIX`），CSS 类名用小写 `va-`（`components/utils/namespace.ts` 的 `PREFIX`），两者分别定义、互不推导。
+
+### 组件注册名
+
+- 全局注册名 = `Va` + 组件 PascalName：`Button` → `VaButton`、`CheckboxGroup` → `VaCheckboxGroup`。`app.use(VueAmazingUI)` 与单组件 `app.use(Button)` 均经 `withInstall` 包装，只注册 `VaXxx`；文档与演示模板统一使用 kebab-case 写法（如 `<va-button>`，与 naive-ui / antdv 演示一致），PascalCase 写法同样可用。
+- 导出名与类型名不变：`import { Button, type ButtonProps } from 'vue-amazing-ui'`；`Button` 是导出名，不是全局注册名。
+- **不保留旧名别名**（D3/D8）：不再注册 `Button`。理由：宿主的同名组件会与库组件发生全局冲突；双名并存还会让迁移状态不可见。只注册 `VaXxx` 时，漏改的模板会立刻得到 `Failed to resolve component: Button` 的响亮失败，而不是静默命中旧别名。`VueAmazingUIResolver` 默认只接受 `Va` 前缀（`prefix` 选项可改为其它 PascalCase 前缀，仅作用于自动按需引入，空串等假值回退 `Va`；命中时返回短导出名供 unplugin 生成 `import { Button }`），未命中返回 `undefined`，不加旧键回退。
+- 局部注册不受影响（D16）：`<script setup>` 中 `import { Button }` 后，模板以局部绑定名 `Button` 使用仍然有效；库不提供的是 `Button` 这个全局名与自动引入键。文档不得表述为「完全禁止 `Button` 模板标签」。
+- 动态与编程式用法：`<component :is="...">` 与 `h(Button, ...)` 直接使用导入的组件值，不受全局注册名影响；通过 `resolveComponent` 读取全局注册组件时必须传 `Va` 前缀（如 `resolveComponent('VaButton')`）。
+- 守护：`tests/resolver.spec.ts` 锁定 resolver 的默认/自定义前缀识别、短导出名返回与样式入口映射；`tests/with-install.spec.ts` 锁定 `app.use(Button)` 只注册 `VaButton`、`Button` 解析不命中。
 
 ## Props 定义规范
 
@@ -271,11 +284,11 @@ log('debug', 'position', '浮层精确尺寸测量失败，跳过位移取整', 
 
 ## 样式规范
 
-- Less + scoped，类名采用 BEM 风格前缀（如 `btn-wrap` / `btn-primary` / `btn-icon-only`）。
+- Less + 全局命名空间，类名统一带 `va-` 前缀并沿用组件短名（如 `va-btn-wrap` / `va-btn-primary` / `va-btn-icon-only`），不再使用 `scoped`；通用裸类名改为 `va-<组件短名>-<原名>`（如 `icon-svg` → `va-select-icon-svg`）。
 - 主题相关颜色**必须使用语义变量**，禁止硬编码主题色：
 
 ```less
-.btn-primary {
+.va-btn-primary {
   // 私有变量的默认值指向全局别名
   --button-primary-color: var(--va-primary-color);
   --button-primary-color-hover: var(--va-primary-color-hover);
@@ -314,7 +327,7 @@ log('debug', 'position', '浮层精确尺寸测量失败，跳过位移取整', 
   - 字体的「可配置性」由宿主的页面字体声明提供，**不进 `ConfigProvider.theme`**（该通道只承载颜色，见「主题系统」）。
 - **高版本 CSS 特性（2026-11-09 定）**：支持矩阵与存量清单见 `development/compatibility.md`。`:has()` / `:focus-visible` / `scroll-behavior` 这类有明确引擎门槛的特性**只允许用于纯视觉增强**，且必须同时满足：
   - **必须有基础样式兜底**：正向分支之外要有 `:not(:has(...))` 或默认值分支，使不支持时退化为「正确但略简」的形态。判定标准是「去掉增强分支后不破版」，不是「写了兜底注释」。
-  - **`:has()` 参数必须限定直接子项**：写 `:has(> .timeline-item-wrap.timeline-item-has-label)`，禁止 `:has(.xxx)`。后代参数会把**嵌套在内容里的同类组件**也算进来（`Timeline` 曾因此把内层 label 误判为外层分栏，实测表现为外层轴点被拉到 50%）。
+  - **`:has()` 参数必须限定直接子项**：写 `:has(> .va-timeline-item-wrap.va-timeline-item-has-label)`，禁止 `:has(.xxx)`。后代参数会把**嵌套在内容里的同类组件**也算进来（`Timeline` 曾因此把内层 label 误判为外层分栏，实测表现为外层轴点被拉到 50%）。
   - **`:has()` 禁止与其他选择器共用逗号列表**：不支持该伪类的引擎会**丢弃整条规则**（选择器列表不是 forgiven），普通选择器会被连带失效（`Timeline` 曾因此让 `alternate` 模式的自定义节点不居中）。必须拆成两条规则。
   - **`:has()` 全库单点收口**：当前仅 `timeline/timeline-item/TimelineItem.vue`。新增使用前先改本节，并同步 `tests/has-usage-contract.spec.ts` 的白名单，否则 `pnpm test` 失败。
   - **禁止用 `:has()` 承担功能前提**（显隐、可交互区域、关键内容可见性、骨架布局）：失效即不可接受，只能走 JS 状态类。
@@ -472,7 +485,7 @@ components/modal/
 
 ## 无样式组件
 
-组件库的样式一律写在 SFC 的 `<style lang="less" scoped>` 块内（唯一的独立样式文件是 `components/style/global.less`），因此「无样式组件」指的是 **SFC 内没有 `<style>` 块的组件**——按需引入时不能引用其并不存在的 `Xxx.css`。这类 SFC 分三种情况处理：
+组件库的样式一律写在 SFC 的 `<style lang="less">` 块内（全局命名空间方案，不使用 `scoped`；唯一的独立样式文件是 `components/style/global.less`），因此「无样式组件」指的是 **SFC 内没有 `<style>` 块的组件**——按需引入时不能引用其并不存在的 `Xxx.css`。这类 SFC 分三种情况处理：
 
 | 情况 | 组件 | 处理方式 |
 | :--- | :--- | :--- |

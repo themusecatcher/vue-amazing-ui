@@ -32,7 +32,7 @@ async function flush(): Promise<void> {
 }
 
 function panelVisible(): boolean {
-  const el = document.querySelector<HTMLElement>('.auto-complete-panel')
+  const el = document.querySelector<HTMLElement>('.va-auto-complete-panel')
   if (!el) return false
   return el.style.display !== 'none'
 }
@@ -45,7 +45,7 @@ describe('AutoComplete 受控 open 的开合事件', () => {
       props: { open: false, options: OPTIONS }
     })
     await flush()
-    await wrapper.find('.auto-complete-input').trigger('focus')
+    await wrapper.find('.va-auto-complete-input').trigger('focus')
     await flush()
 
     expect(wrapper.emitted('openChange')?.at(-1)).toEqual([true])
@@ -64,11 +64,11 @@ describe('AutoComplete 受控 open 的开合事件', () => {
     expect(panelVisible()).toBe(true)
 
     // 已处于打开态：聚焦不再重复上报（避免噪声）
-    await wrapper.find('.auto-complete-input').trigger('focus')
+    await wrapper.find('.va-auto-complete-input').trigger('focus')
     await flush()
     expect(wrapper.emitted('openChange')).toBeUndefined()
 
-    await wrapper.find('.auto-complete-input').trigger('blur')
+    await wrapper.find('.va-auto-complete-input').trigger('blur')
     await flush()
     expect(wrapper.emitted('openChange')?.at(-1)).toEqual([false])
     expect(wrapper.emitted('dropdownVisibleChange')?.at(-1)).toEqual([false])
@@ -106,11 +106,11 @@ describe('AutoComplete 受控 open 的开合事件', () => {
       props: { options: OPTIONS }
     })
     await flush()
-    await wrapper.find('.auto-complete-input').trigger('focus')
+    await wrapper.find('.va-auto-complete-input').trigger('focus')
     await flush()
     expect(wrapper.emitted('openChange')?.at(-1)).toEqual([true])
 
-    await wrapper.find('.auto-complete-input').trigger('blur')
+    await wrapper.find('.va-auto-complete-input').trigger('blur')
     await flush()
     expect(wrapper.emitted('openChange')?.at(-1)).toEqual([false])
   })

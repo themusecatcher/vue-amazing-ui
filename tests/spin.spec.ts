@@ -23,13 +23,13 @@ import Spin from 'components/spin'
 
 /** 读遮罩的内联 `display` 判断显隐：`v-show` 的实现细节，且不依赖 test-utils 的 `isVisible` 在各 DOM 实现下的差异 */
 function containerShown(wrapper: ReturnType<typeof mount>): boolean {
-  const style = wrapper.find('.spin-container').attributes('style') ?? ''
+  const style = wrapper.find('.va-spin-container').attributes('style') ?? ''
   return !style.includes('display: none')
 }
 
 /** 取各离散元素上的索引变量值：位置与相位均由它推导 */
 function pointIndexes(wrapper: ReturnType<typeof mount>): (number | undefined)[] {
-  return wrapper.findAll('.point').map((point) => {
+  return wrapper.findAll('.va-spin-point').map((point) => {
     const style = point.attributes('style') ?? ''
     const matched = /--spin-point-index:\s*(\d+)/.exec(style)
     return matched ? Number(matched[1]) : undefined
@@ -38,7 +38,7 @@ function pointIndexes(wrapper: ReturnType<typeof mount>): (number | undefined)[]
 
 /** 读根节点注入的内联 CSS 变量值（动画周期 / 配色默认值断言用） */
 function spinStyleVar(wrapper: ReturnType<typeof mount>, name: string): string {
-  const style = wrapper.find('.spin-wrap').attributes('style') ?? ''
+  const style = wrapper.find('.va-spin-wrap').attributes('style') ?? ''
   const matched = new RegExp(`${name}:\\s*([^;]+)`).exec(style)
   return matched ? matched[1].trim() : ''
 }
@@ -52,9 +52,9 @@ describe('Spin - 点阵族：位置与相位同源于索引', () => {
     expect(pointIndexes(dot)).toEqual([1, 2, 3, 4])
     expect(pointIndexes(dotWheel)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
     expect(pointIndexes(lineWheel)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
-    expect(dot.find('.spin-points-box').classes()).toEqual(['spin-points-box', 'spin-points-dot'])
-    expect(dotWheel.find('.spin-points-box').classes()).toEqual(['spin-points-box', 'spin-points-dot-wheel'])
-    expect(lineWheel.find('.spin-points-box').classes()).toEqual(['spin-points-box', 'spin-points-line-wheel'])
+    expect(dot.find('.va-spin-points-box').classes()).toEqual(['va-spin-points-box', 'va-spin-points-dot'])
+    expect(dotWheel.find('.va-spin-points-box').classes()).toEqual(['va-spin-points-box', 'va-spin-points-dot-wheel'])
+    expect(lineWheel.find('.va-spin-points-box').classes()).toEqual(['va-spin-points-box', 'va-spin-points-line-wheel'])
   })
 })
 
@@ -63,15 +63,15 @@ describe('Spin - 文案两条路径渲染同构', () => {
     const byProp = mount(Spin, { props: { indicator: 'dot-wheel', tip: '加载中' } })
     const bySlot = mount(Spin, { props: { indicator: 'dot-wheel' }, slots: { tip: '加载中' } })
 
-    expect(bySlot.find('.spin-points-box').classes()).toEqual(byProp.find('.spin-points-box').classes())
+    expect(bySlot.find('.va-spin-points-box').classes()).toEqual(byProp.find('.va-spin-points-box').classes())
     // 文案只影响文案来源，指示符结构不受影响
-    expect(bySlot.find('.spin-tip').text()).toBe(byProp.find('.spin-tip').text())
-    expect(bySlot.find('.spin-box').html()).toBe(byProp.find('.spin-box').html())
+    expect(bySlot.find('.va-spin-tip').text()).toBe(byProp.find('.va-spin-tip').text())
+    expect(bySlot.find('.va-spin-box').html()).toBe(byProp.find('.va-spin-box').html())
   })
 
   it('仅 tip 插槽时同样渲染文案', () => {
     const wrapper = mount(Spin, { props: { indicator: 'line-wheel' }, slots: { tip: '加载中' } })
-    expect(wrapper.find('.spin-tip').exists()).toBe(true)
+    expect(wrapper.find('.va-spin-tip').exists()).toBe(true)
   })
 })
 
@@ -105,8 +105,8 @@ describe('Spin - 圆环参数钳制', () => {
 describe('Spin - 翻转双环的叠压与层级', () => {
   it('内环先渲染、外环后渲染：两环亚像素重叠时由外环占位，浅色内环不压深色外环', () => {
     const wrapper = mount(Spin, { props: { indicator: 'magic-ring' } })
-    const rings = Array.from(wrapper.find('.spin-magic-ring').element.children)
-    expect(rings.map((ring) => ring.className)).toEqual(['inner-ring', 'outer-ring'])
+    const rings = Array.from(wrapper.find('.va-spin-magic-ring').element.children)
+    expect(rings.map((ring) => ring.className)).toEqual(['va-spin-inner-ring', 'va-spin-outer-ring'])
   })
 
   it('内环内缩补偿取 0.5px：与 border 向下取整对齐，三档均无叠压（CSS 无法在单测中测量，故守源码口径）', () => {
@@ -168,17 +168,17 @@ describe('Spin - 动画周期与配色默认值', () => {
 
 describe('Spin - 宽度贴合内容（fitContent）', () => {
   it('仅开启而无内容时不收缩：无内容时 fit-content 会让根节点塌陷为 0', () => {
-    expect(mount(Spin, { props: { fitContent: true } }).classes()).not.toContain('spin-fit-content')
+    expect(mount(Spin, { props: { fitContent: true } }).classes()).not.toContain('va-spin-fit-content')
   })
 
   it('仅提供内容而未开启时不收缩：默认行为保持「根节点铺满父容器」', () => {
-    expect(mount(Spin, { slots: { default: '内容' } }).classes()).not.toContain('spin-fit-content')
+    expect(mount(Spin, { slots: { default: '内容' } }).classes()).not.toContain('va-spin-fit-content')
   })
 
   it('开启且有内容时根节点收缩，遮罩与指示符随内容居中', () => {
     const wrapper = mount(Spin, { props: { fitContent: true }, slots: { default: '内容' } })
-    expect(wrapper.classes()).toContain('spin-fit-content')
-    expect(wrapper.find('.spin-container').exists()).toBe(true)
+    expect(wrapper.classes()).toContain('va-spin-fit-content')
+    expect(wrapper.find('.va-spin-container').exists()).toBe(true)
   })
 })
 
@@ -193,20 +193,20 @@ describe('Spin - 可访问性', () => {
   it('有文案时遮罩为 status 区域，无文案时无 role', () => {
     const withTip = mount(Spin, { props: { tip: '加载中' } })
     const withoutTip = mount(Spin)
-    expect(withTip.find('.spin-container').attributes('role')).toBe('status')
-    expect(withoutTip.find('.spin-container').attributes('role')).toBeUndefined()
+    expect(withTip.find('.va-spin-container').attributes('role')).toBe('status')
+    expect(withoutTip.find('.va-spin-container').attributes('role')).toBeUndefined()
   })
 
   it('无文案时指示符自身为 img 并带名称，有文案时交回状态区域播报', () => {
     // 无文案时指示符是唯一的加载信号，需自带可访问名称
     const withoutTip = mount(Spin)
-    expect(withoutTip.find('.spin-box').attributes('role')).toBe('img')
-    expect(withoutTip.find('.spin-box').attributes('aria-label')).toBe('加载中')
+    expect(withoutTip.find('.va-spin-box').attributes('role')).toBe('img')
+    expect(withoutTip.find('.va-spin-box').attributes('aria-label')).toBe('加载中')
 
     // 有文案时若仍标 img，会在状态区域内重复播报一遍名称，故不再标记
     const withTip = mount(Spin, { props: { tip: '加载中' } })
-    expect(withTip.find('.spin-box').attributes('role')).toBeUndefined()
-    expect(withTip.find('.spin-box').attributes('aria-label')).toBeUndefined()
+    expect(withTip.find('.va-spin-box').attributes('role')).toBeUndefined()
+    expect(withTip.find('.va-spin-box').attributes('aria-label')).toBeUndefined()
   })
 })
 
@@ -239,17 +239,17 @@ describe('Spin - delay 延迟显示', () => {
     await wrapper.setProps({ spinning: true })
     // 延迟窗口内：遮罩与指示符都未出现，内容也不应变淡（否则会出现「灰底先于指示符」的不一致）
     expect(containerShown(wrapper)).toBe(false)
-    expect(wrapper.find('.spin-content').classes()).not.toContain('spin-blur')
+    expect(wrapper.find('.va-spin-content').classes()).not.toContain('va-spin-blur')
 
     vi.advanceTimersByTime(500)
     await nextTick()
     expect(containerShown(wrapper)).toBe(true)
-    expect(wrapper.find('.spin-content').classes()).toContain('spin-blur')
+    expect(wrapper.find('.va-spin-content').classes()).toContain('va-spin-blur')
 
     // 隐藏立即：两者一并撤销
     await wrapper.setProps({ spinning: false })
     expect(containerShown(wrapper)).toBe(false)
-    expect(wrapper.find('.spin-content').classes()).not.toContain('spin-blur')
+    expect(wrapper.find('.va-spin-content').classes()).not.toContain('va-spin-blur')
   })
 
   it('delay 为 0 时立即展示', async () => {
@@ -288,14 +288,14 @@ describe('Spin - delay 延迟显示', () => {
 describe('Spin - 自定义指示符', () => {
   it('indicator 传 VNode：渲染该 VNode 并替代内置指示符', () => {
     const wrapper = mount(Spin, { props: { indicator: h('i', { class: 'by-prop' }) } })
-    expect(wrapper.find('.spin-indicator .by-prop').exists()).toBe(true)
+    expect(wrapper.find('.va-spin-indicator .by-prop').exists()).toBe(true)
     // 内置指示符（默认 dot 为点阵族）不应同时渲染
-    expect(wrapper.find('.spin-points-box').exists()).toBe(false)
+    expect(wrapper.find('.va-spin-points-box').exists()).toBe(false)
   })
 
   it('indicator 传渲染函数：同样渲染为自定义指示符', () => {
     const wrapper = mount(Spin, { props: { indicator: () => h('i', { class: 'by-fn' }) } })
-    expect(wrapper.find('.spin-indicator .by-fn').exists()).toBe(true)
+    expect(wrapper.find('.va-spin-indicator .by-fn').exists()).toBe(true)
   })
 
   it('#indicator 插槽优先于 indicator 传入的 VNode', () => {
@@ -303,27 +303,27 @@ describe('Spin - 自定义指示符', () => {
       props: { indicator: h('i', { class: 'by-prop' }) },
       slots: { indicator: () => h('i', { class: 'by-slot' }) }
     })
-    expect(wrapper.find('.spin-indicator .by-slot').exists()).toBe(true)
-    expect(wrapper.find('.spin-indicator .by-prop').exists()).toBe(false)
+    expect(wrapper.find('.va-spin-indicator .by-slot').exists()).toBe(true)
+    expect(wrapper.find('.va-spin-indicator .by-prop').exists()).toBe(false)
   })
 
   it('#indicator 插槽整替代内置指示符：不与 indicator 的默认值同时渲染', () => {
     const wrapper = mount(Spin, { slots: { indicator: () => h('i', { class: 'by-slot' }) } })
-    expect(wrapper.find('.spin-indicator .by-slot').exists()).toBe(true)
+    expect(wrapper.find('.va-spin-indicator .by-slot').exists()).toBe(true)
     // 未传 indicator 时其默认值为 'dot'，若不整体替代，点阵会与插槽内容叠在一起
-    expect(wrapper.find('.spin-points-box').exists()).toBe(false)
+    expect(wrapper.find('.va-spin-points-box').exists()).toBe(false)
   })
 
   it('indicator 传 null：不渲染任何指示符', () => {
     const wrapper = mount(Spin, { props: { indicator: null } })
-    expect(wrapper.find('.spin-indicator').exists()).toBe(false)
-    expect(wrapper.find('.spin-points-box').exists()).toBe(false)
+    expect(wrapper.find('.va-spin-indicator').exists()).toBe(false)
+    expect(wrapper.find('.va-spin-points-box').exists()).toBe(false)
   })
 
   it('不传 indicator 时仍走内置默认指示符，不产生自定义指示符容器', () => {
     const wrapper = mount(Spin)
-    expect(wrapper.find('.spin-indicator').exists()).toBe(false)
-    expect(wrapper.find('.spin-points-box').exists()).toBe(true)
+    expect(wrapper.find('.va-spin-indicator').exists()).toBe(false)
+    expect(wrapper.find('.va-spin-points-box').exists()).toBe(true)
   })
 })
 

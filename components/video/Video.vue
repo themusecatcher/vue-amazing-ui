@@ -176,13 +176,13 @@ defineExpose({
 </script>
 <template>
   <div
-    class="video-wrap"
-    :class="{ 'video-hover': showPlayIcon }"
+    class="va-video-wrap"
+    :class="{ 'va-video-hover': showPlayIcon }"
     :style="`--video-width: ${veoWidth}; --video-height: ${veoHeight}; --video-icon-scale: ${iconSize / 80};`"
   >
     <video
       ref="veoRef"
-      class="video-element"
+      class="va-video-element"
       :style="`object-fit: ${fit};`"
       :src="src"
       :poster="poster ? poster : veoPoster"
@@ -200,8 +200,8 @@ defineExpose({
     >
       您的浏览器不支持video标签。
     </video>
-    <span v-show="originPlay || playIcon" class="icon-play" :class="{ 'icon-show': showPlayIcon }">
-      <svg class="play-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34">
+    <span v-show="originPlay || playIcon" class="va-video-icon-play" :class="{ 'va-video-icon-show': showPlayIcon }">
+      <svg class="va-video-play-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34">
         <path
           d="M28.26,11.961L11.035,0.813C7.464-1.498,3,1.391,3,6.013v21.974c0,4.622,4.464,7.511,8.035,5.2L28.26,22.039
           C31.913,19.675,31.913,14.325,28.26,11.961z"
@@ -210,20 +210,20 @@ defineExpose({
     </span>
   </div>
 </template>
-<style lang="less" scoped>
-.video-wrap {
+<style lang="less">
+.va-video-wrap {
   width: var(--video-width);
   height: var(--video-height);
   position: relative;
   background: #000;
   cursor: pointer;
-  .video-element {
+  .va-video-element {
     display: inline-block;
     width: 100%;
     height: 100%;
     vertical-align: bottom;
   }
-  .icon-play {
+  .va-video-icon-play {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -241,7 +241,7 @@ defineExpose({
     opacity: 0;
     pointer-events: none;
     transition: background-color 0.3s;
-    .play-svg {
+    .va-video-play-svg {
       display: inline-block;
       color: var(--va-text-color-solid);
       fill: currentColor;
@@ -250,13 +250,13 @@ defineExpose({
       margin-left: 3px;
     }
   }
-  .icon-show {
+  .va-video-icon-show {
     opacity: 1;
   }
 }
-.video-hover {
+.va-video-hover {
   &:hover {
-    .icon-play {
+    .va-video-icon-play {
       background-color: rgba(0, 0, 0, 0.7);
     }
   }

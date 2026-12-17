@@ -11,7 +11,7 @@ import Tooltip from 'components/tooltip'
  * 设计口径（决定断言方式）：
  * - 截断由 CSS 完成，测量只在交互时发生 → 本文件统一用「stub 尺寸 + 触发交互」验证行为，
  *   不需要 ResizeObserver 或属性变更来驱动；单根结构使尺寸 stub 一次即对后续全流程有效；
- * - 浮层走锚点模式（不包裹文本容器）→ 任何状态下 `.ellipsis-container` 都是根、都承载 attrs；
+ * - 浮层走锚点模式（不包裹文本容器）→ 任何状态下 `.va-ellipsis-container` 都是根、都承载 attrs；
  * - 提示属性统一经 `tooltip` 对象下发，浮层实例按首次交互挂载（受控开合除外）。
  *
  * 注：`@vue/test-utils` 默认把 `Transition` 换成 stub，挂在其上的监听会落到 stub 上，
@@ -48,7 +48,7 @@ function stubFit(el: HTMLElement): void {
 }
 /** 提示面板（`to: false` 就地渲染，按文档收敛查询） */
 function panel(): HTMLElement | null {
-  return document.body.querySelector('.tooltip-card-container')
+  return document.body.querySelector('.va-tooltip-card-container')
 }
 /**
  * 轮询等待浮层转入隐藏
@@ -75,7 +75,7 @@ function mountEllipsis(options: Parameters<typeof mount>[1] = {}): VueWrapper {
 }
 /** 文本容器（恒为根节点，不随状态变化） */
 function boxOf(target: VueWrapper): DOMWrapper<Element> {
-  const found = target.findAll('.ellipsis-container')[0]
+  const found = target.findAll('.va-ellipsis-container')[0]
   expect(found).toBeTruthy()
   return found
 }
@@ -85,14 +85,14 @@ describe('Ellipsis：结构与属性落点', () => {
     const w = mountEllipsis()
     await flush()
     expect(w.findAllComponents(Tooltip)).toHaveLength(0)
-    expect(boxOf(w).classes()).toContain('not-ellipsis-line')
+    expect(boxOf(w).classes()).toContain('va-ellipsis-not-ellipsis-line')
   })
 
   it('class / style / data-* 恒落文本容器', async () => {
     const w = mountEllipsis({ attrs: { class: 'ext-cls', 'data-mark': 'a', style: { color: 'red' } } })
     await flush()
     const box = boxOf(w)
-    expect(box.classes()).toEqual(expect.arrayContaining(['ellipsis-container', 'ext-cls']))
+    expect(box.classes()).toEqual(expect.arrayContaining(['va-ellipsis-container', 'ext-cls']))
     expect(box.attributes('data-mark')).toBe('a')
     expect(box.attributes('style')).toContain('color: red')
     expect(box.attributes('style')).toContain('--ellipsis-max-width')
@@ -109,8 +109,8 @@ describe('Ellipsis：结构与属性落点', () => {
     await flush()
     expect(w.findAllComponents(Tooltip)).toHaveLength(1)
     // 锚点模式：不出现 Tooltip 的触发包裹层
-    expect(w.find('.tooltip-wrap').exists()).toBe(false)
-    expect(w.find('.tooltip-content').exists()).toBe(false)
+    expect(w.find('.va-tooltip-wrap').exists()).toBe(false)
+    expect(w.find('.va-tooltip-content').exists()).toBe(false)
     const box = boxOf(w)
     expect(box.classes()).toContain('ext-cls')
     expect(box.attributes('data-mark')).toBe('a')
@@ -120,7 +120,7 @@ describe('Ellipsis：结构与属性落点', () => {
     const w = mountEllipsis({ props: { line: 2 } })
     await flush()
     const box = boxOf(w)
-    expect(box.classes()).toContain('ellipsis-line')
+    expect(box.classes()).toContain('va-ellipsis-line')
     expect(box.attributes('style')).toContain('--ellipsis-line: 2')
   })
 
@@ -260,7 +260,7 @@ describe('Ellipsis：展开', () => {
     stubFit(boxOf(w).element as HTMLElement)
     await boxOf(w).trigger('click')
     await flush()
-    expect(boxOf(w).classes()).not.toContain('ellipsis-expanded')
+    expect(boxOf(w).classes()).not.toContain('va-ellipsis-expanded')
     expect(w.emitted('expandChange')).toBeUndefined()
   })
 
@@ -271,13 +271,13 @@ describe('Ellipsis：展开', () => {
     await boxOf(w).trigger('pointerenter') // 让指针形状与溢出判定就位
     await boxOf(w).trigger('click')
     await flush()
-    expect(boxOf(w).classes()).toContain('ellipsis-expanded')
+    expect(boxOf(w).classes()).toContain('va-ellipsis-expanded')
     expect(w.emitted('expandChange')?.[0]).toEqual([true])
 
     // 收起：判定以「当前是否展开」为准，不要求仍溢出
     await boxOf(w).trigger('click')
     await flush()
-    expect(boxOf(w).classes()).not.toContain('ellipsis-expanded')
+    expect(boxOf(w).classes()).not.toContain('va-ellipsis-expanded')
     expect(w.emitted('expandChange')?.[1]).toEqual([false])
   })
 
@@ -288,16 +288,16 @@ describe('Ellipsis：展开', () => {
     await boxOf(w).trigger('pointerenter')
     await boxOf(w).trigger('click')
     await flush()
-    expect(boxOf(w).classes()).toContain('ellipsis-expanded')
+    expect(boxOf(w).classes()).toContain('va-ellipsis-expanded')
     expect(w.emitted('expandChange')?.[0]).toEqual([true])
 
     // 展开后内容已完整显示（不再溢出），但点击仍能收起，故指针形态需保持可点击
     stubFit(boxOf(w).element as HTMLElement)
     await boxOf(w).trigger('pointerenter')
-    expect(boxOf(w).classes()).toContain('ellipsis-cursor-pointer')
+    expect(boxOf(w).classes()).toContain('va-ellipsis-cursor-pointer')
     await boxOf(w).trigger('click')
     await flush()
-    expect(boxOf(w).classes()).not.toContain('ellipsis-expanded')
+    expect(boxOf(w).classes()).not.toContain('va-ellipsis-expanded')
     expect(w.emitted('expandChange')?.[1]).toEqual([false])
   })
 

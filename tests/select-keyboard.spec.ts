@@ -35,16 +35,18 @@ async function flush(): Promise<void> {
 }
 
 function optionTexts(): string[] {
-  return [...document.querySelectorAll('.select-option')].map((el) => el.textContent?.trim() ?? '')
+  return [...document.querySelectorAll('.va-select-option')].map((el) => el.textContent?.trim() ?? '')
 }
 
 function hoverTexts(): string[] {
-  return [...document.querySelectorAll('.select-option.option-hover')].map((el) => el.textContent?.trim() ?? '')
+  return [...document.querySelectorAll('.va-select-option.va-select-option-hover')].map(
+    (el) => el.textContent?.trim() ?? ''
+  )
 }
 
 /** 面板显隐由 v-show 控制（隐藏时内联 display: none，未首启时元素不存在） */
 function isPanelVisible(): boolean {
-  const el = document.querySelector<HTMLElement>('.select-panel-container')
+  const el = document.querySelector<HTMLElement>('.va-select-panel-container')
   if (!el) return false
   return el.style.display !== 'none'
 }
@@ -66,7 +68,7 @@ async function waitForPanel(visible: boolean): Promise<void> {
 }
 
 async function pressKey(key: string): Promise<void> {
-  const input = wrapper!.find('.search-input').element as HTMLInputElement
+  const input = wrapper!.find('.va-select-search-input').element as HTMLInputElement
   input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
   await flush()
 }
@@ -79,7 +81,7 @@ describe('Select 键盘导航', () => {
       props: { options: OPTIONS_WITH_DISABLED }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     // 无选中项 → 打开即高亮首个可用项（与鼠标路径一致）
     expect(hoverTexts()).toEqual(['北京市'])
@@ -121,7 +123,7 @@ describe('Select 键盘导航', () => {
       props: { options: OPTIONS }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
 
     await pressKey('ArrowDown')
@@ -151,9 +153,9 @@ describe('Select 键盘导航', () => {
       }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
-    await wrapper.find('.search-input').setValue('苹果')
+    await wrapper.find('.va-select-search-input').setValue('苹果')
     await flush()
     // 键盘列表 = 过滤后的选项，且悬浮态落在过滤结果首项
     expect(optionTexts()).toEqual(['苹果', '苹果汁'])

@@ -10,7 +10,7 @@ _全局展示操作反馈信息_
 - 顶部居中显示并自动消失，是一种不打断用户操作的轻量级提示方式
 
 ::: warning 提示
-`Message` 推荐在组件 `setup` 内通过 `useMessage()` 调用，使用前需在应用根节点放置一次 `<MessageProvider>`。<br/>
+`Message` 推荐在组件 `setup` 内通过 `useMessage()` 调用，使用前需在应用根节点放置一次 `<va-message-provider>`。<br/>
 如果你想在 `setup` 外使用（例如 `axios` 拦截器、路由守卫、`Pinia action` 等），请参考文档末尾的 [在 setup 外使用](#在-setup-外使用)。
 :::
 
@@ -18,20 +18,20 @@ _全局展示操作反馈信息_
 
 | 调用方式 | `API` | 适用位置 |
 | :-- | :-- | :-- |
-| 组件树内调用 <Tag color="success" size="small">推荐</Tag> | `useMessage()` | 组件 `setup` 内，需外层存在 `<MessageProvider>` |
-| 脱离组件树调用 <Tag color="processing" size="small">无需 MessageProvider</Tag> | `createDiscreteApi()` | 任意位置（`axios` 拦截器、路由守卫、`Pinia action` 等） |
+| 组件树内调用 <va-tag color="success" size="small">推荐</va-tag> | `useMessage()` | 组件 `setup` 内，需外层存在 `<va-message-provider>` |
+| 脱离组件树调用 <va-tag color="processing" size="small">无需 MessageProvider</va-tag> | `createDiscreteApi()` | 任意位置（`axios` 拦截器、路由守卫、`Pinia action` 等） |
 
-### 组件树内使用：`useMessage()` <Tag color="success" size="small">推荐</Tag>
+### 组件树内使用：`useMessage()` <va-tag color="success" size="small">推荐</va-tag>
 
 <br/>
 
-_适用于组件内部调用：先在应用根节点放置一次 `<MessageProvider>`，之后任意层级组件均可通过 `useMessage()` 取得同一实例_
+_适用于组件内部调用：先在应用根节点放置一次 `<va-message-provider>`，之后任意层级组件均可通过 `useMessage()` 取得同一实例_
 
 ::: info 关于 `MessageProvider` 与 `Message`
 
 - `MessageProvider` 内部渲染一个 `Message` 组件，并通过 `provide/inject` 向下提供 `useMessage()` 所需的 `API`，自身不渲染任何可见内容
 - 组件级配置属性（`duration` / `top` / `maxCount` / `keepAliveOnHover` / `to`）会透传给内部的 `Message`，因此直接参考下方 [Message Props](#message-props) 设置即可
-- 使用 `useMessage()` 时，组件级配置设置在 `<MessageProvider>` 上（无法直接接触内部 `Message`）；每条消息的个性化配置（`content` / `icon` / `class` / `style` 等）则在调用 `open` / `info` 等方法时作为参数传入，参考 [MessageOptions Type](#messageoptions-type)
+- 使用 `useMessage()` 时，组件级配置设置在 `<va-message-provider>` 上（无法直接接触内部 `Message`）；每条消息的个性化配置（`content` / `icon` / `class` / `style` 等）则在调用 `open` / `info` 等方法时作为参数传入，参考 [MessageOptions Type](#messageoptions-type)
 
 :::
 
@@ -44,9 +44,9 @@ _适用于组件内部调用：先在应用根节点放置一次 `<MessageProvid
 import { MessageProvider } from 'vue-amazing-ui'
 </script>
 <template>
-  <MessageProvider>
+  <va-message-provider>
     <RouterView />
-  </MessageProvider>
+  </va-message-provider>
 </template>
 ```
 
@@ -65,7 +65,7 @@ function onClick() {
 }
 </script>
 <template>
-  <Button @click="onClick">按钮</Button>
+  <va-button @click="onClick">按钮</va-button>
 </template>
 ```
 
@@ -82,7 +82,7 @@ import type {
   MessageUpdate,
   SelectOption
 } from 'vue-amazing-ui'
-// setup 内调用 useMessage()：需外层存在 <MessageProvider>（docs 站点已在主题层全局包裹）
+// setup 内调用 useMessage()：需外层存在 <va-message-provider>（docs 站点已在主题层全局包裹）
 const message = useMessage()
 // setup 外调用示例：createDiscreteApi 创建脱离组件树的独立实例
 // 惰性单例：仅首次调用时创建，避免重复创建独立实例与挂载 DOM
@@ -194,8 +194,8 @@ function closeLayerMessage() {
   layerMessage = null
 }
 function onLayerMessage() {
-  // 重复点击时先关闭上一条，避免常驻消息堆积
-  closeLayerMessage()
+  // 已打开时直接返回，避免重复点击销毁重建造成闪烁与常驻消息堆积
+  if (layerMessage) return
   layerMessage = message.info({
     content: () =>
       h('span', { style: 'display: inline-flex; align-items: center; gap: 8px' }, [
@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
     clearInterval(timer)
   })
 })
-// top / maxCount / keepAliveOnHover / to 均为组件级配置，需通过 <MessageProvider> 传入（页面内局部嵌套演示）
+// top / maxCount / keepAliveOnHover / to 均为组件级配置，需通过 <va-message-provider> 传入（页面内局部嵌套演示）
 const maxCountMessage = ref<MessageApi>()
 const hoverMessage = ref<MessageApi>()
 const noHoverMessage = ref<MessageApi>()
@@ -312,18 +312,18 @@ function onToMessage() {
 }
 </script>
 
-<MessageProvider :max-count="3" @ready="maxCountMessage = $event" />
-<MessageProvider :keep-alive-on-hover="true" @ready="hoverMessage = $event" />
-<MessageProvider :keep-alive-on-hover="false" @ready="noHoverMessage = $event" />
-<MessageProvider :top="100" @ready="topMessage = $event" />
+<va-message-provider :max-count="3" @ready="maxCountMessage = $event" />
+<va-message-provider :keep-alive-on-hover="true" @ready="hoverMessage = $event" />
+<va-message-provider :keep-alive-on-hover="false" @ready="noHoverMessage = $event" />
+<va-message-provider :top="100" @ready="topMessage = $event" />
 
 ---
 
-> 本文档网站已在主题层全局包裹 `<MessageProvider>`，以下演示均通过 `useMessage()` 获取实例（与真实项目用法一致）；需要不同组件级配置的演示，均通过页面内局部嵌套 `<MessageProvider>` 实现。
+> 本文档网站已在主题层全局包裹 `<va-message-provider>`，以下演示均通过 `useMessage()` 获取实例（与真实项目用法一致）；需要不同组件级配置的演示，均通过页面内局部嵌套 `<va-message-provider>` 实现。
 
 ## 基本使用
 
-<Button type="primary" @click="onOpen('This is a normal message')">Open</Button>
+<va-button type="primary" @click="onOpen('This is a normal message')">Open</va-button>
 
 ::: details Show Code
 
@@ -336,7 +336,7 @@ function onOpen(content: string) {
 }
 </script>
 <template>
-  <Button type="primary" @click="onOpen('This is a normal message')">Open</Button>
+  <va-button type="primary" @click="onOpen('This is a normal message')">Open</va-button>
 </template>
 ```
 
@@ -344,13 +344,13 @@ function onOpen(content: string) {
 
 ## 不同类型的全局提示
 
-<Space>
-  <Button type="primary" @click="onInfo('This is an info message')">Info</Button>
-  <Button type="primary" @click="onSuccess('This is a success message')">Success</Button>
-  <Button type="primary" @click="onError('This is an error message')">Error</Button>
-  <Button type="primary" @click="onWarning('This is a warning message')">Warning</Button>
-  <Button type="primary" @click="onLoading('This is a loading message')">Loading</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onInfo('This is an info message')">Info</va-button>
+  <va-button type="primary" @click="onSuccess('This is a success message')">Success</va-button>
+  <va-button type="primary" @click="onError('This is an error message')">Error</va-button>
+  <va-button type="primary" @click="onWarning('This is a warning message')">Warning</va-button>
+  <va-button type="primary" @click="onLoading('This is a loading message')">Loading</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -375,13 +375,13 @@ function onLoading(content: string) {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onInfo('This is an info message')">Info</Button>
-    <Button type="primary" @click="onSuccess('This is a success message')">Success</Button>
-    <Button type="primary" @click="onError('This is an error message')">Error</Button>
-    <Button type="primary" @click="onWarning('This is a warning message')">Warning</Button>
-    <Button type="primary" @click="onLoading('This is a loading message')">Loading</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onInfo('This is an info message')">Info</va-button>
+    <va-button type="primary" @click="onSuccess('This is a success message')">Success</va-button>
+    <va-button type="primary" @click="onError('This is an error message')">Error</va-button>
+    <va-button type="primary" @click="onWarning('This is a warning message')">Warning</va-button>
+    <va-button type="primary" @click="onLoading('This is a loading message')">Loading</va-button>
+  </va-space>
 </template>
 ```
 
@@ -389,11 +389,11 @@ function onLoading(content: string) {
 
 ## 自定义图标
 
-<Space>
-  <Button type="primary" @click="onInfoIcon">自定义 Info 图标</Button>
-  <Button type="primary" @click="onOpenIcon">自定义 Open 图标</Button>
-  <Button type="primary" @click="onIconRenderFn">图标渲染函数</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onInfoIcon">自定义 Info 图标</va-button>
+  <va-button type="primary" @click="onOpenIcon">自定义 Open 图标</va-button>
+  <va-button type="primary" @click="onIconRenderFn">图标渲染函数</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -424,11 +424,11 @@ function onIconRenderFn() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onInfoIcon">自定义 Info 图标</Button>
-    <Button type="primary" @click="onOpenIcon">自定义 Open 图标</Button>
-    <Button type="primary" @click="onIconRenderFn">图标渲染函数</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onInfoIcon">自定义 Info 图标</va-button>
+    <va-button type="primary" @click="onOpenIcon">自定义 Open 图标</va-button>
+    <va-button type="primary" @click="onIconRenderFn">图标渲染函数</va-button>
+  </va-space>
 </template>
 ```
 
@@ -436,10 +436,10 @@ function onIconRenderFn() {
 
 ## 自定义样式
 
-<Space>
-  <Button type="primary" @click="onCustomClass">自定义 class</Button>
-  <Button type="primary" @click="onCustomStyle">自定义 style</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onCustomClass">自定义 class</va-button>
+  <va-button type="primary" @click="onCustomStyle">自定义 style</va-button>
+</va-space>
 
 <style lang="less">
 // 消息通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
@@ -474,10 +474,10 @@ function onCustomStyle(content: string) {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onCustomClass">自定义 class</Button>
-    <Button type="primary" @click="onCustomStyle">自定义 style</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onCustomClass">自定义 class</va-button>
+    <va-button type="primary" @click="onCustomStyle">自定义 style</va-button>
+  </va-space>
 </template>
 <style lang="less">
 // 消息通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
@@ -491,10 +491,10 @@ function onCustomStyle(content: string) {
 
 ## 自定义关闭延时
 
-<Space>
-  <Button type="primary" @click="onAutoClose">3s 后自动关闭</Button>
-  <Button type="primary" @click="onNeverAutoClose">常驻消息，点击关闭</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onAutoClose">3s 后自动关闭</va-button>
+  <va-button type="primary" @click="onNeverAutoClose">常驻消息，点击关闭</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -522,10 +522,10 @@ function onNeverAutoClose() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onAutoClose">3s 后自动关闭</Button>
-    <Button type="primary" @click="onNeverAutoClose">常驻消息，点击关闭</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onAutoClose">3s 后自动关闭</va-button>
+    <va-button type="primary" @click="onNeverAutoClose">常驻消息，点击关闭</va-button>
+  </va-space>
 </template>
 ```
 
@@ -537,10 +537,10 @@ _`content` 支持三种形态：纯文本、`VNode` 与返回 `VNode` 的渲染�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onVNodeContent">VNode 内容</Button>
-  <Button type="primary" @click="onRenderFnContent">渲染函数内容</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onVNodeContent">VNode 内容</va-button>
+  <va-button type="primary" @click="onRenderFnContent">渲染函数内容</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -561,10 +561,10 @@ function onRenderFnContent() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onVNodeContent">VNode 内容</Button>
-    <Button type="primary" @click="onRenderFnContent">渲染函数内容</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onVNodeContent">VNode 内容</va-button>
+    <va-button type="primary" @click="onRenderFnContent">渲染函数内容</va-button>
+  </va-space>
 </template>
 ```
 
@@ -576,7 +576,7 @@ _消息的默认层级为 `1030`：高于承载层（`Modal` 弹窗 `1010`），
 
 <br/>
 
-<Button type="primary" @click="onLayerMessage">消息内容里的浮层</Button>
+<va-button type="primary" @click="onLayerMessage">消息内容里的浮层</va-button>
 
 ::: details Show Code
 
@@ -600,8 +600,8 @@ function closeLayerMessage() {
   layerMessage = null
 }
 function onLayerMessage() {
-  // 重复点击时先关闭上一条，避免常驻消息堆积
-  closeLayerMessage()
+  // 已打开时直接返回，避免重复点击销毁重建造成闪烁与常驻消息堆积
+  if (layerMessage) return
   layerMessage = message.info({
     content: () =>
       h('span', { style: 'display: inline-flex; align-items: center; gap: 8px' }, [
@@ -622,7 +622,7 @@ function onLayerMessage() {
 }
 </script>
 <template>
-  <Button type="primary" @click="onLayerMessage">消息内容里的浮层</Button>
+  <va-button type="primary" @click="onLayerMessage">消息内容里的浮层</va-button>
 </template>
 ```
 
@@ -630,10 +630,10 @@ function onLayerMessage() {
 
 ## 手动关闭
 
-<Space>
-  <Button type="primary" @click="onOpenMessage">打开</Button>
-  <Button @click="onDestroy">关闭</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onOpenMessage">打开</va-button>
+  <va-button @click="onDestroy">关闭</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -659,10 +659,10 @@ function onDestroy() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onOpenMessage">打开</Button>
-    <Button @click="onDestroy">关闭</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onOpenMessage">打开</va-button>
+    <va-button @click="onDestroy">关闭</va-button>
+  </va-space>
 </template>
 ```
 
@@ -670,7 +670,7 @@ function onDestroy() {
 
 ## 原地更新
 
-<Button type="primary" @click="onProgressUpload">异步上传</Button>
+<va-button type="primary" @click="onProgressUpload">异步上传</va-button>
 
 ::: details Show Code
 
@@ -721,7 +721,7 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <Button type="primary" @click="onProgressUpload">异步上传</Button>
+  <va-button type="primary" @click="onProgressUpload">异步上传</va-button>
 </template>
 ```
 
@@ -733,10 +733,10 @@ _`maxCount` 为组件级配置，用于限制同时存在的消息数量，超�
 
 <br/>
 
-<Space>
-  <Button type="primary" @click="onMaxCountMessage">打开消息（最多 3 条）</Button>
-  <Button @click="maxCountMessage?.destroyAll()">全部销毁</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onMaxCountMessage">打开消息（最多 3 条）</va-button>
+  <va-button @click="maxCountMessage?.destroyAll()">全部销毁</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -745,7 +745,7 @@ _`maxCount` 为组件级配置，用于限制同时存在的消息数量，超�
 import { ref } from 'vue'
 import { MessageProvider } from 'vue-amazing-ui'
 import type { MessageApi } from 'vue-amazing-ui'
-// 组件级配置无法逐条传入，通过局部 <MessageProvider> 演示，@ready 可取到该 Provider 作用域内的 api
+// 组件级配置无法逐条传入，通过局部 <va-message-provider> 演示，@ready 可取到该 Provider 作用域内的 api
 const maxCountMessage = ref<MessageApi>()
 let maxCountSeed = 0
 function onMaxCountMessage() {
@@ -757,11 +757,11 @@ function onMaxCountMessage() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onMaxCountMessage">打开消息（最多 3 条）</Button>
-    <Button @click="maxCountMessage?.destroyAll()">全部销毁</Button>
-  </Space>
-  <MessageProvider :max-count="3" @ready="maxCountMessage = $event" />
+  <va-space>
+    <va-button type="primary" @click="onMaxCountMessage">打开消息（最多 3 条）</va-button>
+    <va-button @click="maxCountMessage?.destroyAll()">全部销毁</va-button>
+  </va-space>
+  <va-message-provider :max-count="3" @ready="maxCountMessage = $event" />
 </template>
 ```
 
@@ -769,10 +769,10 @@ function onMaxCountMessage() {
 
 ## 鼠标移入保持显示
 
-<Space>
-  <Button type="primary" @click="onHoverPauseMessage">hover 暂停关闭</Button>
-  <Button type="primary" @click="onHoverNoPauseMessage">hover 不暂停关闭</Button>
-</Space>
+<va-space>
+  <va-button type="primary" @click="onHoverPauseMessage">hover 暂停关闭</va-button>
+  <va-button type="primary" @click="onHoverNoPauseMessage">hover 不暂停关闭</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -797,13 +797,13 @@ function onHoverNoPauseMessage() {
 }
 </script>
 <template>
-  <Space>
-    <Button type="primary" @click="onHoverPauseMessage">hover 暂停关闭</Button>
-    <Button type="primary" @click="onHoverNoPauseMessage">hover 不暂停关闭</Button>
-  </Space>
+  <va-space>
+    <va-button type="primary" @click="onHoverPauseMessage">hover 暂停关闭</va-button>
+    <va-button type="primary" @click="onHoverNoPauseMessage">hover 不暂停关闭</va-button>
+  </va-space>
   <!-- 两条消息来自 keepAliveOnHover 不同的 Provider，便于对比 hover 行为 -->
-  <MessageProvider :keep-alive-on-hover="true" @ready="hoverMessage = $event" />
-  <MessageProvider :keep-alive-on-hover="false" @ready="noHoverMessage = $event" />
+  <va-message-provider :keep-alive-on-hover="true" @ready="hoverMessage = $event" />
+  <va-message-provider :keep-alive-on-hover="false" @ready="noHoverMessage = $event" />
 </template>
 ```
 
@@ -811,9 +811,9 @@ function onHoverNoPauseMessage() {
 
 ## 顶部位置
 
-<MessageProvider :top="100" @ready="topMessage = $event" />
+<va-message-provider :top="100" @ready="topMessage = $event" />
 
-<Button type="primary" @click="onTopMessage">消息距顶部 100px</Button>
+<va-button type="primary" @click="onTopMessage">消息距顶部 100px</va-button>
 
 ::: details Show Code
 
@@ -831,8 +831,8 @@ function onTopMessage() {
 }
 </script>
 <template>
-  <MessageProvider :top="100" @ready="topMessage = $event" />
-  <Button type="primary" @click="onTopMessage">消息距顶部 100px</Button>
+  <va-message-provider :top="100" @ready="topMessage = $event" />
+  <va-button type="primary" @click="onTopMessage">消息距顶部 100px</va-button>
 </template>
 ```
 
@@ -847,9 +847,9 @@ function onTopMessage() {
 
 <div id="message-to-container" class="message-to-container"></div>
 
-<MessageProvider v-if="toReady" to="#message-to-container" :top="20" @ready="toMessage = $event" />
+<va-message-provider v-if="toReady" to="#message-to-container" :top="20" @ready="toMessage = $event" />
 
-<Button type="primary" @click="onToMessage">挂载到指定容器</Button>
+<va-button type="primary" @click="onToMessage">挂载到指定容器</va-button>
 
 <style lang="less" scoped>
 .message-to-container {
@@ -883,8 +883,8 @@ function onToMessage() {
 </script>
 <template>
   <div id="message-to-container" class="message-to-container"></div>
-  <MessageProvider v-if="toReady" to="#message-to-container" :top="20" @ready="toMessage = $event" />
-  <Button type="primary" @click="onToMessage">挂载到指定容器</Button>
+  <va-message-provider v-if="toReady" to="#message-to-container" :top="20" @ready="toMessage = $event" />
+  <va-button type="primary" @click="onToMessage">挂载到指定容器</va-button>
 </template>
 <style lang="less" scoped>
 .message-to-container {
@@ -908,7 +908,7 @@ function onToMessage() {
 
 <br/>
 
-_组件级配置属性（`class` / `style` 亦会透传到消息容器）：使用 `useMessage()` 时设置在 `<MessageProvider>` 上（会透传给内部 `Message`），直接使用 `<Message>` 组件时设置在 `<Message>` 上，两者等价。_
+_组件级配置属性（`class` / `style` 亦会透传到消息容器）：使用 `useMessage()` 时设置在 `<va-message-provider>` 上（会透传给内部 `Message`），直接使用 `<va-message>` 组件时设置在 `<va-message>` 上，两者等价。_
 
 <br/>
 
@@ -922,7 +922,7 @@ _每条消息的个性化配置请参考 [MessageOptions Type](#messageoptions-t
 | keepAliveOnHover | 鼠标移入时是否暂停自动关闭 | boolean | true |
 | to | 消息容器挂载的节点，可选：元素标签名（例如 `'body'`）或者元素本身 | string &#124; HTMLElement | 'body' |
 
-> 组件上的 `class` / `style` 透传到消息容器 `.message-wrap`；单条消息的样式请用单条配置项中的 `class` / `style`（落在该条消息自己的容器上）。
+> 组件上的 `class` / `style` 透传到消息容器 `.va-message-wrap`；单条消息的样式请用单条配置项中的 `class` / `style`（落在该条消息自己的容器上）。
 
 ### MessageOptions Type
 
@@ -942,7 +942,7 @@ _调用时传入的 `MessageOptions` 类型（`open` / `info` / `success` / `err
 
 ## Events
 
-_`click` / `close` 为 `<Message>` / `<MessageProvider>` 组件的原生事件（需通过组件标签监听）；使用 `useMessage()` 时，对应事件请改用每条消息的 `onClick` / `onClose` 回调。_
+_`click` / `close` 为 `<va-message>` / `<va-message-provider>` 组件的原生事件（需通过组件标签监听）；使用 `useMessage()` 时，对应事件请改用每条消息的 `onClick` / `onClose` 回调。_
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
@@ -952,7 +952,7 @@ _`click` / `close` 为 `<Message>` / `<MessageProvider>` 组件的原生事件�
 
 ## Methods
 
-_`useMessage()` 返回的 `MessageApi`，或通过 `<Message>` / `<MessageProvider>` 的 `@ready` 事件获取：_
+_`useMessage()` 返回的 `MessageApi`，或通过 `<va-message>` / `<va-message-provider>` 的 `@ready` 事件获取：_
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
@@ -1063,7 +1063,7 @@ axios.interceptors.response.use(
 
 :::
 
-<Button type="primary" @click="onDiscreteMessage">Discrete Message（脱离组件树调用）</Button>
+<va-button type="primary" @click="onDiscreteMessage">Discrete Message（脱离组件树调用）</va-button>
 
 ### 选择 2：挂载到 `window`（复用组件树内实例）
 
@@ -1080,15 +1080,15 @@ axios.interceptors.response.use(
 import { MessageProvider } from 'vue-amazing-ui'
 </script>
 <template>
-  <MessageProvider>
+  <va-message-provider>
     <Content />
-  </MessageProvider>
+  </va-message-provider>
 </template>
 ```
 
 :::
 
-::: tip content.vue（`<MessageProvider>` 内的顶层组件）
+::: tip content.vue（`<va-message-provider>` 内的顶层组件）
 
 ```vue
 <script setup lang="ts">

@@ -27,10 +27,10 @@ describe('Descriptions 切行与标签渲染', () => {
       }
     })
     await nextTick()
-    const rows = wrapper.findAll('.descriptions-row')
+    const rows = wrapper.findAll('.va-descriptions-row')
     expect(rows.length).toBe(2)
-    expect(rows[0].findAll('td.descriptions-item').length).toBe(2)
-    const lastRowCells = rows[1].findAll('td.descriptions-item')
+    expect(rows[0].findAll('td.va-descriptions-item').length).toBe(2)
+    const lastRowCells = rows[1].findAll('td.va-descriptions-item')
     expect(lastRowCells.length).toBe(1)
     // 最后一行的最后一项包含该行剩余的所有列数
     expect(lastRowCells[0].attributes('colspan')).toBe('2')
@@ -50,7 +50,7 @@ describe('Descriptions 切行与标签渲染', () => {
       }
     })
     await nextTick()
-    const cells = wrapper.findAll('td.descriptions-item')
+    const cells = wrapper.findAll('td.va-descriptions-item')
     expect(cells.length).toBe(2)
     expect(cells[0].attributes('colspan')).toBe('2')
     expect(cells[1].attributes('colspan')).toBe('1')
@@ -64,9 +64,9 @@ describe('Descriptions 切行与标签渲染', () => {
       slots: { default: () => h(DescriptionsItem, null, { default: () => 'content' }) }
     })
     await nextTick()
-    const emptyLabel = empty.find('th.descriptions-item-label')
+    const emptyLabel = empty.find('th.va-descriptions-item-label')
     expect(emptyLabel.exists()).toBe(true)
-    expect(emptyLabel.classes()).toContain('descriptions-item-no-colon')
+    expect(emptyLabel.classes()).toContain('va-descriptions-item-no-colon')
     empty.unmount()
 
     const labeled = mount(Descriptions, {
@@ -74,8 +74,8 @@ describe('Descriptions 切行与标签渲染', () => {
       slots: { default: () => h(DescriptionsItem, { label: 'L' }, { default: () => 'content' }) }
     })
     await nextTick()
-    const label = labeled.find('th.descriptions-item-label')
-    expect(label.classes()).not.toContain('descriptions-item-no-colon')
+    const label = labeled.find('th.va-descriptions-item-label')
+    expect(label.classes()).not.toContain('va-descriptions-item-no-colon')
     expect(label.text()).toBe('L')
     labeled.unmount()
   })
@@ -85,8 +85,8 @@ describe('Descriptions 切行与标签渲染', () => {
       slots: { default: () => h(DescriptionsItem, null, { default: () => 'content' }) }
     })
     await nextTick()
-    expect(wrapper.find('.descriptions-item-label').exists()).toBe(false)
-    expect(wrapper.find('.descriptions-item-content').text()).toBe('content')
+    expect(wrapper.find('.va-descriptions-item-label').exists()).toBe(false)
+    expect(wrapper.find('.va-descriptions-item-content').text()).toBe('content')
     wrapper.unmount()
   })
 
@@ -97,7 +97,7 @@ describe('Descriptions 切行与标签渲染', () => {
       }
     })
     await nextTick()
-    expect(bySlot.find('.descriptions-item-label').text()).toBe('插槽标签')
+    expect(bySlot.find('.va-descriptions-item-label').text()).toBe('插槽标签')
     bySlot.unmount()
 
     // 手写渲染函数场景：内容直接挂在组件上
@@ -105,8 +105,8 @@ describe('Descriptions 切行与标签渲染', () => {
       slots: { default: () => h(DescriptionsItem, { label: 'L' }, '裸文本') }
     })
     await nextTick()
-    expect(byChildren.find('.descriptions-item-label').text()).toBe('L')
-    expect(byChildren.find('.descriptions-item-content').text()).toBe('裸文本')
+    expect(byChildren.find('.va-descriptions-item-label').text()).toBe('L')
+    expect(byChildren.find('.va-descriptions-item-content').text()).toBe('裸文本')
     byChildren.unmount()
   })
 
@@ -122,8 +122,8 @@ describe('Descriptions 切行与标签渲染', () => {
       }
     })
     await nextTick()
-    expect(wrapper.findAll('.descriptions-item-label').length).toBe(2)
-    const contents = wrapper.findAll('.descriptions-item-content')
+    expect(wrapper.findAll('.va-descriptions-item-label').length).toBe(2)
+    const contents = wrapper.findAll('.va-descriptions-item-content')
     expect(contents.length).toBe(2)
     expect(contents[0].attributes('colspan')).toBe('1')
     expect(contents[1].attributes('colspan')).toBe('3')
@@ -143,13 +143,13 @@ describe('Descriptions 切行与标签渲染', () => {
       }
     })
     await nextTick()
-    const label = wrapper.find('.descriptions-item-label')
+    const label = wrapper.find('.va-descriptions-item-label')
     expect(label.classes()).toContain('c-label')
     expect(label.classes()).toContain('i-label')
-    expect(label.classes()).toContain('descriptions-label-align-right')
+    expect(label.classes()).toContain('va-descriptions-label-align-right')
     // colon 关闭时保留标签后的间距
-    expect(label.classes()).toContain('descriptions-item-no-colon')
-    const content = wrapper.find('.descriptions-item-content')
+    expect(label.classes()).toContain('va-descriptions-item-no-colon')
+    const content = wrapper.find('.va-descriptions-item-content')
     expect(content.classes()).toContain('c-content')
     expect(content.classes()).toContain('i-content')
     wrapper.unmount()

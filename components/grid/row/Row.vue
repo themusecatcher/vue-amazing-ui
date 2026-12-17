@@ -90,15 +90,15 @@ function getResponsiveGap(gutter: Responsive) {
 </script>
 <template>
   <div
-    class="grid-row-wrap"
-    :class="{ 'gutter-row': gutter }"
+    class="va-grid-row-wrap"
+    :class="{ 'va-grid-row-gutter': gutter }"
     :style="`--grid-gap-x: ${(xGap as number) / 2}px; --grid-justify: ${justify}; --grid-align: ${alignProperties[align]}; width: ${rowWidth}; margin-left: -${(xGap as number) / 2}px; margin-right: -${(xGap as number) / 2}px; row-gap: ${yGap}px;`"
   >
     <slot></slot>
   </div>
 </template>
-<style lang="less" scoped>
-.grid-row-wrap {
+<style lang="less">
+.va-grid-row-wrap {
   display: flex;
   flex-flow: row wrap;
   justify-content: var(--grid-justify);

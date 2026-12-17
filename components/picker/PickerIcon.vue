@@ -8,7 +8,7 @@ defineProps<PickerIconProps>()
 </script>
 <template>
   <svg
-    class="picker-icon"
+    class="va-picker-icon"
     width="1em"
     height="1em"
     viewBox="64 64 896 896"

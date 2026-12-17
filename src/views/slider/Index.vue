@@ -202,164 +202,164 @@ function formatter(value: number) {
   <div style="width: 80%">
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Slider v-model:value="singleValue" @change="onChange" />
+    <va-slider v-model:value="singleValue" @change="onChange" />
     <h2 class="mt30 mb10">双滑块</h2>
-    <Slider range v-model:value="doubleValue" @change="onChange" />
+    <va-slider range v-model:value="doubleValue" @change="onChange" />
     <h2 class="mt30 mb10">禁用</h2>
-    <Flex vertical gap="large">
-      <Slider v-model:value="disabledSingleValue" disabled />
-      <Slider v-model:value="disabledDoubleValue" range disabled />
-    </Flex>
+    <va-flex vertical gap="large">
+      <va-slider v-model:value="disabledSingleValue" disabled />
+      <va-slider v-model:value="disabledDoubleValue" range disabled />
+    </va-flex>
     <h2 class="mt30 mb10">自定义数值范围</h2>
-    <Flex vertical gap="large">
-      <Slider :min="-10" :max="10" v-model:value="customScaleSingleValue" />
-      <Slider :min="-10" :max="10" range v-model:value="customScaleDoubleValue" />
-    </Flex>
+    <va-flex vertical gap="large">
+      <va-slider :min="-10" :max="10" v-model:value="customScaleSingleValue" />
+      <va-slider :min="-10" :max="10" range v-model:value="customScaleDoubleValue" />
+    </va-flex>
     <h2 class="mt30 mb10">自定义步长</h2>
-    <Flex vertical gap="large">
-      <Slider :step="5" v-model:value="customStepSingleValue" />
-      <Slider range :step="5" v-model:value="customStepDoubleValue" />
-    </Flex>
+    <va-flex vertical gap="large">
+      <va-slider :step="5" v-model:value="customStepSingleValue" />
+      <va-slider range :step="5" v-model:value="customStepDoubleValue" />
+    </va-flex>
     <h2 class="mt30 mb10">自定义刻度标记</h2>
     <p class="mb10">使用 <code>marks</code> 属性可以添加刻度标记</p>
-    <Flex vertical>
-      <Slider v-model:value="markSingleValue1" :marks="marks">
+    <va-flex vertical>
+      <va-slider v-model:value="markSingleValue1" :marks="marks">
         <template #mark="{ label, value }">
           <template v-if="value === 100">
             <strong>{{ label }}</strong>
           </template>
           <template v-else>{{ label }}</template>
         </template>
-      </Slider>
-      <Slider range v-model:value="markDoubleValue1" :marks="marks">
+      </va-slider>
+      <va-slider range v-model:value="markDoubleValue1" :marks="marks">
         <template #mark="{ label, value }">
           <template v-if="value === 100">
             <strong>{{ label }}</strong>
           </template>
           <template v-else>{{ label }}</template>
         </template>
-      </Slider>
-    </Flex>
+      </va-slider>
+    </va-flex>
     <p class="mb10">同时设置 <code>marks</code> & <code>step</code> 属性</p>
-    <Flex vertical>
-      <Slider v-model:value="markSingleValue2" :marks="marks" :step="10">
+    <va-flex vertical>
+      <va-slider v-model:value="markSingleValue2" :marks="marks" :step="10">
         <template #mark="{ label, value }">
           <template v-if="value === 100">
             <FireFilled />
           </template>
           <template v-else>{{ label }}</template>
         </template>
-      </Slider>
-      <Slider range v-model:value="markDoubleValue2" :marks="marks" :step="10">
+      </va-slider>
+      <va-slider range v-model:value="markDoubleValue2" :marks="marks" :step="10">
         <template #mark="{ label, value }">
           <template v-if="value === 100">
             <FireFilled />
           </template>
           <template v-else>{{ label }}</template>
         </template>
-      </Slider>
-    </Flex>
+      </va-slider>
+    </va-flex>
     <p class="mb10"
       >设置 <code>step</code> 为 <code>'mark'</code>，此时 <code>Slider</code> 的可选值仅有
       <code>marks</code> 标记的部分</p
     >
-    <Flex vertical>
-      <Slider v-model:value="markSingleValue3" :marks="marks" step="mark">
+    <va-flex vertical>
+      <va-slider v-model:value="markSingleValue3" :marks="marks" step="mark">
         <template #mark="{ label, value }">
           <template v-if="value === 100">
             <strong>{{ label }}</strong>
           </template>
           <template v-else>{{ label }}</template>
         </template>
-      </Slider>
-      <Slider range v-model:value="markDoubleValue3" :marks="marks" step="mark">
+      </va-slider>
+      <va-slider range v-model:value="markDoubleValue3" :marks="marks" step="mark">
         <template #mark="{ label, value }">
           <template v-if="value === 100">
             <strong>{{ label }}</strong>
           </template>
           <template v-else>{{ label }}</template>
         </template>
-      </Slider>
-    </Flex>
+      </va-slider>
+    </va-flex>
     <h2 class="mt30 mb10">垂直模式</h2>
-    <Space :gap="36" style="height: 300px">
-      <Slider vertical v-model:value="verticalSingleValue" />
-      <Slider range vertical v-model:value="verticalDoubleValue" />
-      <Slider vertical v-model:value="markVerticalSingleValue" :marks="marks" />
-      <Slider vertical range v-model:value="markVerticalDoubleValue1" :marks="marks" />
-      <Slider vertical range v-model:value="markVerticalDoubleValue2" :marks="verticalMarks" :step="10" />
-      <Slider vertical range v-model:value="markVerticalDoubleValue3" :marks="verticalMarks" step="mark">
+    <va-space :gap="36" style="height: 300px">
+      <va-slider vertical v-model:value="verticalSingleValue" />
+      <va-slider range vertical v-model:value="verticalDoubleValue" />
+      <va-slider vertical v-model:value="markVerticalSingleValue" :marks="marks" />
+      <va-slider vertical range v-model:value="markVerticalDoubleValue1" :marks="marks" />
+      <va-slider vertical range v-model:value="markVerticalDoubleValue2" :marks="verticalMarks" :step="10" />
+      <va-slider vertical range v-model:value="markVerticalDoubleValue3" :marks="verticalMarks" step="mark">
         <template #mark="{ label, value }">
           <template v-if="isVNode(label)"> {{ value }}°C </template>
           <template v-else>{{ label }}</template>
         </template>
-      </Slider>
-    </Space>
+      </va-slider>
+    </va-space>
     <h2 class="mt30 mb10">带输入框的滑块</h2>
-    <Row :gutter="[24, 16]">
-      <Col :span="18">
-        <Slider v-model:value="inputSingleValue" />
-      </Col>
-      <Col :span="6">
-        <InputNumber v-model:value="inputSingleValue" :min="0" :max="100" />
-      </Col>
-      <Col :span="18">
-        <Slider v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
-      </Col>
-      <Col :span="6">
-        <InputNumber v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
-      </Col>
-    </Row>
+    <va-row :gutter="[24, 16]">
+      <va-col :span="18">
+        <va-slider v-model:value="inputSingleValue" />
+      </va-col>
+      <va-col :span="6">
+        <va-input-number v-model:value="inputSingleValue" :min="0" :max="100" />
+      </va-col>
+      <va-col :span="18">
+        <va-slider v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
+      </va-col>
+      <va-col :span="6">
+        <va-input-number v-model:value="smallSingleValue" :min="0" :max="1" :step="0.01" />
+      </va-col>
+    </va-row>
     <h2 class="mt30 mb10">格式化 tooltip</h2>
-    <Flex vertical gap="large">
-      <Slider :format-tooltip="formatter" v-model:value="formatSingleValue" />
-      <Slider range :format-tooltip="formatter" v-model:value="formatDoubleValue" />
-    </Flex>
+    <va-flex vertical gap="large">
+      <va-slider :format-tooltip="formatter" v-model:value="formatSingleValue" />
+      <va-slider range :format-tooltip="formatter" v-model:value="formatDoubleValue" />
+    </va-flex>
     <h2 class="mt30 mb10">隐藏 tooltip</h2>
-    <Flex vertical gap="large">
-      <Slider :tooltip="false" v-model:value="hideTooltipSingleValue" />
-      <Slider range :tooltip="false" v-model:value="hideTooltipDoubleValue" />
-    </Flex>
+    <va-flex vertical gap="large">
+      <va-slider :tooltip="false" v-model:value="hideTooltipSingleValue" />
+      <va-slider range :tooltip="false" v-model:value="hideTooltipDoubleValue" />
+    </va-flex>
     <h2 class="mt30 mb10">始终显示 Tooltip</h2>
-    <Flex vertical :gap="36">
-      <Slider tooltip-open v-model:value="tooltipOpenSingleValue" />
-      <Slider range tooltip-open v-model:value="tooltipOpenDoubleValue" />
-    </Flex>
+    <va-flex vertical :gap="36">
+      <va-slider tooltip-open v-model:value="tooltipOpenSingleValue" />
+      <va-slider range tooltip-open v-model:value="tooltipOpenDoubleValue" />
+    </va-flex>
     <h2 class="mt30 mb10">自定义 Tooltip 位置</h2>
     <p class="mb10"
       >默认水平模式在滑块上方、垂直模式在滑块右侧，可用
       <code>tooltipPlacement</code> 指定为四个方向之一；若该方向空间不足会自动翻转到对侧</p
     >
     <div class="placement-rect">
-      <Slider :width="488" tooltip-placement="top" v-model:value="placementTopValue" />
+      <va-slider :width="488" tooltip-placement="top" v-model:value="placementTopValue" />
       <div class="rect-body">
-        <Slider vertical :height="120" tooltip-placement="left" v-model:value="placementLeftValue" />
-        <Slider vertical :height="120" tooltip-placement="right" v-model:value="placementRightValue" />
+        <va-slider vertical :height="120" tooltip-placement="left" v-model:value="placementLeftValue" />
+        <va-slider vertical :height="120" tooltip-placement="right" v-model:value="placementRightValue" />
       </div>
-      <Slider :width="488" tooltip-placement="bottom" v-model:value="placementBottomValue" />
+      <va-slider :width="488" tooltip-placement="bottom" v-model:value="placementBottomValue" />
     </div>
     <h2 class="mt30 mb10">自定义 Tooltip 内容</h2>
     <p class="mb10"
       >通过 <code>tooltip</code> 插槽自定义气泡内容（<code>value</code> 为格式化后的当前值），配合
       <code>tooltipClass</code> 用外部样式类定制外观</p
     >
-    <Slider v-model:value="customTooltipValue" tooltip-class="custom-slider-tooltip">
+    <va-slider v-model:value="customTooltipValue" tooltip-class="custom-slider-tooltip">
       <template #tooltip="{ value }">
         <strong>{{ value }}</strong> °C
       </template>
-    </Slider>
+    </va-slider>
     <h2 class="mt30 mb10">自定义样式</h2>
     <p class="mb10">通过修改样式变量可以自定义滑动输入条样式、标记样式、<code>Tooltip</code> 样式</p>
-    <Flex vertical gap="large">
-      <Slider :style="singleCustomStyle" v-model:value="customStyleSingleValue" />
-      <Slider
+    <va-flex vertical gap="large">
+      <va-slider :style="singleCustomStyle" v-model:value="customStyleSingleValue" />
+      <va-slider
         :style="rangeCustomStyle"
         range
         v-model:value="customStyleDoubleValue"
         :marks="marks"
         :tooltip-style="tooltipStyle"
       />
-    </Flex>
+    </va-flex>
   </div>
 </template>
 <style lang="less" scoped>

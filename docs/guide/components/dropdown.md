@@ -166,12 +166,12 @@ function enterLoading2() {
 
 ## 基本使用
 
-<Dropdown :menus="basicMenus">
+<va-dropdown :menus="basicMenus">
   <a @click.prevent>
     Hover me
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -186,12 +186,12 @@ const basicMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="basicMenus">
+  <va-dropdown :menus="basicMenus">
     <a @click.prevent>
       Hover me
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -201,12 +201,12 @@ const basicMenus: DropdownMenuOption[] = [
 
 _默认是移入触发菜单，可以点击触发。_
 
-<Dropdown :menus="triggerMenus" trigger="click">
+<va-dropdown :menus="triggerMenus" trigger="click">
   <a @click.prevent>
     Click me
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -222,12 +222,12 @@ const triggerMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="triggerMenus" trigger="click">
+  <va-dropdown :menus="triggerMenus" trigger="click">
     <a @click.prevent>
       Click me
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -235,12 +235,12 @@ const triggerMenus: DropdownMenuOption[] = [
 
 _触发方式可组合成数组，移入展开、点击收起。_
 
-<Dropdown :menus="basicMenus" :trigger="['hover', 'click']">
+<va-dropdown :menus="basicMenus" :trigger="['hover', 'click']">
   <a @click.prevent>
     Hover or Click me
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -255,12 +255,12 @@ const basicMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="basicMenus" :trigger="['hover', 'click']">
+  <va-dropdown :menus="basicMenus" :trigger="['hover', 'click']">
     <a @click.prevent>
       Hover or Click me
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -272,9 +272,9 @@ _默认是移入触发菜单，可以点击鼠标右键触发。浮层锚定在�
 
 <br/>
 
-<Dropdown :menus="basicMenus" trigger="contextmenu">
+<va-dropdown :menus="basicMenus" trigger="contextmenu">
   <div class="dropdown-doc-context">Right Click on here</div>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -288,11 +288,11 @@ const basicMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="basicMenus" trigger="contextmenu">
+  <va-dropdown :menus="basicMenus" trigger="contextmenu">
     <div style="width: 240px; height: 200px; line-height: 200px; text-align: center; color: #777; background: #f7f7f7; border-radius: 8px">
       Right Click on here
     </div>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -302,12 +302,12 @@ const basicMenus: DropdownMenuOption[] = [
 
 _点击菜单项后会触发事件，用户可以通过相应的菜单项 `key` 进行不同的操作。_
 
-<Dropdown :menus="basicMenus" @menu-click="onMenuClick">
+<va-dropdown :menus="basicMenus" @menu-click="onMenuClick">
   <a @click.prevent>
     Hover me, Click menu item
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -325,12 +325,12 @@ function onMenuClick(key: DropdownKey | undefined, option: DropdownMenuOption) {
 }
 </script>
 <template>
-  <Dropdown :menus="basicMenus" @menu-click="onMenuClick">
+  <va-dropdown :menus="basicMenus" @menu-click="onMenuClick">
     <a @click.prevent>
       Hover me, Click menu item
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -343,9 +343,9 @@ _支持 `6` 个弹出位置。_
 <br/>
 
 <div class="dropdown-doc-placement">
-  <Dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p">
-    <Button>{{ p }}</Button>
-  </Dropdown>
+  <va-dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p">
+    <va-button>{{ p }}</va-button>
+  </va-dropdown>
 </div>
 
 ::: details Show Code
@@ -361,9 +361,9 @@ const basicMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p">
-    <Button>{{ p }}</Button>
-  </Dropdown>
+  <va-dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p">
+    <va-button>{{ p }}</va-button>
+  </va-dropdown>
 </template>
 ```
 
@@ -372,9 +372,9 @@ const basicMenus: DropdownMenuOption[] = [
 ## 箭头
 
 <div class="dropdown-doc-placement">
-  <Dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p" arrow>
-    <Button>{{ p }}</Button>
-  </Dropdown>
+  <va-dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p" arrow>
+    <va-button>{{ p }}</va-button>
+  </va-dropdown>
 </div>
 
 ::: details Show Code
@@ -390,9 +390,9 @@ const basicMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p" arrow>
-    <Button>{{ p }}</Button>
-  </Dropdown>
+  <va-dropdown v-for="p in placements" :key="p" :menus="basicMenus" :placement="p" arrow>
+    <va-button>{{ p }}</va-button>
+  </va-dropdown>
 </template>
 ```
 
@@ -405,15 +405,15 @@ _设置 `arrow` 为 `{ pointAtCenter: true }` 后，箭头将指向目标元素�
 <br/>
 
 <div class="dropdown-doc-placement">
-  <Dropdown
+  <va-dropdown
     v-for="p in placements"
     :key="p"
     :menus="basicMenus"
     :placement="p"
     :arrow="{ pointAtCenter: true }"
   >
-    <Button>{{ p }}</Button>
-  </Dropdown>
+    <va-button>{{ p }}</va-button>
+  </va-dropdown>
 </div>
 
 ::: details Show Code
@@ -429,15 +429,15 @@ const basicMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown
+  <va-dropdown
     v-for="p in placements"
     :key="p"
     :menus="basicMenus"
     :placement="p"
     :arrow="{ pointAtCenter: true }"
   >
-    <Button>{{ p }}</Button>
-  </Dropdown>
+    <va-button>{{ p }}</va-button>
+  </va-dropdown>
 </template>
 ```
 
@@ -449,12 +449,12 @@ _分割线和不可用菜单项。_
 
 <br/>
 
-<Dropdown :menus="itemMenus">
+<va-dropdown :menus="itemMenus">
   <a @click.prevent>
     Hover me
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -470,12 +470,12 @@ const itemMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="itemMenus">
+  <va-dropdown :menus="itemMenus">
     <a @click.prevent>
       Hover me
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -487,12 +487,12 @@ _支持把菜单项进行分组，分组子项相对分组标题缩进显示。_
 
 <br/>
 
-<Dropdown :menus="groupMenus">
+<va-dropdown :menus="groupMenus">
   <a @click.prevent>
     Grouped menu
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -520,12 +520,12 @@ const groupMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="groupMenus">
+  <va-dropdown :menus="groupMenus">
     <a @click.prevent>
       Grouped menu
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -537,9 +537,9 @@ _设置菜单项的 `danger` 属性可标记为危险项。_
 
 <br/>
 
-<Dropdown :menus="dangerMenus" trigger="click">
-  <Button>Danger Menu</Button>
-</Dropdown>
+<va-dropdown :menus="dangerMenus" trigger="click">
+  <va-button>Danger Menu</va-button>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -554,9 +554,9 @@ const dangerMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="dangerMenus" trigger="click">
-    <Button>Danger Menu</Button>
-  </Dropdown>
+  <va-dropdown :menus="dangerMenus" trigger="click">
+    <va-button>Danger Menu</va-button>
+  </va-dropdown>
 </template>
 ```
 
@@ -568,9 +568,9 @@ _添加菜单项的 `loading` 属性即可让该菜单项进入加载状态。_
 
 <br/>
 
-<Dropdown :menus="loadingMenus" trigger="click">
-  <Button>Loading Menu</Button>
-</Dropdown>
+<va-dropdown :menus="loadingMenus" trigger="click">
+  <va-button>Loading Menu</va-button>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -584,9 +584,9 @@ const loadingMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="loadingMenus" trigger="click">
-    <Button>Loading Menu</Button>
-  </Dropdown>
+  <va-dropdown :menus="loadingMenus" trigger="click">
+    <va-button>Loading Menu</va-button>
+  </va-dropdown>
 </template>
 ```
 
@@ -596,12 +596,12 @@ const loadingMenus: DropdownMenuOption[] = [
 
 _传入的菜单里有多个层级。_
 
-<Dropdown :menus="subMenus">
+<va-dropdown :menus="subMenus">
   <a @click.prevent>
     Cascading menu
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -632,12 +632,12 @@ const subMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="subMenus">
+  <va-dropdown :menus="subMenus">
     <a @click.prevent>
       Cascading menu
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -645,12 +645,12 @@ const subMenus: DropdownMenuOption[] = [
 
 _菜单层级支持递归渲染，可嵌套任意层级。_
 
-<Dropdown :menus="nestedMenus">
+<va-dropdown :menus="nestedMenus">
   <a @click.prevent>
     Nested menu
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -678,12 +678,12 @@ const nestedMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="nestedMenus">
+  <va-dropdown :menus="nestedMenus">
     <a @click.prevent>
       Nested menu
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -695,9 +695,9 @@ _菜单不可用。_
 
 <br/>
 
-<Dropdown :menus="basicMenus" disabled>
-  <Button>Disabled Menu</Button>
-</Dropdown>
+<va-dropdown :menus="basicMenus" disabled>
+  <va-button>Disabled Menu</va-button>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -711,9 +711,9 @@ const basicMenus: DropdownMenuOption[] = [
 ]
 </script>
 <template>
-  <Dropdown :menus="basicMenus" disabled>
-    <Button>Disabled Menu</Button>
-  </Dropdown>
+  <va-dropdown :menus="basicMenus" disabled>
+    <va-button>Disabled Menu</va-button>
+  </va-dropdown>
 </template>
 ```
 
@@ -761,7 +761,7 @@ _默认是点击关闭菜单，可以关闭此功能。_
 
 <br/>
 
-<Dropdown
+<va-dropdown
   :menus="keepOpenMenus"
   :open="visible"
   @menu-click="onKeepOpenMenuClick"
@@ -771,7 +771,7 @@ _默认是点击关闭菜单，可以关闭此功能。_
     Hover me
     <DownOutlined />
   </a>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -798,7 +798,7 @@ function onKeepOpenMenuClick(key: DropdownKey | undefined) {
 }
 </script>
 <template>
-  <Dropdown
+  <va-dropdown
     :menus="keepOpenMenus"
     :open="visible"
     @menu-click="onKeepOpenMenuClick"
@@ -808,7 +808,7 @@ function onKeepOpenMenuClick(key: DropdownKey | undefined) {
       Hover me
       <DownOutlined />
     </a>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -821,22 +821,22 @@ _左边是按钮，右边是额外的相关功能菜单。可设置 `icon` 属�
 <br/>
 
 <div class="dropdown-doc-btn-wrap">
-  <DropdownButton :menus="iconMenus" @click="onButtonClick" @menu-click="onMenuClick">
+  <va-dropdown-button :menus="iconMenus" @click="onButtonClick" @menu-click="onMenuClick">
     Dropdown
-  </DropdownButton>
-  <DropdownButton :menus="iconMenus">
+  </va-dropdown-button>
+  <va-dropdown-button :menus="iconMenus">
     Dropdown
     <template #icon>
       <UserOutlined />
     </template>
-  </DropdownButton>
-  <DropdownButton :menus="iconMenus" disabled @click="onButtonClick"> Dropdown </DropdownButton>
-  <Dropdown :menus="iconMenus">
-    <Button>
+  </va-dropdown-button>
+  <va-dropdown-button :menus="iconMenus" disabled @click="onButtonClick"> Dropdown </va-dropdown-button>
+  <va-dropdown :menus="iconMenus">
+    <va-button>
       Button
       <DownOutlined class="btn-tail-icon" />
-    </Button>
-  </Dropdown>
+    </va-button>
+  </va-dropdown>
 </div>
 
 ::: details Show Code
@@ -859,22 +859,22 @@ function onMenuClick(key, option) {
 }
 </script>
 <template>
-  <DropdownButton :menus="iconMenus" @click="onButtonClick" @menu-click="onMenuClick">
+  <va-dropdown-button :menus="iconMenus" @click="onButtonClick" @menu-click="onMenuClick">
     Dropdown
-  </DropdownButton>
-  <DropdownButton :menus="iconMenus">
+  </va-dropdown-button>
+  <va-dropdown-button :menus="iconMenus">
     Dropdown
     <template #icon>
       <UserOutlined />
     </template>
-  </DropdownButton>
-  <DropdownButton :menus="iconMenus" disabled @click="onButtonClick"> Dropdown </DropdownButton>
-  <Dropdown :menus="iconMenus">
-    <Button>
+  </va-dropdown-button>
+  <va-dropdown-button :menus="iconMenus" disabled @click="onButtonClick"> Dropdown </va-dropdown-button>
+  <va-dropdown :menus="iconMenus">
+    <va-button>
       Button
       <DownOutlined />
-    </Button>
-  </Dropdown>
+    </va-button>
+  </va-dropdown>
 </template>
 ```
 
@@ -886,19 +886,19 @@ _添加 `loading` 属性即可让按钮处于加载状态，最后两个按钮�
 
 <br/>
 
-<Space vertical>
-  <DropdownButton :menus="buttonMenus" type="primary" loading>Submit</DropdownButton>
-  <DropdownButton :menus="buttonMenus" type="primary" size="small" loading>Submit</DropdownButton>
-  <DropdownButton :menus="buttonMenus" type="primary" :loading="loading1" @click="enterLoading1">
+<va-space vertical>
+  <va-dropdown-button :menus="buttonMenus" type="primary" loading>Submit</va-dropdown-button>
+  <va-dropdown-button :menus="buttonMenus" type="primary" size="small" loading>Submit</va-dropdown-button>
+  <va-dropdown-button :menus="buttonMenus" type="primary" :loading="loading1" @click="enterLoading1">
     Submit
-  </DropdownButton>
-  <DropdownButton :menus="buttonMenus" :loading="loading2" @click="enterLoading2">
+  </va-dropdown-button>
+  <va-dropdown-button :menus="buttonMenus" :loading="loading2" @click="enterLoading2">
     Submit
     <template #icon>
       <DownOutlined />
     </template>
-  </DropdownButton>
-</Space>
+  </va-dropdown-button>
+</va-space>
 
 ::: details Show Code
 
@@ -924,19 +924,19 @@ function enterLoading2() {
 }
 </script>
 <template>
-  <Space vertical>
-    <DropdownButton :menus="buttonMenus" type="primary" loading>Submit</DropdownButton>
-    <DropdownButton :menus="buttonMenus" type="primary" size="small" loading>Submit</DropdownButton>
-    <DropdownButton :menus="buttonMenus" type="primary" :loading="loading1" @click="enterLoading1">
+  <va-space vertical>
+    <va-dropdown-button :menus="buttonMenus" type="primary" loading>Submit</va-dropdown-button>
+    <va-dropdown-button :menus="buttonMenus" type="primary" size="small" loading>Submit</va-dropdown-button>
+    <va-dropdown-button :menus="buttonMenus" type="primary" :loading="loading1" @click="enterLoading1">
       Submit
-    </DropdownButton>
-    <DropdownButton :menus="buttonMenus" :loading="loading2" @click="enterLoading2">
+    </va-dropdown-button>
+    <va-dropdown-button :menus="buttonMenus" :loading="loading2" @click="enterLoading2">
       Submit
       <template #icon>
         <DownOutlined />
       </template>
-    </DropdownButton>
-  </Space>
+    </va-dropdown-button>
+  </va-space>
 </template>
 ```
 
@@ -948,15 +948,15 @@ _使用 `overlay` 插槽自定义下拉内容，与 `menus` 配置二选一。_
 
 <br/>
 
-<Dropdown trigger="click">
-  <Button>Custom Overlay</Button>
+<va-dropdown trigger="click">
+  <va-button>Custom Overlay</va-button>
   <template #overlay>
     <div class="dropdown-doc-overlay">
       <SmileOutlined />
       <span>自定义内容</span>
     </div>
   </template>
-</Dropdown>
+</va-dropdown>
 
 ::: details Show Code
 
@@ -965,15 +965,15 @@ _使用 `overlay` 插槽自定义下拉内容，与 `menus` 配置二选一。_
 import { SmileOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <Dropdown trigger="click">
-    <Button>Custom Overlay</Button>
+  <va-dropdown trigger="click">
+    <va-button>Custom Overlay</va-button>
     <template #overlay>
       <div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px">
         <SmileOutlined />
         <span>自定义内容</span>
       </div>
     </template>
-  </Dropdown>
+  </va-dropdown>
 </template>
 ```
 
@@ -985,7 +985,7 @@ import { SmileOutlined } from '@ant-design/icons-vue'
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| open <Tag color="cyan">v-model</Tag> | 下拉菜单是否展开；传入即受控，不传时由组件内部维护 | boolean | undefined |
+| open <va-tag color="cyan">v-model</va-tag> | 下拉菜单是否展开；传入即受控，不传时由组件内部维护 | boolean | undefined |
 | menus | 菜单项配置数据 (配置式)，与 `overlay` 插槽二选一 | [MenuOption](#menuoption-type)[] | [] |
 | placement | 下拉菜单弹出位置 | 'topLeft' &#124; 'top' &#124; 'topRight' &#124; 'bottomLeft' &#124; 'bottom' &#124; 'bottomRight' | 'bottomLeft' |
 | arrow | 是否显示下拉箭头；传 `{ pointAtCenter: true }` 时箭头指向触发器中心 | boolean &#124; [DropdownArrowOptions](#dropdownarrowoptions-type) | false |
@@ -1037,7 +1037,7 @@ _分别对应移入、点击、右键触发；传入数组可组合多种触发�
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| open <Tag color="cyan">v-model</Tag> | 下拉菜单是否展开；传入即受控，不传时由组件内部维护 | boolean | undefined |
+| open <va-tag color="cyan">v-model</va-tag> | 下拉菜单是否展开；传入即受控，不传时由组件内部维护 | boolean | undefined |
 | menus | 菜单项配置数据 (配置式)，与 `overlay` 插槽二选一 | [MenuOption](#menuoption-type)[] | [] |
 | type | 按钮类型，同 [Button](/guide/components/button.html#button) | 'default' &#124; 'primary' &#124; 'danger' &#124; 'dashed' &#124; 'text' &#124; 'link' | 'default' |
 | size | 按钮尺寸，同 [Button](/guide/components/button.html#button) | 'small' &#124; 'middle' &#124; 'large' | 'middle' |

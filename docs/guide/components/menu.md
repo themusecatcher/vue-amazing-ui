@@ -424,7 +424,7 @@ _水平的顶部导航菜单_
 
 <br/>
 
-<Menu v-model:selectedKeys="horizontalSelected" mode="horizontal" :items="horizontalItems" />
+<va-menu v-model:selectedKeys="horizontalSelected" mode="horizontal" :items="horizontalItems" />
 
 ::: details Show Code
 
@@ -455,7 +455,7 @@ const horizontalItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Menu v-model:selectedKeys="horizontalSelected" mode="horizontal" :items="horizontalItems" />
+  <va-menu v-model:selectedKeys="horizontalSelected" mode="horizontal" :items="horizontalItems" />
 </template>
 ```
 
@@ -467,7 +467,7 @@ _子菜单内嵌在菜单区域内，可逐级展开_
 
 <br/>
 
-<Menu
+<va-menu
   v-model:openKeys="inlineOpenKeys"
   v-model:selectedKeys="inlineSelected"
   style="width: 256px"
@@ -509,7 +509,7 @@ const inlineItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Menu
+  <va-menu
     v-model:openKeys="inlineOpenKeys"
     v-model:selectedKeys="inlineSelected"
     style="width: 256px"
@@ -527,7 +527,7 @@ _子菜单以弹出形式展示，支持多级嵌套_
 
 <br/>
 
-<Menu
+<va-menu
   v-model:openKeys="verticalOpenKeys"
   v-model:selectedKeys="verticalSelected"
   style="width: 256px"
@@ -582,7 +582,7 @@ const verticalItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Menu
+  <va-menu
     v-model:openKeys="verticalOpenKeys"
     v-model:selectedKeys="verticalSelected"
     style="width: 256px"
@@ -600,12 +600,12 @@ _动态切换菜单模式与主题_
 
 <br/>
 
-<Flex vertical>
-  <Flex align="center">
-    <Switch v-model:value="switchMode" checked="vertical" unchecked="inline" />
-    <Switch v-model:value="switchTheme" checked="dark" unchecked="light" />
-  </Flex>
-  <Menu
+<va-flex vertical>
+  <va-flex align="center">
+    <va-switch v-model:value="switchMode" checked="vertical" unchecked="inline" />
+    <va-switch v-model:value="switchTheme" checked="dark" unchecked="light" />
+  </va-flex>
+  <va-menu
     v-model:openKeys="switchOpenKeys"
     v-model:selectedKeys="switchSelected"
     style="width: 256px"
@@ -613,7 +613,7 @@ _动态切换菜单模式与主题_
     :theme="switchTheme ? 'dark' : 'light'"
     :items="switchItems"
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -647,12 +647,12 @@ const switchItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <Flex align="center">
-      <Switch v-model:value="switchMode" checked="vertical" unchecked="inline" />
-      <Switch v-model:value="switchTheme" checked="dark" unchecked="light" />
-    </Flex>
-    <Menu
+  <va-flex vertical>
+    <va-flex align="center">
+      <va-switch v-model:value="switchMode" checked="vertical" unchecked="inline" />
+      <va-switch v-model:value="switchTheme" checked="dark" unchecked="light" />
+    </va-flex>
+    <va-menu
       v-model:openKeys="switchOpenKeys"
       v-model:selectedKeys="switchSelected"
       style="width: 256px"
@@ -660,7 +660,7 @@ const switchItems: ItemType[] = [
       :theme="switchTheme ? 'dark' : 'light'"
       :items="switchItems"
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 
@@ -672,9 +672,9 @@ _切换子菜单的展开触发方式；`hover` 触发时，`subMenuOpenDelay` /
 
 <br/>
 
-<Space vertical>
-  <Switch v-model:value="triggerHover" checked="hover" unchecked="click" />
-  <Menu
+<va-space vertical>
+  <va-switch v-model:value="triggerHover" checked="hover" unchecked="click" />
+  <va-menu
     v-model:selectedKeys="triggerDelaySelected"
     style="width: 256px"
     mode="vertical"
@@ -683,7 +683,7 @@ _切换子菜单的展开触发方式；`hover` 触发时，`subMenuOpenDelay` /
     :sub-menu-close-delay="0.8"
     :items="triggerDelayItems"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -711,9 +711,9 @@ const triggerDelayItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Space vertical>
-    <Switch v-model:value="triggerHover" checked="hover" unchecked="click" />
-    <Menu
+  <va-space vertical>
+    <va-switch v-model:value="triggerHover" checked="hover" unchecked="click" />
+    <va-menu
       v-model:selectedKeys="triggerDelaySelected"
       style="width: 256px"
       mode="vertical"
@@ -722,7 +722,7 @@ const triggerDelayItems: ItemType[] = [
       :sub-menu-close-delay="0.8"
       :items="triggerDelayItems"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -734,21 +734,21 @@ _`inline` 模式下 `inlineIndent` 决定每一级菜单项的缩进宽度，左
 
 <br/>
 
-<Flex wrap="wrap" :gap="24">
-  <Menu
+<va-flex wrap="wrap" :gap="24">
+  <va-menu
     v-model:openKeys="indentDefaultOpenKeys"
     style="width: 256px"
     mode="inline"
     :items="indentItems"
   />
-  <Menu
+  <va-menu
     v-model:openKeys="indentWideOpenKeys"
     style="width: 256px"
     mode="inline"
     :inline-indent="32"
     :items="indentItems"
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -772,16 +772,16 @@ const indentItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Flex wrap="wrap" :gap="24">
-    <Menu v-model:openKeys="indentDefaultOpenKeys" style="width: 256px" mode="inline" :items="indentItems" />
-    <Menu
+  <va-flex wrap="wrap" :gap="24">
+    <va-menu v-model:openKeys="indentDefaultOpenKeys" style="width: 256px" mode="inline" :items="indentItems" />
+    <va-menu
       v-model:openKeys="indentWideOpenKeys"
       style="width: 256px"
       mode="inline"
       :inline-indent="32"
       :items="indentItems"
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 
@@ -794,9 +794,9 @@ _收起时只显示图标，子菜单以浮层展示，悬浮菜单项可查看�
 <br/>
 
 <!-- 宽度交给外层容器：内嵌菜单收起后自身宽度收到 80px，若把宽度写在菜单上会把它钉死在展开宽度 -->
-<Space vertical style="width: 256px">
-  <Button type="primary" @click="collapsed = !collapsed"> <MenuUnfoldOutlined v-if="collapsed" /> <MenuFoldOutlined v-else /> </Button>
-  <Menu
+<va-space vertical style="width: 256px">
+  <va-button type="primary" @click="collapsed = !collapsed"> <MenuUnfoldOutlined v-if="collapsed" /> <MenuFoldOutlined v-else /> </va-button>
+  <va-menu
     v-model:openKeys="collapsedOpenKeys"
     v-model:selectedKeys="collapsedSelected"
     mode="inline"
@@ -804,7 +804,7 @@ _收起时只显示图标，子菜单以浮层展示，悬浮菜单项可查看�
     :inline-collapsed="collapsed"
     :items="collapsedItems"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -863,12 +863,12 @@ const collapsedItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Space vertical style="width: 256px">
-    <Button type="primary" @click="collapsed = !collapsed">
+  <va-space vertical style="width: 256px">
+    <va-button type="primary" @click="collapsed = !collapsed">
       <MenuUnfoldOutlined v-if="collapsed" />
       <MenuFoldOutlined v-else />
-    </Button>
-    <Menu
+    </va-button>
+    <va-menu
       v-model:openKeys="collapsedOpenKeys"
       v-model:selectedKeys="collapsedSelected"
       mode="inline"
@@ -876,7 +876,7 @@ const collapsedItems: ItemType[] = [
       :inline-collapsed="collapsed"
       :items="collapsedItems"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -890,7 +890,7 @@ _提示取 `title`，长标题会让提示折成多行（面板高于菜单项�
 
 <!-- 标题写长使提示折成多行：提示面板高于菜单项，箭头仍指向该项 -->
 <div style="width: 256px">
-  <Menu
+  <va-menu
     v-model:selectedKeys="longTitleSelected"
     mode="inline"
     theme="dark"
@@ -943,7 +943,7 @@ const longTitleItems: ItemType[] = [
 </script>
 <template>
   <div style="width: 256px">
-    <Menu
+    <va-menu
       v-model:selectedKeys="longTitleSelected"
       mode="inline"
       theme="dark"
@@ -962,7 +962,7 @@ _点击菜单时收起其他已展开的菜单，保持菜单聚焦简洁_
 
 <br/>
 
-<Menu
+<va-menu
   style="width: 256px"
   mode="inline"
   :items="parentItems"
@@ -1015,7 +1015,7 @@ function onParentOpenChange(openKeys: MenuKey[]) {
 }
 </script>
 <template>
-  <Menu
+  <va-menu
     style="width: 256px"
     mode="inline"
     :items="parentItems"
@@ -1034,7 +1034,7 @@ _通过 `multiple` 允许多选，再次点击已选中项会触发取消选中_
 
 <br/>
 
-<Menu v-model:selectedKeys="multipleSelected" style="width: 256px" mode="inline" multiple :items="multipleItems" />
+<va-menu v-model:selectedKeys="multipleSelected" style="width: 256px" mode="inline" multiple :items="multipleItems" />
 
 ::: details Show Code
 
@@ -1059,7 +1059,7 @@ const multipleItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Menu v-model:selectedKeys="multipleSelected" style="width: 256px" mode="inline" multiple :items="multipleItems" />
+  <va-menu v-model:selectedKeys="multipleSelected" style="width: 256px" mode="inline" multiple :items="multipleItems" />
 </template>
 ```
 
@@ -1071,16 +1071,16 @@ _通过 `disabled` 禁用整个菜单；菜单项自身的 `disabled` 只禁用�
 
 <br/>
 
-<Space vertical>
-  <Switch v-model:value="wholeDisabled" checked="禁用" unchecked="可用" />
-  <Menu
+<va-space vertical>
+  <va-switch v-model:value="wholeDisabled" checked="禁用" unchecked="可用" />
+  <va-menu
     v-model:selectedKeys="disabledSelected"
     style="width: 256px"
     mode="inline"
     :disabled="wholeDisabled"
     :items="disabledItems"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -1099,16 +1099,16 @@ const disabledItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Space vertical>
-    <Switch v-model:value="wholeDisabled" checked="禁用" unchecked="可用" />
-    <Menu
+  <va-space vertical>
+    <va-switch v-model:value="wholeDisabled" checked="禁用" unchecked="可用" />
+    <va-menu
       v-model:selectedKeys="disabledSelected"
       style="width: 256px"
       mode="inline"
       :disabled="wholeDisabled"
       :items="disabledItems"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -1120,7 +1120,7 @@ _菜单内容为空时渲染空列表，不报错也不残留占位_
 
 <br/>
 
-<Menu style="width: 256px" mode="inline" :items="emptyItems" />
+<va-menu style="width: 256px" mode="inline" :items="emptyItems" />
 
 ::: details Show Code
 
@@ -1131,7 +1131,7 @@ import type { ItemType } from 'vue-amazing-ui'
 const emptyItems: ItemType[] = []
 </script>
 <template>
-  <Menu style="width: 256px" mode="inline" :items="emptyItems" />
+  <va-menu style="width: 256px" mode="inline" :items="emptyItems" />
 </template>
 ```
 
@@ -1143,7 +1143,7 @@ _通过 `expandIcon` 属性或同名插槽自定义子菜单的展开收起图�
 
 <br/>
 
-<Menu
+<va-menu
   v-model:openKeys="expandIconOpenKeys"
   v-model:selectedKeys="expandIconSelected"
   style="width: 256px"
@@ -1153,9 +1153,9 @@ _通过 `expandIcon` 属性或同名插槽自定义子菜单的展开收起图�
   <template #expandIcon="{ isOpen }">
     <RightOutlined class="demo-expand-icon" :class="{ 'demo-expand-icon-open': isOpen }" />
   </template>
-</Menu>
+</va-menu>
 
-<Menu
+<va-menu
   v-model:openKeys="expandIconPropOpenKeys"
   style="width: 256px; margin-top: 16px"
   mode="inline"
@@ -1190,7 +1190,7 @@ const expandIconByProp = (info: MenuExpandIconInfo) =>
 const expandIconPropOpenKeys = ref<MenuKey[]>(['sub1'])
 </script>
 <template>
-  <Menu
+  <va-menu
     v-model:openKeys="expandIconOpenKeys"
     v-model:selectedKeys="expandIconSelected"
     style="width: 256px"
@@ -1200,8 +1200,8 @@ const expandIconPropOpenKeys = ref<MenuKey[]>(['sub1'])
     <template #expandIcon="{ isOpen }">
       <RightOutlined class="demo-expand-icon" :class="{ 'demo-expand-icon-open': isOpen }" />
     </template>
-  </Menu>
-  <Menu
+  </va-menu>
+  <va-menu
     v-model:openKeys="expandIconPropOpenKeys"
     style="width: 256px; margin-top: 16px"
     mode="inline"
@@ -1228,33 +1228,33 @@ _以 `MenuItem` / `MenuSubMenu` / `MenuItemGroup` / `MenuDivider` 子组件描�
 
 <br/>
 
-<Menu
+<va-menu
   v-model:openKeys="componentOpenKeys"
   v-model:selectedKeys="componentSelected"
   style="width: 256px"
   mode="inline"
 >
-  <MenuItem key="1">
+  <va-menu-item key="1">
     <template #icon><MailOutlined /></template>
     Option 1
-  </MenuItem>
-  <MenuSubMenu key="sub2">
+  </va-menu-item>
+  <va-menu-sub-menu key="sub2">
     <template #icon><AppstoreOutlined /></template>
     <template #title>Navigation Two</template>
-    <MenuItem key="2">Option 2</MenuItem>
-    <MenuItem key="3">Option 3</MenuItem>
-    <MenuSubMenu key="sub2-1" title="Submenu">
-      <MenuItem key="4">Option 4</MenuItem>
-      <MenuItem key="5">Option 5</MenuItem>
-    </MenuSubMenu>
-  </MenuSubMenu>
-  <MenuDivider />
-  <MenuItemGroup title="Group">
-    <MenuItem key="6">Option 6</MenuItem>
-    <MenuItem key="7">Option 7</MenuItem>
-  </MenuItemGroup>
-  <MenuItem key="8" disabled>Option 8</MenuItem>
-</Menu>
+    <va-menu-item key="2">Option 2</va-menu-item>
+    <va-menu-item key="3">Option 3</va-menu-item>
+    <va-menu-sub-menu key="sub2-1" title="Submenu">
+      <va-menu-item key="4">Option 4</va-menu-item>
+      <va-menu-item key="5">Option 5</va-menu-item>
+    </va-menu-sub-menu>
+  </va-menu-sub-menu>
+  <va-menu-divider />
+  <va-menu-item-group title="Group">
+    <va-menu-item key="6">Option 6</va-menu-item>
+    <va-menu-item key="7">Option 7</va-menu-item>
+  </va-menu-item-group>
+  <va-menu-item key="8" disabled>Option 8</va-menu-item>
+</va-menu>
 
 ::: details Show Code
 
@@ -1269,33 +1269,33 @@ const componentSelected = ref<MenuKey[]>(['1'])
 const componentOpenKeys = ref<MenuKey[]>(['sub2'])
 </script>
 <template>
-  <Menu
+  <va-menu
     v-model:openKeys="componentOpenKeys"
     v-model:selectedKeys="componentSelected"
     style="width: 256px"
     mode="inline"
   >
-    <MenuItem key="1">
+    <va-menu-item key="1">
       <template #icon><MailOutlined /></template>
       Option 1
-    </MenuItem>
-    <MenuSubMenu key="sub2">
+    </va-menu-item>
+    <va-menu-sub-menu key="sub2">
       <template #icon><AppstoreOutlined /></template>
       <template #title>Navigation Two</template>
-      <MenuItem key="2">Option 2</MenuItem>
-      <MenuItem key="3">Option 3</MenuItem>
-      <MenuSubMenu key="sub2-1" title="Submenu">
-        <MenuItem key="4">Option 4</MenuItem>
-        <MenuItem key="5">Option 5</MenuItem>
-      </MenuSubMenu>
-    </MenuSubMenu>
-    <MenuDivider />
-    <MenuItemGroup title="Group">
-      <MenuItem key="6">Option 6</MenuItem>
-      <MenuItem key="7">Option 7</MenuItem>
-    </MenuItemGroup>
-    <MenuItem key="8" disabled>Option 8</MenuItem>
-  </Menu>
+      <va-menu-item key="2">Option 2</va-menu-item>
+      <va-menu-item key="3">Option 3</va-menu-item>
+      <va-menu-sub-menu key="sub2-1" title="Submenu">
+        <va-menu-item key="4">Option 4</va-menu-item>
+        <va-menu-item key="5">Option 5</va-menu-item>
+      </va-menu-sub-menu>
+    </va-menu-sub-menu>
+    <va-menu-divider />
+    <va-menu-item-group title="Group">
+      <va-menu-item key="6">Option 6</va-menu-item>
+      <va-menu-item key="7">Option 7</va-menu-item>
+    </va-menu-item-group>
+    <va-menu-item key="8" disabled>Option 8</va-menu-item>
+  </va-menu>
 </template>
 ```
 
@@ -1307,7 +1307,7 @@ _子菜单的 `expandIcon` 插槽优先于 `Menu` 的同名插槽，未提供时
 
 <br/>
 
-<Menu
+<va-menu
   v-model:openKeys="componentExpandIconOpenKeys"
   v-model:selectedKeys="componentExpandIconSelected"
   style="width: 256px"
@@ -1316,7 +1316,7 @@ _子菜单的 `expandIcon` 插槽优先于 `Menu` 的同名插槽，未提供时
   <template #expandIcon="{ isOpen }">
     <RightOutlined class="demo-expand-icon" :class="{ 'demo-expand-icon-open': isOpen }" />
   </template>
-  <MenuSubMenu key="sub1" title="Navigation One">
+  <va-menu-sub-menu key="sub1" title="Navigation One">
     <template #icon><MailOutlined /></template>
     <template #expandIcon="{ isOpen }">
       <span class="demo-expand-switch">
@@ -1324,15 +1324,15 @@ _子菜单的 `expandIcon` 插槽优先于 `Menu` 的同名插槽，未提供时
         <MinusOutlined :class="{ 'demo-expand-switch-hidden': !isOpen }" />
       </span>
     </template>
-    <MenuItem key="1">Option 1</MenuItem>
-    <MenuItem key="2">Option 2</MenuItem>
-  </MenuSubMenu>
-  <MenuSubMenu key="sub3" title="Navigation Three">
+    <va-menu-item key="1">Option 1</va-menu-item>
+    <va-menu-item key="2">Option 2</va-menu-item>
+  </va-menu-sub-menu>
+  <va-menu-sub-menu key="sub3" title="Navigation Three">
     <template #icon><SettingOutlined /></template>
-    <MenuItem key="3">Option 3</MenuItem>
-    <MenuItem key="4">Option 4</MenuItem>
-  </MenuSubMenu>
-</Menu>
+    <va-menu-item key="3">Option 3</va-menu-item>
+    <va-menu-item key="4">Option 4</va-menu-item>
+  </va-menu-sub-menu>
+</va-menu>
 
 ::: details Show Code
 
@@ -1346,7 +1346,7 @@ const componentExpandIconSelected = ref<MenuKey[]>(['1'])
 const componentExpandIconOpenKeys = ref<MenuKey[]>(['sub1'])
 </script>
 <template>
-  <Menu
+  <va-menu
     v-model:openKeys="componentExpandIconOpenKeys"
     v-model:selectedKeys="componentExpandIconSelected"
     style="width: 256px"
@@ -1355,7 +1355,7 @@ const componentExpandIconOpenKeys = ref<MenuKey[]>(['sub1'])
     <template #expandIcon="{ isOpen }">
       <RightOutlined class="demo-expand-icon" :class="{ 'demo-expand-icon-open': isOpen }" />
     </template>
-    <MenuSubMenu key="sub1" title="Navigation One">
+    <va-menu-sub-menu key="sub1" title="Navigation One">
       <template #icon><MailOutlined /></template>
       <template #expandIcon="{ isOpen }">
         <span class="demo-expand-switch">
@@ -1363,15 +1363,15 @@ const componentExpandIconOpenKeys = ref<MenuKey[]>(['sub1'])
           <MinusOutlined :class="{ 'demo-expand-switch-hidden': !isOpen }" />
         </span>
       </template>
-      <MenuItem key="1">Option 1</MenuItem>
-      <MenuItem key="2">Option 2</MenuItem>
-    </MenuSubMenu>
-    <MenuSubMenu key="sub3" title="Navigation Three">
+      <va-menu-item key="1">Option 1</va-menu-item>
+      <va-menu-item key="2">Option 2</va-menu-item>
+    </va-menu-sub-menu>
+    <va-menu-sub-menu key="sub3" title="Navigation Three">
       <template #icon><SettingOutlined /></template>
-      <MenuItem key="3">Option 3</MenuItem>
-      <MenuItem key="4">Option 4</MenuItem>
-    </MenuSubMenu>
-  </Menu>
+      <va-menu-item key="3">Option 3</va-menu-item>
+      <va-menu-item key="4">Option 4</va-menu-item>
+    </va-menu-sub-menu>
+  </va-menu>
 </template>
 <style lang="less" scoped>
 /* 展开图标用「单个箭头旋转 90°」表达展开态；加号 / 减号叠放在同一位置，靠「旋转 + 淡出」互换 */
@@ -1411,11 +1411,11 @@ _水平空间不足时，放不下的菜单项会收进省略子菜单；其指�
 <br/>
 
 <div class="demo-overflow-box">
-  <Menu mode="horizontal" :items="overflowItems">
+  <va-menu mode="horizontal" :items="overflowItems">
     <template #overflowedIndicator>
       <DownOutlined />
     </template>
-  </Menu>
+  </va-menu>
 </div>
 
 ::: details Show Code
@@ -1435,11 +1435,11 @@ const overflowItems: ItemType[] = [
 </script>
 <template>
   <div class="demo-overflow-box">
-    <Menu mode="horizontal" :items="overflowItems">
+    <va-menu mode="horizontal" :items="overflowItems">
       <template #overflowedIndicator>
         <DownOutlined />
       </template>
-    </Menu>
+    </va-menu>
   </div>
 </template>
 <style lang="less" scoped>
@@ -1455,19 +1455,19 @@ const overflowItems: ItemType[] = [
 
 ## 子菜单预渲染
 
-_开启 `forceSubMenuRender` 后，子菜单面板在首次展开前就已渲染进 `DOM`（保持不可见），首次展开因此无需等待挂载；可用开发者工具查看未展开的子菜单下是否已存在 `.menu-submenu-popup` 面板_
+_开启 `forceSubMenuRender` 后，子菜单面板在首次展开前就已渲染进 `DOM`（保持不可见），首次展开因此无需等待挂载；可用开发者工具查看未展开的子菜单下是否已存在 `.va-menu-submenu-popup` 面板_
 
 <br/>
 
-<Space vertical>
-  <Switch v-model:value="forceRenderEnabled" checked="On" unchecked="Off" />
-  <Menu
+<va-space vertical>
+  <va-switch v-model:value="forceRenderEnabled" checked="On" unchecked="Off" />
+  <va-menu
     style="width: 256px"
     mode="vertical"
     :force-sub-menu-render="forceRenderEnabled"
     :items="forceRenderItems"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -1503,15 +1503,15 @@ const forceRenderItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Space vertical>
-    <Switch v-model:value="forceRenderEnabled" checked="On" unchecked="Off" />
-    <Menu
+  <va-space vertical>
+    <va-switch v-model:value="forceRenderEnabled" checked="On" unchecked="Off" />
+    <va-menu
       style="width: 256px"
       mode="vertical"
       :force-sub-menu-render="forceRenderEnabled"
       :items="forceRenderItems"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -1523,14 +1523,14 @@ _内建 `light` 与 `dark` 两套主题，默认为 `light`；深色皮肤的底
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
-    <Switch v-model:value="themeDark" checked="Dark" unchecked="Light" />
+<va-flex vertical>
+  <va-space align="center">
+    <va-switch v-model:value="themeDark" checked="Dark" unchecked="Light" />
     <!-- 主题色只作用于本用例：作用域种子随选择器变化，深色皮肤的派生底色随之更新 -->
-    <ColorPicker v-model:value="themePrimary" :show-alpha="false" style="width: 160px" />
-  </Space>
-  <ConfigProvider :theme="{ seed: { primary: themePrimary } }">
-    <Menu
+    <va-color-picker v-model:value="themePrimary" :show-alpha="false" style="width: 160px" />
+  </va-space>
+  <va-config-provider :theme="{ seed: { primary: themePrimary } }">
+    <va-menu
       v-model:openKeys="themeOpenKeys"
       v-model:selectedKeys="themeSelected"
       style="width: 256px"
@@ -1538,8 +1538,8 @@ _内建 `light` 与 `dark` 两套主题，默认为 `light`；深色皮肤的底
       :theme="themeDark ? 'dark' : 'light'"
       :items="themeItems"
     />
-  </ConfigProvider>
-</Flex>
+  </va-config-provider>
+</va-flex>
 
 ::: details Show Code
 
@@ -1590,13 +1590,13 @@ const themeItems: ItemType[] = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
-      <Switch v-model:value="themeDark" checked="Dark" unchecked="Light" />
-      <ColorPicker v-model:value="themePrimary" :show-alpha="false" style="width: 160px" />
-    </Space>
-    <ConfigProvider :theme="{ seed: { primary: themePrimary } }">
-      <Menu
+  <va-flex vertical>
+    <va-space align="center">
+      <va-switch v-model:value="themeDark" checked="Dark" unchecked="Light" />
+      <va-color-picker v-model:value="themePrimary" :show-alpha="false" style="width: 160px" />
+    </va-space>
+    <va-config-provider :theme="{ seed: { primary: themePrimary } }">
+      <va-menu
         v-model:openKeys="themeOpenKeys"
         v-model:selectedKeys="themeSelected"
         style="width: 256px"
@@ -1604,8 +1604,8 @@ const themeItems: ItemType[] = [
         :theme="themeDark ? 'dark' : 'light'"
         :items="themeItems"
       />
-    </ConfigProvider>
-  </Flex>
+    </va-config-provider>
+  </va-flex>
 </template>
 ```
 
@@ -1617,9 +1617,9 @@ _通过子菜单的 `theme` 属性设置其主题，可实现根目录深色、�
 
 <br/>
 
-<Space vertical>
-  <Switch v-model:value="submenuDark" checked="Dark" unchecked="Light" />
-  <Menu
+<va-space vertical>
+  <va-switch v-model:value="submenuDark" checked="Dark" unchecked="Light" />
+  <va-menu
     style="width: 256px"
     mode="vertical"
     theme="dark"
@@ -1627,7 +1627,7 @@ _通过子菜单的 `theme` 属性设置其主题，可实现根目录深色、�
     v-model:selectedKeys="submenuSelected"
     :items="submenuItems"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -1658,9 +1658,9 @@ const submenuItems = computed<ItemType[]>(() => [
 ])
 </script>
 <template>
-  <Space vertical>
-    <Switch v-model:value="submenuDark" checked="Dark" unchecked="Light" />
-    <Menu
+  <va-space vertical>
+    <va-switch v-model:value="submenuDark" checked="Dark" unchecked="Light" />
+    <va-menu
       style="width: 256px"
       mode="vertical"
       theme="dark"
@@ -1668,7 +1668,7 @@ const submenuItems = computed<ItemType[]>(() => [
       v-model:selectedKeys="submenuSelected"
       :items="submenuItems"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -1680,8 +1680,8 @@ const submenuItems = computed<ItemType[]>(() => [
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| openKeys <Tag color="cyan">v-model</Tag> | 当前展开的子菜单 `key` 数组；传入即受控，不传时由组件内部维护 | [MenuKey](#menukey-type)[] | undefined |
-| selectedKeys <Tag color="cyan">v-model</Tag> | 当前选中的菜单项 `key` 数组；传入即受控，不传时由组件内部维护 | [MenuKey](#menukey-type)[] | undefined |
+| openKeys <va-tag color="cyan">v-model</va-tag> | 当前展开的子菜单 `key` 数组；传入即受控，不传时由组件内部维护 | [MenuKey](#menukey-type)[] | undefined |
+| selectedKeys <va-tag color="cyan">v-model</va-tag> | 当前选中的菜单项 `key` 数组；传入即受控，不传时由组件内部维护 | [MenuKey](#menukey-type)[] | undefined |
 | items | 菜单内容 | [ItemType](#itemtype-type)[] | [] |
 | mode | 菜单类型 | 'horizontal' &#124; 'vertical' &#124; 'inline' | 'vertical' |
 | theme | 主题颜色 | 'light' &#124; 'dark' | 'light' |
@@ -1810,7 +1810,7 @@ const submenuItems = computed<ItemType[]>(() => [
 
 <br/>
 
-`<Menu>` 默认插槽中的菜单项子组件（配置式写法请用 [MenuItemType](#menuitemtype-type) 数据）：
+`<va-menu>` 默认插槽中的菜单项子组件（配置式写法请用 [MenuItemType](#menuitemtype-type) 数据）：
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
@@ -1822,7 +1822,7 @@ const submenuItems = computed<ItemType[]>(() => [
 
 <br/>
 
-`<Menu>` 默认插槽中的子菜单子组件（配置式写法请用 [SubMenuType](#submenutype-type) 数据），默认插槽内书写 `MenuItem` / `MenuSubMenu`：
+`<va-menu>` 默认插槽中的子菜单子组件（配置式写法请用 [SubMenuType](#submenutype-type) 数据），默认插槽内书写 `MenuItem` / `MenuSubMenu`：
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
@@ -1836,7 +1836,7 @@ const submenuItems = computed<ItemType[]>(() => [
 
 <br/>
 
-`<Menu>` 默认插槽中的分组子组件（配置式写法请用 [MenuItemGroupType](#menuitemgrouptype-type) 数据），组内书写 `MenuItem`：
+`<va-menu>` 默认插槽中的分组子组件（配置式写法请用 [MenuItemGroupType](#menuitemgrouptype-type) 数据），组内书写 `MenuItem`：
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
@@ -1846,7 +1846,7 @@ const submenuItems = computed<ItemType[]>(() => [
 
 <br/>
 
-`<Menu>` 默认插槽中的分割线子组件（配置式写法请用 [MenuDividerType](#menudividertype-type) 数据）：
+`<va-menu>` 默认插槽中的分割线子组件（配置式写法请用 [MenuDividerType](#menudividertype-type) 数据）：
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
@@ -1896,7 +1896,7 @@ const submenuItems = computed<ItemType[]>(() => [
 | select | 被选中时调用 | (info: [MenuSelectInfo](#menuselectinfo-type)) => void |
 | deselect | 取消选中时调用，仅在 `multiple` 生效 | (info: [MenuSelectInfo](#menuselectinfo-type)) => void |
 | openChange | 子菜单展开 / 收起时调用 | (openKeys: [MenuKey](#menukey-type)[]) => void |
-| titleClick | 点击子菜单标题时调用（`MenuSubMenu` 的事件，需在 `<MenuSubMenu>` 上监听，而非 `<Menu>`） | (info: [MenuTitleInfo](#menutitleinfo-type)) => void |
+| titleClick | 点击子菜单标题时调用（`MenuSubMenu` 的事件，需在 `<va-menu-sub-menu>` 上监听，而非 `<va-menu>`） | (info: [MenuTitleInfo](#menutitleinfo-type)) => void |
 
 <style lang="less" scoped>
 /* 水平溢出用例的限宽容器：宽度不足以容纳全部菜单项时才会触发溢出省略 */

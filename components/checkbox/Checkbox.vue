@@ -165,14 +165,14 @@ defineExpose({ focus, blur })
 </script>
 <template>
   <label
-    class="checkbox-container"
-    :class="{ 'checkbox-disabled': mergedDisabled, 'checkbox-focused': exposedSingleFocused }"
+    class="va-checkbox-container"
+    :class="{ 'va-checkbox-disabled': mergedDisabled, 'va-checkbox-focused': exposedSingleFocused }"
     @mousedown="onMouseDown"
     v-bind="$attrs"
   >
     <input
       ref="singleInput"
-      class="checkbox-input"
+      class="va-checkbox-input"
       type="checkbox"
       :id="id"
       :value="value"
@@ -185,26 +185,26 @@ defineExpose({ focus, blur })
       @blur="clearExposedFocus"
     />
     <span
-      class="checkbox-box"
+      class="va-checkbox-box"
       :class="{
-        'checkbox-checked': groupAwareChecked && !indeterminate,
-        'checkbox-indeterminate': indeterminate
+        'va-checkbox-checked': groupAwareChecked && !indeterminate,
+        'va-checkbox-indeterminate': indeterminate
       }"
     >
       <span
         v-if="!mergedDisabled"
-        class="checkbox-wave"
-        :class="{ 'wave-active': wave && groupAwareChecked }"
+        class="va-checkbox-wave"
+        :class="{ 'va-checkbox-wave-active': wave && groupAwareChecked }"
         @animationend="endWave"
       ></span>
     </span>
-    <span v-if="slotsExist.default" class="checkbox-label">
+    <span v-if="slotsExist.default" class="va-checkbox-label">
       <slot></slot>
     </span>
   </label>
 </template>
-<style lang="less" scoped>
-.checkbox-input {
+<style lang="less">
+.va-checkbox-input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -215,7 +215,7 @@ defineExpose({ focus, blur })
   white-space: nowrap;
   clip-path: inset(50%);
 }
-.checkbox-container {
+.va-checkbox-container {
   position: relative;
   display: inline-flex;
   align-items: baseline;
@@ -230,20 +230,20 @@ defineExpose({ focus, blur })
     overflow: hidden;
     content: '\a0';
   }
-  .checkbox-input:focus-visible + .checkbox-box,
-  &.checkbox-focused .checkbox-box {
-    box-shadow: 0 0 0 2px var(--va-cp-checkbox-focus-shadow, var(--va-focus-shadow));
+  .va-checkbox-input:focus-visible + .va-checkbox-box,
+  &.va-checkbox-focused .va-checkbox-box {
+    box-shadow: var(--va-cp-checkbox-focus-shadow, var(--va-focus-shadow));
   }
-  &:not(.checkbox-disabled):hover {
-    .checkbox-box {
+  &:not(.va-checkbox-disabled):hover {
+    .va-checkbox-box {
       border-color: var(--va-cp-checkbox-primary-color, var(--va-primary-color));
     }
-    .checkbox-checked {
+    .va-checkbox-checked {
       background-color: var(--va-cp-checkbox-primary-color-hover, var(--va-primary-color-hover));
       border-color: transparent;
     }
   }
-  .checkbox-box {
+  .va-checkbox-box {
     /*
       如果所有项目的 flex-shrink 属性都为 1，当空间不足时，都将等比例缩小
       如果一个项目的 flex-shrink 属性为 0，其他项目都为 1，则空间不足时，前者不缩小。
@@ -275,7 +275,7 @@ defineExpose({ focus, blur })
         opacity 0.1s;
     }
     /* 选中扩散外环：1.6 倍外扩的描边环，扩散同时淡出 */
-    .checkbox-wave {
+    .va-checkbox-wave {
       position: absolute;
       pointer-events: none;
       top: -1px;
@@ -289,14 +289,14 @@ defineExpose({ focus, blur })
       border-radius: inherit;
       transition: all 0.3s;
     }
-    .wave-active {
+    .va-checkbox-wave-active {
       z-index: 1;
       /* 默认不可见：环由选中态驱动，程序化选中时鼠标未必在项上 */
       visibility: hidden;
       border: 2px solid var(--va-cp-checkbox-primary-color, var(--va-primary-color));
-      animation-name: antCheckboxEffect;
+      animation-name: va-checkbox-effect;
       animation-fill-mode: backwards;
-      @keyframes antCheckboxEffect {
+      @keyframes va-checkbox-effect {
         from {
           transform: scale(1);
           opacity: 0.5;
@@ -309,11 +309,11 @@ defineExpose({ focus, blur })
     }
   }
   /* 悬停时环可见：点击导致的选中必然伴随悬停，日常表现与直接播放一致 */
-  &:hover .checkbox-box .wave-active {
+  &:hover .va-checkbox-box .va-checkbox-wave-active {
     visibility: visible;
     border-color: var(--va-cp-checkbox-primary-color-hover, var(--va-primary-color-hover));
   }
-  .checkbox-checked {
+  .va-checkbox-checked {
     background-color: var(--va-cp-checkbox-primary-color, var(--va-primary-color));
     border-color: var(--va-cp-checkbox-primary-color, var(--va-primary-color));
     &::after {
@@ -322,7 +322,7 @@ defineExpose({ focus, blur })
       transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
     }
   }
-  .checkbox-indeterminate {
+  .va-checkbox-indeterminate {
     &::after {
       top: 50%;
       left: 50%;
@@ -334,15 +334,15 @@ defineExpose({ focus, blur })
       opacity: 1;
     }
   }
-  .checkbox-label {
+  .va-checkbox-label {
     word-break: break-word;
     padding: 0 8px;
   }
 }
-.checkbox-disabled {
+.va-checkbox-disabled {
   color: var(--va-text-color-disabled);
   cursor: not-allowed;
-  .checkbox-box {
+  .va-checkbox-box {
     border-color: var(--va-border-color);
     background-color: var(--va-fill-color-1);
     &::after {
@@ -350,7 +350,7 @@ defineExpose({ focus, blur })
       animation-name: none;
     }
   }
-  .checkbox-indeterminate::after {
+  .va-checkbox-indeterminate::after {
     background-color: var(--va-text-color-disabled);
   }
 }

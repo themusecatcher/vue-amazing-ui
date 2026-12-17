@@ -544,22 +544,22 @@ export function getRangeCellClassNames(timestamp: number, context: RangeCellCont
   const isHoverEdgeStart = (isRangeHovered || isHoverEnd) && (!isInView(prevDate) || isRangeEnd(prevDate))
   const isHoverEdgeEnd = (isRangeHovered || isHoverStart) && (!isInView(nextDate) || isRangeStart(nextDate))
   return {
-    'picker-panel-cell-in-range': isInRangeTimestamp(rangeStart, rangeEnd, timestamp),
-    'picker-panel-cell-range-start': isRangeStart(timestamp),
-    'picker-panel-cell-range-end': isRangeEnd(timestamp),
-    'picker-panel-cell-range-start-single': isRangeStart(timestamp) && rangeEnd === null,
-    'picker-panel-cell-range-end-single': isRangeEnd(timestamp) && rangeStart === null,
-    'picker-panel-cell-range-start-near-hover':
+    'va-picker-panel-cell-in-range': isInRangeTimestamp(rangeStart, rangeEnd, timestamp),
+    'va-picker-panel-cell-range-start': isRangeStart(timestamp),
+    'va-picker-panel-cell-range-end': isRangeEnd(timestamp),
+    'va-picker-panel-cell-range-start-single': isRangeStart(timestamp) && rangeEnd === null,
+    'va-picker-panel-cell-range-end-single': isRangeEnd(timestamp) && rangeStart === null,
+    'va-picker-panel-cell-range-start-near-hover':
       isRangeStart(timestamp) && (isSameAs(prevDate, hoverStart) || isInRangeTimestamp(hoverStart, hoverEnd, prevDate)),
-    'picker-panel-cell-range-end-near-hover':
+    'va-picker-panel-cell-range-end-near-hover':
       isRangeEnd(timestamp) && (isSameAs(nextDate, hoverEnd) || isInRangeTimestamp(hoverStart, hoverEnd, nextDate)),
-    'picker-panel-cell-range-hover': isRangeHovered,
-    'picker-panel-cell-range-hover-start': isHoverStart,
-    'picker-panel-cell-range-hover-end': isHoverEnd,
-    'picker-panel-cell-range-hover-edge-start': isHoverEdgeStart,
-    'picker-panel-cell-range-hover-edge-end': isHoverEdgeEnd,
-    'picker-panel-cell-range-hover-edge-start-near-range': isHoverEdgeStart && isSameAs(prevDate, rangeEnd),
-    'picker-panel-cell-range-hover-edge-end-near-range': isHoverEdgeEnd && isSameAs(nextDate, rangeStart)
+    'va-picker-panel-cell-range-hover': isRangeHovered,
+    'va-picker-panel-cell-range-hover-start': isHoverStart,
+    'va-picker-panel-cell-range-hover-end': isHoverEnd,
+    'va-picker-panel-cell-range-hover-edge-start': isHoverEdgeStart,
+    'va-picker-panel-cell-range-hover-edge-end': isHoverEdgeEnd,
+    'va-picker-panel-cell-range-hover-edge-start-near-range': isHoverEdgeStart && isSameAs(prevDate, rangeEnd),
+    'va-picker-panel-cell-range-hover-edge-end-near-range': isHoverEdgeEnd && isSameAs(nextDate, rangeStart)
   }
 }
 

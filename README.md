@@ -19,6 +19,10 @@
 
 [Vue Amazing UI](https://themusecatcher.github.io/vue-amazing-ui/)
 
+## Upgrading to V4
+
+`V4` (starting from `4.0.0`) includes breaking changes to component registration names, CSS class names and global style baselines. Please read the [V4 upgrade guide](https://themusecatcher.github.io/vue-amazing-ui/guide/namespace-migration.html) before upgrading; see the [changelog](https://themusecatcher.github.io/vue-amazing-ui/guide/changelog.html) for version changes.
+
 ## Features
 
 - Currently, it includes `73` basic UI components and `16` utility functions, with continuous exploration and updates ongoing...
@@ -76,23 +80,27 @@ app.use(Button).use(Tag)
 app.mount('#app')
 ```
 
+> `app.use(Button)` registers the global name `VaButton` (templates write `<va-button>`) and `app.use(Tag)` registers `VaTag`; the old names `Button` / `Tag` are no longer registered.
+
 **Local Registration**
 
 _In this form, only the imported components will be bundled as well._
 
 ```vue
 <script setup lang="ts">
-import { Button, Tag } from 'vue-amazing-ui'
+import { Button as VaButton, Tag as VaTag } from 'vue-amazing-ui'
 // One style entry per component (recommended form): global default styles + the component's own styles + its dependency components' styles
 import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 </script>
 <template>
-  <Button>button</Button>
-  <Tag>tag</Tag>
+  <va-button>button</va-button>
+  <va-tag>tag</va-tag>
 </template>
 ```
 
+> Local registration resolves by export name: you can alias the import binding (e.g. `Button as VaButton` then `<va-button>`), and importing `Button` without an alias still allows `<Button>` in the template — the library only removes the global registration names and old resolver keys.
+>
 > The style entry also supports the more explicit file form `import 'vue-amazing-ui/es/button/style/index.js'`.
 
 **Automatic On-Demand Import (Strongly Recommended)**
@@ -125,7 +133,8 @@ export default defineConfig({
       resolvers: [
         // auto import components from VueAmazingUI
         VueAmazingUIResolver({
-          cjs: false // whether use commonjs build, default false
+          cjs: false, // whether use commonjs build, default false
+          prefix: 'Va' // component tag prefix (PascalCase), default 'Va'; auto on-demand import only
         })
       ]
     })
@@ -137,10 +146,14 @@ Then, you can directly use all components from `vue-amazing-ui` in your code.
 
 ```vue
 <template>
-  <Button>button</Button>
-  <Tag>tag</Tag>
+  <va-button>button</va-button>
+  <va-tag>tag</va-tag>
 </template>
 ```
+
+> The `resolver` only recognizes `Va`-prefixed component tags by default (`<va-button>`); an unprefixed `<Button>` tag is not resolved and Vue reports `Failed to resolve component: Button`.
+>
+> Use the `prefix` option to customize the tag prefix for automatic on-demand import (PascalCase, e.g. `prefix: 'My'` allows `<MyButton>` / `<my-button>` while still importing the short export name `Button`); an empty string or other falsy value falls back to `'Va'`. This option only affects automatic on-demand import: global registration still only registers `VaXxx`, export names are unchanged, `GlobalComponents` type declarations do not include custom-prefixed tags, and the CSS prefix remains `va-`.
 
 ## Use Types
 
@@ -153,7 +166,7 @@ import type { ButtonProps } from 'vue-amazing-ui'
 const shape = ref<ButtonProps['shape']>('default')
 </script>
 <template>
-  <Button :shape="shape">button</Button>
+  <va-button :shape="shape">button</va-button>
 </template>
 ```
 

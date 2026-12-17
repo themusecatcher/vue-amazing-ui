@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
-import type { Plugin } from 'vite'
+// 从 vitepress 取 Plugin（其内置 vite 5 的类型），避免与根依赖 vite 7 的 Plugin 类型冲突
+import type { Plugin } from 'vitepress'
 
 // 主题自定义配置项的类型扩充：docs/ 不在任何 tsconfig 的 include 中，
 // 故在 config.ts 这个模块内扩充（而非全局 .d.ts，后者会覆盖 vitepress 原有类型）
@@ -170,8 +171,16 @@ export default defineConfig({
 
     // 默认支持icon包括：'discord'|'facebook'|'github'|'instagram'|'linkedin'|'mastodon'|'slack'|'twitter'|'youtube'
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/themusecatcher/vue-amazing-ui' },
-      { icon: 'npm', link: 'https://www.npmjs.com/package/vue-amazing-ui' }
+      {
+        icon: 'github',
+        link: 'https://github.com/themusecatcher/vue-amazing-ui',
+        ariaLabel: 'GitHub 仓库'
+      },
+      {
+        icon: 'npm',
+        link: 'https://www.npmjs.com/package/vue-amazing-ui',
+        ariaLabel: 'npm 包'
+      }
     ],
 
     // search: { // vitepress 内置 search
@@ -253,6 +262,10 @@ export default defineConfig({
             {
               text: '定制主题',
               link: '/guide/customize-theme'
+            },
+            {
+              text: '升级到 V4',
+              link: '/guide/namespace-migration'
             },
             {
               text: '更新日志',

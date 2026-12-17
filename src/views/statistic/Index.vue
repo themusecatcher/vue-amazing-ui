@@ -17,37 +17,37 @@ function playNumsCompare() {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Row>
-      <Col :span="12">
-        <Statistic title="Active Users" :value="112893" />
-      </Col>
-      <Col :span="12">
-        <Statistic title="Account Balance (CNY)" :precision="2" :value="112893" />
-      </Col>
-    </Row>
+    <va-row>
+      <va-col :span="12">
+        <va-statistic title="Active Users" :value="112893" />
+      </va-col>
+      <va-col :span="12">
+        <va-statistic title="Account Balance (CNY)" :precision="2" :value="112893" />
+      </va-col>
+    </va-row>
     <h2 class="mt30 mb10">添加前缀和后缀</h2>
-    <Row :gutter="16">
-      <Col :span="12">
-        <Statistic title="Feedback" :value="1128">
+    <va-row :gutter="16">
+      <va-col :span="12">
+        <va-statistic title="Feedback" :value="1128">
           <template #suffix>
             <LikeOutlined />
           </template>
-        </Statistic>
-      </Col>
-      <Col :span="12">
-        <Statistic title="Unmerged" :value="90">
+        </va-statistic>
+      </va-col>
+      <va-col :span="12">
+        <va-statistic title="Unmerged" :value="90">
           <template #suffix>
             <span>%</span>
           </template>
-        </Statistic>
-      </Col>
-    </Row>
+        </va-statistic>
+      </va-col>
+    </va-row>
     <h2 class="mt30 mb10">在卡片中使用</h2>
     <div style="width: 100%; background: #ececec; padding: 30px; border-radius: 8px">
-      <Row :gutter="16">
-        <Col :span="12">
-          <Card>
-            <Statistic
+      <va-row :gutter="16">
+        <va-col :span="12">
+          <va-card>
+            <va-statistic
               title="Feedback"
               :value="11.28"
               :precision="2"
@@ -58,43 +58,43 @@ function playNumsCompare() {
               <template #prefix>
                 <ArrowUpOutlined />
               </template>
-            </Statistic>
-          </Card>
-        </Col>
-        <Col :span="12">
-          <Card>
-            <Statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
+            </va-statistic>
+          </va-card>
+        </va-col>
+        <va-col :span="12">
+          <va-card>
+            <va-statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
               <template #prefix>
                 <ArrowDownOutlined />
               </template>
-            </Statistic>
-          </Card>
-        </Col>
-      </Row>
+            </va-statistic>
+          </va-card>
+        </va-col>
+      </va-row>
     </div>
     <h2 class="mt30 mb10">自定义数值样式</h2>
-    <Statistic title="Worth" :value="1600000" :value-style="{ color: '#3f8600' }" prefix="$" suffix="/ 天" />
+    <va-statistic title="Worth" :value="1600000" :value-style="{ color: '#3f8600' }" prefix="$" suffix="/ 天" />
     <h2 class="mt30 mb10">设置数值精度</h2>
-    <Statistic title="Precision" :value="100000000.1" :precision="2" />
+    <va-statistic title="Precision" :value="100000000.1" :precision="2" />
     <h2 class="mt30 mb10">自定义千分位标识符</h2>
-    <Statistic title="Precision" :value="100000000.1" separator=";" :precision="3" />
+    <va-statistic title="Precision" :value="100000000.1" separator=";" :precision="3" />
     <h2 class="mt30 mb10">自定义数值展示</h2>
-    <Statistic title="Formatter" :value="365" :value-style="{ color: '#1677ff' }" :formatter="formatter" />
+    <va-statistic title="Formatter" :value="365" :value-style="{ color: '#1677ff' }" :formatter="formatter" />
     <h2 class="mt30 mb10">等宽数字</h2>
     <p class="mb10">使用 <code>tabularNums</code> 使数值滚动时宽度保持稳定</p>
-    <Row>
-      <Col :span="12">
-        <Statistic title="默认">
-          <NumberAnimation ref="defaultNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
-        </Statistic>
-      </Col>
-      <Col :span="12">
-        <Statistic title="tabularNums" tabular-nums>
-          <NumberAnimation ref="tabularNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
-        </Statistic>
-      </Col>
-    </Row>
+    <va-row>
+      <va-col :span="12">
+        <va-statistic title="默认">
+          <va-number-animation ref="defaultNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
+        </va-statistic>
+      </va-col>
+      <va-col :span="12">
+        <va-statistic title="tabularNums" tabular-nums>
+          <va-number-animation ref="tabularNumsRef" :from="0" :to="100000000.12345" :precision="2" :autoplay="false" />
+        </va-statistic>
+      </va-col>
+    </va-row>
     <br />
-    <Button type="primary" @click="playNumsCompare">播放对比</Button>
+    <va-button type="primary" @click="playNumsCompare">播放对比</va-button>
   </div>
 </template>

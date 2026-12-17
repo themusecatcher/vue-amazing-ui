@@ -58,17 +58,17 @@ function onHoverChange(value: number) {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Rate v-model:value="basicValue" @change="onChange" @hoverChange="onHoverChange" />
+    <va-rate v-model:value="basicValue" @change="onChange" @hoverChange="onHoverChange" />
     <h2 class="mt30 mb10">文案提示</h2>
-    <Space vertical>
-      <Space align="center">
-        <Rate v-model:value="tooltipValue" :tooltips="tooltipsChinese" />
-        <Tag color="blue" :bordered="false">
+    <va-space vertical>
+      <va-space align="center">
+        <va-rate v-model:value="tooltipValue" :tooltips="tooltipsChinese" />
+        <va-tag color="blue" :bordered="false">
           {{ tooltipsChinese[tooltipValue - 1] }}
-        </Tag>
-      </Space>
-      <Space align="center">
-        <Rate
+        </va-tag>
+      </va-space>
+      <va-space align="center">
+        <va-rate
           v-model:value="tooltipValue"
           :tooltips="tooltipsEnglish"
           :tooltip-props="{
@@ -79,89 +79,89 @@ function onHoverChange(value: number) {
             }
           }"
         />
-        <Tag color="red" :bordered="false">
+        <va-tag color="red" :bordered="false">
           {{ tooltipsEnglish[tooltipValue - 1] }}
-        </Tag>
-      </Space>
-    </Space>
+        </va-tag>
+      </va-space>
+    </va-space>
     <h2 class="mt30 mb10">禁用</h2>
-    <Rate v-model:value="disabledValue" disabled />
+    <va-rate v-model:value="disabledValue" disabled />
     <h2 class="mt30 mb10">预置图标</h2>
-    <Space vertical>
-      <Rate v-model:value="characterValue" character="star-outlined" :size="24" />
-      <Rate v-model:value="characterValue" character="heart-filled" :size="24" />
-      <Rate v-model:value="characterValue" character="heart-outlined" :size="24" />
-    </Space>
+    <va-space vertical>
+      <va-rate v-model:value="characterValue" character="star-outlined" :size="24" />
+      <va-rate v-model:value="characterValue" character="heart-filled" :size="24" />
+      <va-rate v-model:value="characterValue" character="heart-outlined" :size="24" />
+    </va-space>
     <h2 class="mt30 mb10">半星</h2>
-    <Rate v-model:value="halfValue" :size="24" allow-half />
+    <va-rate v-model:value="halfValue" :size="24" allow-half />
     <h2 class="mt30 mb10">自定义字符</h2>
-    <Space vertical>
-      <Rate v-model:value="customCharacterValue" character="好" :size="32" allow-half />
-      <Rate v-model:value="customCharacterValue" character="A" :size="48" allow-half />
-      <Rate v-model:value="customCharacterValue" :size="32" allow-half>
+    <va-space vertical>
+      <va-rate v-model:value="customCharacterValue" character="好" :size="32" allow-half />
+      <va-rate v-model:value="customCharacterValue" character="A" :size="48" allow-half />
+      <va-rate v-model:value="customCharacterValue" :size="32" allow-half>
         <template #character>
           <ThunderboltFilled />
         </template>
-      </Rate>
-    </Space>
+      </va-rate>
+    </va-space>
     <h2 class="mt30 mb10">自定义颜色</h2>
-    <Space vertical>
-      <Rate v-model:value="colorValue" color="#1677FF" :size="32" allow-half />
-      <Rate v-model:value="colorValue" color="#ff6900" :size="32" allow-half>
+    <va-space vertical>
+      <va-rate v-model:value="colorValue" color="#1677FF" :size="32" allow-half />
+      <va-rate v-model:value="colorValue" color="#ff6900" :size="32" allow-half>
         <template #character>
           <LikeFilled />
         </template>
-      </Rate>
-      <Rate v-model:value="colorValue" color="#d4380d" :size="32" allow-half>
+      </va-rate>
+      <va-rate v-model:value="colorValue" color="#d4380d" :size="32" allow-half>
         <template #character>
           <FireFilled />
         </template>
-      </Rate>
-    </Space>
+      </va-rate>
+    </va-space>
     <h2 class="mt30 mb10">自定义间距</h2>
-    <Rate v-model:value="gapValue" :size="32" :gap="16" />
+    <va-rate v-model:value="gapValue" :size="32" :gap="16" />
     <h2 class="mt30 mb10">自定义 star 总数</h2>
-    <Rate v-model:value="countValue" :size="32" :count="10" />
+    <va-rate v-model:value="countValue" :size="32" :count="10" />
     <h2 class="mt30 mb10">评分配置器</h2>
-    <Row :gutter="[24, 12]">
-      <Col :span="6">
-        <Space vertical> allowClear:<Switch v-model:value="state.allowClear" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Space vertical> allowHalf:<Switch v-model:value="state.allowHalf" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical> count:<Slider v-model:value="state.count" :min="3" :max="10" /> </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical> size:<Slider v-model:value="state.size" :min="10" :max="100" /> </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical> color:<ColorPicker v-model:value="state.color" /> </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical> gap:<Slider v-model:value="state.gap" :min="0" :max="100" /> </Flex>
-      </Col>
-      <Col :span="6">
-        <Space vertical> disabled:<Switch v-model:value="state.disabled" /> </Space>
-      </Col>
-      <Col :span="6">
-        <Flex gap="small" vertical>
-          effect：<Select :options="characterOptions" v-model:value="state.character" />
-        </Flex>
-      </Col>
-      <Col :span="6" v-if="state.character === 'custom-character'">
-        <Flex gap="small" vertical>
-          character:<Input v-model:value="state.customCharacter" placeholder="customCharacter" />
-        </Flex>
-      </Col>
-    </Row>
-    <Badge :value="configValue" style="margin-top: 30px">
-      <Rate
+    <va-row :gutter="[24, 12]">
+      <va-col :span="6">
+        <va-space vertical> allowClear:<va-switch v-model:value="state.allowClear" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space vertical> allowHalf:<va-switch v-model:value="state.allowHalf" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical> count:<va-slider v-model:value="state.count" :min="3" :max="10" /> </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical> size:<va-slider v-model:value="state.size" :min="10" :max="100" /> </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical> color:<va-color-picker v-model:value="state.color" /> </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical> gap:<va-slider v-model:value="state.gap" :min="0" :max="100" /> </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-space vertical> disabled:<va-switch v-model:value="state.disabled" /> </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-flex gap="small" vertical>
+          effect：<va-select :options="characterOptions" v-model:value="state.character" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6" v-if="state.character === 'custom-character'">
+        <va-flex gap="small" vertical>
+          character:<va-input v-model:value="state.customCharacter" placeholder="customCharacter" />
+        </va-flex>
+      </va-col>
+    </va-row>
+    <va-badge :value="configValue" style="margin-top: 30px">
+      <va-rate
         v-bind="state"
         :character="state.character === 'custom-character' ? state.customCharacter : state.character"
         v-model:value="configValue"
       />
-    </Badge>
+    </va-badge>
   </div>
 </template>

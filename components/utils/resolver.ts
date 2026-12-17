@@ -1,5 +1,6 @@
-import { componentsMap, isComponentName, styleSources, stylelessComponents } from './style-deps'
+import { componentsMap, resolveComponentName, styleSources, stylelessComponents } from './style-deps'
 import type { ComponentName } from './style-deps'
+import { COMPONENT_PREFIX } from './type'
 
 /**
  * unplugin-vue-components 的按需引入 resolver
@@ -35,31 +36,49 @@ function getSideEffects(componentName: ComponentName, options?: VueAmazingUIReso
 export interface VueAmazingUIResolverOptions {
   /** 是否使用 CommonJS 产物（`lib` + `.cjs`）；默认 false，即 ESM（`es` + `.js`） */
   cjs?: boolean
+  /**
+   * 组件标签前缀（PascalCase，如 `'My'`）；默认 `'Va'`，空串等假值回退默认。
+   * 仅作用于自动按需引入的标签匹配与局部导入，不改变全局注册名（仍 `VaXxx`）、导出名与 CSS 前缀。
+   */
+  prefix?: string
 }
 
 /**
  * 创建按需引入 resolver
  *
- * 命中库内组件名时返回源码位置与样式入口；未收录的组件名返回 undefined，交由其它 resolver 处理。
+ * 默认只接受 `Va` 前缀的组件名；可通过 `options.prefix` 改成其它 PascalCase 前缀（仅自动按需引入生效）。
+ * 命中库内组件时返回短导出名（`Button` 等）与样式入口；未命中返回 undefined，交由其它 resolver 处理
+ * （默认前缀下 `<Button>` 属于未命中，Vue 会报 `Failed to resolve component: Button`）。
  *
  * @param options - resolver 选项
  * @returns unplugin-vue-components 的组件 resolver
  *
- * @example
- * // vite.config.ts
- * Components({ resolvers: [VueAmazingUIResolver()] })
+ * @example vite.config.ts
+ * import { defineConfig } from 'vite'
+ * import Components from 'unplugin-vue-components/vite'
+ * import { VueAmazingUIResolver } from 'vue-amazing-ui'
+ *
+ * export default defineConfig({
+ *   plugins: [Components({ resolvers: [VueAmazingUIResolver()] })]
+ * })
  */
 export function VueAmazingUIResolver(options?: VueAmazingUIResolverOptions) {
+  const prefix = options?.prefix || COMPONENT_PREFIX
   return {
     type: 'component' as const,
     resolve: (componentName: string) => {
-      // componentName 恒为 PascalCase
-      if (isComponentName(componentName)) {
-        return {
-          name: componentName, // 组件名
-          from: 'vue-amazing-ui', // 组件库名称
-          sideEffects: getSideEffects(componentName, options) // 样式入口
-        }
+      // unplugin 传入 pascalCase 后的名字：<va-button> → 'VaButton'；<my-button> → 'MyButton'
+      if (!componentName.startsWith(prefix)) return
+
+      const base = componentName.slice(prefix.length)
+      const resolved = resolveComponentName(base)
+      if (!resolved) return
+
+      return {
+        // 必须返回短导出名：全局导出仍是 Button / Tag 等短名，而非 VaButton
+        name: resolved,
+        from: 'vue-amazing-ui', // 组件库名称
+        sideEffects: getSideEffects(resolved, options) // 样式入口（用基础名查表，componentsMap 键不带前缀）
       }
     }
   }

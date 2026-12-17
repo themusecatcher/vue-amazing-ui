@@ -55,28 +55,28 @@ describe('Drawer 滚动锁', () => {
 describe('Drawer 内容渲染与尺寸', () => {
   it('destroyOnClose 仅在打开期间渲染内容，forceRender 可强制预渲染', async () => {
     const wrapper = mountInline({ open: false, destroyOnClose: true })
-    expect(wrapper.find('.drawer-body').exists()).toBe(false)
+    expect(wrapper.find('.va-drawer-body').exists()).toBe(false)
     await wrapper.setProps({ open: true })
     await nextTick()
-    expect(wrapper.find('.drawer-body').exists()).toBe(true)
+    expect(wrapper.find('.va-drawer-body').exists()).toBe(true)
     wrapper.unmount()
 
     const forced = mountInline({ open: false, destroyOnClose: true, forceRender: true })
-    expect(forced.find('.drawer-body').exists()).toBe(true)
+    expect(forced.find('.va-drawer-body').exists()).toBe(true)
     forced.unmount()
   })
 
   it('size 预设尺寸：default 378px、large 736px，显式 width 优先', async () => {
     const normal = mountInline({ open: true })
-    expect(normal.find('.drawer-container').attributes('style')).toContain('width: 378px')
+    expect(normal.find('.va-drawer-container').attributes('style')).toContain('width: 378px')
     normal.unmount()
 
     const large = mountInline({ open: true, size: 'large' })
-    expect(large.find('.drawer-container').attributes('style')).toContain('width: 736px')
+    expect(large.find('.va-drawer-container').attributes('style')).toContain('width: 736px')
     large.unmount()
 
     const explicit = mountInline({ open: true, size: 'large', width: '50%' })
-    expect(explicit.find('.drawer-container').attributes('style')).toContain('width: 50%')
+    expect(explicit.find('.va-drawer-container').attributes('style')).toContain('width: 50%')
     explicit.unmount()
   })
 })
@@ -90,7 +90,7 @@ describe('Drawer 多层推动与关闭交互', () => {
       slots: { default: () => h(Drawer, { open: childOpen.value, to: false }) }
     })
     await nextTick()
-    const outerStyle = () => wrapper.findAll('.drawer-container')[0].attributes('style') ?? ''
+    const outerStyle = () => wrapper.findAll('.va-drawer-container')[0].attributes('style') ?? ''
     expect(outerStyle()).not.toContain('translateX')
 
     childOpen.value = true
@@ -107,7 +107,7 @@ describe('Drawer 多层推动与关闭交互', () => {
 
   it('关闭按钮抛出 update:open 与 close', async () => {
     const wrapper = mountInline({ open: true, title: 'T' })
-    await wrapper.find('.drawer-close').trigger('click')
+    await wrapper.find('.va-drawer-close').trigger('click')
     expect(wrapper.emitted('update:open')).toEqual([[false]])
     expect(wrapper.emitted('close')).toHaveLength(1)
     wrapper.unmount()
@@ -115,24 +115,24 @@ describe('Drawer 多层推动与关闭交互', () => {
 
   it('maskClosable 控制遮罩点击是否关闭', async () => {
     const closable = mountInline({ open: true })
-    await closable.find('.drawer-mask').trigger('click')
+    await closable.find('.va-drawer-mask').trigger('click')
     expect(closable.emitted('close')).toHaveLength(1)
     closable.unmount()
 
     const notClosable = mountInline({ open: true, maskClosable: false })
-    await notClosable.find('.drawer-mask').trigger('click')
+    await notClosable.find('.va-drawer-mask').trigger('click')
     expect(notClosable.emitted('close')).toBeUndefined()
     notClosable.unmount()
   })
 
   it('keyboard 控制 Esc 是否关闭', async () => {
     const closable = mountInline({ open: true })
-    await closable.find('.drawer-wrap').trigger('keydown', { key: 'Escape' })
+    await closable.find('.va-drawer-wrap').trigger('keydown', { key: 'Escape' })
     expect(closable.emitted('close')).toHaveLength(1)
     closable.unmount()
 
     const notClosable = mountInline({ open: true, keyboard: false })
-    await notClosable.find('.drawer-wrap').trigger('keydown', { key: 'Escape' })
+    await notClosable.find('.va-drawer-wrap').trigger('keydown', { key: 'Escape' })
     expect(notClosable.emitted('close')).toBeUndefined()
     notClosable.unmount()
   })
@@ -142,14 +142,14 @@ describe('Drawer 挂载节点与属性透传', () => {
   it('默认挂载到 body，to 为 false 时渲染在当前 DOM', async () => {
     const teleported = mount(Drawer, { attachTo: document.body, props: { open: true, title: 'T' } })
     await nextTick()
-    const wrap = document.body.querySelector<HTMLElement>('.drawer-wrap')
+    const wrap = document.body.querySelector<HTMLElement>('.va-drawer-wrap')
     expect(wrap).not.toBeNull()
     expect(wrap?.parentElement).toBe(document.body)
     teleported.unmount()
 
     const inline = mountInline({ open: true, title: 'T' })
     await nextTick()
-    expect(inline.find('.drawer-wrap').exists()).toBe(true)
+    expect(inline.find('.va-drawer-wrap').exists()).toBe(true)
     inline.unmount()
   })
 
@@ -162,7 +162,7 @@ describe('Drawer 挂载节点与属性透传', () => {
       props: { open: true, title: 'T', to: '#drawer-holder' }
     })
     await nextTick()
-    expect(holder.querySelector('.drawer-wrap')).not.toBeNull()
+    expect(holder.querySelector('.va-drawer-wrap')).not.toBeNull()
     wrapper.unmount()
     holder.remove()
   })
@@ -175,7 +175,7 @@ describe('Drawer 挂载节点与属性透传', () => {
       attrs: { class: 'custom-class', style: 'color: red;' }
     })
     await nextTick()
-    const wrap = document.querySelector<HTMLElement>('.drawer-wrap')
+    const wrap = document.querySelector<HTMLElement>('.va-drawer-wrap')
     expect(wrap?.classList.contains('custom-class')).toBe(true)
     expect(wrap?.getAttribute('style')).toContain('color: red')
     wrapper.unmount()
@@ -193,7 +193,7 @@ describe('Drawer 受控判据（传值即受控）', () => {
 
   it('父传 open 且不监听 update 时，遮罩点击只上报、组件不自行关闭', async () => {
     const wrapper = mountInline({ open: true })
-    const mask = wrapper.find('.drawer-mask')
+    const mask = wrapper.find('.va-drawer-mask')
     expect((mask.element as HTMLElement).style.display).not.toBe('none')
 
     await mask.trigger('click')

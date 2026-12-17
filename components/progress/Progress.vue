@@ -110,9 +110,9 @@ const circleGradient = computed(() => {
   if (isGradientColor.value) {
     const gradientColor = props.lineColor as Gradient
     if (gradientColor.direction === undefined || gradientColor.direction === 'right') {
-      return `right-${gradientColor['0%'] || gradientColor.from}-${gradientColor['100%'] || gradientColor.to}`
+      return `va-progress-right-${gradientColor['0%'] || gradientColor.from}-${gradientColor['100%'] || gradientColor.to}`
     }
-    return `left-${gradientColor['100%'] || gradientColor.to}-${gradientColor['0%'] || gradientColor.from}`
+    return `va-progress-left-${gradientColor['100%'] || gradientColor.to}-${gradientColor['0%'] || gradientColor.from}`
   }
   return null
 })
@@ -157,7 +157,7 @@ const showSuccess = computed(() => {
 <template>
   <div
     v-if="type === 'line'"
-    class="progress-line-wrap"
+    class="va-progress-line-wrap"
     :style="`
       --progress-size: ${progressSize};
       --progress-primary-color: ${lineColorComputed};
@@ -165,18 +165,18 @@ const showSuccess = computed(() => {
       --progress-border-radius: ${lineCap === 'round' ? '100px' : 0};
     `"
   >
-    <div class="progress-inner">
+    <div class="va-progress-inner">
       <div
-        :class="['progress-bg', { 'line-success': validPercent >= 100 && !isGradientColor }]"
+        :class="['va-progress-bg', { 'va-progress-line-success': validPercent >= 100 && !isGradientColor }]"
         :style="`width: ${validPercent}%; height: ${progressLineSize}px;`"
       ></div>
     </div>
     <template v-if="showInfo">
-      <Transition name="fade" mode="out-in">
-        <span v-if="validPercent >= 100" class="progress-success">
+      <Transition name="va-progress-fade" mode="out-in">
+        <span v-if="validPercent >= 100" class="va-progress-success">
           <svg
             v-if="showSuccess === undefined"
-            class="icon-svg"
+            class="va-progress-icon-svg"
             focusable="false"
             data-icon="check-circle"
             width="1em"
@@ -189,11 +189,11 @@ const showSuccess = computed(() => {
               d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm193.5 301.7l-210.6 292a31.8 31.8 0 01-51.7 0L318.5 484.9c-3.8-5.3 0-12.7 6.5-12.7h46.9c10.2 0 19.9 4.9 25.9 13.3l71.2 98.8 157.2-218c6-8.3 15.6-13.3 25.9-13.3H699c6.5 0 10.3 7.4 6.5 12.7z"
             ></path>
           </svg>
-          <p v-else class="progress-success-info">
+          <p v-else class="va-progress-success-info">
             <slot name="success">{{ success }}</slot>
           </p>
         </span>
-        <p v-else class="progress-text">
+        <p v-else class="va-progress-text">
           <slot name="format" :percent="validPercent">{{ showPercent }}</slot>
         </p>
       </Transition>
@@ -201,14 +201,14 @@ const showSuccess = computed(() => {
   </div>
   <div
     v-else
-    class="progress-circle-wrap"
+    class="va-progress-circle-wrap"
     :style="`
       --progress-size: ${progressSize};
       --progress-primary-color: ${isGradientColor ? `url(#${circleGradient})` : lineColorComputed};
       --progress-font-size: ${progressInfoSize};
     `"
   >
-    <svg class="progress-circle" viewBox="0 0 100 100">
+    <svg class="va-progress-circle" viewBox="0 0 100 100">
       <defs v-if="isGradientColor">
         <linearGradient :id="`${circleGradient}`" x1="100%" y1="0%" x2="0%" y2="0%">
           <stop offset="0%" :stop-color="circleColorFrom"></stop>
@@ -218,7 +218,7 @@ const showSuccess = computed(() => {
       <path
         :d="path"
         :stroke-linecap="lineCap"
-        class="circle-trail"
+        class="va-progress-circle-trail"
         :stroke-width="progressLineSize"
         :style="`stroke-dasharray: ${perimeter}px, ${perimeter}px;`"
         fill-opacity="0"
@@ -226,8 +226,8 @@ const showSuccess = computed(() => {
       <path
         :d="path"
         :stroke-linecap="lineCap"
-        class="circle-path"
-        :class="{ 'circle-path-success': validPercent >= 100 && !isGradientColor }"
+        class="va-progress-circle-path"
+        :class="{ 'va-progress-circle-path-success': validPercent >= 100 && !isGradientColor }"
         :stroke-width="progressLineSize"
         :style="`stroke-dasharray: ${(validPercent / 100) * perimeter}px, ${perimeter}px;`"
         :opacity="validPercent === 0 ? 0 : 1"
@@ -235,10 +235,10 @@ const showSuccess = computed(() => {
       ></path>
     </svg>
     <template v-if="showInfo">
-      <Transition name="fade" mode="out-in">
+      <Transition name="va-progress-fade" mode="out-in">
         <svg
           v-if="showSuccess === undefined && validPercent >= 100"
-          class="icon-svg"
+          class="va-progress-icon-svg"
           focusable="false"
           data-icon="check"
           width="1em"
@@ -251,38 +251,38 @@ const showSuccess = computed(() => {
             d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"
           ></path>
         </svg>
-        <p v-else-if="validPercent >= 100" class="progress-success-info">
+        <p v-else-if="validPercent >= 100" class="va-progress-success-info">
           <slot name="success">{{ success }}</slot>
         </p>
-        <p v-else class="progress-text">
+        <p v-else class="va-progress-text">
           <slot name="format" :percent="validPercent">{{ showPercent }}</slot>
         </p>
       </Transition>
     </template>
   </div>
 </template>
-<style lang="less" scoped>
-.fade-enter-active,
-.fade-leave-active {
+<style lang="less">
+.va-progress-fade-enter-active,
+.va-progress-fade-leave-active {
   transition: opacity 0.2s;
 }
-.fade-enter-from,
-.fade-leave-to {
+.va-progress-fade-enter-from,
+.va-progress-fade-leave-to {
   opacity: 0;
 }
-.progress-line-wrap {
+.va-progress-line-wrap {
   display: flex;
   align-items: center;
   width: var(--progress-size);
   height: calc(var(--progress-font-size) * 1.5714285714285714);
   font-size: var(--progress-font-size);
   line-height: 1.5714285714285714;
-  .progress-inner {
+  .va-progress-inner {
     width: 100%;
     background: var(--va-fill-color-2);
     border-radius: 100px;
     overflow: hidden;
-    .progress-bg {
+    .va-progress-bg {
       position: relative;
       background: var(--progress-primary-color);
       border-radius: var(--progress-border-radius);
@@ -290,9 +290,9 @@ const showSuccess = computed(() => {
       &::after {
         content: '';
         background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.5) 100%);
-        animation: progressRipple 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        animation: va-progress-ripple 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
       }
-      @keyframes progressRipple {
+      @keyframes va-progress-ripple {
         0% {
           position: absolute;
           inset: 0;
@@ -311,50 +311,52 @@ const showSuccess = computed(() => {
         }
       }
     }
-    .line-success {
+    .va-progress-line-success {
       background: var(--va-success-color) !important;
     }
   }
-  .progress-success {
-    /* 与 .progress-text 一致用 min-width：自定义 success 文案较长时随内容撑开，而不是溢出固定 40px */
+  .va-progress-success {
+    /* 与 .va-progress-text 一致用 min-width：自定义 success 文案较长时随内容撑开，而不是溢出固定 40px */
     min-width: 40px;
     text-align: center;
     display: inline-flex;
     align-items: center;
     padding-left: 8px;
     flex-shrink: 0; // 默认 1，即空间不足时项目将缩小
-    .icon-svg {
+    .va-progress-icon-svg {
       display: inline-block;
       font-size: var(--progress-font-size);
       color: var(--va-success-color);
     }
-    .progress-success-info {
+    .va-progress-success-info {
       flex-shrink: 0; // 默认 1，即空间不足时项目将缩小
       min-width: 40px;
+      margin: 0;
       font-size: var(--progress-font-size);
       padding-left: 8px;
       color: var(--va-success-color);
     }
   }
-  .progress-text {
+  .va-progress-text {
     /*
       如果所有项目的 flex-shrink 属性都为 1，当空间不足时，都将等比例缩小
       如果一个项目的 flex-shrink 属性为 0，其他项目都为 1，则空间不足时，前者不缩小。
     */
     flex-shrink: 0; // 默认 1，即空间不足时项目将缩小
     min-width: 40px;
+    margin: 0;
     font-size: var(--progress-font-size);
     padding-left: 8px;
     color: var(--va-text-color-1);
   }
 }
-.progress-circle-wrap {
+.va-progress-circle-wrap {
   display: inline-block;
   position: relative;
   width: var(--progress-size);
   height: var(--progress-size);
-  .progress-circle {
-    .circle-trail {
+  .va-progress-circle {
+    .va-progress-circle-trail {
       stroke: var(--va-fill-color-2);
       stroke-dashoffset: 0;
       transition:
@@ -364,7 +366,7 @@ const showSuccess = computed(() => {
         stroke-width 0.06s ease 0.3s,
         opacity 0.3s ease 0s;
     }
-    .circle-path {
+    .va-progress-circle-path {
       stroke: var(--progress-primary-color);
       stroke-dashoffset: 0;
       transition:
@@ -374,11 +376,11 @@ const showSuccess = computed(() => {
         stroke-width 0.06s ease 0.3s,
         opacity 0.3s ease 0s;
     }
-    .circle-path-success {
+    .va-progress-circle-path-success {
       stroke: var(--va-success-color) !important;
     }
   }
-  .icon-svg {
+  .va-progress-icon-svg {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -389,23 +391,25 @@ const showSuccess = computed(() => {
     fill: currentColor;
     color: var(--va-success-color);
   }
-  .progress-success-info {
+  .va-progress-success-info {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 100%;
+    margin: 0;
     font-size: var(--progress-font-size);
     line-height: 1;
     text-align: center;
     color: var(--va-success-color);
   }
-  .progress-text {
+  .va-progress-text {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 100%;
+    margin: 0;
     font-size: var(--progress-font-size);
     line-height: 1;
     text-align: center;

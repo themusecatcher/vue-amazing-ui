@@ -13,12 +13,12 @@ import type {
 // 以下组件在渲染函数（h）中作编程式引用，需要组件值；组件已由 main.ts 的
 // app.use(VueAmazingUI) 全局注册，故在 setup 期用 resolveComponent 取全局注册组件，
 // 不 import 组件库入口（规范见 checklists.md F8「确需 VNode/编程式引用」条）
-const Button = resolveComponent('Button')
-const Select = resolveComponent('Select')
-const Tooltip = resolveComponent('Tooltip')
-// setup 内调用 useNotification()：需外层存在 <NotificationProvider>（本项目已在 App.vue 入口全局包裹）
+const Button = resolveComponent('VaButton')
+const Select = resolveComponent('VaSelect')
+const Tooltip = resolveComponent('VaTooltip')
+// setup 内调用 useNotification()：需外层存在 <va-notification-provider>（本项目已在 App.vue 入口全局包裹）
 const notification = useNotification()
-// setup 内调用 useMessage()：需外层存在 <MessageProvider>（本项目已在 App.vue 入口全局包裹）
+// setup 内调用 useMessage()：需外层存在 <va-message-provider>（本项目已在 App.vue 入口全局包裹）
 const message = useMessage()
 // setup 外调用示例：createDiscreteApi 创建脱离组件树的独立实例
 // 惰性单例：仅首次调用时创建，避免重复创建独立实例与挂载 DOM
@@ -321,7 +321,7 @@ onBeforeUnmount(() => {
     clearInterval(timer)
   })
 })
-// placement 之外的组件级配置（top / bottom / keepAliveOnHover / maxCount / to）需通过 <NotificationProvider> 传入
+// placement 之外的组件级配置（top / bottom / keepAliveOnHover / maxCount / to）需通过 <va-notification-provider> 传入
 const topNotification = ref<NotificationApi>()
 const bottomNotification = ref<NotificationApi>()
 const hoverNotification = ref<NotificationApi>()
@@ -393,12 +393,12 @@ function onToNotification() {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">使用方式</h2>
-    <Alert type="warning" message="提示" show-icon style="max-width: 800px">
+    <va-alert type="warning" message="提示" show-icon style="max-width: 800px">
       <template #icon>
         <ExclamationCircleFilled />
       </template>
       <template #description>
-        <Space vertical>
+        <va-space vertical>
           <p>
             本页示例在 <code>setup</code> 内通过 <code>useNotification()</code> 获取 api，需在应用入口
             <code>App.vue</code> 用 <code>&lt;NotificationProvider&gt;</code> 包裹（本项目已在入口全局包裹）。
@@ -407,112 +407,114 @@ function onToNotification() {
             在 <code>setup</code> 之外（axios 拦截器、路由守卫、Pinia action 等）调用时，改用
             <code>createDiscreteApi(['notification'])</code>，无需外层 Provider：
           </p>
-          <Button type="primary" @click="onDiscreteNotification">Discrete Notification（脱离组件树调用）</Button>
-        </Space>
+          <va-button type="primary" @click="onDiscreteNotification">Discrete Notification（脱离组件树调用）</va-button>
+        </va-space>
       </template>
-    </Alert>
+    </va-alert>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Button type="primary" @click="onOpen('This is a normal notification')">Open</Button>
+    <va-button type="primary" @click="onOpen('This is a normal notification')">Open</va-button>
     <h2 class="mt30 mb10">不同类型的通知提醒</h2>
-    <Space>
-      <Button type="primary" @click="onInfo('This is a normal notification')">Info</Button>
-      <Button type="primary" @click="onSuccess('This is a success notification')">Success</Button>
-      <Button type="primary" @click="onWarning('This is a warning notification')">Warning</Button>
-      <Button type="primary" @click="onError('This is a error notification')">Error</Button>
-    </Space>
+    <va-space>
+      <va-button type="primary" @click="onInfo('This is a normal notification')">Info</va-button>
+      <va-button type="primary" @click="onSuccess('This is a success notification')">Success</va-button>
+      <va-button type="primary" @click="onWarning('This is a warning notification')">Warning</va-button>
+      <va-button type="primary" @click="onError('This is a error notification')">Error</va-button>
+    </va-space>
     <h2 class="mt30 mb10">自定义图标</h2>
-    <Space>
-      <Button type="primary" @click="onInfoIcon">自定义 Info 图标</Button>
-      <Button type="primary" @click="onOpenIcon">自定义 Open 图标</Button>
-      <Button type="primary" @click="onIconRenderFn">图标渲染函数</Button>
-    </Space>
+    <va-space>
+      <va-button type="primary" @click="onInfoIcon">自定义 Info 图标</va-button>
+      <va-button type="primary" @click="onOpenIcon">自定义 Open 图标</va-button>
+      <va-button type="primary" @click="onIconRenderFn">图标渲染函数</va-button>
+    </va-space>
     <h2 class="mt30 mb10">自定义样式</h2>
-    <Space>
-      <Button type="primary" @click="onCustomClass">自定义 class</Button>
-      <Button type="primary" @click="onStyleCustom">自定义 style</Button>
-    </Space>
+    <va-space>
+      <va-button type="primary" @click="onCustomClass">自定义 class</va-button>
+      <va-button type="primary" @click="onStyleCustom">自定义 style</va-button>
+    </va-space>
     <h2 class="mt30 mb10">弹出位置</h2>
     <div class="notification-placement">
-      <Button class="placement-btn tl" type="primary" @click="onOpenPlacement('topLeft')">topLeft</Button>
-      <Button class="placement-btn top" type="primary" @click="onOpenPlacement('top')">top</Button>
-      <Button class="placement-btn tr" type="primary" @click="onOpenPlacement('topRight')">topRight</Button>
-      <Button class="placement-btn bl" type="primary" @click="onOpenPlacement('bottomLeft')">bottomLeft</Button>
-      <Button class="placement-btn bottom" type="primary" @click="onOpenPlacement('bottom')">bottom</Button>
-      <Button class="placement-btn br" type="primary" @click="onOpenPlacement('bottomRight')">bottomRight</Button>
+      <va-button class="placement-btn tl" type="primary" @click="onOpenPlacement('topLeft')">topLeft</va-button>
+      <va-button class="placement-btn top" type="primary" @click="onOpenPlacement('top')">top</va-button>
+      <va-button class="placement-btn tr" type="primary" @click="onOpenPlacement('topRight')">topRight</va-button>
+      <va-button class="placement-btn bl" type="primary" @click="onOpenPlacement('bottomLeft')">bottomLeft</va-button>
+      <va-button class="placement-btn bottom" type="primary" @click="onOpenPlacement('bottom')">bottom</va-button>
+      <va-button class="placement-btn br" type="primary" @click="onOpenPlacement('bottomRight')">bottomRight</va-button>
     </div>
     <h2 class="mt30 mb10">顶部/底部偏移</h2>
-    <NotificationProvider :top="100" @ready="topNotification = $event" />
-    <NotificationProvider placement="bottomRight" :bottom="100" @ready="bottomNotification = $event" />
-    <Space>
-      <Button type="primary" @click="onTopNotification">通知距顶部 100px</Button>
-      <Button type="primary" @click="onBottomNotification">通知距底部 100px</Button>
-    </Space>
+    <va-notification-provider :top="100" @ready="topNotification = $event" />
+    <va-notification-provider placement="bottomRight" :bottom="100" @ready="bottomNotification = $event" />
+    <va-space>
+      <va-button type="primary" @click="onTopNotification">通知距顶部 100px</va-button>
+      <va-button type="primary" @click="onBottomNotification">通知距底部 100px</va-button>
+    </va-space>
     <h2 class="mt30 mb10">自定义关闭延时</h2>
-    <Space>
-      <Button type="primary" @click="onAutoClose">3s 后自动关闭</Button>
-      <Button type="primary" @click="onNeverAutoClose">常驻通知</Button>
-    </Space>
+    <va-space>
+      <va-button type="primary" @click="onAutoClose">3s 后自动关闭</va-button>
+      <va-button type="primary" @click="onNeverAutoClose">常驻通知</va-button>
+    </va-space>
     <h2 class="mt30 mb10">复杂内容</h2>
     <p class="mb10">
       <code>title</code> 与 <code>content</code> 均支持三种形态：纯文本、<code>VNode</code> 与返回
       <code>VNode</code> 的渲染函数
     </p>
-    <Space>
-      <Button type="primary" @click="onVNodeContent">VNode 内容</Button>
-      <Button type="primary" @click="onRenderFnContent">渲染函数内容</Button>
-    </Space>
+    <va-space>
+      <va-button type="primary" @click="onVNodeContent">VNode 内容</va-button>
+      <va-button type="primary" @click="onRenderFnContent">渲染函数内容</va-button>
+    </va-space>
     <h2 class="mt30 mb10">与浮层叠加</h2>
     <p class="mb10">
       通知的默认层级为 <code>1040</code>：高于承载层（<code>Modal</code> 弹窗 <code>1010</code>），低于锚点跟随型浮层
       （<code>Select</code> 面板 <code>1050</code> / <code>Tooltip</code> 气泡
       <code>1070</code>），因此通知内容里的下拉面板与气泡不会被通知框压住
     </p>
-    <Button type="primary" @click="onLayerNotification">通知内容里的浮层</Button>
+    <va-button type="primary" @click="onLayerNotification">通知内容里的浮层</va-button>
     <h2 class="mt30 mb10">自定义操作按钮</h2>
-    <Button type="primary" @click="onAction">显示通知</Button>
+    <va-button type="primary" @click="onAction">显示通知</va-button>
     <h2 class="mt30 mb10">点击通知</h2>
-    <Button type="primary" @click="onClickNotification">可点击的通知</Button>
+    <va-button type="primary" @click="onClickNotification">可点击的通知</va-button>
     <h2 class="mt30 mb10">自定义关闭行为</h2>
-    <Button type="primary" @click="onUnclosable">消息通知</Button>
+    <va-button type="primary" @click="onUnclosable">消息通知</va-button>
     <h2 class="mt30 mb10">隐藏关闭按钮</h2>
-    <Button type="primary" @click="onNoClosable">不显示关闭按钮的通知</Button>
+    <va-button type="primary" @click="onNoClosable">不显示关闭按钮的通知</va-button>
     <h2 class="mt30 mb10">手动关闭</h2>
-    <Space>
-      <Button type="primary" @click="onOpenNotification">打开</Button>
-      <Button @click="onDestroy">关闭</Button>
-    </Space>
+    <va-space>
+      <va-button type="primary" @click="onOpenNotification">打开</va-button>
+      <va-button @click="onDestroy">关闭</va-button>
+    </va-space>
     <h2 class="mt30 mb10">原地更新</h2>
-    <Button type="primary" @click="onProgressUpload">异步上传</Button>
+    <va-button type="primary" @click="onProgressUpload">异步上传</va-button>
     <h2 class="mt30 mb10">指定 key</h2>
     <p class="mb10">
       指定 <code>key</code> 后，相同 <code>key</code> 重复调用不会叠加，只更新该条内容并重新计时；也可通过
       <code>api.destroy(key)</code> 在任意位置精确关闭
     </p>
-    <Space>
-      <Button type="primary" @click="onKeyNotification">打开指定 key 的通知</Button>
-      <Button type="danger" @click="onDestroyByKey">按 key 关闭</Button>
-    </Space>
+    <va-space>
+      <va-button type="primary" @click="onKeyNotification">打开指定 key 的通知</va-button>
+      <va-button type="danger" @click="onDestroyByKey">按 key 关闭</va-button>
+    </va-space>
     <h2 class="mt30 mb10">最大通知数</h2>
     <p class="mb10">
       <code>maxCount</code> 为组件级配置，按 <code>placement</code> 分组各自计数；超出上限时会淘汰最旧的一条（淘汰不触发
       <code>onClose</code>）
     </p>
-    <NotificationProvider :max-count="3" @ready="maxCountNotification = $event" />
-    <Space>
-      <Button type="primary" @click="onMaxCountNotification">打开通知（最多 3 条）</Button>
-      <Button type="danger" @click="maxCountNotification?.destroyAll()">全部销毁</Button>
-    </Space>
+    <va-notification-provider :max-count="3" @ready="maxCountNotification = $event" />
+    <va-space>
+      <va-button type="primary" @click="onMaxCountNotification">打开通知（最多 3 条）</va-button>
+      <va-button type="danger" @click="maxCountNotification?.destroyAll()">全部销毁</va-button>
+    </va-space>
     <h2 class="mt30 mb10">鼠标移入保持显示</h2>
-    <NotificationProvider :keep-alive-on-hover="true" @ready="hoverNotification = $event" />
-    <NotificationProvider :keep-alive-on-hover="false" @ready="noHoverNotification = $event" />
-    <Space>
-      <Button type="primary" @click="onHoverPauseNotification">hover 暂停关闭</Button>
-      <Button type="primary" @click="onHoverNoPauseNotification">hover 不暂停关闭</Button>
-    </Space>
+    <va-config-provider :base-z-index="1040">
+      <va-notification-provider :keep-alive-on-hover="true" @ready="hoverNotification = $event" />
+      <va-notification-provider :keep-alive-on-hover="false" @ready="noHoverNotification = $event" />
+      <va-space>
+        <va-button type="primary" @click="onHoverPauseNotification">hover 暂停关闭</va-button>
+        <va-button type="primary" @click="onHoverNoPauseNotification">hover 不暂停关闭</va-button>
+      </va-space>
+    </va-config-provider>
     <h2 class="mt30 mb10">自定义挂载容器</h2>
     <div id="notification-to-container" class="teleport-container"></div>
-    <NotificationProvider v-if="toReady" to="#notification-to-container" @ready="toNotification = $event" />
-    <Button type="primary" @click="onToNotification">挂载到指定容器</Button>
+    <va-notification-provider v-if="toReady" to="#notification-to-container" @ready="toNotification = $event" />
+    <va-button type="primary" @click="onToNotification">挂载到指定容器</va-button>
   </div>
 </template>
 <style lang="less" scoped>
@@ -552,7 +554,7 @@ function onToNotification() {
 /* 通知通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式 */
 .custom-notification-class {
   color: #d4380d;
-  .notification-title {
+  .va-notification-title {
     font-weight: 500;
   }
 }

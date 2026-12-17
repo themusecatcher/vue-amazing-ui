@@ -26,7 +26,7 @@ async function flush(): Promise<void> {
 }
 
 function selectTexts(target: ReturnType<typeof mount>): string[] {
-  return target.findAll('.select-item').map((el) => el.text().trim())
+  return target.findAll('.va-select-item').map((el) => el.text().trim())
 }
 
 describe('Select fieldNames', () => {
@@ -79,7 +79,7 @@ describe('Select fieldNames', () => {
 })
 
 describe('Cascader fieldNames', () => {
-  const cascaderText = (target: ReturnType<typeof mount>): string => target.find('.cascader-item').text().trim()
+  const cascaderText = (target: ReturnType<typeof mount>): string => target.find('.va-cascader-item').text().trim()
 
   it('传 fieldNames 时按自定义字段名渲染路径文本', async () => {
     wrapper = mount(Cascader, {

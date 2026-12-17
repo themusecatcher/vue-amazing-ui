@@ -64,56 +64,56 @@ function onFinished() {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Space vertical>
-      <Statistic title="一个小目标" tabular-nums>
-        <NumberAnimation ref="basicRef" :to="value1" :autoplay="false" />
-      </Statistic>
-      <Button type="primary" @click="basicRef?.play()">播放</Button>
-    </Space>
+    <va-space vertical>
+      <va-statistic title="一个小目标" tabular-nums>
+        <va-number-animation ref="basicRef" :to="value1" :autoplay="false" />
+      </va-statistic>
+      <va-button type="primary" @click="basicRef?.play()">播放</va-button>
+    </va-space>
     <h2 class="mt30 mb10">精度</h2>
-    <Row>
-      <Col :span="12">
-        <Space vertical>
-          <Statistic title="一个小目标" tabular-nums>
-            <NumberAnimation ref="precision2Ref" :from="0.0" :to="value1" :precision="2" :autoplay="false" />
-          </Statistic>
-          <Button type="primary" @click="precision2Ref?.play()">播放</Button>
-        </Space>
-      </Col>
-      <Col :span="12">
-        <Space vertical>
-          <Statistic title="一个小目标" tabular-nums>
-            <NumberAnimation ref="precision3Ref" :to="value1" :precision="3" :autoplay="false" />
-          </Statistic>
-          <Button type="primary" @click="precision3Ref?.play()">播放</Button>
-        </Space>
-      </Col>
-    </Row>
+    <va-row>
+      <va-col :span="12">
+        <va-space vertical>
+          <va-statistic title="一个小目标" tabular-nums>
+            <va-number-animation ref="precision2Ref" :from="0.0" :to="value1" :precision="2" :autoplay="false" />
+          </va-statistic>
+          <va-button type="primary" @click="precision2Ref?.play()">播放</va-button>
+        </va-space>
+      </va-col>
+      <va-col :span="12">
+        <va-space vertical>
+          <va-statistic title="一个小目标" tabular-nums>
+            <va-number-animation ref="precision3Ref" :to="value1" :precision="3" :autoplay="false" />
+          </va-statistic>
+          <va-button type="primary" @click="precision3Ref?.play()">播放</va-button>
+        </va-space>
+      </va-col>
+    </va-row>
     <h2 class="mt30 mb10">前缀 & 后缀</h2>
-    <Row>
-      <Col :span="12">
-        <Space vertical>
-          <Statistic title="一个小目标" tabular-nums>
-            <NumberAnimation ref="prefixRef" prefix="$" :from="0" :to="value2" :autoplay="false" />
-          </Statistic>
-          <Button type="primary" @click="prefixRef?.play()">播放</Button>
-        </Space>
-      </Col>
-      <Col :span="12">
-        <Space vertical>
-          <Statistic title="一个小目标" tabular-nums>
-            <NumberAnimation ref="suffixRef" :from="0" :to="value2" suffix="元" :autoplay="false" />
-          </Statistic>
-          <Button type="primary" @click="suffixRef?.play()">播放</Button>
-        </Space>
-      </Col>
-    </Row>
+    <va-row>
+      <va-col :span="12">
+        <va-space vertical>
+          <va-statistic title="一个小目标" tabular-nums>
+            <va-number-animation ref="prefixRef" prefix="$" :from="0" :to="value2" :autoplay="false" />
+          </va-statistic>
+          <va-button type="primary" @click="prefixRef?.play()">播放</va-button>
+        </va-space>
+      </va-col>
+      <va-col :span="12">
+        <va-space vertical>
+          <va-statistic title="一个小目标" tabular-nums>
+            <va-number-animation ref="suffixRef" :from="0" :to="value2" suffix="元" :autoplay="false" />
+          </va-statistic>
+          <va-button type="primary" @click="suffixRef?.play()">播放</va-button>
+        </va-space>
+      </va-col>
+    </va-row>
     <h2 class="mt30 mb10">千分位分隔符 & 小数点字符</h2>
-    <Row>
-      <Col :span="12">
-        <Space vertical>
-          <Statistic title="一个小目标" tabular-nums>
-            <NumberAnimation
+    <va-row>
+      <va-col :span="12">
+        <va-space vertical>
+          <va-statistic title="一个小目标" tabular-nums>
+            <va-number-animation
               ref="separatorRef"
               separator=";"
               decimal=","
@@ -122,36 +122,36 @@ function onFinished() {
               :to="value2"
               :autoplay="false"
             />
-          </Statistic>
-          <Button type="primary" @click="separatorRef?.play()">播放</Button>
-        </Space>
-      </Col>
-      <Col :span="12">
-        <Space vertical>
-          <Statistic title="一个小目标" tabular-nums>
-            <NumberAnimation ref="plainRef" separator="" :precision="2" :from="0" :to="value2" :autoplay="false" />
-          </Statistic>
-          <Button type="primary" @click="plainRef?.play()">播放</Button>
-        </Space>
-      </Col>
-    </Row>
+          </va-statistic>
+          <va-button type="primary" @click="separatorRef?.play()">播放</va-button>
+        </va-space>
+      </va-col>
+      <va-col :span="12">
+        <va-space vertical>
+          <va-statistic title="一个小目标" tabular-nums>
+            <va-number-animation ref="plainRef" separator="" :precision="2" :from="0" :to="value2" :autoplay="false" />
+          </va-statistic>
+          <va-button type="primary" @click="plainRef?.play()">播放</va-button>
+        </va-space>
+      </va-col>
+    </va-row>
     <h2 class="mt30 mb10">自定义样式</h2>
-    <Space vertical>
-      <Statistic title="一个小目标" tabular-nums>
-        <NumberAnimation
+    <va-space vertical>
+      <va-statistic title="一个小目标" tabular-nums>
+        <va-number-animation
           ref="styleRef"
           :value-style="{ fontSize: '30px', fontWeight: 600, color: '#ff6900' }"
           :from="0"
           :to="value2"
           :autoplay="false"
         />
-      </Statistic>
-      <Button type="primary" @click="styleRef?.play()">播放</Button>
-    </Space>
+      </va-statistic>
+      <va-button type="primary" @click="styleRef?.play()">播放</va-button>
+    </va-space>
     <h2 class="mt30 mb10">播放和动画时间</h2>
-    <Space vertical>
-      <Statistic title="一个小目标" tabular-nums>
-        <NumberAnimation
+    <va-space vertical>
+      <va-statistic title="一个小目标" tabular-nums>
+        <va-number-animation
           ref="animationRef"
           :from="from"
           :to="to"
@@ -161,31 +161,31 @@ function onFinished() {
           @started="onStarted"
           @finished="onFinished"
         />
-      </Statistic>
-      <Button type="primary" @click="animationRef?.play()">播放</Button>
-    </Space>
+      </va-statistic>
+      <va-button type="primary" @click="animationRef?.play()">播放</va-button>
+    </va-space>
     <h2 class="mt30 mb10">自动播放</h2>
-    <Space vertical>
-      <Space align="center">autoplay：<Switch v-model:value="autoPlay" /></Space>
-      <Statistic title="一个小目标" tabular-nums>
-        <NumberAnimation :autoplay="autoPlay" :from="0" :to="value2" />
-      </Statistic>
-    </Space>
+    <va-space vertical>
+      <va-space align="center">autoplay：<va-switch v-model:value="autoPlay" /></va-space>
+      <va-statistic title="一个小目标" tabular-nums>
+        <va-number-animation :autoplay="autoPlay" :from="0" :to="value2" />
+      </va-statistic>
+    </va-space>
     <h2 class="mt30 mb10">动画过渡效果</h2>
-    <Space vertical>
-      <Space align="center">
-        <RadioGroup v-model:value="easingCategory" :options="easingCategoryOptions" button button-style="solid" />
-        <Select
+    <va-space vertical>
+      <va-space align="center">
+        <va-radio-group v-model:value="easingCategory" :options="easingCategoryOptions" button button-style="solid" />
+        <va-select
           v-if="easingCategory === 'preset'"
           v-model:value="easingType"
           :options="easingOptions"
           width="200"
           show-search
         />
-        <Button type="primary" @click="easingRef?.play()">播放</Button>
-      </Space>
-      <Statistic :title="easingLabel" tabular-nums>
-        <NumberAnimation
+        <va-button type="primary" @click="easingRef?.play()">播放</va-button>
+      </va-space>
+      <va-statistic :title="easingLabel" tabular-nums>
+        <va-number-animation
           :key="easingKey"
           ref="easingRef"
           :easing="selectedEasing"
@@ -193,7 +193,7 @@ function onFinished() {
           :to="value2"
           :duration="2000"
         />
-      </Statistic>
-    </Space>
+      </va-statistic>
+    </va-space>
   </div>
 </template>

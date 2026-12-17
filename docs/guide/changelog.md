@@ -14,6 +14,16 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 - **直接联系**：通过页面右下角邮箱地址与我直接沟通
 :::
 
+## 4.0.0 <span class="changelog-date">2026-12-16</span>
+
+- 组件注册名统一为 `Va` 前缀（`VaButton` / `<va-button>`），不再注册 `Button`，全局注册与模板写法需同步改名
+- 组件样式改为命名空间方案：类名统一加 `va-` 前缀并移除 `scoped`（`btn-wrap` → `va-btn-wrap`、`menu-item` → `va-menu-item`），依赖旧类名或 `:deep()` 的自定义样式需同步改名
+- 面板类公开类名不再携带 `data-v` 哈希（`.va-popup-panel` 等），覆盖时无需再堆特异性
+- 全局样式不再重置页面元素的 `margin` / `padding`，`box-sizing` 与链接配色收敛到库元素与主题作用域内；不再内置页面级 reset 文件，需要页面基线请在宿主侧自行引入 normalize / Preflight 或自写样式
+- 动画名统一为 `va-<组件短名>-<语义>`（如 `antCheckboxEffect` → `va-checkbox-effect`），引用旧动画名的自定义样式需同步改名
+- 更新使用者文档与 `README`，补充 4.0.0 迁移说明（组件标签、类名映射、全局样式基线与动画名）
+- 组件库及文档代码优化
+
 ## 3.9.8 <span class="changelog-date">2026-12-08</span>
 
 - 优化 [标签页 Tabs](/guide/components/tabs.html)、[表格 Table](/guide/components/table.html) 与弹层的滚动响应

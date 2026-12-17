@@ -10,13 +10,13 @@ _空状态时的展示占位图_
 
 ## 预置风格: filled
 
-<Empty />
+<va-empty />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Empty />
+  <va-empty />
 </template>
 ```
 
@@ -24,13 +24,13 @@ _空状态时的展示占位图_
 
 ## 预置风格: outlined
 
-<Empty image="outlined" />
+<va-empty image="outlined" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Empty image="outlined" />
+  <va-empty image="outlined" />
 </template>
 ```
 
@@ -38,13 +38,13 @@ _空状态时的展示占位图_
 
 ## 无描述
 
-<Empty :description="null" />
+<va-empty :description="null" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Empty :description="null" />
+  <va-empty :description="null" />
 </template>
 ```
 
@@ -56,7 +56,7 @@ _自定义图片地址、描述内容和样式_
 
 <br/>
 
-<Empty
+<va-empty
   image="https://gw.alipayobjects.com/mdn/miniapp_social/afts/img/A*pevERLJC9v0AAAAAAAAAAABjAQAAAQ/original"
   :image-style="{
     height: '60px'
@@ -69,15 +69,15 @@ _自定义图片地址、描述内容和样式_
     </span>
   </template>
   <template #footer>
-    <Button type="primary">Create Now</Button>
+    <va-button type="primary">Create Now</va-button>
   </template>
-</Empty>
+</va-empty>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Empty
+  <va-empty
     image="https://gw.alipayobjects.com/mdn/miniapp_social/afts/img/A*pevERLJC9v0AAAAAAAAAAABjAQAAAQ/original"
     :image-style="{
       height: '60px'
@@ -90,9 +90,9 @@ _自定义图片地址、描述内容和样式_
       </span>
     </template>
     <template #footer>
-      <Button type="primary">Create Now</Button>
+      <va-button type="primary">Create Now</va-button>
     </template>
-  </Empty>
+  </va-empty>
 </template>
 ```
 
@@ -100,7 +100,7 @@ _自定义图片地址、描述内容和样式_
 
 ## 插槽自定义
 
-<Empty :image-style="{ height: '48px' }" :description-style="{ color: 'rgb(169, 174, 184)' }">
+<va-empty :image-style="{ height: '48px' }" :description-style="{ color: 'rgb(169, 174, 184)' }">
   <svg
     class="svg-icon"
     viewBox="0 0 48 48"
@@ -115,7 +115,7 @@ _自定义图片地址、描述内容和样式_
       d="M24 5v6m7 1 4-4m-18 4-4-4m28.5 22H28s-1 3-4 3-4-3-4-3H6.5M40 41H8a2 2 0 0 1-2-2v-8.46a2 2 0 0 1 .272-1.007l6.15-10.54A2 2 0 0 1 14.148 18H33.85a2 2 0 0 1 1.728.992l6.149 10.541A2 2 0 0 1 42 30.541V39a2 2 0 0 1-2 2Z"
     ></path>
   </svg>
-</Empty>
+</va-empty>
 
 <style lang="less" scoped>
 .svg-icon {
@@ -132,7 +132,7 @@ _自定义图片地址、描述内容和样式_
 
 ```vue
 <template>
-  <Empty :image-style="{ height: '48px' }" :description-style="{ color: 'rgb(169, 174, 184)' }">
+  <va-empty :image-style="{ height: '48px' }" :description-style="{ color: 'rgb(169, 174, 184)' }">
     <svg
       class="svg-icon"
       viewBox="0 0 48 48"
@@ -147,7 +147,7 @@ _自定义图片地址、描述内容和样式_
         d="M24 5v6m7 1 4-4m-18 4-4-4m28.5 22H28s-1 3-4 3-4-3-4-3H6.5M40 41H8a2 2 0 0 1-2-2v-8.46a2 2 0 0 1 .272-1.007l6.15-10.54A2 2 0 0 1 14.148 18H33.85a2 2 0 0 1 1.728.992l6.149 10.541A2 2 0 0 1 42 30.541V39a2 2 0 0 1-2 2Z"
       ></path>
     </svg>
-  </Empty>
+  </va-empty>
 </template>
 <style lang="less" scoped>
 .svg-icon {

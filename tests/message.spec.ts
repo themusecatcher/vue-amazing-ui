@@ -23,10 +23,10 @@ function mountMessage(attrs: Record<string, unknown> = {}) {
 
 describe('Message 属性透传', () => {
   // 回归守护：根节点是 Teleport 时 Vue 无法自动继承 attrs，会丢弃 class / style 并告警
-  it('组件级 class / style 透传到消息容器 .message-wrap', async () => {
+  it('组件级 class / style 透传到消息容器 .va-message-wrap', async () => {
     const { wrapper } = mountMessage({ class: 'custom-class', style: 'color: red;' })
     await flushPromises()
-    const wrap = document.body.querySelector<HTMLElement>('.message-wrap')
+    const wrap = document.body.querySelector<HTMLElement>('.va-message-wrap')
     expect(wrap?.classList.contains('custom-class')).toBe(true)
     expect(wrap?.getAttribute('style')).toContain('color: red')
     wrapper.unmount()
@@ -37,7 +37,7 @@ describe('Message 属性透传', () => {
     await flushPromises()
     api.open({ content: 'a', duration: null, class: 'per-message', style: { color: 'red' } })
     await flushPromises()
-    const container = document.body.querySelector<HTMLElement>('.message-container')
+    const container = document.body.querySelector<HTMLElement>('.va-message-container')
     expect(container?.classList.contains('per-message')).toBe(true)
     expect(container?.getAttribute('style')).toContain('color: red')
     wrapper.unmount()

@@ -235,7 +235,7 @@ const panelZIndexValue = ref('')
 
 ## 基本使用
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value1"
   :options="options1"
   :width="200"
@@ -258,7 +258,7 @@ function onSearch1(searchText: string) {
 }
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value1"
     :options="options1"
     :width="200"
@@ -272,7 +272,7 @@ function onSearch1(searchText: string) {
 
 ## 自定义选项
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value2"
   :options="options2"
   :width="200"
@@ -283,7 +283,7 @@ function onSearch1(searchText: string) {
     {{ String(val).split('@')[0] }} @
     <span style="font-weight: bold">{{ String(val).split('@')[1] }}</span>
   </template>
-</AutoComplete>
+</va-auto-complete>
 
 ::: details Show Code
 
@@ -298,7 +298,7 @@ function onSearch2(val: string) {
 }
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value2"
     :options="options2"
     :width="200"
@@ -309,7 +309,7 @@ function onSearch2(val: string) {
       {{ String(val).split('@')[0] }} @
       <span style="font-weight: bold">{{ String(val).split('@')[1] }}</span>
     </template>
-  </AutoComplete>
+  </va-auto-complete>
 </template>
 ```
 
@@ -317,15 +317,15 @@ function onSearch2(val: string) {
 
 ## 自定义输入组件
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value3"
   :options="options3"
   :width="200"
   @search="onSearch3"
   @select="onSelect3"
 >
-  <Textarea placeholder="input here" style="height: 50px" />
-</AutoComplete>
+  <va-textarea placeholder="input here" style="height: 50px" />
+</va-auto-complete>
 
 ::: details Show Code
 
@@ -342,15 +342,15 @@ function onSelect3(value: string) {
 }
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value3"
     :options="options3"
     :width="200"
     @search="onSearch3"
     @select="onSelect3"
   >
-    <Textarea placeholder="input here" style="height: 50px" />
-  </AutoComplete>
+    <va-textarea placeholder="input here" style="height: 50px" />
+  </va-auto-complete>
 </template>
 ```
 
@@ -358,7 +358,7 @@ function onSelect3(value: string) {
 
 ## 不区分大小写
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value4"
   :options="options4"
   :width="200"
@@ -383,7 +383,7 @@ function filterOption(input: string, option: unknown): boolean {
 }
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value4"
     :options="options4"
     :width="200"
@@ -397,7 +397,7 @@ function filterOption(input: string, option: unknown): boolean {
 
 ## 查询模式 - 确定类目
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value5"
   :options="options5"
   :width="250"
@@ -427,8 +427,8 @@ function filterOption(input: string, option: unknown): boolean {
       </div>
     </template>
   </template>
-  <InputSearch placeholder="input here" size="large" />
-</AutoComplete>
+  <va-input-search placeholder="input here" size="large" />
+</va-auto-complete>
 
 ::: details Show Code
 
@@ -462,7 +462,7 @@ const options5 = ref([
 ])
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value5"
     :options="options5"
     :width="250"
@@ -492,8 +492,8 @@ const options5 = ref([
         </div>
       </template>
     </template>
-    <InputSearch placeholder="input here" size="large" />
-  </AutoComplete>
+    <va-input-search placeholder="input here" size="large" />
+  </va-auto-complete>
 </template>
 ```
 
@@ -501,7 +501,7 @@ const options5 = ref([
 
 ## 查询模式 - 不确定类目
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value6"
   :options="options6"
   :width="300"
@@ -519,8 +519,8 @@ const options5 = ref([
       <span>{{ item.count }} results</span>
     </div>
   </template>
-  <InputSearch size="large" placeholder="input here" allow-clear :search-props="{ type: 'primary' }" />
-</AutoComplete>
+  <va-input-search size="large" placeholder="input here" allow-clear :search-props="{ type: 'primary' }" />
+</va-auto-complete>
 
 ::: details Show Code
 
@@ -557,7 +557,7 @@ function onSearch6(val: string) {
 }
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value6"
     :options="options6"
     :width="300"
@@ -575,8 +575,8 @@ function onSearch6(val: string) {
         <span>{{ item.count }} results</span>
       </div>
     </template>
-    <InputSearch size="large" placeholder="input here" allow-clear :search-props="{ type: 'primary' }" />
-  </AutoComplete>
+    <va-input-search size="large" placeholder="input here" allow-clear :search-props="{ type: 'primary' }" />
+  </va-auto-complete>
 </template>
 ```
 
@@ -584,7 +584,7 @@ function onSearch6(val: string) {
 
 ## 自定义状态
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value7"
   :options="options7"
   :width="200"
@@ -595,7 +595,7 @@ function onSearch6(val: string) {
 />
 <br/>
 <br/>
-<AutoComplete
+<va-auto-complete
   v-model:value="value8"
   :options="options7"
   :width="200"
@@ -629,7 +629,7 @@ function onClear() {
 }
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value7"
     :options="options7"
     :width="200"
@@ -640,7 +640,7 @@ function onClear() {
   />
   <br/>
   <br/>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value8"
     :options="options7"
     :width="200"
@@ -658,7 +658,7 @@ function onClear() {
 
 ## 无边框
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value9"
   :options="options7"
   :width="200"
@@ -686,7 +686,7 @@ function onSelect7(value: string) {
 }
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value9"
     :options="options7"
     :width="200"
@@ -702,7 +702,7 @@ function onSelect7(value: string) {
 
 ## 自定义清除按钮
 
-<AutoComplete
+<va-auto-complete
   v-model:value="value10"
   :options="options7"
   :width="200"
@@ -713,7 +713,7 @@ function onSelect7(value: string) {
 />
 <br/>
 <br/>
-<AutoComplete
+<va-auto-complete
   v-model:value="value11"
   :options="options7"
   :width="200"
@@ -737,7 +737,7 @@ function onSelect7(value: string) {
       ></path>
     </svg>
   </template>
-</AutoComplete>
+</va-auto-complete>
 
 ::: details Show Code
 
@@ -758,7 +758,7 @@ function onSelect7(value: string) {
 }
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value10"
     :options="options7"
     :width="200"
@@ -769,7 +769,7 @@ function onSelect7(value: string) {
   />
   <br/>
   <br/>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="value11"
     :options="options7"
     :width="200"
@@ -793,7 +793,7 @@ function onSelect7(value: string) {
         ></path>
       </svg>
     </template>
-  </AutoComplete>
+  </va-auto-complete>
 </template>
 ```
 
@@ -805,28 +805,28 @@ _通过 `dropdownMatchSelectWidth` 指定面板宽度：`true` 与输入框等�
 
 <br/>
 
-<Space :gap="40">
-  <AutoComplete
+<va-space :gap="40">
+  <va-auto-complete
     v-model:value="valueMatchWidthTrue"
     :options="optionsMatchWidth"
     :width="200"
     placeholder="面板与输入框等宽"
   />
-  <AutoComplete
+  <va-auto-complete
     v-model:value="valueMatchWidthFalse"
     :options="optionsMatchWidth"
     :width="200"
     placeholder="面板由内容撑开"
     :dropdown-match-select-width="false"
   />
-  <AutoComplete
+  <va-auto-complete
     v-model:value="valueMatchWidth"
     :options="optionsMatchWidth"
     :width="200"
     placeholder="面板宽 300"
     :dropdown-match-select-width="300"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -843,28 +843,28 @@ const optionsMatchWidth = [
 ]
 </script>
 <template>
-  <Space :gap="40">
-    <AutoComplete
+  <va-space :gap="40">
+    <va-auto-complete
       v-model:value="valueMatchWidthTrue"
       :options="optionsMatchWidth"
       :width="200"
       placeholder="面板与输入框等宽"
     />
-    <AutoComplete
+    <va-auto-complete
       v-model:value="valueMatchWidthFalse"
       :options="optionsMatchWidth"
       :width="200"
       placeholder="面板由内容撑开"
       :dropdown-match-select-width="false"
     />
-    <AutoComplete
+    <va-auto-complete
       v-model:value="valueMatchWidth"
       :options="optionsMatchWidth"
       :width="200"
       placeholder="面板宽 300"
       :dropdown-match-select-width="300"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -876,10 +876,10 @@ _不传 `to` 时面板优先挂到最近的承载层内容容器（`Modal` / `Dr
 
 <br/>
 
-<Space>
-  <AutoComplete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="默认挂载" />
-  <AutoComplete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="留在原地" :to="false" />
-</Space>
+<va-space>
+  <va-auto-complete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="默认挂载" />
+  <va-auto-complete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="留在原地" :to="false" />
+</va-space>
 
 ::: details Show Code
 
@@ -890,10 +890,10 @@ const toValue = ref('')
 const optionsArr = ['Apple', 'Banana', 'Cherry', 'Durian', 'Elderberry', 'Fig', 'Grape']
 </script>
 <template>
-  <Space>
-    <AutoComplete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="默认挂载" />
-    <AutoComplete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="留在原地" :to="false" />
-  </Space>
+  <va-space>
+    <va-auto-complete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="默认挂载" />
+    <va-auto-complete v-model:value="toValue" :options="optionsArr" :width="200" placeholder="留在原地" :to="false" />
+  </va-space>
 </template>
 ```
 
@@ -905,14 +905,14 @@ _面板本体（底色 / 边框 / 圆角 / 阴影 / 裁剪）用 `dropdownMenuSt
 
 <br/>
 
-<Flex gap="large" wrap="wrap">
-  <Flex vertical gap="small" align="start">
+<va-flex gap="large" wrap="wrap">
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">默认面板</span>
-    <AutoComplete v-model:value="panelValue" :options="options4" :width="180" placeholder="input here" />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+    <va-auto-complete v-model:value="panelValue" :options="options4" :width="180" placeholder="input here" />
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">自定义类名与样式</span>
-    <AutoComplete
+    <va-auto-complete
       v-model:value="panelCustomValue"
       :options="options4"
       :width="180"
@@ -926,18 +926,18 @@ _面板本体（底色 / 边框 / 圆角 / 阴影 / 裁剪）用 `dropdownMenuSt
         overflow: 'hidden'
       }"
     />
-  </Flex>
-  <Flex vertical gap="small" align="start">
+  </va-flex>
+  <va-flex vertical gap="small" align="start">
     <span class="demo-label">自定义层级</span>
-    <AutoComplete
+    <va-auto-complete
       v-model:value="panelZIndexValue"
       :options="options4"
       :width="180"
       placeholder="input here"
       :z-index="1200"
     />
-  </Flex>
-</Flex>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -954,14 +954,14 @@ const options4 = ref<{ value: string }[]>([
 ])
 </script>
 <template>
-  <Flex gap="large" wrap="wrap">
-    <Flex vertical gap="small" align="start">
+  <va-flex gap="large" wrap="wrap">
+    <va-flex vertical gap="small" align="start">
       <span class="demo-label">默认面板</span>
-      <AutoComplete v-model:value="panelValue" :options="options4" :width="180" placeholder="input here" />
-    </Flex>
-    <Flex vertical gap="small" align="start">
+      <va-auto-complete v-model:value="panelValue" :options="options4" :width="180" placeholder="input here" />
+    </va-flex>
+    <va-flex vertical gap="small" align="start">
       <span class="demo-label">自定义类名与样式</span>
-      <AutoComplete
+      <va-auto-complete
         v-model:value="panelCustomValue"
         :options="options4"
         :width="180"
@@ -975,22 +975,22 @@ const options4 = ref<{ value: string }[]>([
           overflow: 'hidden'
         }"
       />
-    </Flex>
-    <Flex vertical gap="small" align="start">
+    </va-flex>
+    <va-flex vertical gap="small" align="start">
       <span class="demo-label">自定义层级</span>
-      <AutoComplete
+      <va-auto-complete
         v-model:value="panelZIndexValue"
         :options="options4"
         :width="180"
         placeholder="input here"
         :z-index="1200"
       />
-    </Flex>
-  </Flex>
+    </va-flex>
+  </va-flex>
 </template>
 
 <style lang="less">
-/* 面板经 Teleport 挂载到 body，scoped 样式无法命中，故用 popupClassName 下发类名 + 全局样式；
+/* 面板经 Teleport 挂载到 body，组件样式为全局命名空间方案，故用 popupClassName 下发类名 + 全局样式；
    面板类名重复一次以提升特异性，覆盖组件内置的面板皮肤规则。
  */
 @demo-primary: #ff6900;
@@ -999,12 +999,12 @@ const options4 = ref<{ value: string }[]>([
    底色用 backgroundImage 叠加而非 background / backgroundColor —— 后者会覆盖组件按明暗主题给的底板色。
    这里只放面板内部元素（选项）的皮肤：内联样式选不中后代，选项配色才需要 popupClassName 下发类名 */
 .custom-ac-panel.custom-ac-panel {
-  .auto-complete-options .auto-complete-option {
+  .va-auto-complete-options .va-auto-complete-option {
     color: @demo-primary;
     font-weight: 500;
   }
 
-  .auto-complete-options .auto-complete-option.option-hover {
+  .va-auto-complete-options .va-auto-complete-option.va-auto-complete-option-hover {
     background: fade(@demo-primary, 12%);
   }
 }
@@ -1015,16 +1015,16 @@ const options4 = ref<{ value: string }[]>([
 
 ## 三种尺寸
 
-<Flex vertical>
-  <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-  <AutoComplete
+<va-flex vertical>
+  <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+  <va-auto-complete
     v-model:value="valueS"
     :options="optionsD"
     :width="200"
     placeholder="input here"
     :size="size"
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -1084,16 +1084,16 @@ const optionsD = ref([
 ])
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-    <AutoComplete
+  <va-flex vertical>
+    <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+    <va-auto-complete
       v-model:value="valueS"
       :options="optionsD"
       :width="200"
       placeholder="input here"
       :size="size"
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 
@@ -1101,7 +1101,7 @@ const optionsD = ref([
 
 ## 禁用
 
-<AutoComplete v-model:value="valueD" :options="optionsD" :width="200" placeholder="input here" disabled />
+<va-auto-complete v-model:value="valueD" :options="optionsD" :width="200" placeholder="input here" disabled />
 
 ::: details Show Code
 
@@ -1146,7 +1146,7 @@ const optionsD = ref([
 ])
 </script>
 <template>
-  <AutoComplete v-model:value="valueD" :options="optionsD" :width="200" placeholder="input here" disabled />
+  <va-auto-complete v-model:value="valueD" :options="optionsD" :width="200" placeholder="input here" disabled />
 </template>
 ```
 
@@ -1154,7 +1154,7 @@ const optionsD = ref([
 
 ## 禁用选项
 
-<AutoComplete v-model:value="valueDD" :options="optionsD" :width="200" placeholder="input here" />
+<va-auto-complete v-model:value="valueDD" :options="optionsD" :width="200" placeholder="input here" />
 
 ::: details Show Code
 
@@ -1199,7 +1199,7 @@ const optionsD = ref([
 ])
 </script>
 <template>
-  <AutoComplete v-model:value="valueDD" :options="optionsD" :width="200" placeholder="input here" />
+  <va-auto-complete v-model:value="valueDD" :options="optionsD" :width="200" placeholder="input here" />
 </template>
 ```
 
@@ -1207,7 +1207,7 @@ const optionsD = ref([
 
 ## 字符串数组数据源
 
-<AutoComplete v-model:value="valueArr" :options="optionsArr" :width="200" placeholder="input here" />
+<va-auto-complete v-model:value="valueArr" :options="optionsArr" :width="200" placeholder="input here" />
 
 ::: details Show Code
 
@@ -1218,7 +1218,7 @@ const valueArr = ref('')
 const optionsArr = ['Apple', 'Banana', 'Cherry', 'Durian', 'Elderberry', 'Fig', 'Grape']
 </script>
 <template>
-  <AutoComplete v-model:value="valueArr" :options="optionsArr" :width="200" placeholder="input here" />
+  <va-auto-complete v-model:value="valueArr" :options="optionsArr" :width="200" placeholder="input here" />
 </template>
 ```
 
@@ -1226,7 +1226,7 @@ const optionsArr = ['Apple', 'Banana', 'Cherry', 'Durian', 'Elderberry', 'Fig', 
 
 ## 分组数据源
 
-<AutoComplete v-model:value="valueGroup" :options="optionsGroup" :width="200" placeholder="input here" />
+<va-auto-complete v-model:value="valueGroup" :options="optionsGroup" :width="200" placeholder="input here" />
 
 ::: details Show Code
 
@@ -1259,7 +1259,7 @@ const optionsGroup = ref([
 ])
 </script>
 <template>
-  <AutoComplete v-model:value="valueGroup" :options="optionsGroup" :width="200" placeholder="input here" />
+  <va-auto-complete v-model:value="valueGroup" :options="optionsGroup" :width="200" placeholder="input here" />
 </template>
 ```
 
@@ -1271,7 +1271,7 @@ const optionsGroup = ref([
 
 <br/>
 
-<AutoComplete
+<va-auto-complete
   v-model:value="valueBackfill"
   :options="optionsBackfill"
   :width="200"
@@ -1288,7 +1288,7 @@ const valueBackfill = ref('')
 const optionsBackfill = ['Apple', 'Banana', 'Cherry', 'Durian']
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="valueBackfill"
     :options="optionsBackfill"
     :width="200"
@@ -1306,8 +1306,8 @@ const optionsBackfill = ['Apple', 'Banana', 'Cherry', 'Durian']
 
 <br/>
 
-<Space>
-  <AutoComplete
+<va-space>
+  <va-auto-complete
     v-model:value="valueOpen"
     :options="optionsOpen"
     :open="openControlled"
@@ -1315,8 +1315,8 @@ const optionsBackfill = ['Apple', 'Banana', 'Cherry', 'Durian']
     placeholder="input here"
     @dropdown-visible-change="openControlled = $event"
   />
-  <Button type="primary" @click="openControlled = !openControlled">{{ openControlled ? '收起' : '展开' }}下拉</Button>
-</Space>
+  <va-button type="primary" @click="openControlled = !openControlled">{{ openControlled ? '收起' : '展开' }}下拉</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -1328,8 +1328,8 @@ const openControlled = ref(false)
 const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
 </script>
 <template>
-  <Space>
-    <AutoComplete
+  <va-space>
+    <va-auto-complete
       v-model:value="valueOpen"
       :options="optionsOpen"
       :open="openControlled"
@@ -1337,8 +1337,8 @@ const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
       placeholder="input here"
       @dropdown-visible-change="openControlled = $event"
     />
-    <Button type="primary" @click="openControlled = !openControlled">{{ openControlled ? '收起' : '展开' }}下拉</Button>
-  </Space>
+    <va-button type="primary" @click="openControlled = !openControlled">{{ openControlled ? '收起' : '展开' }}下拉</va-button>
+  </va-space>
 </template>
 ```
 
@@ -1350,7 +1350,7 @@ const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
 
 <br/>
 
-<AutoComplete
+<va-auto-complete
   v-model:value="valueDefaultOpen"
   :options="optionsOpen"
   :width="200"
@@ -1367,7 +1367,7 @@ const valueDefaultOpen = ref('')
 const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="valueDefaultOpen"
     :options="optionsOpen"
     :width="200"
@@ -1381,7 +1381,7 @@ const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
 
 ## 关闭默认高亮首项
 
-<AutoComplete
+<va-auto-complete
   v-model:value="valueActiveFirst"
   :options="optionsOpen"
   :width="200"
@@ -1398,7 +1398,7 @@ const valueActiveFirst = ref('')
 const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
 </script>
 <template>
-  <AutoComplete
+  <va-auto-complete
     v-model:value="valueActiveFirst"
     :options="optionsOpen"
     :width="200"
@@ -1423,7 +1423,7 @@ const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
 | defaultActiveFirstOption | 是否默认高亮第一个选项 | boolean | true |
 | defaultOpen | 是否默认展开下拉菜单 | boolean | false |
 | disabled | 是否禁用 | boolean | false |
-| open <Tag color="cyan">v-model</Tag> | 是否展开下拉菜单；传入即受控，不传时由组件内部维护 | boolean | undefined |
+| open <va-tag color="cyan">v-model</va-tag> | 是否展开下拉菜单；传入即受控，不传时由组件内部维护 | boolean | undefined |
 | placeholder | 默认占位文本 | string | undefined |
 | popupClassName | 下拉菜单的 `className` 属性 | string | undefined |
 | zIndex | 下拉面板层级，优先级最高（覆盖默认层级与 `ConfigProvider` 的 `baseZIndex` 自动分配） | number | undefined |
@@ -1431,7 +1431,7 @@ const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
 | dropdownMenuStyle | 下拉菜单自定义样式 | CSSProperties | undefined |
 | to | 下拉面板挂载的容器节点：显式传入时按此挂载（元素标签名 (例如 `'body'`) 或元素本身，`false` 会待在原地）；**不传时优先挂到最近的承载层内容容器**（`Modal` / `Drawer` / `Dialog` 卡片或上层浮层面板），无承载层时为 `body` | string &#124; HTMLElement &#124; false | undefined |
 | options | 自动完成的数据源 | (string &#124; number &#124; [AutoCompleteOption](#autocompleteoption-type) &#124; [AutoCompleteGroupOption](#autocompletegroupoption-type))[] | [] |
-| value <Tag color="cyan">v-model</Tag> | 当前输入的值；传入即受控，不传时由组件内部维护 | string | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 当前输入的值；传入即受控，不传时由组件内部维护 | string | undefined |
 | width | 自动完成宽度，单位 `px` | string &#124; number | '100%' |
 | size | 自动完成大小 | 'small' &#124; 'middle' &#124; 'large' | 'middle' |
 | status | 设置校验状态 | 'error' &#124; 'warning' | undefined |
@@ -1491,12 +1491,12 @@ const optionsOpen = ['Option 1', 'Option 2', 'Option 3']
    底色用 backgroundImage 叠加而非 background / backgroundColor —— 后者会覆盖组件按明暗主题给的底板色。
    这里只放面板内部元素（选项）的皮肤：内联样式选不中后代，选项配色才需要 popupClassName 下发类名 */
 .custom-ac-panel.custom-ac-panel {
-  .auto-complete-options .auto-complete-option {
+  .va-auto-complete-options .va-auto-complete-option {
     color: @demo-primary;
     font-weight: 500;
   }
 
-  .auto-complete-options .auto-complete-option.option-hover {
+  .va-auto-complete-options .va-auto-complete-option.va-auto-complete-option-hover {
     background: fade(@demo-primary, 12%);
   }
 }

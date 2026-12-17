@@ -31,7 +31,7 @@ const textOrVnodeChildren = computed(() => {
         return h(
           props.highlightTag,
           {
-            class: ['highlight-mark', props.highlightClass],
+            class: ['va-highlight-mark', props.highlightClass],
             style: props.highlightStyle
           },
           item.text
@@ -76,7 +76,7 @@ function splitAndMarkByRegex(str: string, regex: RegExp): Array<{ text: string; 
 }
 </script>
 <template>
-  <span class="highlight-wrap">
+  <span class="va-highlight-wrap">
     <template v-for="(textOrVnode, index) in textOrVnodeChildren" :key="index">
       <template v-if="typeof textOrVnode === 'string'">{{ textOrVnode }}</template>
       <component v-else :is="textOrVnode" />

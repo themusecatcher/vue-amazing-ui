@@ -120,7 +120,7 @@ const emits = defineEmits<{
   close: [key: string | number] // 点击页签关闭按钮时调用
 }>()
 const slotsExist = useSlotsExist(['prefix', 'suffix'])
-const uid = `tabs-${getCurrentInstance()?.uid ?? 0}` // 页签与面板的 aria 关联 id 前缀
+const uid = `va-tabs-${getCurrentInstance()?.uid ?? 0}` // 页签与面板的 aria 关联 id 前缀
 // (v-model) 当前激活 key：传值即受控，未传时取 defaultActiveKey 自持（缺省即无激活项）
 const activeKeyModel = useControlledModel<string | number | undefined>('activeKey', props.defaultActiveKey)
 const activeIndex = computed(() => {
@@ -580,42 +580,42 @@ function getContentStyle(pane: TabsPane): CSSProperties {
 </script>
 <template>
   <div
-    class="tabs-wrap"
+    class="va-tabs-wrap"
     :class="[
-      `tabs-${tabPosition} tabs-${size}`,
+      `va-tabs-${tabPosition} va-tabs-${size}`,
       {
-        'tabs-card': type === 'card'
+        'va-tabs-card': type === 'card'
       }
     ]"
   >
-    <div class="tabs-nav-container" :class="{ 'tabs-nav-custom': slots.tabBar }" :style="tabStyle">
-      <div v-if="showPrefix" class="tabs-prefix">
+    <div class="va-tabs-nav-container" :class="{ 'va-tabs-nav-custom': slots.tabBar }" :style="tabStyle">
+      <div v-if="showPrefix" class="va-tabs-prefix">
         <slot name="prefix">{{ prefix }}</slot>
       </div>
       <slot v-if="slots.tabBar" name="tabBar" :tabs="panes" :active-key="activeKeyModel" :change="requestTabChange" />
       <div
         v-else
         ref="wrapRef"
-        class="tabs-nav-wrap"
+        class="va-tabs-nav-wrap"
         :class="{
-          'tabs-center': navCentered,
-          'before-shadow-active': beforeShadowShow,
-          'after-shadow-active': afterShadowShow
+          'va-tabs-center': navCentered,
+          'va-tabs-before-shadow-active': beforeShadowShow,
+          'va-tabs-after-shadow-active': afterShadowShow
         }"
       >
         <div
           ref="navRef"
-          class="tabs-nav-list"
+          class="va-tabs-nav-list"
           role="tablist"
           :aria-orientation="['top', 'bottom'].includes(tabPosition) ? 'horizontal' : 'vertical'"
-          :class="{ 'nav-transition': transition }"
+          :class="{ 'va-tabs-nav-transition': transition }"
           @transitionend="transition = false"
           :style="[navStyle, justifyStyle]"
           v-on="showWheel ? { wheel: onWheel } : {}"
         >
           <div
             ref="tabsRef"
-            class="tab-item"
+            class="va-tab-item"
             role="tab"
             :id="`${uid}-tab-${pane.key}`"
             :aria-selected="isActive(pane.key)"
@@ -625,9 +625,9 @@ function getContentStyle(pane: TabsPane): CSSProperties {
             :class="[
               tabClass,
               {
-                'tab-line-active': type === 'line' && isActive(pane.key),
-                'tab-card-active': type === 'card' && isActive(pane.key),
-                'tab-disabled': pane.disabled
+                'va-tab-line-active': type === 'line' && isActive(pane.key),
+                'va-tab-card-active': type === 'card' && isActive(pane.key),
+                'va-tab-disabled': pane.disabled
               }
             ]"
             :style="index > 0 && tabGutter !== undefined ? tabGutterStyle : {}"
@@ -640,7 +640,7 @@ function getContentStyle(pane: TabsPane): CSSProperties {
             <template v-else>{{ pane.tab }}</template>
             <span
               v-if="pane.closable"
-              class="tab-close"
+              class="va-tab-close"
               role="button"
               aria-label="关闭页签"
               @click.stop="onClose(pane.key)"
@@ -653,18 +653,18 @@ function getContentStyle(pane: TabsPane): CSSProperties {
             </span>
           </div>
           <div
-            class="tab-bar"
+            class="va-tab-bar"
             :class="{
-              'tab-bar-disabled': panes[activeIndex]?.disabled,
-              'card-hidden': type === 'card'
+              'va-tab-bar-disabled': panes[activeIndex]?.disabled,
+              'va-tabs-card-hidden': type === 'card'
             }"
             :style="tabBarStyle"
           ></div>
           <button
             v-if="addable"
             type="button"
-            class="tab-add"
-            :class="{ 'tab-add-disabled': addDisabled }"
+            class="va-tab-add"
+            :class="{ 'va-tab-add-disabled': addDisabled }"
             aria-label="新增页签"
             :disabled="addDisabled"
             @click="onAddClick"
@@ -678,16 +678,22 @@ function getContentStyle(pane: TabsPane): CSSProperties {
           </button>
         </div>
       </div>
-      <div v-if="hiddenPanes.length" class="tabs-nav-operations" :style="operationsStyle">
+      <div v-if="hiddenPanes.length" class="va-tabs-nav-operations" :style="operationsStyle">
         <Dropdown
           v-model:open="moreOpen"
           trigger="hover"
           :placement="morePlacement"
-          overlay-class-name="tabs-more-menu"
+          overlay-class-name="va-tabs-more-menu"
           :menus="moreMenus"
           @menu-click="onMoreSelect"
         >
-          <button type="button" class="tab-more" aria-label="更多页签" aria-haspopup="menu" :aria-expanded="moreOpen">
+          <button
+            type="button"
+            class="va-tab-more"
+            aria-label="更多页签"
+            aria-haspopup="menu"
+            :aria-expanded="moreOpen"
+          >
             <svg focusable="false" aria-hidden="true" viewBox="64 64 896 896">
               <path
                 d="M176 511a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0z"
@@ -695,13 +701,13 @@ function getContentStyle(pane: TabsPane): CSSProperties {
             </svg>
           </button>
           <template #label="{ option }">
-            <span class="tab-more-label">
+            <span class="va-tab-more-label">
               <TabsSlotContent v-if="moreTabSlot(option)" :content="moreTabSlot(option)" />
               <template v-else>{{ option?.label }}</template>
             </span>
             <span
               v-if="option?.paneClosable"
-              class="tab-more-close"
+              class="va-tab-more-close"
               role="button"
               aria-label="关闭页签"
               @click.stop="onMoreClose(option?.key)"
@@ -715,18 +721,18 @@ function getContentStyle(pane: TabsPane): CSSProperties {
           </template>
         </Dropdown>
       </div>
-      <div v-if="showSuffix" class="tabs-suffix">
+      <div v-if="showSuffix" class="va-tabs-suffix">
         <slot name="suffix">{{ suffix }}</slot>
       </div>
     </div>
-    <div class="tabs-page-container" :style="contentStyle">
+    <div class="va-tabs-page-container" :style="contentStyle">
       <div
-        class="tabs-content-wrap"
-        :class="{ 'tabs-content-animated': animated && ['top', 'bottom'].includes(tabPosition) }"
+        class="va-tabs-content-wrap"
+        :class="{ 'va-tabs-content-animated': animated && ['top', 'bottom'].includes(tabPosition) }"
         :style="animatedStyle"
       >
         <div
-          class="tabs-content"
+          class="va-tabs-content"
           :class="contentClass"
           role="tabpanel"
           :id="`${uid}-panel-${pane.key}`"
@@ -742,14 +748,14 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.tabs-wrap {
+<style lang="less">
+.va-tabs-wrap {
   display: flex;
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1.5714285714285714;
   list-style: none;
-  .tabs-nav-container {
+  .va-tabs-nav-container {
     position: relative;
     display: flex;
     flex: none;
@@ -758,13 +764,13 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       position: absolute;
       content: '';
     }
-    .tabs-prefix {
+    .va-tabs-prefix {
       flex: none;
     }
-    .tabs-suffix {
+    .va-tabs-suffix {
       flex: none;
     }
-    .tabs-nav-wrap {
+    .va-tabs-nav-wrap {
       position: relative;
       display: flex;
       flex: auto;
@@ -772,7 +778,7 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       overflow: hidden;
       white-space: nowrap;
       transform: translate(0);
-      .shadow {
+      .va-tabs-shadow {
         position: absolute;
         z-index: 1;
         opacity: 0;
@@ -781,17 +787,17 @@ function getContentStyle(pane: TabsPane): CSSProperties {
         pointer-events: none;
       }
       &::before {
-        .shadow();
+        .va-tabs-shadow();
       }
       &::after {
-        .shadow();
+        .va-tabs-shadow();
       }
-      .tabs-nav-list {
+      .va-tabs-nav-list {
         position: relative;
         display: flex;
         flex: none;
         min-width: 100%;
-        .tab-item {
+        .va-tab-item {
           position: relative;
           display: inline-flex;
           align-items: center;
@@ -801,25 +807,25 @@ function getContentStyle(pane: TabsPane): CSSProperties {
           outline: none;
           cursor: pointer;
           transition: all 0.3s;
-          &:not(.tab-line-active, .tab-card-active, .tab-disabled):hover {
+          &:not(.va-tab-line-active, .va-tab-card-active, .va-tab-disabled):hover {
             color: var(--va-cp-tabs-primary-color-hover, var(--va-primary-color-hover));
           }
-          :deep(svg) {
+          svg {
             fill: currentColor;
           }
         }
-        .tab-line-active {
+        .va-tab-line-active {
           color: var(--va-cp-tabs-primary-text-color, var(--va-primary-text-color));
           text-shadow: 0 0 0.25px currentcolor;
         }
-        .tab-disabled {
+        .va-tab-disabled {
           color: var(--va-text-color-disabled);
           cursor: not-allowed;
           &:hover {
             color: var(--va-text-color-disabled);
           }
         }
-        .tab-close {
+        .va-tab-close {
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -838,7 +844,7 @@ function getContentStyle(pane: TabsPane): CSSProperties {
             fill: currentColor;
           }
         }
-        .tab-add {
+        .va-tab-add {
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -860,14 +866,14 @@ function getContentStyle(pane: TabsPane): CSSProperties {
             fill: currentColor;
           }
         }
-        .tab-add-disabled {
+        .va-tab-add-disabled {
           color: var(--va-text-color-disabled);
           cursor: not-allowed;
           &:hover {
             color: var(--va-text-color-disabled);
           }
         }
-        .tab-bar {
+        .va-tab-bar {
           position: absolute;
           background-color: var(--va-cp-tabs-primary-color, var(--va-primary-color));
           pointer-events: none;
@@ -879,28 +885,28 @@ function getContentStyle(pane: TabsPane): CSSProperties {
             top 0.3s,
             background-color;
         }
-        .tab-bar-disabled {
+        .va-tab-bar-disabled {
           background-color: var(--va-text-color-disabled);
         }
-        .card-hidden {
+        .va-tabs-card-hidden {
           visibility: hidden;
         }
       }
-      .nav-transition {
+      .va-tabs-nav-transition {
         transition: all 0.15s;
       }
     }
-    .tabs-nav-operations {
+    .va-tabs-nav-operations {
       display: flex;
       flex: none;
       align-items: stretch;
       align-self: stretch;
-      :deep(.dropdown-trigger) {
+      .va-dropdown-trigger {
         display: flex;
         align-items: center;
         height: 100%;
       }
-      .tab-more {
+      .va-tab-more {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -922,13 +928,13 @@ function getContentStyle(pane: TabsPane): CSSProperties {
         }
       }
     }
-    .tab-more-label {
+    .va-tab-more-label {
       flex: auto;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .tab-more-close {
+    .va-tab-more-close {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -946,51 +952,51 @@ function getContentStyle(pane: TabsPane): CSSProperties {
         fill: currentColor;
       }
     }
-    &.tabs-nav-custom::before {
+    &.va-tabs-nav-custom::before {
       z-index: 1;
     }
-    .tabs-center {
+    .va-tabs-center {
       justify-content: center;
     }
-    .before-shadow-active {
+    .va-tabs-before-shadow-active {
       &::before {
         opacity: 1;
       }
     }
-    .after-shadow-active {
+    .va-tabs-after-shadow-active {
       &::after {
         opacity: 1;
       }
     }
   }
-  .tabs-page-container {
+  .va-tabs-page-container {
     flex: auto;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    .tabs-content-wrap {
+    .va-tabs-content-wrap {
       position: relative;
       display: flex;
       width: 100%;
-      .tabs-content {
+      .va-tabs-content {
         outline: none;
         flex: none;
         width: 100%;
       }
     }
-    .tabs-content-animated {
+    .va-tabs-content-animated {
       transition: margin 0.3s;
     }
   }
 }
-.tabs-top {
+.va-tabs-top {
   flex-direction: column;
-  .tabs-nav-container {
+  .va-tabs-nav-container {
     margin-bottom: 16px;
-    .tabs-prefix {
+    .va-tabs-prefix {
       padding-right: 12px;
     }
-    .tabs-suffix {
+    .va-tabs-suffix {
       padding-left: 12px;
     }
     &::before {
@@ -999,7 +1005,7 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       bottom: 0;
       border-bottom: 1px solid var(--va-border-split-color);
     }
-    .tabs-nav-wrap {
+    .va-tabs-nav-wrap {
       &::before {
         top: 0;
         bottom: 0;
@@ -1014,40 +1020,40 @@ function getContentStyle(pane: TabsPane): CSSProperties {
         right: 0;
         box-shadow: inset -10px 0 8px -8px var(--va-shadow-color);
       }
-      .tabs-nav-list {
-        .tab-item {
+      .va-tabs-nav-list {
+        .va-tab-item {
           &:not(:first-child) {
             margin-left: 32px;
           }
         }
-        .tab-bar {
+        .va-tab-bar {
           height: 2px;
           bottom: 0;
         }
       }
     }
   }
-  &.tabs-card {
-    .tabs-nav-container {
+  &.va-tabs-card {
+    .va-tabs-nav-container {
       border-radius: 8px 8px 0 0;
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             border-radius: 8px 8px 0 0;
           }
         }
       }
     }
   }
-  &.tabs-card.tabs-small {
-    .tabs-nav-container {
+  &.va-tabs-card.va-tabs-small {
+    .va-tabs-nav-container {
       border-radius: 6px 6px 0 0;
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             border-radius: 6px 6px 0 0;
           }
-          .tab-add {
+          .va-tab-add {
             border-radius: 6px 6px 0 0;
           }
         }
@@ -1055,15 +1061,15 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     }
   }
 }
-.tabs-bottom {
+.va-tabs-bottom {
   flex-direction: column;
-  .tabs-nav-container {
+  .va-tabs-nav-container {
     order: 1;
     margin-top: 16px;
-    .tabs-prefix {
+    .va-tabs-prefix {
       padding-right: 12px;
     }
-    .tabs-suffix {
+    .va-tabs-suffix {
       padding-left: 12px;
     }
     &::before {
@@ -1072,7 +1078,7 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       top: 0;
       border-bottom: 1px solid var(--va-border-split-color);
     }
-    .tabs-nav-wrap {
+    .va-tabs-nav-wrap {
       &::before {
         top: 0;
         bottom: 0;
@@ -1087,46 +1093,46 @@ function getContentStyle(pane: TabsPane): CSSProperties {
         right: 0;
         box-shadow: inset -10px 0 8px -8px var(--va-shadow-color);
       }
-      .tabs-nav-list {
-        .tab-item {
+      .va-tabs-nav-list {
+        .va-tab-item {
           &:not(:first-child) {
             margin-left: 32px;
           }
         }
-        .tab-bar {
+        .va-tab-bar {
           height: 2px;
           top: 0;
         }
       }
     }
   }
-  .tabs-page-container {
+  .va-tabs-page-container {
     order: 0;
   }
-  &.tabs-card {
-    .tabs-nav-container {
+  &.va-tabs-card {
+    .va-tabs-nav-container {
       border-radius: 0 0 8px 8px;
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             border-radius: 0 0 8px 8px;
           }
-          .tab-add {
+          .va-tab-add {
             border-radius: 0 0 8px 8px;
           }
         }
       }
     }
   }
-  &.tabs-card.tabs-small {
-    .tabs-nav-container {
+  &.va-tabs-card.va-tabs-small {
+    .va-tabs-nav-container {
       border-radius: 0 0 6px 6px;
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             border-radius: 0 0 6px 6px;
           }
-          .tab-add {
+          .va-tab-add {
             border-radius: 0 0 6px 6px;
           }
         }
@@ -1134,15 +1140,15 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     }
   }
 }
-.tabs-left {
-  .tabs-nav-container {
+.va-tabs-left {
+  .va-tabs-nav-container {
     flex-direction: column;
     min-width: 40px;
     margin-right: 24px;
-    .tabs-prefix {
+    .va-tabs-prefix {
       padding-bottom: 12px;
     }
-    .tabs-suffix {
+    .va-tabs-suffix {
       padding-top: 12px;
     }
     &::before {
@@ -1151,7 +1157,7 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       right: 0;
       border-left: 1px solid var(--va-border-split-color);
     }
-    .tabs-nav-wrap {
+    .va-tabs-nav-wrap {
       flex-direction: column;
       &::before {
         right: 0;
@@ -1167,48 +1173,48 @@ function getContentStyle(pane: TabsPane): CSSProperties {
         bottom: 0;
         box-shadow: inset 0 -10px 8px -8px var(--va-shadow-color);
       }
-      .tabs-nav-list {
+      .va-tabs-nav-list {
         flex: 1 0 auto;
         flex-direction: column;
-        .tab-item {
+        .va-tab-item {
           padding: 8px 24px;
           text-align: center;
           &:not(:first-child) {
             margin-top: 16px;
           }
         }
-        .tab-bar {
+        .va-tab-bar {
           width: 2px;
           right: 0;
         }
-        .tab-add {
+        .va-tab-add {
           margin-top: 16px;
           margin-left: 0;
         }
       }
     }
-    .tabs-nav-operations {
+    .va-tabs-nav-operations {
       height: 32px;
       justify-content: center;
       align-self: stretch;
-      :deep(.dropdown-wrap) {
+      .va-dropdown-wrap {
         flex: 1;
         min-width: 0;
       }
-      .tab-more {
+      .va-tab-more {
         width: 100%;
       }
     }
   }
-  &.tabs-card {
-    .tabs-nav-container {
+  &.va-tabs-card {
+    .va-tabs-nav-container {
       border-radius: 8px 0 0 8px;
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             border-radius: 8px 0 0 8px;
           }
-          .tab-add {
+          .va-tab-add {
             margin-top: 2px;
             margin-left: 0;
             border-radius: 8px 0 0 8px;
@@ -1217,15 +1223,15 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       }
     }
   }
-  &.tabs-card.tabs-small {
-    .tabs-nav-container {
+  &.va-tabs-card.va-tabs-small {
+    .va-tabs-nav-container {
       border-radius: 6px 0 0 6px;
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             border-radius: 6px 0 0 6px;
           }
-          .tab-add {
+          .va-tab-add {
             border-radius: 6px 0 0 6px;
           }
         }
@@ -1233,16 +1239,16 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     }
   }
 }
-.tabs-right {
-  .tabs-nav-container {
+.va-tabs-right {
+  .va-tabs-nav-container {
     order: 1;
     flex-direction: column;
     min-width: 40px;
     margin-left: 24px;
-    .tabs-prefix {
+    .va-tabs-prefix {
       padding-bottom: 12px;
     }
-    .tabs-suffix {
+    .va-tabs-suffix {
       padding-top: 12px;
     }
     &::before {
@@ -1251,7 +1257,7 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       left: 0;
       border-left: 1px solid var(--va-border-split-color);
     }
-    .tabs-nav-wrap {
+    .va-tabs-nav-wrap {
       flex-direction: column;
       &::before {
         right: 0;
@@ -1267,48 +1273,48 @@ function getContentStyle(pane: TabsPane): CSSProperties {
         bottom: 0;
         box-shadow: inset 0 -10px 8px -8px var(--va-shadow-color);
       }
-      .tabs-nav-list {
+      .va-tabs-nav-list {
         flex: 1 0 auto;
         flex-direction: column;
-        .tab-item {
+        .va-tab-item {
           padding: 8px 24px;
           text-align: center;
           &:not(:first-child) {
             margin-top: 16px;
           }
         }
-        .tab-bar {
+        .va-tab-bar {
           width: 2px;
           left: 0;
         }
-        .tab-add {
+        .va-tab-add {
           margin-top: 16px;
           margin-left: 0;
         }
       }
     }
-    .tabs-nav-operations {
+    .va-tabs-nav-operations {
       height: 32px;
       justify-content: center;
       align-self: stretch;
-      :deep(.dropdown-wrap) {
+      .va-dropdown-wrap {
         flex: 1;
         min-width: 0;
       }
-      .tab-more {
+      .va-tab-more {
         width: 100%;
       }
     }
   }
-  &.tabs-card {
-    .tabs-nav-container {
+  &.va-tabs-card {
+    .va-tabs-nav-container {
       border-radius: 0 8px 8px 0;
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             border-radius: 0 8px 8px 0;
           }
-          .tab-add {
+          .va-tab-add {
             margin-top: 2px;
             margin-left: 0;
             border-radius: 0 8px 8px 0;
@@ -1317,15 +1323,15 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       }
     }
   }
-  &.tabs-card.tabs-small {
-    .tabs-nav-container {
+  &.va-tabs-card.va-tabs-small {
+    .va-tabs-nav-container {
       border-radius: 0 6px 6px 0;
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             border-radius: 0 6px 6px 0;
           }
-          .tab-add {
+          .va-tab-add {
             border-radius: 0 6px 6px 0;
           }
         }
@@ -1333,16 +1339,16 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     }
   }
 }
-.tabs-small {
-  .tabs-nav-container {
+.va-tabs-small {
+  .va-tabs-nav-container {
     font-size: 14px;
   }
-  &.tabs-top:not(.tabs-card),
-  &.tabs-bottom:not(.tabs-card) {
-    .tabs-nav-container {
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+  &.va-tabs-top:not(.va-tabs-card),
+  &.va-tabs-bottom:not(.va-tabs-card) {
+    .va-tabs-nav-container {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             padding: 8px 0;
           }
         }
@@ -1350,16 +1356,16 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     }
   }
 }
-.tabs-middle {
-  .tabs-nav-container {
+.va-tabs-middle {
+  .va-tabs-nav-container {
     font-size: 14px;
   }
-  &.tabs-top:not(.tabs-card),
-  &.tabs-bottom:not(.tabs-card) {
-    .tabs-nav-container {
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+  &.va-tabs-top:not(.va-tabs-card),
+  &.va-tabs-bottom:not(.va-tabs-card) {
+    .va-tabs-nav-container {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             padding: 12px 0;
           }
         }
@@ -1367,16 +1373,16 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     }
   }
 }
-.tabs-large {
-  .tabs-nav-container {
+.va-tabs-large {
+  .va-tabs-nav-container {
     font-size: 16px;
   }
-  &.tabs-top:not(.tabs-card),
-  &.tabs-bottom:not(.tabs-card) {
-    .tabs-nav-container {
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+  &.va-tabs-top:not(.va-tabs-card),
+  &.va-tabs-bottom:not(.va-tabs-card) {
+    .va-tabs-nav-container {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             padding: 16px 0;
           }
         }
@@ -1384,30 +1390,30 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     }
   }
 }
-.tabs-card {
-  .tabs-nav-container {
-    .tabs-nav-wrap {
-      .tabs-nav-list {
+.va-tabs-card {
+  .va-tabs-nav-container {
+    .va-tabs-nav-wrap {
+      .va-tabs-nav-list {
         min-width: 0;
-        .tab-item {
+        .va-tab-item {
           padding: 8px 16px;
           background: var(--va-fill-color-4);
           border: 1px solid var(--va-border-split-color);
           transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
         }
-        .tab-add {
+        .va-tab-add {
           min-width: 40px;
           margin-left: 2px;
           padding: 0 8px;
           border: 1px solid var(--va-border-split-color);
           border-radius: 8px 8px 0 0;
         }
-        .tab-card-active {
+        .va-tab-card-active {
           color: var(--va-cp-tabs-primary-text-color, var(--va-primary-text-color));
           background: var(--va-bg-container-color);
           text-shadow: 0 0 0.25px currentcolor;
         }
-        .tab-disabled {
+        .va-tab-disabled {
           color: var(--va-text-color-disabled);
           cursor: not-allowed;
           &:hover {
@@ -1417,75 +1423,75 @@ function getContentStyle(pane: TabsPane): CSSProperties {
       }
     }
   }
-  &.tabs-top {
-    .tabs-nav-container {
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+  &.va-tabs-top {
+    .va-tabs-nav-container {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             &:not(:first-child) {
               margin-left: 2px;
             }
           }
-          .tab-card-active {
+          .va-tab-card-active {
             border-bottom-color: var(--va-bg-container-color);
           }
         }
       }
     }
   }
-  &.tabs-bottom {
-    .tabs-nav-container {
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+  &.va-tabs-bottom {
+    .va-tabs-nav-container {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             &:not(:first-child) {
               margin-left: 2px;
             }
           }
-          .tab-card-active {
+          .va-tab-card-active {
             border-top-color: var(--va-bg-container-color);
           }
         }
       }
     }
   }
-  &.tabs-left {
-    .tabs-nav-container {
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+  &.va-tabs-left {
+    .va-tabs-nav-container {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             &:not(:first-child) {
               margin-top: 2px;
             }
           }
-          .tab-card-active {
+          .va-tab-card-active {
             border-right-color: var(--va-bg-container-color);
           }
         }
       }
     }
   }
-  &.tabs-right {
-    .tabs-nav-container {
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+  &.va-tabs-right {
+    .va-tabs-nav-container {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             &:not(:first-child) {
               margin-top: 2px;
             }
           }
-          .tab-card-active {
+          .va-tab-card-active {
             border-left-color: var(--va-bg-container-color);
           }
         }
       }
     }
   }
-  &.tabs-small {
-    .tabs-nav-container {
-      .tabs-nav-wrap {
-        .tabs-nav-list {
-          .tab-item {
+  &.va-tabs-small {
+    .va-tabs-nav-container {
+      .va-tabs-nav-wrap {
+        .va-tabs-nav-list {
+          .va-tab-item {
             padding: 6px 16px;
           }
         }
@@ -1493,30 +1499,29 @@ function getContentStyle(pane: TabsPane): CSSProperties {
     }
   }
 }
-</style>
-<style lang="less">
-/* 「更多」下拉：面板由宿主 Dropdown 渲染并 Teleport 到 body，作用域样式无法命中，故落在全局样式块。 */
+
+/* 「更多」下拉：面板由宿主 Dropdown 渲染并 Teleport 到 body，样式按命名空间收口在 .va-tabs-more-menu 下。 */
 /* 内边距只留菜单自身一层（内容层归零），面板高度与首项间距才与页签栏密度一致；菜单项 30px 高 / 最小宽 120px / 超过 200px 滚动 */
-.tabs-more-menu {
-  &.dropdown-overlay.va-popup-placement-bottomLeft,
-  &.dropdown-overlay.va-popup-placement-bottomRight {
+.va-tabs-more-menu {
+  &.va-dropdown-overlay.va-popup-placement-bottomLeft,
+  &.va-dropdown-overlay.va-popup-placement-bottomRight {
     transform-origin: top left;
   }
-  &.dropdown-overlay.va-popup-placement-topLeft,
-  &.dropdown-overlay.va-popup-placement-topRight {
+  &.va-dropdown-overlay.va-popup-placement-topLeft,
+  &.va-dropdown-overlay.va-popup-placement-topRight {
     transform-origin: bottom left;
   }
-  &.dropdown-overlay .dropdown-content {
+  &.va-dropdown-overlay .va-dropdown-content {
     padding: 0;
   }
-  .dropdown-menu {
+  .va-dropdown-menu {
     max-height: 200px;
     padding: 4px 0;
     overflow-y: auto;
     /* 滚到边界不带动页面：页签多时列表常被惯性推到顶 / 底，滚动链会带着整页跳走（同 Select 面板） */
     overscroll-behavior: none;
   }
-  .dropdown-menu .dropdown-menu-item-content {
+  .va-dropdown-menu .va-dropdown-menu-item-content {
     min-width: 120px;
     padding: 4px 12px;
   }

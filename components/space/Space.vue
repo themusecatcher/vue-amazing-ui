@@ -78,15 +78,15 @@ const contentNodes = computed<VNode[]>(() => {
 </script>
 <template>
   <div
-    class="space-wrap"
-    :class="[`space-${align}`, { 'space-vertical': vertical, 'space-flex-wrap': wrap }]"
+    class="va-space-wrap"
+    :class="[`va-space-${align}`, { 'va-space-vertical': vertical, 'va-space-flex-wrap': wrap }]"
     :style="`width: ${spaceWidth}; gap: ${gapValue};`"
   >
     <SpaceContent :content="contentNodes" />
   </div>
 </template>
-<style lang="less" scoped>
-.space-wrap {
+<style lang="less">
+.va-space-wrap {
   display: inline-flex;
   font-size: 14px;
   color: var(--va-text-color-1);
@@ -95,25 +95,25 @@ const contentNodes = computed<VNode[]>(() => {
     display: none;
   }
 }
-.space-vertical {
+.va-space-vertical {
   flex-direction: column;
 }
-.space-stretch {
+.va-space-stretch {
   align-items: stretch;
 }
-.space-start {
+.va-space-start {
   align-items: flex-start;
 }
-.space-end {
+.va-space-end {
   align-items: flex-end;
 }
-.space-center {
+.va-space-center {
   align-items: center;
 }
-.space-baseline {
+.va-space-baseline {
   align-items: baseline;
 }
-.space-flex-wrap {
+.va-space-flex-wrap {
   flex-wrap: wrap;
 }
 </style>

@@ -70,7 +70,7 @@ _查找元素最近的可滚动父元素_
 
 <br/>
 
-<Alert type="info" :message="`最近的可滚动父元素：${scrollParentName}`" />
+<va-alert type="info" :message="`最近的可滚动父元素：${scrollParentName}`" />
 
 <style lang="less" scoped>
 .scroll-container {
@@ -109,7 +109,7 @@ onMounted(() => {
   <div class="scroll-container">
     <div ref="scrollContentRef" class="scroll-content">Scroll Me</div>
   </div>
-  <Alert type="info" :message="`最近的可滚动父元素：${scrollParentName}`" />
+  <va-alert type="info" :message="`最近的可滚动父元素：${scrollParentName}`" />
 </template>
 <style lang="less" scoped>
 .scroll-container {

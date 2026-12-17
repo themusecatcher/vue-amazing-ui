@@ -24,13 +24,13 @@ const openControlOpen = ref(false)
 
 ## 基本使用
 
-<Popover title="Title" @open-change="openChange">
+<va-popover title="Title" @open-change="openChange">
   <template #content>
     <p>Content</p>
     <p>Content</p>
   </template>
-  <Button type="primary">Hover me</Button>
-</Popover>
+  <va-button type="primary">Hover me</va-button>
+</va-popover>
 
 ::: details Show Code
 
@@ -41,13 +41,13 @@ function openChange(open: boolean) {
 }
 </script>
 <template>
-  <Popover title="Title" @open-change="openChange">
+  <va-popover title="Title" @open-change="openChange">
     <template #content>
       <p>Content</p>
       <p>Content</p>
     </template>
-    <Button type="primary">Hover me</Button>
-  </Popover>
+    <va-button type="primary">Hover me</va-button>
+  </va-popover>
 </template>
 ```
 
@@ -55,7 +55,7 @@ function openChange(open: boolean) {
 
 ## 自定义样式
 
-<Popover
+<va-popover
   :max-width="180"
   bg-color="#000"
   :title-style="{ fontSize: '16px', fontWeight: 'bold', color: '#1677ff' }"
@@ -67,14 +67,14 @@ function openChange(open: boolean) {
     <p>Custom Content</p>
     <p>Custom Content</p>
   </template>
-  <Button type="primary">Hover me</Button>
-</Popover>
+  <va-button type="primary">Hover me</va-button>
+</va-popover>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Popover
+  <va-popover
     :max-width="180"
     bg-color="#000"
     :title-style="{ fontSize: '16px', fontWeight: 'bold', color: '#1677ff' }"
@@ -86,8 +86,8 @@ function openChange(open: boolean) {
       <p>Custom Content</p>
       <p>Custom Content</p>
     </template>
-    <Button type="primary">Hover me</Button>
-  </Popover>
+    <va-button type="primary">Hover me</va-button>
+  </va-popover>
 </template>
 ```
 
@@ -99,18 +99,18 @@ _通过 `placement` 指定方向；复合方向（如 `topLeft`）配合 `arrowP
 
 <br/>
 
-<Flex vertical>
-  <Space align="center">
+<va-flex vertical>
+  <va-space align="center">
     placement:
-    <Segmented v-model:value="placement" :options="placements" />
-  </Space>
-  <Popover :placement="placement" title="Title">
+    <va-segmented v-model:value="placement" :options="placements" />
+  </va-space>
+  <va-popover :placement="placement" title="Title">
     <template #content>
       <p>Content</p>
     </template>
-    <Button type="primary">Adjust Placement</Button>
-  </Popover>
-</Flex>
+    <va-button type="primary">Adjust Placement</va-button>
+  </va-popover>
+</va-flex>
 
 ::: details Show Code
 
@@ -121,18 +121,18 @@ const placements = ['topLeft', 'top', 'topRight', 'bottomLeft', 'bottom', 'botto
 const placement = ref('top')
 </script>
 <template>
-  <Flex vertical>
-    <Space align="center">
+  <va-flex vertical>
+    <va-space align="center">
       placement:
-      <Segmented v-model:value="placement" :options="placements" />
-    </Space>
-    <Popover :placement="placement" title="Title">
+      <va-segmented v-model:value="placement" :options="placements" />
+    </va-space>
+    <va-popover :placement="placement" title="Title">
       <template #content>
         <p>Content</p>
       </template>
-      <Button type="primary">Adjust Placement</Button>
-    </Popover>
-  </Flex>
+      <va-button type="primary">Adjust Placement</va-button>
+    </va-popover>
+  </va-flex>
 </template>
 ```
 
@@ -144,27 +144,27 @@ _设置 `arrowPointAtCenter` 后，箭头将指向目标元素中心，仅当 `p
 
 <br/>
 
-<Space>
-  <Popover placement="topLeft" title="Title" content="Vue Amazing UI">
-    <Button type="primary">Align edge</Button>
-  </Popover>
-  <Popover placement="topLeft" arrow-point-at-center title="Title" content="Vue Amazing UI">
-    <Button type="primary">Arrow points to center</Button>
-  </Popover>
-</Space>
+<va-space>
+  <va-popover placement="topLeft" title="Title" content="Vue Amazing UI">
+    <va-button type="primary">Align edge</va-button>
+  </va-popover>
+  <va-popover placement="topLeft" arrow-point-at-center title="Title" content="Vue Amazing UI">
+    <va-button type="primary">Arrow points to center</va-button>
+  </va-popover>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Popover placement="topLeft" title="Title" content="Vue Amazing UI">
-      <Button type="primary">Align edge</Button>
-    </Popover>
-    <Popover placement="topLeft" arrow-point-at-center title="Title" content="Vue Amazing UI">
-      <Button type="primary">Arrow points to center</Button>
-    </Popover>
-  </Space>
+  <va-space>
+    <va-popover placement="topLeft" title="Title" content="Vue Amazing UI">
+      <va-button type="primary">Align edge</va-button>
+    </va-popover>
+    <va-popover placement="topLeft" arrow-point-at-center title="Title" content="Vue Amazing UI">
+      <va-button type="primary">Arrow points to center</va-button>
+    </va-popover>
+  </va-space>
 </template>
 ```
 
@@ -176,43 +176,43 @@ _`click` 触发时再次点击触发器收起；`click` / `contextmenu` 触发�
 
 <br/>
 
-<Space>
-  <Popover title="Hover Title">
+<va-space>
+  <va-popover title="Hover Title">
     <template #content>
       <p>Content</p>
       <p>Content</p>
     </template>
-    <Button type="primary">Hover Me</Button>
-  </Popover>
-  <Popover title="Click Title" trigger="click">
+    <va-button type="primary">Hover Me</va-button>
+  </va-popover>
+  <va-popover title="Click Title" trigger="click">
     <template #content>
       <p>Content</p>
       <p>Content</p>
     </template>
-    <Button type="primary">Click Me</Button>
-  </Popover>
-</Space>
+    <va-button type="primary">Click Me</va-button>
+  </va-popover>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Popover title="Hover Title">
+  <va-space>
+    <va-popover title="Hover Title">
       <template #content>
         <p>Content</p>
         <p>Content</p>
       </template>
-      <Button type="primary">Hover Me</Button>
-    </Popover>
-    <Popover title="Click Title" trigger="click">
+      <va-button type="primary">Hover Me</va-button>
+    </va-popover>
+    <va-popover title="Click Title" trigger="click">
       <template #content>
         <p>Content</p>
         <p>Content</p>
       </template>
-      <Button type="primary">Click Me</Button>
-    </Popover>
-  </Space>
+      <va-button type="primary">Click Me</va-button>
+    </va-popover>
+  </va-space>
 </template>
 ```
 
@@ -224,26 +224,26 @@ _使用 `v-model:open` 控制显隐；`openControl` 为真时 `trigger: hover` �
 
 <br/>
 
-<Space vertical :gap="12">
-  <Space>
-    <Popover v-model:open="controlledOpen" title="Click Title" trigger="click">
+<va-space vertical :gap="12">
+  <va-space>
+    <va-popover v-model:open="controlledOpen" title="Click Title" trigger="click">
       <template #content>
         <a @click="controlledOpen = false">Close</a>
       </template>
-      <Button>Controlled: {{ controlledOpen }}</Button>
-    </Popover>
-    <Button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</Button>
-  </Space>
-  <Space>
-    <Popover v-model:open="openControlOpen" open-control trigger="hover" title="Controlled Only">
+      <va-button>Controlled: {{ controlledOpen }}</va-button>
+    </va-popover>
+    <va-button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</va-button>
+  </va-space>
+  <va-space>
+    <va-popover v-model:open="openControlOpen" open-control trigger="hover" title="Controlled Only">
       <template #content>
         <p>悬停不会展开，只有 open 为真才显示</p>
       </template>
-      <Button>Hover (openControl)</Button>
-    </Popover>
-    <Button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</Button>
-  </Space>
-</Space>
+      <va-button>Hover (openControl)</va-button>
+    </va-popover>
+    <va-button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</va-button>
+  </va-space>
+</va-space>
 
 ::: details Show Code
 
@@ -254,26 +254,26 @@ const controlledOpen = ref(false)
 const openControlOpen = ref(false)
 </script>
 <template>
-  <Space vertical :gap="12">
-    <Space>
-      <Popover v-model:open="controlledOpen" title="Click Title" trigger="click">
+  <va-space vertical :gap="12">
+    <va-space>
+      <va-popover v-model:open="controlledOpen" title="Click Title" trigger="click">
         <template #content>
           <a @click="controlledOpen = false">Close</a>
         </template>
-        <Button>Controlled: {{ controlledOpen }}</Button>
-      </Popover>
-      <Button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</Button>
-    </Space>
-    <Space>
-      <Popover v-model:open="openControlOpen" open-control trigger="hover" title="Controlled Only">
+        <va-button>Controlled: {{ controlledOpen }}</va-button>
+      </va-popover>
+      <va-button type="primary" @click="controlledOpen = !controlledOpen">Toggle Open</va-button>
+    </va-space>
+    <va-space>
+      <va-popover v-model:open="openControlOpen" open-control trigger="hover" title="Controlled Only">
         <template #content>
           <p>悬停不会展开，只有 open 为真才显示</p>
         </template>
-        <Button>Hover (openControl)</Button>
-      </Popover>
-      <Button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</Button>
-    </Space>
-  </Space>
+        <va-button>Hover (openControl)</va-button>
+      </va-popover>
+      <va-button type="primary" @click="openControlOpen = !openControlOpen">Toggle Open (openControl)</va-button>
+    </va-space>
+  </va-space>
 </template>
 ```
 
@@ -281,25 +281,25 @@ const openControlOpen = ref(false)
 
 ## 自定义过渡动画时间
 
-<Popover title="Transition Duration 300ms" :transition-duration="300">
+<va-popover title="Transition Duration 300ms" :transition-duration="300">
   <template #content>
     <p>Content</p>
     <p>Content</p>
   </template>
-  <Button type="primary">Transition Duration 300ms</Button>
-</Popover>
+  <va-button type="primary">Transition Duration 300ms</va-button>
+</va-popover>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Popover title="Transition Duration 300ms" :transition-duration="300">
+  <va-popover title="Transition Duration 300ms" :transition-duration="300">
     <template #content>
       <p>Content</p>
       <p>Content</p>
     </template>
-    <Button type="primary">Transition Duration 300ms</Button>
-  </Popover>
+    <va-button type="primary">Transition Duration 300ms</va-button>
+  </va-popover>
 </template>
 ```
 
@@ -307,47 +307,47 @@ const openControlOpen = ref(false)
 
 ## 延迟显示隐藏
 
-<Space>
-  <Popover
+<va-space>
+  <va-popover
     :show-delay="300"
     :hide-delay="300"
     title="delay 300ms"
     content="Vue Amazing UI"
   >
-    <Button type="primary">Delay 300ms Popover</Button>
-  </Popover>
-  <Popover
+    <va-button type="primary">Delay 300ms Popover</va-button>
+  </va-popover>
+  <va-popover
     :show-delay="500"
     :hide-delay="500"
     title="delay 500ms"
     content="Vue Amazing UI"
   >
-    <Button type="primary">Delay 500ms Popover</Button>
-  </Popover>
-</Space>
+    <va-button type="primary">Delay 500ms Popover</va-button>
+  </va-popover>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Popover
+  <va-space>
+    <va-popover
       :show-delay="300"
       :hide-delay="300"
       title="delay 300ms"
       content="Vue Amazing UI"
     >
-      <Button type="primary">Delay 300ms Popover</Button>
-    </Popover>
-    <Popover
+      <va-button type="primary">Delay 300ms Popover</va-button>
+    </va-popover>
+    <va-popover
       :show-delay="500"
       :hide-delay="500"
       title="delay 500ms"
       content="Vue Amazing UI"
     >
-      <Button type="primary">Delay 500ms Popover</Button>
-    </Popover>
-  </Space>
+      <va-button type="primary">Delay 500ms Popover</va-button>
+    </va-popover>
+  </va-space>
 </template>
 ```
 
@@ -359,27 +359,27 @@ _设置 `destroyOnHide` 后，浮层在离开动画结束时卸载 `DOM`，再�
 
 <br/>
 
-<Space>
-  <Popover title="Title" content="Vue Amazing UI" destroy-on-hide>
-    <Button type="primary">Hover (destroyOnHide)</Button>
-  </Popover>
-  <Popover title="Title" content="Vue Amazing UI">
-    <Button>Hover (default)</Button>
-  </Popover>
-</Space>
+<va-space>
+  <va-popover title="Title" content="Vue Amazing UI" destroy-on-hide>
+    <va-button type="primary">Hover (destroyOnHide)</va-button>
+  </va-popover>
+  <va-popover title="Title" content="Vue Amazing UI">
+    <va-button>Hover (default)</va-button>
+  </va-popover>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Popover title="Title" content="Vue Amazing UI" destroy-on-hide>
-      <Button type="primary">Hover (destroyOnHide)</Button>
-    </Popover>
-    <Popover title="Title" content="Vue Amazing UI">
-      <Button>Hover (default)</Button>
-    </Popover>
-  </Space>
+  <va-space>
+    <va-popover title="Title" content="Vue Amazing UI" destroy-on-hide>
+      <va-button type="primary">Hover (destroyOnHide)</va-button>
+    </va-popover>
+    <va-popover title="Title" content="Vue Amazing UI">
+      <va-button>Hover (default)</va-button>
+    </va-popover>
+  </va-space>
 </template>
 ```
 
@@ -387,25 +387,25 @@ _设置 `destroyOnHide` 后，浮层在离开动画结束时卸载 `DOM`，再�
 
 ## 隐藏箭头
 
-<Popover :arrow="false" title="Title">
+<va-popover :arrow="false" title="Title">
   <template #content>
     <p>Content</p>
     <p>Content</p>
   </template>
-  <Button type="primary">Hide Arrow</Button>
-</Popover>
+  <va-button type="primary">Hide Arrow</va-button>
+</va-popover>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Popover :arrow="false" title="Title">
+  <va-popover :arrow="false" title="Title">
     <template #content>
       <p>Content</p>
       <p>Content</p>
     </template>
-    <Button type="primary">Hide Arrow</Button>
-  </Popover>
+    <va-button type="primary">Hide Arrow</va-button>
+  </va-popover>
 </template>
 ```
 
@@ -431,7 +431,7 @@ _设置 `destroyOnHide` 后，浮层在离开动画结束时卸载 `DOM`，再�
 
 <br/>
 
-`Popover` 完整继承 [Tooltip Props](./tooltip.md#tooltip-props) 及对应的 `Events` / `Methods`（类型 `PopoverProps` 即 `Omit<TooltipProps, …>` 叠加自有字段），`<Popover trigger="click">` 这类写法与 `<Tooltip trigger="click">` 等价。
+`Popover` 完整继承 [Tooltip Props](./tooltip.md#tooltip-props) 及对应的 `Events` / `Methods`（类型 `PopoverProps` 即 `Omit<TooltipProps, …>` 叠加自有字段），`<va-popover trigger="click">` 这类写法与 `<va-tooltip trigger="click">` 等价。
 
 下表只列与 `Tooltip` 不同的部分，其余属性、事件与方法见 [文字提示 Tooltip](./tooltip.md)：
 

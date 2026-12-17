@@ -61,39 +61,39 @@ function parseExportedComponentNames(): string[] {
 
 describe('resolver - 样式入口路径', () => {
   it('已知组件返回单条样式入口', () => {
-    expect(sideEffectsOf('Button')).toEqual(['vue-amazing-ui/es/button/style/index.js'])
+    expect(sideEffectsOf('VaButton')).toEqual(['vue-amazing-ui/es/button/style/index.js'])
   })
 
   it('cjs 选项下入口指向 lib 的 .cjs 文件', () => {
-    expect(sideEffectsOf('Button', { cjs: true })).toEqual(['vue-amazing-ui/lib/button/style/index.cjs'])
+    expect(sideEffectsOf('VaButton', { cjs: true })).toEqual(['vue-amazing-ui/lib/button/style/index.cjs'])
   })
 
-  it.each(['ConfigProvider', 'Highlight', 'NumberAnimation', 'Watermark'])('%s 不应引入任何样式', (name) => {
+  it.each(['VaConfigProvider', 'VaHighlight', 'VaNumberAnimation', 'VaWatermark'])('%s 不应引入任何样式', (name) => {
     expect(sideEffectsOf(name)).toEqual([])
   })
 
   it('Provider 复用底层组件的入口目录，不出现自身目录', () => {
-    expect(sideEffectsOf('MessageProvider')).toEqual(['vue-amazing-ui/es/message/style/index.js'])
-    expect(sideEffectsOf('NotificationProvider')).toEqual(['vue-amazing-ui/es/notification/style/index.js'])
-    expect(sideEffectsOf('ModalProvider')).toEqual(['vue-amazing-ui/es/modal/style/index.js'])
-    expect(sideEffectsOf('DialogProvider')).toEqual(['vue-amazing-ui/es/dialog/style/index.js'])
-    expect(sideEffectsOf('LoadingBarProvider')).toEqual(['vue-amazing-ui/es/loading-bar/style/index.js'])
+    expect(sideEffectsOf('VaMessageProvider')).toEqual(['vue-amazing-ui/es/message/style/index.js'])
+    expect(sideEffectsOf('VaNotificationProvider')).toEqual(['vue-amazing-ui/es/notification/style/index.js'])
+    expect(sideEffectsOf('VaModalProvider')).toEqual(['vue-amazing-ui/es/modal/style/index.js'])
+    expect(sideEffectsOf('VaDialogProvider')).toEqual(['vue-amazing-ui/es/dialog/style/index.js'])
+    expect(sideEffectsOf('VaLoadingBarProvider')).toEqual(['vue-amazing-ui/es/loading-bar/style/index.js'])
   })
 
   it('子组件样式来源落在父组件目录下', () => {
-    expect(sideEffectsOf('DescriptionsItem')).toEqual(['vue-amazing-ui/es/descriptions/style/index.js'])
+    expect(sideEffectsOf('VaDescriptionsItem')).toEqual(['vue-amazing-ui/es/descriptions/style/index.js'])
   })
 
   it('嵌套目录组件的入口路径正确', () => {
-    expect(sideEffectsOf('Row')).toEqual(['vue-amazing-ui/es/grid/row/style/index.js'])
-    expect(sideEffectsOf('Col')).toEqual(['vue-amazing-ui/es/grid/col/style/index.js'])
-    expect(sideEffectsOf('ListItem')).toEqual(['vue-amazing-ui/es/list/list-item/style/index.js'])
+    expect(sideEffectsOf('VaRow')).toEqual(['vue-amazing-ui/es/grid/row/style/index.js'])
+    expect(sideEffectsOf('VaCol')).toEqual(['vue-amazing-ui/es/grid/col/style/index.js'])
+    expect(sideEffectsOf('VaListItem')).toEqual(['vue-amazing-ui/es/list/list-item/style/index.js'])
   })
 
   it('五个命令式 Provider 均应能被解析', () => {
     ;['MessageProvider', 'NotificationProvider', 'ModalProvider', 'DialogProvider', 'LoadingBarProvider'].forEach(
       (name) => {
-        const result = VueAmazingUIResolver().resolve(name)
+        const result = VueAmazingUIResolver().resolve(`Va${name}`)
         expect(result, `${name} 应能被 resolver 解析`).toBeDefined()
         expect(result?.from).toBe('vue-amazing-ui')
         expect(result?.name).toBe(name)
@@ -103,14 +103,76 @@ describe('resolver - 样式入口路径', () => {
 
   it('未收录组件应返回 undefined，交由其它 resolver 处理', () => {
     expect(VueAmazingUIResolver().resolve('NotExistComponent')).toBeUndefined()
+    expect(VueAmazingUIResolver().resolve('VaNotExistComponent')).toBeUndefined()
+  })
+
+  it('不带 Va 前缀的旧组件名不命中（不保留兼容回退）', () => {
+    ;['Button', 'Space', 'MessageProvider', 'Popup'].forEach((name) => {
+      expect(VueAmazingUIResolver().resolve(name), `${name} 不应被 resolver 解析`).toBeUndefined()
+    })
   })
 
   // 注意：`componentsMap` 收录的是「样式入口可解析」的全部名字，其中内部浮层宿主 `Popup` 为给
   // `componentDependencies` 提供样式来源而保留，但**未从 `components/components.ts` 导出**。
-  // 因此在模板中直接写 `<Popup>` 时 resolver 仍会返回结果，消费方会得到
+  // 因此在模板中直接写 `<VaPopup>` 时 resolver 仍会返回结果，消费方会得到
   // 「does not provide an export named …」的构建期报错 —— 未公开的内部组件本就不该被使用者书写，报错越早越明确。
   it('未公开的内部浮层宿主仍保留样式来源解析', () => {
-    expect(VueAmazingUIResolver().resolve('Popup')?.sideEffects).toEqual(['vue-amazing-ui/es/popup/style/index.js'])
+    expect(VueAmazingUIResolver().resolve('VaPopup')?.sideEffects).toEqual(['vue-amazing-ui/es/popup/style/index.js'])
+  })
+
+  it('默认前缀命中时返回短导出名而非标签名', () => {
+    expect(VueAmazingUIResolver().resolve('VaButton')).toEqual({
+      name: 'Button',
+      from: 'vue-amazing-ui',
+      sideEffects: ['vue-amazing-ui/es/button/style/index.js']
+    })
+  })
+
+  it('连续大写缩写组件（QRCode）经 kebab 解析出的 VaQrCode 仍返回真实导出名 QRCode', () => {
+    expect(VueAmazingUIResolver().resolve('VaQrCode')).toEqual({
+      name: 'QRCode',
+      from: 'vue-amazing-ui',
+      sideEffects: ['vue-amazing-ui/es/qr-code/style/index.js']
+    })
+    expect(VueAmazingUIResolver().resolve('VaQRCode')?.name).toBe('QRCode')
+  })
+})
+
+describe('resolver - 可配置标签前缀', () => {
+  it('自定义前缀命中并返回短导出名与样式入口', () => {
+    const resolver = VueAmazingUIResolver({ prefix: 'My' })
+    expect(resolver.resolve('MyButton')).toEqual({
+      name: 'Button',
+      from: 'vue-amazing-ui',
+      sideEffects: ['vue-amazing-ui/es/button/style/index.js']
+    })
+  })
+
+  it('自定义前缀下默认 Va 标签不再命中', () => {
+    expect(VueAmazingUIResolver({ prefix: 'My' }).resolve('VaButton')).toBeUndefined()
+  })
+
+  it('自定义前缀下未收录组件与不带前缀的名字均未命中', () => {
+    const resolver = VueAmazingUIResolver({ prefix: 'My' })
+    expect(resolver.resolve('MyNotExist')).toBeUndefined()
+    expect(resolver.resolve('Button')).toBeUndefined()
+  })
+
+  it('prefix 为空串等假值回退默认 Va', () => {
+    ;['', undefined].forEach((prefix) => {
+      const resolver = VueAmazingUIResolver({ prefix })
+      expect(resolver.resolve('VaButton')?.name).toBe('Button')
+      expect(resolver.resolve('MyButton')).toBeUndefined()
+    })
+  })
+
+  it('自定义前缀下 cjs 选项与子组件样式来源仍按基础名查表', () => {
+    const resolver = VueAmazingUIResolver({ prefix: 'My', cjs: true })
+    expect(resolver.resolve('MyRow')?.sideEffects).toEqual(['vue-amazing-ui/lib/grid/row/style/index.cjs'])
+    expect(resolver.resolve('MyDescriptionsItem')?.name).toBe('DescriptionsItem')
+    expect(resolver.resolve('MyDescriptionsItem')?.sideEffects).toEqual([
+      'vue-amazing-ui/lib/descriptions/style/index.cjs'
+    ])
   })
 })
 
@@ -124,7 +186,7 @@ describe('resolver - 全量组件映射', () => {
 
   it('每个组件都应返回其样式来源目录下的单条入口，且不含 undefined', () => {
     entries.forEach(([name]) => {
-      const effects = sideEffectsOf(name)
+      const effects = sideEffectsOf(`Va${name}`)
       if (effects.length === 0) {
         return // 无样式组件，已由独立用例覆盖
       }

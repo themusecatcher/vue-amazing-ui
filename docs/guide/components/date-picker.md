@@ -375,13 +375,13 @@ function onStartOpenChange(open: boolean): void {
 
 ## 基本使用
 
-<Space vertical>
-  <DatePicker v-model:value="basicValue" placeholder="请选择日期" />
-  <DatePicker v-model:value="weekValue" type="week" placeholder="请选择周" />
-  <DatePicker v-model:value="monthValue" type="month" placeholder="请选择月份" />
-  <DatePicker v-model:value="quarterValue" type="quarter" placeholder="请选择季度" />
-  <DatePicker v-model:value="yearValue" type="year" placeholder="请选择年份" />
-</Space>
+<va-space vertical>
+  <va-date-picker v-model:value="basicValue" placeholder="请选择日期" />
+  <va-date-picker v-model:value="weekValue" type="week" placeholder="请选择周" />
+  <va-date-picker v-model:value="monthValue" type="month" placeholder="请选择月份" />
+  <va-date-picker v-model:value="quarterValue" type="quarter" placeholder="请选择季度" />
+  <va-date-picker v-model:value="yearValue" type="year" placeholder="请选择年份" />
+</va-space>
 
 ::: details Show Code
 
@@ -395,13 +395,13 @@ const quarterValue = ref<number | null>(null)
 const yearValue = ref<number | null>(null)
 </script>
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="basicValue" placeholder="请选择日期" />
-    <DatePicker v-model:value="weekValue" type="week" placeholder="请选择周" />
-    <DatePicker v-model:value="monthValue" type="month" placeholder="请选择月份" />
-    <DatePicker v-model:value="quarterValue" type="quarter" placeholder="请选择季度" />
-    <DatePicker v-model:value="yearValue" type="year" placeholder="请选择年份" />
-  </Space>
+  <va-space vertical>
+    <va-date-picker v-model:value="basicValue" placeholder="请选择日期" />
+    <va-date-picker v-model:value="weekValue" type="week" placeholder="请选择周" />
+    <va-date-picker v-model:value="monthValue" type="month" placeholder="请选择月份" />
+    <va-date-picker v-model:value="quarterValue" type="quarter" placeholder="请选择季度" />
+    <va-date-picker v-model:value="yearValue" type="year" placeholder="请选择年份" />
+  </va-space>
 </template>
 ```
 
@@ -413,14 +413,14 @@ _使用 `format` 定制展示格式_
 
 <br/>
 
-<Space vertical>
-  <DatePicker v-model:value="slashValue" format="yyyy/MM/dd" placeholder="请选择日期" />
-  <DatePicker v-model:value="chineseValue" format="yyyy年MM月dd日" placeholder="请选择日期" />
-  <DatePicker v-model:value="monthFormatValue" type="month" format="yyyy年MM月" placeholder="请选择月份" />
+<va-space vertical>
+  <va-date-picker v-model:value="slashValue" format="yyyy/MM/dd" placeholder="请选择日期" />
+  <va-date-picker v-model:value="chineseValue" format="yyyy年MM月dd日" placeholder="请选择日期" />
+  <va-date-picker v-model:value="monthFormatValue" type="month" format="yyyy年MM月" placeholder="请选择月份" />
   <!-- 周形态的周年占位符取 ISO 口径（RRRR），与周序号（II）配对才可解析 -->
-  <DatePicker v-model:value="weekFormatValue" type="week" format="RRRR年第II周" placeholder="请选择周" />
-  <DatePicker v-model:value="rangeFormatValue" type="daterange" format="yyyy/MM/dd" :placeholder="rangePlaceholder" />
-</Space>
+  <va-date-picker v-model:value="weekFormatValue" type="week" format="RRRR年第II周" placeholder="请选择周" />
+  <va-date-picker v-model:value="rangeFormatValue" type="daterange" format="yyyy/MM/dd" :placeholder="rangePlaceholder" />
+</va-space>
 
 ::: details Show Code
 
@@ -437,14 +437,14 @@ const rangeFormatValue = ref<[number, number] | null>([fixedDate, addDays(fixedD
 const rangePlaceholder = ['开始日期', '结束日期']
 </script>
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="slashValue" format="yyyy/MM/dd" placeholder="请选择日期" />
-    <DatePicker v-model:value="chineseValue" format="yyyy年MM月dd日" placeholder="请选择日期" />
-    <DatePicker v-model:value="monthFormatValue" type="month" format="yyyy年MM月" placeholder="请选择月份" />
+  <va-space vertical>
+    <va-date-picker v-model:value="slashValue" format="yyyy/MM/dd" placeholder="请选择日期" />
+    <va-date-picker v-model:value="chineseValue" format="yyyy年MM月dd日" placeholder="请选择日期" />
+    <va-date-picker v-model:value="monthFormatValue" type="month" format="yyyy年MM月" placeholder="请选择月份" />
     <!-- 周形态的周年占位符取 ISO 口径（RRRR），与周序号（II）配对才可解析 -->
-    <DatePicker v-model:value="weekFormatValue" type="week" format="RRRR年第II周" placeholder="请选择周" />
-    <DatePicker v-model:value="rangeFormatValue" type="daterange" format="yyyy/MM/dd" :placeholder="rangePlaceholder" />
-  </Space>
+    <va-date-picker v-model:value="weekFormatValue" type="week" format="RRRR年第II周" placeholder="请选择周" />
+    <va-date-picker v-model:value="rangeFormatValue" type="daterange" format="yyyy/MM/dd" :placeholder="rangePlaceholder" />
+  </va-space>
 </template>
 ```
 
@@ -456,13 +456,13 @@ _通过设置 `type` 属性，指定范围选择器类型_
 
 <br/>
 
-<Space vertical>
-  <DatePicker v-model:value="rangeValue" type="daterange" :placeholder="rangePlaceholder" />
-  <DatePicker v-model:value="weekRangeValue" type="weekrange" :placeholder="weekRangePlaceholder" />
-  <DatePicker v-model:value="monthRangeValue" type="monthrange" :placeholder="monthRangePlaceholder" />
-  <DatePicker v-model:value="quarterRangeValue" type="quarterrange" :placeholder="quarterRangePlaceholder" />
-  <DatePicker v-model:value="yearRangeValue" type="yearrange" :placeholder="yearRangePlaceholder" />
-</Space>
+<va-space vertical>
+  <va-date-picker v-model:value="rangeValue" type="daterange" :placeholder="rangePlaceholder" />
+  <va-date-picker v-model:value="weekRangeValue" type="weekrange" :placeholder="weekRangePlaceholder" />
+  <va-date-picker v-model:value="monthRangeValue" type="monthrange" :placeholder="monthRangePlaceholder" />
+  <va-date-picker v-model:value="quarterRangeValue" type="quarterrange" :placeholder="quarterRangePlaceholder" />
+  <va-date-picker v-model:value="yearRangeValue" type="yearrange" :placeholder="yearRangePlaceholder" />
+</va-space>
 
 ::: details Show Code
 
@@ -482,13 +482,13 @@ const quarterRangePlaceholder: [string, string] = ['开始季度', '结束季度
 const yearRangePlaceholder: [string, string] = ['开始年份', '结束年份']
 </script>
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="rangeValue" type="daterange" :placeholder="rangePlaceholder" />
-    <DatePicker v-model:value="weekRangeValue" type="weekrange" :placeholder="weekRangePlaceholder" />
-    <DatePicker v-model:value="monthRangeValue" type="monthrange" :placeholder="monthRangePlaceholder" />
-    <DatePicker v-model:value="quarterRangeValue" type="quarterrange" :placeholder="quarterRangePlaceholder" />
-    <DatePicker v-model:value="yearRangeValue" type="yearrange" :placeholder="yearRangePlaceholder" />
-  </Space>
+  <va-space vertical>
+    <va-date-picker v-model:value="rangeValue" type="daterange" :placeholder="rangePlaceholder" />
+    <va-date-picker v-model:value="weekRangeValue" type="weekrange" :placeholder="weekRangePlaceholder" />
+    <va-date-picker v-model:value="monthRangeValue" type="monthrange" :placeholder="monthRangePlaceholder" />
+    <va-date-picker v-model:value="quarterRangeValue" type="quarterrange" :placeholder="quarterRangePlaceholder" />
+    <va-date-picker v-model:value="yearRangeValue" type="yearrange" :placeholder="yearRangePlaceholder" />
+  </va-space>
 </template>
 ```
 
@@ -498,7 +498,7 @@ _`type="datetimerange"` 在范围形态上叠加时间面板：两段共用同�
 
 <br/>
 
-<DatePicker
+<va-date-picker
   v-model:value="dateTimeRangeValue"
   type="datetimerange"
   :disabled-time="disabledDateTimeRangeTime"
@@ -565,7 +565,7 @@ function disabledDateTimeRangeTime(timestamp: number, side: 'start' | 'end') {
 }
 </script>
 <template>
-  <DatePicker
+  <va-date-picker
     v-model:value="dateTimeRangeValue"
     type="datetimerange"
     :disabled-time="disabledDateTimeRangeTime"
@@ -582,10 +582,10 @@ _提供选择器，自由切换不同类型的日期选择器，常用于日期�
 
 <br/>
 
-<Space vertical>
-  <Segmented v-model:value="switchableType" :options="switchableOptions" />
-  <DatePicker v-model:value="switchableValue" :type="switchableType" :placeholder="switchablePlaceholder" />
-</Space>
+<va-space vertical>
+  <va-segmented v-model:value="switchableType" :options="switchableOptions" />
+  <va-date-picker v-model:value="switchableValue" :type="switchableType" :placeholder="switchablePlaceholder" />
+</va-space>
 
 ::: details Show Code
 
@@ -615,10 +615,10 @@ const switchablePlaceholder = computed(() => {
 })
 </script>
 <template>
-  <Space vertical>
-    <Segmented v-model:value="switchableType" :options="switchableOptions" />
-    <DatePicker v-model:value="switchableValue" :type="switchableType" :placeholder="switchablePlaceholder" />
-  </Space>
+  <va-space vertical>
+    <va-segmented v-model:value="switchableType" :options="switchableOptions" />
+    <va-date-picker v-model:value="switchableValue" :type="switchableType" :placeholder="switchablePlaceholder" />
+  </va-space>
 </template>
 ```
 
@@ -630,7 +630,7 @@ _`type="datetime"` 增加选择时间功能，时间面板选项经 `timePickerP
 
 <br/>
 
-<DatePicker v-model:value="datetimeValue" type="datetime" placeholder="请选择日期时间" />
+<va-date-picker v-model:value="datetimeValue" type="datetime" placeholder="请选择日期时间" />
 
 <br/>
 <br/>
@@ -639,7 +639,7 @@ _分钟按 `5` 分钟步长选择_
 
 <br/>
 
-<DatePicker
+<va-date-picker
   v-model:value="minuteStepValue"
   type="datetime"
   :time-picker-props="{ minuteStep: 5 }"
@@ -653,7 +653,7 @@ _`12` 小时制：`use12Hours` 与 `12` 小时制格式（`hh`）配合使用_
 
 <br/>
 
-<DatePicker
+<va-date-picker
   v-model:value="twelveHourValue"
   type="datetime"
   format="yyyy-MM-dd hh:mm:ss"
@@ -668,7 +668,7 @@ _隐藏「此刻」快捷_
 
 <br/>
 
-<DatePicker v-model:value="showNowValue" type="datetime" :show-now="false" placeholder="请选择日期时间" />
+<va-date-picker v-model:value="showNowValue" type="datetime" :show-now="false" placeholder="请选择日期时间" />
 
 ::: details Show Code
 
@@ -681,23 +681,23 @@ const twelveHourValue = ref<number | null>(null)
 const showNowValue = ref<number | null>(null)
 </script>
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="datetimeValue" type="datetime" placeholder="请选择日期时间" />
-    <DatePicker
+  <va-space vertical>
+    <va-date-picker v-model:value="datetimeValue" type="datetime" placeholder="请选择日期时间" />
+    <va-date-picker
       v-model:value="minuteStepValue"
       type="datetime"
       :time-picker-props="{ minuteStep: 5 }"
       placeholder="请选择日期时间"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="twelveHourValue"
       type="datetime"
       format="yyyy-MM-dd hh:mm:ss"
       :time-picker-props="{ use12Hours: true }"
       placeholder="请选择日期时间"
     />
-    <DatePicker v-model:value="showNowValue" type="datetime" :show-now="false" placeholder="请选择日期时间" />
-  </Space>
+    <va-date-picker v-model:value="showNowValue" type="datetime" :show-now="false" placeholder="请选择日期时间" />
+  </va-space>
 </template>
 ```
 
@@ -709,8 +709,8 @@ _单选形态绑定 `change`、`openChange`、`panelChange`、`focus`、`blur`�
 
 <br/>
 
-<Space vertical>
-  <DatePicker
+<va-space vertical>
+  <va-date-picker
     v-model:value="eventValue"
     placeholder="请选择日期"
     @change="onEventChange"
@@ -719,7 +719,7 @@ _单选形态绑定 `change`、`openChange`、`panelChange`、`focus`、`blur`�
     @focus="onEventFocus"
     @blur="onEventBlur"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="eventRangeValue"
     type="daterange"
     :placeholder="rangePlaceholder"
@@ -728,7 +728,7 @@ _单选形态绑定 `change`、`openChange`、`panelChange`、`focus`、`blur`�
     @open-change="onEventOpenChange"
     @panel-change="onEventPanelChange"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="eventDateTimeValue"
     type="datetime"
     placeholder="请选择日期时间"
@@ -736,7 +736,7 @@ _单选形态绑定 `change`、`openChange`、`panelChange`、`focus`、`blur`�
     @ok="onEventOk"
     @open-change="onEventOpenChange"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -787,8 +787,8 @@ function onEventBlur(event: FocusEvent): void {
 }
 </script>
 <template>
-  <Space vertical>
-    <DatePicker
+  <va-space vertical>
+    <va-date-picker
       v-model:value="eventValue"
       placeholder="请选择日期"
       @change="onEventChange"
@@ -797,7 +797,7 @@ function onEventBlur(event: FocusEvent): void {
       @focus="onEventFocus"
       @blur="onEventBlur"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="eventRangeValue"
       type="daterange"
       :placeholder="rangePlaceholder"
@@ -806,7 +806,7 @@ function onEventBlur(event: FocusEvent): void {
       @open-change="onEventOpenChange"
       @panel-change="onEventPanelChange"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="eventDateTimeValue"
       type="datetime"
       placeholder="请选择日期时间"
@@ -814,7 +814,7 @@ function onEventBlur(event: FocusEvent): void {
       @ok="onEventOk"
       @open-change="onEventOpenChange"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -822,11 +822,11 @@ function onEventBlur(event: FocusEvent): void {
 
 ## 禁用
 
-<Space vertical>
-  <DatePicker disabled v-model:value="disabledValue" placeholder="请选择日期" />
-  <DatePicker disabled v-model:value="disabledMonthValue" type="month" placeholder="请选择月份" />
-  <DatePicker disabled v-model:value="disabledFullRangeValue" type="daterange" :placeholder="rangePlaceholder" />
-</Space>
+<va-space vertical>
+  <va-date-picker disabled v-model:value="disabledValue" placeholder="请选择日期" />
+  <va-date-picker disabled v-model:value="disabledMonthValue" type="month" placeholder="请选择月份" />
+  <va-date-picker disabled v-model:value="disabledFullRangeValue" type="daterange" :placeholder="rangePlaceholder" />
+</va-space>
 
 <br/>
 <br/>
@@ -835,7 +835,7 @@ _范围形态的 `disabled` 可传两段元组逐段禁用，被禁用的段不�
 
 <br/>
 
-<DatePicker
+<va-date-picker
   v-model:value="disabledSideRangeValue"
   type="daterange"
   :disabled="[true, false]"
@@ -860,12 +860,12 @@ const disabledSideRangeValue = ref<[number, number] | null>([
 const rangePlaceholder = ['开始日期', '结束日期']
 </script>
 <template>
-  <Space vertical>
-    <DatePicker disabled v-model:value="disabledValue" placeholder="请选择日期" />
-    <DatePicker disabled v-model:value="disabledMonthValue" type="month" placeholder="请选择月份" />
-    <DatePicker disabled v-model:value="disabledFullRangeValue" type="daterange" :placeholder="rangePlaceholder" />
-  </Space>
-  <DatePicker
+  <va-space vertical>
+    <va-date-picker disabled v-model:value="disabledValue" placeholder="请选择日期" />
+    <va-date-picker disabled v-model:value="disabledMonthValue" type="month" placeholder="请选择月份" />
+    <va-date-picker disabled v-model:value="disabledFullRangeValue" type="daterange" :placeholder="rangePlaceholder" />
+  </va-space>
+  <va-date-picker
     v-model:value="disabledSideRangeValue"
     type="daterange"
     :disabled="[true, false]"
@@ -882,7 +882,7 @@ _`disabledDate` 与 `disabledTime` 分别禁止选择部分日期与时间，`di
 
 <br/>
 
-<DatePicker
+<va-date-picker
   v-model:value="disabledDateTimeValue"
   type="datetime"
   :disabled-date="disabledDateTodayOrBefore"
@@ -896,21 +896,21 @@ _`disabledDate` 与 `disabledTime` 分别禁止选择部分日期与时间，`di
 
 _不可选择今天之后的日期_
 
-<DatePicker v-model:value="beforeTodayValue" :disabled-date="disabledDateBefore" placeholder="请选择日期" />
+<va-date-picker v-model:value="beforeTodayValue" :disabled-date="disabledDateBefore" placeholder="请选择日期" />
 
 <br/>
 <br/>
 
 _只能选择未来七天内的日期_
 
-<DatePicker v-model:value="afterTodayValue" :disabled-date="disabledDateAfter" placeholder="请选择日期" />
+<va-date-picker v-model:value="afterTodayValue" :disabled-date="disabledDateAfter" placeholder="请选择日期" />
 
 <br/>
 <br/>
 
 _日期范围不可选择今天及之前（`disabledDate` 同时作用于两个面板）_
 
-<DatePicker
+<va-date-picker
   v-model:value="disabledRangeValue"
   type="daterange"
   :disabled-date="disabledDateTodayOrBefore"
@@ -922,14 +922,14 @@ _日期范围不可选择今天及之前（`disabledDate` 同时作用于两个�
 
 _不可选择周六与周日_
 
-<DatePicker v-model:value="weekendValue" :disabled-date="disabledWeekendDate" placeholder="请选择日期" />
+<va-date-picker v-model:value="weekendValue" :disabled-date="disabledWeekendDate" placeholder="请选择日期" />
 
 <br/>
 <br/>
 
 _月形态不可选择今天之前的月份（`disabledDate` 的粒度为整月，整月都不可选该格才禁用）_
 
-<DatePicker
+<va-date-picker
   v-model:value="disabledMonthBeforeValue"
   type="month"
   :disabled-date="disabledMonthBefore"
@@ -941,7 +941,7 @@ _月形态不可选择今天之前的月份（`disabledDate` 的粒度为整月�
 
 _用 `time-picker-props` 的 `hideDisabledOptions` 把禁用的时分秒从面板中隐藏（而非置灰），适合禁用项过多的场景_
 
-<DatePicker
+<va-date-picker
   v-model:value="hideDisabledOptionsValue"
   type="datetime"
   :disabled-date="disabledDateTodayOrBefore"
@@ -996,8 +996,8 @@ function disabledDateTimeUnits() {
 }
 </script>
 <template>
-  <Space vertical>
-    <DatePicker
+  <va-space vertical>
+    <va-date-picker
       v-model:value="disabledDateTimeValue"
       type="datetime"
       :disabled-date="disabledDateTodayOrBefore"
@@ -1005,22 +1005,22 @@ function disabledDateTimeUnits() {
       :default-time="defaultTime"
       placeholder="请选择日期时间"
     />
-    <DatePicker v-model:value="beforeTodayValue" :disabled-date="disabledDateBefore" placeholder="请选择日期" />
-    <DatePicker v-model:value="afterTodayValue" :disabled-date="disabledDateAfter" placeholder="请选择日期" />
-    <DatePicker
+    <va-date-picker v-model:value="beforeTodayValue" :disabled-date="disabledDateBefore" placeholder="请选择日期" />
+    <va-date-picker v-model:value="afterTodayValue" :disabled-date="disabledDateAfter" placeholder="请选择日期" />
+    <va-date-picker
       v-model:value="disabledRangeValue"
       type="daterange"
       :disabled-date="disabledDateTodayOrBefore"
       :placeholder="rangePlaceholder"
     />
-    <DatePicker v-model:value="weekendValue" :disabled-date="disabledWeekendDate" placeholder="请选择日期" />
-    <DatePicker
+    <va-date-picker v-model:value="weekendValue" :disabled-date="disabledWeekendDate" placeholder="请选择日期" />
+    <va-date-picker
       v-model:value="disabledMonthBeforeValue"
       type="month"
       :disabled-date="disabledMonthBefore"
       placeholder="请选择月份"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="hideDisabledOptionsValue"
       type="datetime"
       :disabled-date="disabledDateTodayOrBefore"
@@ -1028,7 +1028,7 @@ function disabledDateTimeUnits() {
       :time-picker-props="{ hideDisabledOptions: true }"
       placeholder="请选择日期时间"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -1040,7 +1040,7 @@ _用 `calendarChange` 记录草稿区间、用 `disabledDate` 读草稿收窄可
 
 <br/>
 
-<DatePicker
+<va-date-picker
   v-model:value="sevenDaysValue"
   type="daterange"
   :disabled-date="disabledSevenDaysDate"
@@ -1080,7 +1080,7 @@ function onSevenDaysOpenChange(open: boolean): void {
 }
 </script>
 <template>
-  <DatePicker
+  <va-date-picker
     v-model:value="sevenDaysValue"
     type="daterange"
     :disabled-date="disabledSevenDaysDate"
@@ -1099,21 +1099,21 @@ _用 `presets` 预设常用日期与区间，点击即填入并收起；值可�
 
 <br/>
 
-<Space vertical>
-  <DatePicker v-model:value="presetValue" :presets="datePresets" placeholder="请选择日期" />
-  <DatePicker
+<va-space vertical>
+  <va-date-picker v-model:value="presetValue" :presets="datePresets" placeholder="请选择日期" />
+  <va-date-picker
     v-model:value="presetRangeValue"
     type="daterange"
     :presets="rangePresets"
     :placeholder="rangePlaceholder"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="presetMonthRangeValue"
     type="monthrange"
     :presets="monthRangePresets"
     :placeholder="monthRangePlaceholder"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="presetDateTimeRangeValue"
     type="datetimerange"
     format="yyyy/MM/dd HH:mm:ss"
@@ -1121,7 +1121,7 @@ _用 `presets` 预设常用日期与区间，点击即填入并收起；值可�
     :presets="rangePresets"
     :placeholder="rangePlaceholder"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -1165,21 +1165,21 @@ const monthRangePresets: NonNullable<DatePickerProps['presets']> = [
 ]
 </script>
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="presetValue" :presets="datePresets" placeholder="请选择日期" />
-    <DatePicker
+  <va-space vertical>
+    <va-date-picker v-model:value="presetValue" :presets="datePresets" placeholder="请选择日期" />
+    <va-date-picker
       v-model:value="presetRangeValue"
       type="daterange"
       :presets="rangePresets"
       :placeholder="rangePlaceholder"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="presetMonthRangeValue"
       type="monthrange"
       :presets="monthRangePresets"
       :placeholder="monthRangePlaceholder"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="presetDateTimeRangeValue"
       type="datetimerange"
       format="yyyy/MM/dd HH:mm:ss"
@@ -1187,7 +1187,7 @@ const monthRangePresets: NonNullable<DatePickerProps['presets']> = [
       :presets="rangePresets"
       :placeholder="rangePlaceholder"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -1199,65 +1199,65 @@ _用 `renderExtraFooter` 在面板底部追加额外内容，渲染在「今天�
 
 <br/>
 
-<Space vertical>
-  <DatePicker placeholder="请选择日期">
+<va-space vertical>
+  <va-date-picker placeholder="请选择日期">
     <template #renderExtraFooter>
       <span>extra footer</span>
     </template>
-  </DatePicker>
-  <DatePicker type="datetime" placeholder="请选择日期时间">
+  </va-date-picker>
+  <va-date-picker type="datetime" placeholder="请选择日期时间">
     <template #renderExtraFooter>
       <span>extra footer</span>
     </template>
-  </DatePicker>
-  <DatePicker type="daterange" :placeholder="rangePlaceholder">
+  </va-date-picker>
+  <va-date-picker type="daterange" :placeholder="rangePlaceholder">
     <template #renderExtraFooter>
       <span>extra footer</span>
     </template>
-  </DatePicker>
-  <DatePicker type="datetimerange" :placeholder="rangePlaceholder">
+  </va-date-picker>
+  <va-date-picker type="datetimerange" :placeholder="rangePlaceholder">
     <template #renderExtraFooter>
       <span>extra footer</span>
     </template>
-  </DatePicker>
-  <DatePicker type="month" placeholder="请选择月份">
+  </va-date-picker>
+  <va-date-picker type="month" placeholder="请选择月份">
     <template #renderExtraFooter>
       <span>extra footer</span>
     </template>
-  </DatePicker>
-</Space>
+  </va-date-picker>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space vertical>
-    <DatePicker placeholder="请选择日期">
+  <va-space vertical>
+    <va-date-picker placeholder="请选择日期">
       <template #renderExtraFooter>
         <span>extra footer</span>
       </template>
-    </DatePicker>
-    <DatePicker type="datetime" placeholder="请选择日期时间">
+    </va-date-picker>
+    <va-date-picker type="datetime" placeholder="请选择日期时间">
       <template #renderExtraFooter>
         <span>extra footer</span>
       </template>
-    </DatePicker>
-    <DatePicker type="daterange" :placeholder="rangePlaceholder">
+    </va-date-picker>
+    <va-date-picker type="daterange" :placeholder="rangePlaceholder">
       <template #renderExtraFooter>
         <span>extra footer</span>
       </template>
-    </DatePicker>
-    <DatePicker type="datetimerange" :placeholder="rangePlaceholder">
+    </va-date-picker>
+    <va-date-picker type="datetimerange" :placeholder="rangePlaceholder">
       <template #renderExtraFooter>
         <span>extra footer</span>
       </template>
-    </DatePicker>
-    <DatePicker type="month" placeholder="请选择月份">
+    </va-date-picker>
+    <va-date-picker type="month" placeholder="请选择月份">
       <template #renderExtraFooter>
         <span>extra footer</span>
       </template>
-    </DatePicker>
-  </Space>
+    </va-date-picker>
+  </va-space>
 </template>
 <script setup lang="ts">
 const rangePlaceholder: [string, string] = ['开始日期', '结束日期']
@@ -1268,18 +1268,18 @@ const rangePlaceholder: [string, string] = ['开始日期', '结束日期']
 
 ## 三种大小
 
-<Space vertical>
-  <RadioGroup v-model:value="sizeValue" :options="sizeOptions" button button-style="solid" />
-  <DatePicker v-model:value="sizeCaseValue" :size="sizeValue" placeholder="请选择日期" />
-  <DatePicker v-model:value="sizeMonthValue" type="month" :size="sizeValue" placeholder="请选择月份" />
-  <DatePicker
+<va-space vertical>
+  <va-radio-group v-model:value="sizeValue" :options="sizeOptions" button button-style="solid" />
+  <va-date-picker v-model:value="sizeCaseValue" :size="sizeValue" placeholder="请选择日期" />
+  <va-date-picker v-model:value="sizeMonthValue" type="month" :size="sizeValue" placeholder="请选择月份" />
+  <va-date-picker
     v-model:value="sizeRangeValue"
     type="daterange"
     :size="sizeValue"
     :placeholder="rangePlaceholder"
   />
-  <DatePicker v-model:value="sizeWeekValue" type="week" :size="sizeValue" placeholder="请选择周" />
-</Space>
+  <va-date-picker v-model:value="sizeWeekValue" type="week" :size="sizeValue" placeholder="请选择周" />
+</va-space>
 
 ::: details Show Code
 
@@ -1300,18 +1300,18 @@ const sizeOptions: Array<{ label: string; value: NonNullable<DatePickerProps['si
 ]
 </script>
 <template>
-  <Space vertical>
-    <RadioGroup v-model:value="sizeValue" :options="sizeOptions" button button-style="solid" />
-    <DatePicker v-model:value="sizeCaseValue" :size="sizeValue" placeholder="请选择日期" />
-    <DatePicker v-model:value="sizeMonthValue" type="month" :size="sizeValue" placeholder="请选择月份" />
-    <DatePicker
+  <va-space vertical>
+    <va-radio-group v-model:value="sizeValue" :options="sizeOptions" button button-style="solid" />
+    <va-date-picker v-model:value="sizeCaseValue" :size="sizeValue" placeholder="请选择日期" />
+    <va-date-picker v-model:value="sizeMonthValue" type="month" :size="sizeValue" placeholder="请选择月份" />
+    <va-date-picker
       v-model:value="sizeRangeValue"
       type="daterange"
       :size="sizeValue"
       :placeholder="rangePlaceholder"
     />
-    <DatePicker v-model:value="sizeWeekValue" type="week" :size="sizeValue" placeholder="请选择周" />
-  </Space>
+    <va-date-picker v-model:value="sizeWeekValue" type="week" :size="sizeValue" placeholder="请选择周" />
+  </va-space>
 </template>
 ```
 
@@ -1323,35 +1323,35 @@ _用 `dateRender` 自定义日期单元格的内容与样式，入参 `current` 
 
 <br/>
 
-<Space vertical>
-  <DatePicker v-model:value="dateRenderValue" placeholder="请选择日期">
+<va-space vertical>
+  <va-date-picker v-model:value="dateRenderValue" placeholder="请选择日期">
     <template #dateRender="{ current }">
       <div :style="firstDayCellStyle(getDate(current))">{{ getDate(current) }}</div>
     </template>
-  </DatePicker>
-  <DatePicker v-model:value="dateRenderRangeValue" type="daterange" :placeholder="rangePlaceholder">
+  </va-date-picker>
+  <va-date-picker v-model:value="dateRenderRangeValue" type="daterange" :placeholder="rangePlaceholder">
     <template #dateRender="{ current }">
       <div :style="firstDayCellStyle(getDate(current))">{{ getDate(current) }}</div>
     </template>
-  </DatePicker>
-</Space>
+  </va-date-picker>
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="dateRenderValue" placeholder="请选择日期">
+  <va-space vertical>
+    <va-date-picker v-model:value="dateRenderValue" placeholder="请选择日期">
       <template #dateRender="{ current }">
         <div :style="firstDayCellStyle(getDate(current))">{{ getDate(current) }}</div>
       </template>
-    </DatePicker>
-    <DatePicker v-model:value="dateRenderRangeValue" type="daterange" :placeholder="rangePlaceholder">
+    </va-date-picker>
+    <va-date-picker v-model:value="dateRenderRangeValue" type="daterange" :placeholder="rangePlaceholder">
       <template #dateRender="{ current }">
         <div :style="firstDayCellStyle(getDate(current))">{{ getDate(current) }}</div>
       </template>
-    </DatePicker>
-  </Space>
+    </va-date-picker>
+  </va-space>
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -1376,8 +1376,8 @@ _用两个独立的选择器组合出范围选择：`disabledDate` 按整日互�
 
 <br/>
 
-<Space vertical>
-  <DatePicker
+<va-space vertical>
+  <va-date-picker
     v-model:value="startValue"
     type="datetime"
     :disabled-date="disabledStartDate"
@@ -1385,7 +1385,7 @@ _用两个独立的选择器组合出范围选择：`disabledDate` 按整日互�
     placeholder="开始日期"
     @open-change="onStartOpenChange"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="endValue"
     v-model:open="endOpen"
     type="datetime"
@@ -1393,7 +1393,7 @@ _用两个独立的选择器组合出范围选择：`disabledDate` 按整日互�
     :disabled-time="disabledEndTime"
     placeholder="结束日期"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -1471,8 +1471,8 @@ function onStartOpenChange(open: boolean): void {
 }
 </script>
 <template>
-  <Space vertical>
-    <DatePicker
+  <va-space vertical>
+    <va-date-picker
       v-model:value="startValue"
       type="datetime"
       :disabled-date="disabledStartDate"
@@ -1480,7 +1480,7 @@ function onStartOpenChange(open: boolean): void {
       placeholder="开始日期"
       @open-change="onStartOpenChange"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="endValue"
       v-model:open="endOpen"
       type="datetime"
@@ -1488,7 +1488,7 @@ function onStartOpenChange(open: boolean): void {
       :disabled-time="disabledEndTime"
       placeholder="结束日期"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -1496,7 +1496,7 @@ function onStartOpenChange(open: boolean): void {
 
 ## 后缀图标
 
-<DatePicker v-model:value="suffixValue" placeholder="请选择日期">
+<va-date-picker v-model:value="suffixValue" placeholder="请选择日期">
   <template #suffixIcon>
     <svg
       width="1em"
@@ -1514,7 +1514,7 @@ function onStartOpenChange(open: boolean): void {
       />
     </svg>
   </template>
-</DatePicker>
+</va-date-picker>
 
 ::: details Show Code
 
@@ -1524,7 +1524,7 @@ import { ref } from 'vue'
 const suffixValue = ref<number | null>(null)
 </script>
 <template>
-  <DatePicker v-model:value="suffixValue" placeholder="请选择日期">
+  <va-date-picker v-model:value="suffixValue" placeholder="请选择日期">
     <template #suffixIcon>
       <svg width="1em" height="1em" viewBox="0 0 1024 1024" fill="currentColor" focusable="false" aria-hidden="true">
         <path
@@ -1535,7 +1535,7 @@ const suffixValue = ref<number | null>(null)
         />
       </svg>
     </template>
-  </DatePicker>
+  </va-date-picker>
 </template>
 ```
 
@@ -1543,12 +1543,12 @@ const suffixValue = ref<number | null>(null)
 
 ## 自定义状态
 
-<Space vertical>
-  <DatePicker v-model:value="errorValue" status="error" placeholder="请选择日期" />
-  <DatePicker v-model:value="warningValue" status="warning" placeholder="请选择日期" />
-  <DatePicker v-model:value="errorRangeValue" type="daterange" status="error" :placeholder="rangePlaceholder" />
-  <DatePicker v-model:value="warningRangeValue" type="daterange" status="warning" :placeholder="rangePlaceholder" />
-</Space>
+<va-space vertical>
+  <va-date-picker v-model:value="errorValue" status="error" placeholder="请选择日期" />
+  <va-date-picker v-model:value="warningValue" status="warning" placeholder="请选择日期" />
+  <va-date-picker v-model:value="errorRangeValue" type="daterange" status="error" :placeholder="rangePlaceholder" />
+  <va-date-picker v-model:value="warningRangeValue" type="daterange" status="warning" :placeholder="rangePlaceholder" />
+</va-space>
 
 ::: details Show Code
 
@@ -1562,12 +1562,12 @@ const warningRangeValue = ref<[number, number] | null>(null)
 const rangePlaceholder: [string, string] = ['开始日期', '结束日期']
 </script>
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="errorValue" status="error" placeholder="请选择日期" />
-    <DatePicker v-model:value="warningValue" status="warning" placeholder="请选择日期" />
-    <DatePicker v-model:value="errorRangeValue" type="daterange" status="error" :placeholder="rangePlaceholder" />
-    <DatePicker v-model:value="warningRangeValue" type="daterange" status="warning" :placeholder="rangePlaceholder" />
-  </Space>
+  <va-space vertical>
+    <va-date-picker v-model:value="errorValue" status="error" placeholder="请选择日期" />
+    <va-date-picker v-model:value="warningValue" status="warning" placeholder="请选择日期" />
+    <va-date-picker v-model:value="errorRangeValue" type="daterange" status="error" :placeholder="rangePlaceholder" />
+    <va-date-picker v-model:value="warningRangeValue" type="daterange" status="warning" :placeholder="rangePlaceholder" />
+  </va-space>
 </template>
 ```
 
@@ -1575,43 +1575,43 @@ const rangePlaceholder: [string, string] = ['开始日期', '结束日期']
 
 ## 无边框
 
-<Space vertical>
-  <DatePicker v-model:value="borderlessValue" :bordered="false" placeholder="请选择日期" />
-  <DatePicker v-model:value="borderlessWeekValue" type="week" :bordered="false" placeholder="请选择周" />
-  <DatePicker v-model:value="borderlessMonthValue" type="month" :bordered="false" placeholder="请选择月份" />
-  <DatePicker v-model:value="borderlessQuarterValue" type="quarter" :bordered="false" placeholder="请选择季度" />
-  <DatePicker v-model:value="borderlessYearValue" type="year" :bordered="false" placeholder="请选择年份" />
-  <DatePicker
+<va-space vertical>
+  <va-date-picker v-model:value="borderlessValue" :bordered="false" placeholder="请选择日期" />
+  <va-date-picker v-model:value="borderlessWeekValue" type="week" :bordered="false" placeholder="请选择周" />
+  <va-date-picker v-model:value="borderlessMonthValue" type="month" :bordered="false" placeholder="请选择月份" />
+  <va-date-picker v-model:value="borderlessQuarterValue" type="quarter" :bordered="false" placeholder="请选择季度" />
+  <va-date-picker v-model:value="borderlessYearValue" type="year" :bordered="false" placeholder="请选择年份" />
+  <va-date-picker
     v-model:value="borderlessDateRangeValue"
     type="daterange"
     :bordered="false"
     :placeholder="rangePlaceholder"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="borderlessWeekRangeValue"
     type="weekrange"
     :bordered="false"
     :placeholder="weekRangePlaceholder"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="borderlessMonthRangeValue"
     type="monthrange"
     :bordered="false"
     :placeholder="monthRangePlaceholder"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="borderlessQuarterRangeValue"
     type="quarterrange"
     :bordered="false"
     :placeholder="quarterRangePlaceholder"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="borderlessYearRangeValue"
     type="yearrange"
     :bordered="false"
     :placeholder="yearRangePlaceholder"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -1636,43 +1636,43 @@ const quarterRangePlaceholder: [string, string] = ['开始季度', '结束季度
 const yearRangePlaceholder: [string, string] = ['开始年份', '结束年份']
 </script>
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="borderlessValue" :bordered="false" placeholder="请选择日期" />
-    <DatePicker v-model:value="borderlessWeekValue" type="week" :bordered="false" placeholder="请选择周" />
-    <DatePicker v-model:value="borderlessMonthValue" type="month" :bordered="false" placeholder="请选择月份" />
-    <DatePicker v-model:value="borderlessQuarterValue" type="quarter" :bordered="false" placeholder="请选择季度" />
-    <DatePicker v-model:value="borderlessYearValue" type="year" :bordered="false" placeholder="请选择年份" />
-    <DatePicker
+  <va-space vertical>
+    <va-date-picker v-model:value="borderlessValue" :bordered="false" placeholder="请选择日期" />
+    <va-date-picker v-model:value="borderlessWeekValue" type="week" :bordered="false" placeholder="请选择周" />
+    <va-date-picker v-model:value="borderlessMonthValue" type="month" :bordered="false" placeholder="请选择月份" />
+    <va-date-picker v-model:value="borderlessQuarterValue" type="quarter" :bordered="false" placeholder="请选择季度" />
+    <va-date-picker v-model:value="borderlessYearValue" type="year" :bordered="false" placeholder="请选择年份" />
+    <va-date-picker
       v-model:value="borderlessDateRangeValue"
       type="daterange"
       :bordered="false"
       :placeholder="rangePlaceholder"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="borderlessWeekRangeValue"
       type="weekrange"
       :bordered="false"
       :placeholder="weekRangePlaceholder"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="borderlessMonthRangeValue"
       type="monthrange"
       :bordered="false"
       :placeholder="monthRangePlaceholder"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="borderlessQuarterRangeValue"
       type="quarterrange"
       :bordered="false"
       :placeholder="quarterRangePlaceholder"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="borderlessYearRangeValue"
       type="yearrange"
       :bordered="false"
       :placeholder="yearRangePlaceholder"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -1680,24 +1680,24 @@ const yearRangePlaceholder: [string, string] = ['开始年份', '结束年份']
 
 ## 弹出位置
 
-<Space>
-  <DatePicker v-model:value="placementBottomLeftValue" placement="bottomLeft" placeholder="左下" />
-  <DatePicker v-model:value="placementBottomRightValue" placement="bottomRight" placeholder="右下" />
-  <DatePicker v-model:value="placementTopLeftValue" placement="topLeft" placeholder="左上" />
-  <DatePicker v-model:value="placementTopRightValue" placement="topRight" placeholder="右上" />
-  <DatePicker
+<va-space>
+  <va-date-picker v-model:value="placementBottomLeftValue" placement="bottomLeft" placeholder="左下" />
+  <va-date-picker v-model:value="placementBottomRightValue" placement="bottomRight" placeholder="右下" />
+  <va-date-picker v-model:value="placementTopLeftValue" placement="topLeft" placeholder="左上" />
+  <va-date-picker v-model:value="placementTopRightValue" placement="topRight" placeholder="右上" />
+  <va-date-picker
     v-model:value="placementRangeBottomLeftValue"
     type="daterange"
     placement="bottomLeft"
     :placeholder="rangePlaceholder"
   />
-  <DatePicker
+  <va-date-picker
     v-model:value="placementRangeTopLeftValue"
     type="daterange"
     placement="topLeft"
     :placeholder="rangePlaceholder"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -1713,24 +1713,24 @@ const rangeTopLeftValue = ref<[number, number] | null>(null)
 const rangePlaceholder = ['开始日期', '结束日期']
 </script>
 <template>
-  <Space>
-    <DatePicker v-model:value="bottomLeftValue" placement="bottomLeft" placeholder="左下" />
-    <DatePicker v-model:value="bottomRightValue" placement="bottomRight" placeholder="右下" />
-    <DatePicker v-model:value="topLeftValue" placement="topLeft" placeholder="左上" />
-    <DatePicker v-model:value="topRightValue" placement="topRight" placeholder="右上" />
-    <DatePicker
+  <va-space>
+    <va-date-picker v-model:value="bottomLeftValue" placement="bottomLeft" placeholder="左下" />
+    <va-date-picker v-model:value="bottomRightValue" placement="bottomRight" placeholder="右下" />
+    <va-date-picker v-model:value="topLeftValue" placement="topLeft" placeholder="左上" />
+    <va-date-picker v-model:value="topRightValue" placement="topRight" placeholder="右上" />
+    <va-date-picker
       v-model:value="rangeBottomLeftValue"
       type="daterange"
       placement="bottomLeft"
       :placeholder="rangePlaceholder"
     />
-    <DatePicker
+    <va-date-picker
       v-model:value="rangeTopLeftValue"
       type="daterange"
       placement="topLeft"
       :placeholder="rangePlaceholder"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -1742,11 +1742,11 @@ _面板收起时按 `Enter` 展开，展开后按 `Tab` 把键盘交给面板，
 
 <br/>
 
-<Space vertical>
-  <DatePicker v-model:value="keyboardValue" placeholder="请选择日期" />
-  <DatePicker v-model:value="keyboardRangeValue" type="daterange" :placeholder="rangePlaceholder" />
-  <DatePicker v-model:value="keyboardDateTimeValue" type="datetime" placeholder="请选择日期时间" />
-</Space>
+<va-space vertical>
+  <va-date-picker v-model:value="keyboardValue" placeholder="请选择日期" />
+  <va-date-picker v-model:value="keyboardRangeValue" type="daterange" :placeholder="rangePlaceholder" />
+  <va-date-picker v-model:value="keyboardDateTimeValue" type="datetime" placeholder="请选择日期时间" />
+</va-space>
 
 ::: details Show Code
 
@@ -1759,11 +1759,11 @@ const keyboardDateTimeValue = ref<number | null>(null)
 const rangePlaceholder = ['开始日期', '结束日期']
 </script>
 <template>
-  <Space vertical>
-    <DatePicker v-model:value="keyboardValue" placeholder="请选择日期" />
-    <DatePicker v-model:value="keyboardRangeValue" type="daterange" :placeholder="rangePlaceholder" />
-    <DatePicker v-model:value="keyboardDateTimeValue" type="datetime" placeholder="请选择日期时间" />
-  </Space>
+  <va-space vertical>
+    <va-date-picker v-model:value="keyboardValue" placeholder="请选择日期" />
+    <va-date-picker v-model:value="keyboardRangeValue" type="daterange" :placeholder="rangePlaceholder" />
+    <va-date-picker v-model:value="keyboardDateTimeValue" type="datetime" placeholder="请选择日期时间" />
+  </va-space>
 </template>
 ```
 
@@ -1775,7 +1775,7 @@ _`defaultTime` 指定空草稿时的默认时分秒，范围形态可传两段�
 
 <br/>
 
-<DatePicker
+<va-date-picker
   v-model:value="defaultTimeRangeValue"
   type="datetimerange"
   :default-time="rangeDefaultTime"
@@ -1793,7 +1793,7 @@ const rangeDefaultTime = [startOfDay(new Date()).getTime(), endOfDay(new Date())
 const rangePlaceholder = ['开始日期', '结束日期']
 </script>
 <template>
-  <DatePicker
+  <va-date-picker
     v-model:value="defaultTimeRangeValue"
     type="datetimerange"
     :default-time="rangeDefaultTime"
@@ -1812,10 +1812,10 @@ const rangePlaceholder = ['开始日期', '结束日期']
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| value <Tag color="cyan">v-model</Tag> | 双向绑定值，毫秒时间戳；范围形态为两段元组，某段可为 `null`；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值，缺省无选中值） | number &#124; [number &#124; null, number &#124; null] &#124; null | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 双向绑定值，毫秒时间戳；范围形态为两段元组，某段可为 `null`；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值，缺省无选中值） | number &#124; [number &#124; null, number &#124; null] &#124; null | undefined |
 | defaultValue | 非受控初始值，未绑 `v-model:value` 时生效；与面板初始日期 `defaultPickerValue`、默认时分秒 `defaultTime` 不同，本字段决定选中值本身 | number &#124; [number &#124; null, number &#124; null] &#124; null | undefined |
-| open <Tag color="cyan">v-model</Tag> | 面板是否展开；传入即受控，内部触发只经 `update:open` / `openChange` 上报（不传时由组件内部维护，缺省收起） | boolean | undefined |
-| formattedValue <Tag color="cyan">v-model</Tag> | 字符串轨道的双向绑定值，传入时以它为准（受控）；显示格式由 `format` / `valueFormat` 决定 | string &#124; [string, string] &#124; null | undefined |
+| open <va-tag color="cyan">v-model</va-tag> | 面板是否展开；传入即受控，内部触发只经 `update:open` / `openChange` 上报（不传时由组件内部维护，缺省收起） | boolean | undefined |
+| formattedValue <va-tag color="cyan">v-model</va-tag> | 字符串轨道的双向绑定值，传入时以它为准（受控）；显示格式由 `format` / `valueFormat` 决定 | string &#124; [string, string] &#124; null | undefined |
 | type | 选择形态 | [DatePickerType](#datepickertype-type) | 'date' |
 | format | 日期展示格式，未传时按 [DefaultFormat](#defaultformat-value)，参考 [format](https://date-fns.org/v4.1.0/docs/format) | string | undefined |
 | valueFormat | 绑定值格式，默认与 `format` 相同 | string | undefined |

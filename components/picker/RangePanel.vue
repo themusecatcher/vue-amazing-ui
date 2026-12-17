@@ -229,16 +229,16 @@ function handleKeydown(event: KeyboardEvent): boolean {
 defineExpose({ handleKeydown })
 </script>
 <template>
-  <PickerPanel class="picker-range-panel-layout" :show-footer="showFooter" :extra-footer="panelExtraFooter">
+  <PickerPanel class="va-picker-range-panel-layout" :show-footer="showFooter" :extra-footer="panelExtraFooter">
     <template #presets>
       <slot name="presets" />
     </template>
-    <div class="picker-range-panels">
+    <div class="va-picker-range-panels">
       <!-- 日期时间范围：单个日期时间面板，激活段由宿主按下划线所在段切换 -->
       <DatetimePanel
         v-if="datetime"
         ref="datetimePanelRef"
-        class="picker-range-panel picker-datetime-panel"
+        class="va-picker-range-panel va-picker-datetime-panel"
         :active-section="activeSection"
         :value="activeValue"
         :format="format"
@@ -267,7 +267,7 @@ defineExpose({ handleKeydown })
         <DatePanel
           v-if="startPanelVisible"
           ref="startPanelRef"
-          class="picker-range-panel"
+          class="va-picker-range-panel"
           :panel-value="viewDate"
           :base-mode="baseMode"
           :start-day-of-week="startDayOfWeek"
@@ -289,7 +289,7 @@ defineExpose({ handleKeydown })
         <DatePanel
           v-if="endPanelVisible"
           ref="endPanelRef"
-          class="picker-range-panel"
+          class="va-picker-range-panel"
           :panel-value="endViewDate"
           :base-mode="baseMode"
           :start-day-of-week="startDayOfWeek"
@@ -315,14 +315,14 @@ defineExpose({ handleKeydown })
     </template>
   </PickerPanel>
 </template>
-<style lang="less" scoped>
-.picker-panel.picker-range-panel-layout {
+<style lang="less">
+.va-picker-panel.va-picker-range-panel-layout {
   width: auto;
 }
-.picker-range-panels {
+.va-picker-range-panels {
   display: flex;
 }
-.picker-range-panel.picker-panel {
+.va-picker-range-panel.va-picker-panel {
   border-radius: 0;
   box-shadow: none;
   overflow: visible;

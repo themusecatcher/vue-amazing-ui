@@ -251,13 +251,13 @@ function onStop(e: Event) {
 
 ## 基本使用
 
-<Flex justify="space-between">
+<va-flex justify="space-between">
   <div class="scroll-container" ref="scrollRef" >
     <div class="scroll-content">
       <div class="inside-content">Scroll Me</div>
     </div>
   </div>
-  <Card title="滚动位置及状态" :width="360" :body-style="{ fontSize: '16px' }">
+  <va-card title="滚动位置及状态" :width="360" :body-style="{ fontSize: '16px' }">
     <p>水平滚动距离：{{ x }}</p>
     <p>垂直滚动距离：{{ y }}</p>
     <p>水平最大可滚动距离：{{ maxX }}</p>
@@ -266,8 +266,8 @@ function onStop(e: Event) {
     <p>滚动方向：{{ direction ?? '—' }}</p>
     <p>是否已到最左 / 最右：{{ atLeft }} / {{ atRight }}</p>
     <p>是否已到顶部 / 底部：{{ atTop }} / {{ atBottom }}</p>
-  </Card>
-</Flex>
+  </va-card>
+</va-flex>
 
 <style lang="less" scoped>
 .scroll-container {
@@ -312,13 +312,13 @@ function onStop(e: Event) {
 }
 </script>
 <template>
-  <Flex justify="space-between">
+  <va-flex justify="space-between">
     <div class="scroll-container" ref="scrollRef">
       <div class="scroll-content">
         <div class="inside-content">Scroll Me</div>
       </div>
     </div>
-    <Card title="滚动位置及状态" :width="360" :body-style="{ fontSize: '16px' }">
+    <va-card title="滚动位置及状态" :width="360" :body-style="{ fontSize: '16px' }">
       <p>水平滚动距离：{{ x }}</p>
       <p>垂直滚动距离：{{ y }}</p>
       <p>水平最大可滚动距离：{{ maxX }}</p>
@@ -327,8 +327,8 @@ function onStop(e: Event) {
       <p>滚动方向：{{ direction ?? '—' }}</p>
       <p>是否已到最左 / 最右：{{ atLeft }} / {{ atRight }}</p>
       <p>是否已到顶部 / 底部：{{ atTop }} / {{ atBottom }}</p>
-    </Card>
-  </Flex>
+    </va-card>
+  </va-flex>
 </template>
 <style lang="less" scoped>
 .scroll-container {

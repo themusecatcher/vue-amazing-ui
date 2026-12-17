@@ -181,12 +181,12 @@ function onUploadFailRequest(file: File): Promise<UploadFileType> {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Upload v-model:fileList="basicFiles" @drop="onDrop" @change="onChange" @preview="onPreview" />
+    <va-upload v-model:fileList="basicFiles" @drop="onDrop" @change="onChange" @preview="onPreview" />
     <h2 class="mt30 mb10">非受控模式</h2>
     <p class="mb10"
       >不传 <code>v-model:fileList</code>，用 <code>defaultFileList</code> 预填文件列表；继续上传、删除照常生效</p
     >
-    <Upload
+    <va-upload
       :default-file-list="[
         {
           name: '1.jpg',
@@ -196,52 +196,52 @@ function onUploadFailRequest(file: File): Promise<UploadFileType> {
     />
     <h2 class="mt30 mb10">禁用</h2>
     <p class="mb10">只能预览，不能删除和上传</p>
-    <Upload disabled v-model:fileList="disabledFileList" />
+    <va-upload disabled v-model:fileList="disabledFileList" />
     <h2 class="mt30 mb10">限制数量</h2>
     <p class="mb10">
       通过 <code>maxCount</code> 限制上传数量；当为
       <code>1</code> 时占满后仍显示上传入口，再次上传即替换当前文件（示例已预置 1 个文件）
     </p>
-    <Space vertical>
-      <Upload :max-count="1" tip="maxCount: 1" v-model:fileList="singleFile" />
-      <Upload :max-count="3" tip="maxCount: 3" v-model:fileList="limitFileList" />
-    </Space>
+    <va-space vertical>
+      <va-upload :max-count="1" tip="maxCount: 1" v-model:fileList="singleFile" />
+      <va-upload :max-count="3" tip="maxCount: 3" v-model:fileList="limitFileList" />
+    </va-space>
     <h2 class="mt30 mb10">多文件上传</h2>
     <p class="mb10">可一次选择多个文件进行上传</p>
-    <Upload multiple v-model:fileList="multipleFiles" />
+    <va-upload multiple v-model:fileList="multipleFiles" />
     <h2 class="mt30 mb10">拖拽上传</h2>
     <p class="mb10">
       <code>draggable</code> 默认开启，把文件拖入上传框即可上传；拖拽路径与点选共用 <code>multiple</code> /
       <code>accept</code> 约束，类型不符的文件经 <code>reject</code> 回传
     </p>
-    <Upload accept="image/*" tip="拖拽图片到此" v-model:fileList="dragList" @drop="onDrop" @reject="onReject" />
+    <va-upload accept="image/*" tip="拖拽图片到此" v-model:fileList="dragList" @drop="onDrop" @reject="onReject" />
     <h2 class="mt30 mb10">自定义样式布局</h2>
     <p class="mb10">缩略图等比覆盖；上传描述文字使用：上传</p>
-    <Upload tip="上传" fit="cover" v-model:fileList="customStyleFileList" />
+    <va-upload tip="上传" fit="cover" v-model:fileList="customStyleFileList" />
     <p class="mt30 mb10">排列间距使用：<code>'middle'</code>；自定义上传 <code>uploading</code> 动画样式</p>
-    <Upload
+    <va-upload
       :space-props="{ gap: 'middle' }"
       :spin-props="{ indicator: 'dot-wheel', color: '#ff6900', tip: '上传中...' }"
       v-model:fileList="customStyleFileList"
     />
     <h2 class="mt30 mb10">操作完成的消息提示</h2>
     <p class="mb10">全局提示由使用方监听 <code>@success</code> / <code>@remove</code> / <code>@error</code> 后调用</p>
-    <Space vertical>
-      <Upload v-model:fileList="messageFileList" @success="onSuccess" @remove="onRemove" />
-      <Upload
+    <va-space vertical>
+      <va-upload v-model:fileList="messageFileList" @success="onSuccess" @remove="onRemove" />
+      <va-upload
         upload-mode="custom"
         :custom-request="onUploadFailRequest"
         v-model:fileList="messageFileList"
         @error="onError"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">上传文件校验</h2>
     <p class="mb10">
       上传文件最大 <code>500KB</code>；同时限定文件类型（拖拽路径的类型过滤与
       <code>reject</code> 回传见「拖拽上传」一节）
     </p>
-    <Space vertical>
-      <Upload
+    <va-space vertical>
+      <va-upload
         accept="image/*"
         tip="Only Image"
         :before-upload="onBeforeImageUpload"
@@ -249,7 +249,7 @@ function onUploadFailRequest(file: File): Promise<UploadFileType> {
         @change="onChange"
         @remove="onRemove"
       />
-      <Upload
+      <va-upload
         accept="application/pdf"
         tip="Only PDF"
         :before-upload="onBeforePdfUpload"
@@ -257,9 +257,9 @@ function onUploadFailRequest(file: File): Promise<UploadFileType> {
         @change="onChange"
         @remove="onRemove"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">自定义上传行为</h2>
-    <Upload
+    <va-upload
       multiple
       upload-mode="custom"
       :custom-request="onCustomRequest"
@@ -270,7 +270,7 @@ function onUploadFailRequest(file: File): Promise<UploadFileType> {
       @error="onError"
     />
     <h2 class="mt30 mb10">自定义分片上传</h2>
-    <Upload
+    <va-upload
       upload-mode="custom"
       :custom-request="onCustomSliceUpload"
       v-model:fileList="chunkFileList"

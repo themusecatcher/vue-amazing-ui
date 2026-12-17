@@ -184,7 +184,7 @@ const wrapperStyle = computed(() => {
     props.width === undefined ? undefined : typeof props.width === 'number' ? `${props.width}px` : props.width
   return { ...themeVars.value, '--timepicker-width': width ?? 'auto' } as CSSProperties
 })
-const mergedPanelClass = computed(() => ['timepicker-panel-container', props.panelClass].filter(Boolean).join(' '))
+const mergedPanelClass = computed(() => ['va-timepicker-panel-container', props.panelClass].filter(Boolean).join(' '))
 // 展示格式：未指定时按 12 小时制开关取默认值
 const mergedFormat = computed(() => props.format ?? (props.use12Hours ? DEFAULT_12_HOURS_FORMAT : DEFAULT_FORMAT))
 // 展示与回写共用的格式：`valueFormat` 优先，未指定时跟随展示格式
@@ -330,7 +330,7 @@ const showRangeArrow = computed(() => {
 // 浮层与触发器的间距：范围形态额外预留箭头所在的那一段空白
 const popupOffset = computed(() => (isRange.value ? RANGE_POPUP_OFFSET : POPUP_OFFSET))
 // 面板过渡：仅给 name，类名走 Vue 默认派生（-enter-from/-enter-active/…），缩放原点由 <Popup> 按方位写入
-const panelTransitionProps: TransitionProps = { name: 'timepicker-zoom' }
+const panelTransitionProps: TransitionProps = { name: 'va-timepicker-zoom' }
 /**
  * 点击触发器只负责展开（展开态点击不收起，收起由外部点击 / Esc / 提交触发）：
  * 按落点确定本次会话的激活段（点终点段即激活终点段），并把焦点移到该段输入框
@@ -521,7 +521,7 @@ defineExpose({ focus, blur })
 <template>
   <div
     ref="wrapperRef"
-    class="timepicker-wrap"
+    class="va-timepicker-wrap"
     :style="wrapperStyle"
     @keydown.capture="onWrapperKeydownCapture"
     @keydown="onWrapperKeydown"
@@ -585,7 +585,7 @@ defineExpose({ focus, blur })
       @keydown.esc="onEscKeydown"
       @outside-click="requestOpen(false)"
     >
-      <PickerPanel class="timepicker-panel" show-footer :extra-footer="mergedExtraFooter">
+      <PickerPanel class="va-timepicker-panel" show-footer :extra-footer="mergedExtraFooter">
         <TimePanel
           ref="timePanelRef"
           hide-header
@@ -600,34 +600,34 @@ defineExpose({ focus, blur })
           @change="onSelect"
         />
         <template #footer>
-          <ul class="timepicker-panel-ranges">
-            <li v-if="showNow && !isRange" class="timepicker-panel-now">
-              <a class="timepicker-panel-now-btn" @click="onNow">此刻</a>
+          <ul class="va-timepicker-panel-ranges">
+            <li v-if="showNow && !isRange" class="va-timepicker-panel-now">
+              <a class="va-timepicker-panel-now-btn" @click="onNow">此刻</a>
             </li>
-            <li class="timepicker-panel-ok">
+            <li class="va-timepicker-panel-ok">
               <Button size="small" type="primary" :disabled="okDisabled" @click="onOk">确定</Button>
             </li>
           </ul>
         </template>
       </PickerPanel>
       <!-- 范围形态的面板指示箭头：与激活段下划线同源平移、随弹出方位上下翻转 -->
-      <div v-if="showRangeArrow" class="timepicker-range-arrow" :style="{ left: `${rangeArrowLeft}px` }" />
+      <div v-if="showRangeArrow" class="va-timepicker-range-arrow" :style="{ left: `${rangeArrowLeft}px` }" />
     </Popup>
   </div>
 </template>
-<style lang="less" scoped>
-.timepicker-wrap {
+<style lang="less">
+.va-timepicker-wrap {
   /* 行内弹性容器：未传 width 时收缩为内容宽，不被父容器拉伸 */
   display: inline-flex;
   width: var(--timepicker-width, auto);
-  :deep(.picker-trigger) {
+  .va-picker-trigger {
     flex: auto;
     min-width: 0;
   }
 }
 /* 范围形态的面板指示箭头：left 按激活段给定（宿主经 PickerTrigger 测量后下发），
    几何与浮层皮肤层的箭头同构（浮层箭头的几何由各皮肤层自行实现） */
-.timepicker-range-arrow {
+.va-timepicker-range-arrow {
   position: absolute;
   top: 0;
   z-index: 1;
@@ -646,7 +646,7 @@ defineExpose({ focus, blur })
     left: 0;
     width: 16px;
     height: 8px;
-    /* 与面板同底：箭头自绘三角形，必须取 .picker-panel 的同一底色变量， */
+    /* 与面板同底：箭头自绘三角形，必须取 .va-picker-panel 的同一底色变量， */
     /* 否则暗色下浮层底（elevated）比容器底（container）亮一档，箭头会显成一块更暗的补丁 */
     background-color: var(--picker-panel-bg-color, var(--va-bg-elevated-color));
     clip-path: polygon(
@@ -679,11 +679,11 @@ defineExpose({ focus, blur })
 }
 /* 面板宽度交给时间列内容（内核面板默认 280px 是日期列宽度）；尾随占位取「列可视高 - 格高」：本形态 */
 /* 216px → 188px，末项滚到底正好落在列顶、完整可悬浮（内核默认 204px 属日期时间形态，其列被撑到 232px） */
-.picker-panel.timepicker-panel {
+.va-picker-panel.va-timepicker-panel {
   width: auto;
   --picker-time-column-trailing-height: 188px;
 }
-.timepicker-panel-ranges {
+.va-timepicker-panel-ranges {
   display: flex;
   justify-content: space-between;
   margin: 0;
@@ -699,14 +699,14 @@ defineExpose({ focus, blur })
   }
   /* 隐藏「此刻」时底部只剩「确定」，靠自身外边距顶到行尾；高度须显式取页脚行高（flex 后行高不再参与 */
   /* 内在高度，不声明则页脚矮 10px），弹性居中用于补偿按钮根节点为 inline-block div 的基线偏移 */
-  .timepicker-panel-ok {
+  .va-timepicker-panel-ok {
     display: flex;
     align-items: center;
     height: 34px;
     margin-inline-start: auto;
   }
 }
-.timepicker-panel-now-btn {
+.va-timepicker-panel-now-btn {
   /* 还原被宿主文档链接样式接管的字重与下划线 */
   color: var(--picker-primary-color, var(--va-cp-time-picker-primary-color, var(--va-primary-color)));
   font-weight: normal;
@@ -719,44 +719,42 @@ defineExpose({ focus, blur })
     );
   }
 }
-</style>
-<style lang="less">
-/* 以下规则必须留在全局：它们作用于 <Popup> 宿主编译出的面板节点（scope id 属宿主），
-   且 Teleport 到 body 后不在本组件 DOM 子树内，scoped 与 :deep() 均选不中。
-   收口口径：① 面板几何以 .timepicker-panel-container 收口；② 动画类与关键帧统一加 `timepicker-` 前缀，避免与宿主页面撞名 */
-.timepicker-panel-container {
+
+/* 面板壳与动画：面板由 <Popup> 渲染并 Teleport 到 body，样式按命名空间收口。
+   收口口径：① 面板几何以 .va-timepicker-panel-container 收口；② 动画类统一加 `va-timepicker-` 前缀，避免与宿主页面撞名 */
+.va-timepicker-panel-container {
   width: max-content;
   outline: none;
 }
 /* 面板在触发器上方时指示箭头翻转向下（方向类由 <Popup> 落在面板节点上，故此处留在全局） */
-.va-popup-placement-top .timepicker-range-arrow,
-.va-popup-placement-topLeft .timepicker-range-arrow,
-.va-popup-placement-topRight .timepicker-range-arrow {
+.va-popup-placement-top .va-timepicker-range-arrow,
+.va-popup-placement-topLeft .va-timepicker-range-arrow,
+.va-popup-placement-topRight .va-timepicker-range-arrow {
   top: auto;
   bottom: 0;
   transform: translateY(100%) rotate(180deg);
 }
 /* 展开 / 收起的缩放原点由 <Popup> 按实际方位写在面板上，
    故这里只保留一条与方位无关的动效（按方位取名会让首帧取到兜底方向） */
-.timepicker-zoom-enter-active,
-.timepicker-zoom-leave-active {
+.va-timepicker-zoom-enter-active,
+.va-timepicker-zoom-leave-active {
   animation-duration: 0.2s;
   animation-fill-mode: both;
 }
-.timepicker-zoom-enter-active {
-  animation-name: timepickerZoomIn;
+.va-timepicker-zoom-enter-active {
+  animation-name: va-timepicker-zoom-in;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
-.timepicker-zoom-leave-active {
-  animation-name: timepickerZoomOut;
+.va-timepicker-zoom-leave-active {
+  animation-name: va-timepicker-zoom-out;
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
 }
-.timepicker-zoom-enter-from,
-.timepicker-zoom-leave-to {
+.va-timepicker-zoom-enter-from,
+.va-timepicker-zoom-leave-to {
   opacity: 0;
 }
 /* 关键帧只驱动 transform 与 opacity：缩放原点由 <Popup> 按方位写在面板元素上 */
-@keyframes timepickerZoomIn {
+@keyframes va-timepicker-zoom-in {
   0% {
     opacity: 0;
     transform: scaleY(0.8);
@@ -766,7 +764,7 @@ defineExpose({ focus, blur })
     transform: scaleY(1);
   }
 }
-@keyframes timepickerZoomOut {
+@keyframes va-timepicker-zoom-out {
   0% {
     opacity: 1;
     transform: scaleY(1);

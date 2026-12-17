@@ -9,7 +9,7 @@ import Select from 'components/select/Select.vue'
  *
  * 背景（真实浏览器 + CDP 实测的事件序列：`mousedown@选项 → blur@input → mouseup@面板后方元素 → click@body`）：
  * 面板在 input 失焦时会立即关闭，而关闭态的离开动画期间面板整体 `pointer-events: none`
- * （见 `.auto-complete-panel.slide-leave-active` / `.select-panel-container.slide-leave-active`），
+ * （见 `.va-auto-complete-panel.va-text-scroll-slide-leave-active` / `.va-select-panel-container.va-text-scroll-slide-leave-active`），
  * 于是 mouseup / click 落不到选项上 —— `select` / `update:value`（AutoComplete 与 Select 的同名事件）全部不触发，
  * 表现为「点击选项无任何反应」。修法是选项按下鼠标时阻止默认行为，使 input 不失焦。
  *
@@ -61,12 +61,16 @@ function dispatchMousedown(el: Element): MouseEvent {
 }
 
 function hoverTexts(): string[] {
-  return [...document.querySelectorAll('.auto-complete-option.option-hover')].map((el) => el.textContent?.trim() ?? '')
+  return [...document.querySelectorAll('.va-auto-complete-option.va-auto-complete-option-hover')].map(
+    (el) => el.textContent?.trim() ?? ''
+  )
 }
 
 /** Select 面板内当前高亮项文本 */
 function selectHoverTexts(): string[] {
-  return [...document.querySelectorAll('.select-option.option-hover')].map((el) => el.textContent?.trim() ?? '')
+  return [...document.querySelectorAll('.va-select-option.va-select-option-hover')].map(
+    (el) => el.textContent?.trim() ?? ''
+  )
 }
 
 describe('AutoComplete 选项点击选中', () => {
@@ -77,7 +81,7 @@ describe('AutoComplete 选项点击选中', () => {
       props: { value: '123', defaultOpen: true, options: OPTIONS }
     })
     await flush()
-    const options = [...document.querySelectorAll('.auto-complete-option')] as HTMLElement[]
+    const options = [...document.querySelectorAll('.va-auto-complete-option')] as HTMLElement[]
     expect(options.length).toBe(3)
 
     // 阻止默认 = 不让 input 失焦；否则 blur 会先关闭面板，mouseup / click 落不到选项上
@@ -88,7 +92,7 @@ describe('AutoComplete 选项点击选中', () => {
     await flush()
     expect(wrapper.emitted('update:value')?.at(-1)?.[0]).toBe('123123')
     expect(wrapper.emitted('select')?.at(-1)?.[0]).toBe('123123')
-    expect((document.querySelector('.auto-complete-panel') as HTMLElement).style.display).toBe('none')
+    expect((document.querySelector('.va-auto-complete-panel') as HTMLElement).style.display).toBe('none')
   })
 
   it('重新打开面板时悬浮态重置为输入值对应选项，不保留关闭前的悬浮项', async () => {
@@ -104,7 +108,9 @@ describe('AutoComplete 选项点击选中', () => {
     expect(hoverTexts()).toEqual(['123123123'])
 
     // 悬浮到第 2 项后关闭面板
-    ;(document.querySelectorAll('.auto-complete-option')[1] as HTMLElement).dispatchEvent(new MouseEvent('mouseenter'))
+    ;(document.querySelectorAll('.va-auto-complete-option')[1] as HTMLElement).dispatchEvent(
+      new MouseEvent('mouseenter')
+    )
     await flush()
     expect(hoverTexts()).toEqual(['123123'])
 
@@ -128,7 +134,9 @@ describe('AutoComplete 选项点击选中', () => {
     expect(hoverTexts()).toEqual(['123'])
 
     // 悬浮到第 3 项后关闭再打开
-    ;(document.querySelectorAll('.auto-complete-option')[2] as HTMLElement).dispatchEvent(new MouseEvent('mouseenter'))
+    ;(document.querySelectorAll('.va-auto-complete-option')[2] as HTMLElement).dispatchEvent(
+      new MouseEvent('mouseenter')
+    )
     await flush()
     expect(hoverTexts()).toEqual(['123123123'])
     await wrapper.setProps({ open: false })
@@ -149,9 +157,9 @@ describe('Select 选项点击选中', () => {
     })
     await flush()
     // 点击触发器展开面板
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
-    const options = [...document.querySelectorAll('.select-option')] as HTMLElement[]
+    const options = [...document.querySelectorAll('.va-select-option')] as HTMLElement[]
     expect(options.map((el) => el.textContent?.trim())).toEqual(['北京市', '上海市', '纽约市'])
 
     options[2].dispatchEvent(new MouseEvent('mouseenter'))
@@ -160,7 +168,7 @@ describe('Select 选项点击选中', () => {
     options[2].dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
     expect(wrapper.emitted('update:value')?.at(-1)?.[0]).toBe('newyork')
-    expect((document.querySelector('.select-panel-container') as HTMLElement).style.display).toBe('none')
+    expect((document.querySelector('.va-select-panel-container') as HTMLElement).style.display).toBe('none')
   })
 })
 
@@ -172,18 +180,18 @@ describe('Select 打开面板的默认悬浮态', () => {
       props: { value: undefined, options: SELECT_OPTIONS }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     // 无选中项 → 首个可用项
     expect(selectHoverTexts()).toEqual(['北京市'])
 
     // 悬浮到第 3 项后关闭再打开 → 保持关闭前的悬浮项
-    ;(document.querySelectorAll('.select-option')[2] as HTMLElement).dispatchEvent(new MouseEvent('mouseenter'))
+    ;(document.querySelectorAll('.va-select-option')[2] as HTMLElement).dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
     expect(selectHoverTexts()).toEqual(['纽约市'])
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     expect(selectHoverTexts()).toEqual(['纽约市'])
   })
@@ -201,7 +209,7 @@ describe('Select 打开面板的默认悬浮态', () => {
       }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     expect(selectHoverTexts()).toEqual(['上海市'])
   })
@@ -213,7 +221,7 @@ describe('Select 打开面板的默认悬浮态', () => {
       props: { value: 'newyork', options: SELECT_OPTIONS }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     expect(selectHoverTexts()).toEqual(['纽约市'])
   })

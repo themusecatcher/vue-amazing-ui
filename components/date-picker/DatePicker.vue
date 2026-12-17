@@ -189,7 +189,7 @@ const wrapperStyle = computed(() => {
     props.width === undefined ? undefined : typeof props.width === 'number' ? `${props.width}px` : props.width
   return { ...themeVars.value, '--datepicker-width': width ?? 'auto' } as CSSProperties
 })
-const mergedPanelClass = computed(() => ['datepicker-panel-container', props.panelClass].filter(Boolean).join(' '))
+const mergedPanelClass = computed(() => ['va-datepicker-panel-container', props.panelClass].filter(Boolean).join(' '))
 // 显式标注插槽类型：`useSlots()` 的返回值参与 `mergedDateRender` / `mergedExtraFooter` 的推导，构成推断环
 const slots: DatePickerSlots = useSlots()
 /*
@@ -418,8 +418,8 @@ const showRangeArrow = computed(() => {
   return props.showArrow === true || ARROW_PLACEMENTS.includes(actualPlacement.value)
 })
 /* 面板过渡：仅给 name，类名走 Vue 默认派生（-enter-from/-enter-active/…）。展开 / 收起的缩放原点
-    随**实际方位**取（见 `datepicker-zoom` 一节），过渡名因此与方位无关 —— 首帧方位未回填也不会取反向动效 */
-const panelTransitionProps: TransitionProps = { name: 'datepicker-zoom' }
+    随**实际方位**取（见 `va-datepicker-zoom` 一节），过渡名因此与方位无关 —— 首帧方位未回填也不会取反向动效 */
+const panelTransitionProps: TransitionProps = { name: 'va-datepicker-zoom' }
 /**
  * 点击触发器只负责展开（展开态点击不收起，收起由外部点击 / Esc / 选中值触发）：按落点确定本次会话的
  * 激活段（点终点段即激活终点段，点空白区落到起点段）并把焦点移到该段输入框 —— 聚焦态由 focus 驱动，
@@ -718,7 +718,7 @@ defineExpose({ focus, blur })
 <template>
   <div
     ref="wrapperRef"
-    class="datepicker-wrap"
+    class="va-datepicker-wrap"
     :style="wrapperStyle"
     @keydown.capture="onWrapperKeydownCapture"
     @keydown="onWrapperKeydown"
@@ -814,7 +814,7 @@ defineExpose({ focus, blur })
         </template>
       </RangePanel>
       <!-- 范围形态的面板指示箭头：与激活段下划线同源平移、随弹出方位上下翻转，展示时机由 showArrow 与方位共同决定 -->
-      <div v-if="showRangeArrow" class="datepicker-range-arrow" :style="{ left: `${rangeArrowLeft}px` }" />
+      <div v-if="showRangeArrow" class="va-datepicker-range-arrow" :style="{ left: `${rangeArrowLeft}px` }" />
       <DatetimePanel
         v-else-if="isDateTime"
         ref="datetimePanelRef"
@@ -866,16 +866,16 @@ defineExpose({ focus, blur })
     </Popup>
   </div>
 </template>
-<style lang="less" scoped>
-.datepicker-wrap {
+<style lang="less">
+.va-datepicker-wrap {
   display: inline-flex;
   width: var(--datepicker-width, auto);
-  :deep(.picker-trigger) {
+  .va-picker-trigger {
     flex: auto;
     min-width: 0;
   }
 }
-.datepicker-range-arrow {
+.va-datepicker-range-arrow {
   position: absolute;
   top: 0;
   z-index: 1;
@@ -920,43 +920,41 @@ defineExpose({ focus, blur })
     content: '';
   }
 }
-</style>
-<style lang="less">
-/* 以下两类规则必须留在全局：它们作用于 <Popup> 宿主编译出的面板节点（scope id 属宿主），
-   且 Teleport 到 body 后不在本组件 DOM 子树内，scoped 与 :deep() 均选不中。
-   收口口径：① 面板几何以 .datepicker-panel-container 收口；② 动画类与关键帧统一加 `datepicker-` 前缀，避免与宿主页面撞名 */
-.datepicker-panel-container {
+
+/* 面板壳与动画：面板由 <Popup> 渲染并 Teleport 到 body，样式按命名空间收口。
+   收口口径：① 面板几何以 .va-datepicker-panel-container 收口；② 动画类统一加 `va-datepicker-` 前缀，避免与宿主页面撞名 */
+.va-datepicker-panel-container {
   width: max-content;
   outline: none;
 }
-.va-popup-placement-top .datepicker-range-arrow,
-.va-popup-placement-topLeft .datepicker-range-arrow,
-.va-popup-placement-topRight .datepicker-range-arrow {
+.va-popup-placement-top .va-datepicker-range-arrow,
+.va-popup-placement-topLeft .va-datepicker-range-arrow,
+.va-popup-placement-topRight .va-datepicker-range-arrow {
   top: auto;
   bottom: 0;
   transform: translateY(100%) rotate(180deg);
 }
-.datepicker-panel-container.va-popup-leaving .picker-panel-body .picker-panel-cell-inner {
+.va-datepicker-panel-container.va-popup-leaving .va-picker-panel-body .va-picker-panel-cell-inner {
   transition: none;
 }
-.datepicker-zoom-enter-active,
-.datepicker-zoom-leave-active {
+.va-datepicker-zoom-enter-active,
+.va-datepicker-zoom-leave-active {
   animation-duration: 0.2s;
   animation-fill-mode: both;
 }
-.datepicker-zoom-enter-active {
-  animation-name: datepickerZoomIn;
+.va-datepicker-zoom-enter-active {
+  animation-name: va-datepicker-zoom-in;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
-.datepicker-zoom-leave-active {
-  animation-name: datepickerZoomOut;
+.va-datepicker-zoom-leave-active {
+  animation-name: va-datepicker-zoom-out;
   animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
 }
-.datepicker-zoom-enter-from,
-.datepicker-zoom-leave-to {
+.va-datepicker-zoom-enter-from,
+.va-datepicker-zoom-leave-to {
   opacity: 0;
 }
-@keyframes datepickerZoomIn {
+@keyframes va-datepicker-zoom-in {
   0% {
     opacity: 0;
     transform: scaleY(0.8);
@@ -966,7 +964,7 @@ defineExpose({ focus, blur })
     transform: scaleY(1);
   }
 }
-@keyframes datepickerZoomOut {
+@keyframes va-datepicker-zoom-out {
   0% {
     opacity: 1;
     transform: scaleY(1);

@@ -79,7 +79,7 @@ function isNumber(value: string | number): boolean {
 </script>
 <template>
   <span
-    class="gradient-text-wrap"
+    class="va-gradient-text-wrap"
     :style="[
       `--gradient-text-rotate: ${rotate}; --gradient-text-color-start: ${colorStart}; --gradient-text-color-end: ${colorEnd}; --gradient-text-font-size: ${fontSize}; --gradient-text-font-weight: ${weight};`,
       gradientText
@@ -88,8 +88,8 @@ function isNumber(value: string | number): boolean {
     <slot></slot>
   </span>
 </template>
-<style lang="less" scoped>
-.gradient-text-wrap {
+<style lang="less">
+.va-gradient-text-wrap {
   display: inline-block;
   font-size: var(--gradient-text-font-size);
   font-weight: var(--gradient-text-font-weight);

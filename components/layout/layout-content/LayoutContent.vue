@@ -8,12 +8,12 @@ export interface LayoutContentSlots {
 defineSlots<LayoutContentSlots>()
 </script>
 <template>
-  <main class="layout-content-wrap">
+  <main class="va-layout-content-wrap">
     <slot></slot>
   </main>
 </template>
-<style lang="less" scoped>
-.layout-content-wrap {
+<style lang="less">
+.va-layout-content-wrap {
   flex: auto;
   min-height: 0;
 }

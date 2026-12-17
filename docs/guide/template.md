@@ -31,7 +31,7 @@ _模板文件_
 
 ### Template Props
 
-<!-- 首列固定「名称」。双向绑定加 <Tag color="cyan">v-model</Tag>；必填加 <Tag color="red">required</Tag>（默认值列同时写 `—`），两者并存时 v-model 在前 -->
+<!-- 首列固定「名称」。双向绑定加 <va-tag color="cyan">v-model</va-tag>；必填加 <va-tag color="red">required</va-tag>（默认值列同时写 `—`），两者并存时 v-model 在前 -->
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |

@@ -72,13 +72,13 @@ function customDownload(url: string, fileName?: string) {
 
 ## 基本使用
 
-<Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
+<va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
+  <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" />
 </template>
 ```
 
@@ -90,7 +90,7 @@ _可循环切换图片，并支持键盘 (`left` / `right` / `up` / `down`) 按�
 
 <br/>
 
-<Image :src="images" loop />
+<va-image :src="images" loop />
 
 ::: details Show Code
 
@@ -122,7 +122,7 @@ const images = ref<ImageItem[]>([
 ])
 </script>
 <template>
-  <Image :src="images" loop />
+  <va-image :src="images" loop />
 </template>
 ```
 
@@ -130,13 +130,13 @@ const images = ref<ImageItem[]>([
 
 ## 禁用预览
 
-<Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" disabled />
+<va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" disabled />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" disabled />
+  <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/1.jpg" disabled />
 </template>
 ```
 
@@ -148,11 +148,11 @@ _自定义宽高；同时图片覆盖容器；预览文本设为 `preview`_
 
 <br/>
 
-<Image :src="images" :width="[100, 200, 100, 200, 100]" :space-props="{ width: 416 }" fit="cover" loop>
+<va-image :src="images" :width="[100, 200, 100, 200, 100]" :space-props="{ width: 416 }" fit="cover" loop>
   <template #preview>
     <p class="preview-txt">preview</p>
   </template>
-</Image>
+</va-image>
 
 <style lang="less" scoped>
 .preview-txt {
@@ -191,11 +191,11 @@ const images = ref<ImageItem[]>([
 ])
 </script>
 <template>
-  <Image :src="images" :width="[100, 200, 100, 200, 100]" :space-props="{ width: 416 }" fit="cover" loop>
+  <va-image :src="images" :width="[100, 200, 100, 200, 100]" :space-props="{ width: 416 }" fit="cover" loop>
     <template #preview>
       <p class="preview-txt">preview</p>
     </template>
-  </Image>
+  </va-image>
 </template>
 <style lang="less" scoped>
 .preview-txt {
@@ -209,7 +209,7 @@ const images = ref<ImageItem[]>([
 
 ## 自定义预览图片样式
 
-<Image :src="images" :preview-image-style="{ background: '#fff', padding: '12px', borderRadius: '8px' }" loop />
+<va-image :src="images" :preview-image-style="{ background: '#fff', padding: '12px', borderRadius: '8px' }" loop />
 
 ::: details Show Code
 
@@ -241,7 +241,7 @@ const images = ref<ImageItem[]>([
 ])
 </script>
 <template>
-  <Image :src="images" :preview-image-style="{ background: '#fff', padding: '12px', borderRadius: '8px' }" loop />
+  <va-image :src="images" :preview-image-style="{ background: '#fff', padding: '12px', borderRadius: '8px' }" loop />
 </template>
 ```
 
@@ -249,10 +249,11 @@ const images = ref<ImageItem[]>([
 
 ## 自定义排列方式 & 加载中样式
 
-<Image
+<va-image
   :src="images"
   :space-props="{ width: 332, gap: 16 }"
   :spin-props="{ tip: 'loading', indicator: 'line-wheel', color: '#fadb14' }"
+  :preview-spin-props="{ tip: 'loading', indicator: 'line-wheel', color: '#fadb14' }"
   loop
 />
 
@@ -286,10 +287,11 @@ const images = ref<ImageItem[]>([
 ])
 </script>
 <template>
-  <Image
+  <va-image
     :src="images"
     :space-props="{ width: 332, gap: 16 }"
     :spin-props="{ tip: 'loading', indicator: 'line-wheel', color: '#fadb14' }"
+    :preview-spin-props="{ tip: 'loading', indicator: 'line-wheel', color: '#fadb14' }"
     loop
   />
 </template>
@@ -299,7 +301,7 @@ const images = ref<ImageItem[]>([
 
 ## 无边框
 
-<Image :src="images" :bordered="false" fit="cover" loop />
+<va-image :src="images" :bordered="false" fit="cover" loop />
 
 ::: details Show Code
 
@@ -331,7 +333,7 @@ const images = ref<ImageItem[]>([
 ])
 </script>
 <template>
-  <Image :src="images" :bordered="false" fit="cover" loop />
+  <va-image :src="images" :bordered="false" fit="cover" loop />
 </template>
 ```
 
@@ -339,7 +341,7 @@ const images = ref<ImageItem[]>([
 
 ## 相册模式
 
-<Image :src="images" album loop />
+<va-image :src="images" album loop />
 
 ::: details Show Code
 
@@ -371,7 +373,7 @@ const images = ref<ImageItem[]>([
 ])
 </script>
 <template>
-  <Image :src="images" album loop />
+  <va-image :src="images" album loop />
 </template>
 ```
 
@@ -383,7 +385,7 @@ _更改缩放比率和最大最小缩放比例_
 
 <br/>
 
-<Image
+<va-image
   :zoom-ratio="0.2"
   :min-zoom-scale="0.5"
   :max-zoom-scale="2"
@@ -394,7 +396,7 @@ _更改缩放比率和最大最小缩放比例_
 
 ```vue
 <template>
-  <Image
+  <va-image
     :zoom-ratio="0.2"
     :min-zoom-scale="0.5"
     :max-zoom-scale="2"
@@ -411,19 +413,19 @@ _通过 `zIndex` 指定预览遮罩层级（预览容器取该值 `+ 10`），�
 
 <br/>
 
-<Space>
-  <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/2.jpg" />
-  <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/3.jpg" :z-index="3000" />
-</Space>
+<va-space>
+  <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/2.jpg" />
+  <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/3.jpg" :z-index="3000" />
+</va-space>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Space>
-    <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/2.jpg" />
-    <Image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/3.jpg" :z-index="3000" />
-  </Space>
+  <va-space>
+    <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/2.jpg" />
+    <va-image src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/3.jpg" :z-index="3000" />
+  </va-space>
 </template>
 ```
 
@@ -437,7 +439,7 @@ _下方示例强制 `anchor` 策略并设 `target="_blank"`，跨域下 `downloa
 
 <br/>
 
-<Image
+<va-image
   album
   :src="images"
   :download-options="{ strategy: 'anchor', target: '_blank' }"
@@ -474,7 +476,7 @@ const images = ref<ImageItem[]>([
 ])
 </script>
 <template>
-  <Image
+  <va-image
     album
     :src="images"
     :download-options="{ strategy: 'anchor', target: '_blank' }"
@@ -493,7 +495,7 @@ _下方示例演示了用 `XHR + Blob` 绕过 `X-Frame-Options` 限制下载跨�
 
 <br/>
 
-<Image
+<va-image
   album
   :src="images"
   :custom-download="customDownload"
@@ -554,7 +556,7 @@ function customDownload(url: string, fileName?: string) {
 }
 </script>
 <template>
-  <Image album :src="images" :custom-download="customDownload" loop />
+  <va-image album :src="images" :custom-download="customDownload" loop />
 </template>
 ```
 

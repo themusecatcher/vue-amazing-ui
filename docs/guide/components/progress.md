@@ -45,7 +45,7 @@ function onDecline(scale: number) {
 
 ## 基本使用
 
-<Progress :percent="percent" />
+<va-progress :percent="percent" />
 
 ::: details Show Code
 
@@ -55,7 +55,7 @@ import { ref } from 'vue'
 const percent = ref(80)
 </script>
 <template>
-  <Progress :percent="percent" />
+  <va-progress :percent="percent" />
 </template>
 ```
 
@@ -63,11 +63,11 @@ const percent = ref(80)
 
 ## 进度圈
 
-<Space align="center">
-  <Progress type="circle" :percent="percent" />
-  <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-  <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-</Space>
+<va-space align="center">
+  <va-progress type="circle" :percent="percent" />
+  <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+  <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+</va-space>
 
 ::: details Show Code
 
@@ -94,11 +94,11 @@ function onDecline(scale: number) {
 }
 </script>
 <template>
-  <Space align="center">
-    <Progress type="circle" :percent="percent" />
-    <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-    <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-  </Space>
+  <va-space align="center">
+    <va-progress type="circle" :percent="percent" />
+    <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+    <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+  </va-space>
 </template>
 ```
 
@@ -106,19 +106,19 @@ function onDecline(scale: number) {
 
 ## 完成进度条
 
-<Flex vertical>
-  <Progress :percent="100" />
-  <Progress type="circle" :percent="100" />
-</Flex>
+<va-flex vertical>
+  <va-progress :percent="100" />
+  <va-progress type="circle" :percent="100" />
+</va-flex>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Flex vertical>
-    <Progress :percent="100" />
-    <Progress type="circle" :percent="100" />
-  </Flex>
+  <va-flex vertical>
+    <va-progress :percent="100" />
+    <va-progress type="circle" :percent="100" />
+  </va-flex>
 </template>
 ```
 
@@ -132,16 +132,16 @@ _`strokeColor`: `{ '0%': '#108ee9', '100%': '#87d068', direction: 'right' }` 或
 
 <br/>
 
-<Flex vertical>
-  <Progress
+<va-flex vertical>
+  <va-progress
     :line-color="{
       '0%': '#108ee9',
       '100%': '#87d068'
     }"
     :percent="percent"
   />
-  <Space align="center">
-    <Progress
+  <va-space align="center">
+    <va-progress
       type="circle"
       :line-color="{
         '0%': '#108ee9',
@@ -149,10 +149,10 @@ _`strokeColor`: `{ '0%': '#108ee9', '100%': '#87d068', direction: 'right' }` 或
       }"
       :percent="percent"
     />
-    <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-    <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-  </Space>
-</Flex>
+    <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+    <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+  </va-space>
+</va-flex>
 
 ::: details Show Code
 
@@ -179,16 +179,16 @@ function onDecline(scale: number) {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Progress
+  <va-flex vertical>
+    <va-progress
       :line-color="{
         '0%': '#108ee9',
         '100%': '#87d068'
       }"
       :percent="percent"
     />
-    <Space align="center">
-      <Progress
+    <va-space align="center">
+      <va-progress
         type="circle"
         :line-color="{
           '0%': '#108ee9',
@@ -196,10 +196,10 @@ function onDecline(scale: number) {
         }"
         :percent="percent"
       />
-      <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-      <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-    </Space>
-  </Flex>
+      <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+      <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+    </va-space>
+  </va-flex>
 </template>
 ```
 
@@ -207,8 +207,8 @@ function onDecline(scale: number) {
 
 ## 自定义样式
 
-<Flex vertical>
-  <Progress
+<va-flex vertical>
+  <va-progress
     style="--va-success-color: #ff6900"
     :line-size="24"
     :line-color="{
@@ -219,8 +219,8 @@ function onDecline(scale: number) {
     :info-size="24"
     :percent="percent"
   />
-  <Space align="center">
-    <Progress
+  <va-space align="center">
+    <va-progress
       style="--va-success-color: #ff6900"
       type="circle"
       :width="180"
@@ -233,10 +233,10 @@ function onDecline(scale: number) {
       :info-size="28"
       :percent="percent"
     />
-    <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-    <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-  </Space>
-</Flex>
+    <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+    <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+  </va-space>
+</va-flex>
 
 ::: details Show Code
 
@@ -263,8 +263,8 @@ function onDecline(scale: number) {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Progress
+  <va-flex vertical>
+    <va-progress
       style="--va-success-color: #ff6900"
       :line-size="24"
       :line-color="{
@@ -275,8 +275,8 @@ function onDecline(scale: number) {
       :info-size="24"
       :percent="percent"
     />
-    <Space align="center">
-      <Progress
+    <va-space align="center">
+      <va-progress
         style="--va-success-color: #ff6900"
         type="circle"
         :width="180"
@@ -289,10 +289,10 @@ function onDecline(scale: number) {
         :info-size="28"
         :percent="percent"
       />
-      <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-      <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-    </Space>
-  </Flex>
+      <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+      <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+    </va-space>
+  </va-flex>
 </template>
 ```
 
@@ -300,9 +300,9 @@ function onDecline(scale: number) {
 
 ## 自定义边缘形状
 
-<Flex vertical>
-  <RadioGroup :options="lineCapOptions" v-model:value="lineCap" button button-style="solid" />
-  <Progress
+<va-flex vertical>
+  <va-radio-group :options="lineCapOptions" v-model:value="lineCap" button button-style="solid" />
+  <va-progress
     :line-size="20"
     :line-color="{
       '0%': 'white',
@@ -312,8 +312,8 @@ function onDecline(scale: number) {
     :info-size="20"
     :percent="percent"
   />
-  <Space align="center">
-    <Progress
+  <va-space align="center">
+    <va-progress
       type="circle"
       :width="160"
       :line-size="12"
@@ -325,10 +325,10 @@ function onDecline(scale: number) {
       :info-size="24"
       :percent="percent"
     />
-    <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-    <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-  </Space>
-</Flex>
+    <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+    <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+  </va-space>
+</va-flex>
 
 ::: details Show Code
 
@@ -367,9 +367,9 @@ function onDecline(scale: number) {
 }
 </script>
 <template>
-  <Flex vertical>
-    <RadioGroup :options="lineCapOptions" v-model:value="lineCap" button button-style="solid" />
-    <Progress
+  <va-flex vertical>
+    <va-radio-group :options="lineCapOptions" v-model:value="lineCap" button button-style="solid" />
+    <va-progress
       :line-size="20"
       :line-color="{
         '0%': 'white',
@@ -379,8 +379,8 @@ function onDecline(scale: number) {
       :info-size="20"
       :percent="percent"
     />
-    <Space align="center">
-      <Progress
+    <va-space align="center">
+      <va-progress
         type="circle"
         :width="160"
         :line-size="12"
@@ -392,10 +392,10 @@ function onDecline(scale: number) {
         :info-size="24"
         :percent="percent"
       />
-      <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-      <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-    </Space>
-  </Flex>
+      <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+      <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+    </va-space>
+  </va-flex>
 </template>
 ```
 
@@ -403,24 +403,24 @@ function onDecline(scale: number) {
 
 ## 自定义文字
 
-<Flex vertical>
-  <Progress
+<va-flex vertical>
+  <va-progress
     :line-size="20"
     :info-size="20"
     :percent="percent"
     :format="(percent: number) => `$${percent}`"
     success="Done"
   />
-  <Progress style="--va-success-color: #d48806" :line-size="20" :info-size="20" :percent="percent">
+  <va-progress style="--va-success-color: #d48806" :line-size="20" :info-size="20" :percent="percent">
     <template #format="{ percent }">
       <span style="color: #d4380d">{{ percent }}%</span>
     </template>
     <template #success>
       <span style="color: #d48806">Bingo</span>
     </template>
-  </Progress>
-  <Space align="center">
-    <Progress
+  </va-progress>
+  <va-space align="center">
+    <va-progress
       type="circle"
       :width="160"
       :line-size="12"
@@ -429,18 +429,18 @@ function onDecline(scale: number) {
       :format="(percent: number) => `${percent} Days`"
       success="Done"
     />
-    <Progress style="--va-success-color: #d48806" type="circle" :width="160" :line-size="12" :info-size="24" :percent="percent">
+    <va-progress style="--va-success-color: #d48806" type="circle" :width="160" :line-size="12" :info-size="24" :percent="percent">
       <template #format="{ percent }">
         <span style="color: #d4380d">{{ percent }}%</span>
       </template>
       <template #success>
         <span style="color: #d48806">Bingo</span>
       </template>
-    </Progress>
-    <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-    <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-  </Space>
-</Flex>
+    </va-progress>
+    <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+    <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+  </va-space>
+</va-flex>
 
 ::: details Show Code
 
@@ -467,24 +467,24 @@ function onDecline(scale: number) {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Progress
+  <va-flex vertical>
+    <va-progress
       :line-size="20"
       :info-size="20"
       :percent="percent"
       :format="(percent: number) => `$${percent}`"
       success="Done"
     />
-    <Progress style="--va-success-color: #d48806" :line-size="20" :info-size="20" :percent="percent">
+    <va-progress style="--va-success-color: #d48806" :line-size="20" :info-size="20" :percent="percent">
       <template #format="{ percent }">
         <span style="color: #d4380d">{{ percent }}%</span>
       </template>
       <template #success>
         <span style="color: #d48806">Bingo</span>
       </template>
-    </Progress>
-    <Space align="center">
-      <Progress
+    </va-progress>
+    <va-space align="center">
+      <va-progress
         type="circle"
         :width="160"
         :line-size="12"
@@ -493,7 +493,7 @@ function onDecline(scale: number) {
         :format="(percent: number) => `${percent} Days`"
         success="Done"
       />
-      <Progress
+      <va-progress
         style="--va-success-color: #d48806"
         type="circle"
         :width="160"
@@ -507,11 +507,11 @@ function onDecline(scale: number) {
         <template #success>
           <span style="color: #d48806">Bingo</span>
         </template>
-      </Progress>
-      <Button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</Button>
-      <Button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</Button>
-    </Space>
-  </Flex>
+      </va-progress>
+      <va-button @click="onDecline(5)" size="large" :icon="h(MinusOutlined)">Decline</va-button>
+      <va-button @click="onIncrease(5)" size="large" :icon="h(PlusOutlined)">Increase</va-button>
+    </va-space>
+  </va-flex>
 </template>
 ```
 

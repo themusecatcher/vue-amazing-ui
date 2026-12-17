@@ -635,7 +635,7 @@ function onKeydown(event: KeyboardEvent): void {
 }
 </script>
 <template>
-  <div class="calendar-wrap" :class="`calendar-${display}`">
+  <div class="va-calendar-wrap" :class="`va-calendar-${display}`">
     <slot
       v-if="slots.headerFull"
       name="headerFull"
@@ -646,13 +646,13 @@ function onKeydown(event: KeyboardEvent): void {
       :onChange="onHeaderFullChange"
       :onTypeChange="onTypeChange"
     ></slot>
-    <div v-else class="calendar-header-wrap">
-      <div v-if="showHeader" class="calendar-header-content">
+    <div v-else class="va-calendar-header-wrap">
+      <div v-if="showHeader" class="va-calendar-header-content">
         <slot name="header">{{ header }}</slot>
       </div>
-      <div class="calendar-header-actions">
+      <div class="va-calendar-header-actions">
         <Select
-          class="calendar-year-select"
+          class="va-calendar-year-select"
           :size="display === 'card' ? 'small' : 'middle'"
           :options="yearOptions"
           :max-display="8"
@@ -663,7 +663,7 @@ function onKeydown(event: KeyboardEvent): void {
         />
         <Select
           v-if="calendarMode === 'month'"
-          class="calendar-month-select"
+          class="va-calendar-month-select"
           :size="display === 'card' ? 'small' : 'middle'"
           :options="monthOptions"
           :max-display="8"
@@ -672,7 +672,7 @@ function onKeydown(event: KeyboardEvent): void {
           v-bind="monthSelectProps"
         />
         <RadioGroup
-          class="calendar-mode-radio"
+          class="va-calendar-mode-radio"
           :size="display === 'card' ? 'small' : 'middle'"
           :options="modeOptions"
           v-model:value="calendarMode"
@@ -682,10 +682,10 @@ function onKeydown(event: KeyboardEvent): void {
         />
       </div>
     </div>
-    <div class="calendar-display-wrap" tabindex="0" @keydown="onKeydown">
-      <div v-if="calendarMode === 'month'" class="calendar-date-panel">
-        <div class="calendar-body">
-          <table class="calendar-table" role="grid">
+    <div class="va-calendar-display-wrap" tabindex="0" @keydown="onKeydown">
+      <div v-if="calendarMode === 'month'" class="va-calendar-date-panel">
+        <div class="va-calendar-body">
+          <table class="va-calendar-table" role="grid">
             <thead>
               <tr>
                 <th v-for="(defaultWeek, index) in defaultWeeks" :key="index">
@@ -704,14 +704,14 @@ function onKeydown(event: KeyboardEvent): void {
             <tbody>
               <tr v-for="(weekDates, weekIndex) in calendarDates" :key="weekIndex">
                 <td
-                  class="calendar-date-cell"
+                  class="va-calendar-date-cell"
                   role="gridcell"
                   :aria-selected="isDateSelected(dateItem)"
                   :aria-disabled="isDateDisabled(dateItem.timestamp)"
                   :class="{
-                    'date-cell-disabled': isDateDisabled(dateItem.timestamp),
-                    'date-cell-in-view': dateItem.inCurrentMonth,
-                    'date-cell-selected': isDateSelected(dateItem)
+                    'va-calendar-date-cell-disabled': isDateDisabled(dateItem.timestamp),
+                    'va-calendar-date-cell-in-view': dateItem.inCurrentMonth,
+                    'va-calendar-date-cell-selected': isDateSelected(dateItem)
                   }"
                   v-for="(dateItem, index) in weekDates"
                   :key="index"
@@ -719,13 +719,16 @@ function onKeydown(event: KeyboardEvent): void {
                   @click="onDateSelected(dateItem)"
                 >
                   <slot name="dateFull" v-bind="dateItem">
-                    <div class="date-cell-inner" :class="{ 'date-cell-today': dateItem.isCurrentDate }">
-                      <div class="date-value">
+                    <div
+                      class="va-calendar-date-cell-inner"
+                      :class="{ 'va-calendar-date-cell-today': dateItem.isCurrentDate }"
+                    >
+                      <div class="va-calendar-date-value">
                         <slot name="dateValue" v-bind="dateItem">{{
                           getDateFormat(dateItem.dateObject.date, dateItem.timestamp)
                         }}</slot>
                       </div>
-                      <div class="date-content">
+                      <div class="va-calendar-date-content">
                         <slot name="dateContent" v-bind="dateItem"></slot>
                       </div>
                     </div>
@@ -736,19 +739,19 @@ function onKeydown(event: KeyboardEvent): void {
           </table>
         </div>
       </div>
-      <div v-if="calendarMode === 'year'" class="calendar-month-panel">
-        <div class="calendar-body">
-          <table class="calendar-table" role="grid">
+      <div v-if="calendarMode === 'year'" class="va-calendar-month-panel">
+        <div class="va-calendar-body">
+          <table class="va-calendar-table" role="grid">
             <tbody>
               <tr v-for="(rowMonths, rowIndex) in calendarMonths" :key="rowIndex">
                 <td
-                  class="calendar-date-cell date-cell-in-view"
+                  class="va-calendar-date-cell va-calendar-date-cell-in-view"
                   role="gridcell"
                   :aria-selected="isMonthSelected(monthItem)"
                   :aria-disabled="isMonthItemDisabled(monthItem)"
                   :class="{
-                    'date-cell-disabled': isMonthItemDisabled(monthItem),
-                    'date-cell-selected': isMonthSelected(monthItem)
+                    'va-calendar-date-cell-disabled': isMonthItemDisabled(monthItem),
+                    'va-calendar-date-cell-selected': isMonthSelected(monthItem)
                   }"
                   v-for="(monthItem, index) in rowMonths"
                   :key="index"
@@ -756,13 +759,16 @@ function onKeydown(event: KeyboardEvent): void {
                   @click="onMonthSelected(monthItem)"
                 >
                   <slot name="monthFull" v-bind="monthItem">
-                    <div class="date-cell-inner" :class="{ 'date-cell-today': monthItem.isCurrent }">
-                      <div class="date-value">
+                    <div
+                      class="va-calendar-date-cell-inner"
+                      :class="{ 'va-calendar-date-cell-today': monthItem.isCurrent }"
+                    >
+                      <div class="va-calendar-date-value">
                         <slot name="monthValue" v-bind="monthItem">{{
                           getMonthFormat(monthItem.monthObject.month + 1, monthItem.timestamp)
                         }}</slot>
                       </div>
-                      <div class="date-content">
+                      <div class="va-calendar-date-content">
                         <slot name="monthContent" v-bind="monthItem"></slot>
                       </div>
                     </div>
@@ -776,44 +782,44 @@ function onKeydown(event: KeyboardEvent): void {
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.calendar-wrap {
+<style lang="less">
+.va-calendar-wrap {
   color: var(--va-text-color-1);
   font-size: 14px;
   line-height: 1.5714285714285714;
   list-style: none;
   background: var(--va-bg-container-color);
   border-radius: 4px;
-  .calendar-header-wrap {
+  .va-calendar-header-wrap {
     padding: 12px 0;
-    .calendar-header-content {
+    .va-calendar-header-content {
       margin-bottom: 10px;
-      :deep(svg) {
+      svg {
         fill: currentColor;
       }
     }
-    .calendar-header-actions {
+    .va-calendar-header-actions {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      .calendar-month-select {
+      .va-calendar-month-select {
         margin-left: 8px;
       }
-      .calendar-mode-radio {
+      .va-calendar-mode-radio {
         margin-left: 8px;
       }
     }
   }
-  .calendar-display-wrap {
+  .va-calendar-display-wrap {
     background: var(--va-bg-container-color);
-    .calendar-date-panel,
-    .calendar-month-panel {
+    .va-calendar-date-panel,
+    .va-calendar-month-panel {
       display: flex;
       flex-direction: column;
       width: auto;
-      .calendar-body {
+      .va-calendar-body {
         padding: 8px 0;
-        .calendar-table {
+        .va-calendar-table {
           display: table;
           margin: 0;
           width: 100%;
@@ -841,26 +847,26 @@ function onKeydown(event: KeyboardEvent): void {
             vertical-align: middle;
             background: transparent;
           }
-          .calendar-date-cell {
+          .va-calendar-date-cell {
             color: var(--va-text-color-disabled);
             cursor: pointer;
-            .date-cell-inner {
+            .va-calendar-date-cell-inner {
               position: relative;
               z-index: 2;
               min-width: 24px;
               line-height: 24px;
             }
-            &:hover:not(.date-cell-selected) {
-              .date-cell-inner {
+            &:hover:not(.va-calendar-date-cell-selected) {
+              .va-calendar-date-cell-inner {
                 background: var(--va-fill-color-1);
               }
             }
           }
-          .date-cell-disabled {
+          .va-calendar-date-cell-disabled {
             color: var(--va-text-color-disabled);
             pointer-events: none;
           }
-          .date-cell-in-view:not(.date-cell-disabled):not(.date-cell-selected) {
+          .va-calendar-date-cell-in-view:not(.va-calendar-date-cell-disabled):not(.va-calendar-date-cell-selected) {
             color: var(--va-text-color-1);
           }
         }
@@ -869,33 +875,33 @@ function onKeydown(event: KeyboardEvent): void {
   }
 }
 /* 面板承载键盘导航：焦点指示沿用内核日期面板口径——容器不画焦点环， */
-.calendar-display-wrap:focus-visible {
+.va-calendar-display-wrap:focus-visible {
   outline: none;
 }
-.calendar-panel {
-  .calendar-header-wrap {
-    .calendar-header-actions {
-      .calendar-year-select {
+.va-calendar-panel {
+  .va-calendar-header-wrap {
+    .va-calendar-header-actions {
+      .va-calendar-year-select {
         min-width: 90px;
       }
-      .calendar-month-select {
+      .va-calendar-month-select {
         min-width: 72px;
       }
     }
   }
-  .calendar-display-wrap {
+  .va-calendar-display-wrap {
     width: 100%;
     text-align: end;
-    .calendar-date-panel,
-    .calendar-month-panel {
-      .calendar-body {
-        .calendar-table {
+    .va-calendar-date-panel,
+    .va-calendar-month-panel {
+      .va-calendar-body {
+        .va-calendar-table {
           th {
             padding-right: 12px;
             padding-bottom: 4px;
           }
-          .calendar-date-cell {
-            .date-cell-inner {
+          .va-calendar-date-cell {
+            .va-calendar-date-cell-inner {
               display: block;
               width: auto;
               height: auto;
@@ -905,11 +911,11 @@ function onKeydown(event: KeyboardEvent): void {
               border-top: 2px solid var(--va-border-split-color);
               border-radius: 0;
               transition: background 0.3s;
-              .date-value {
+              .va-calendar-date-value {
                 line-height: 24px;
                 transition: color 0.3s;
               }
-              .date-content {
+              .va-calendar-date-content {
                 position: static;
                 width: auto;
                 height: 86px;
@@ -921,8 +927,8 @@ function onKeydown(event: KeyboardEvent): void {
             }
           }
           /* 选中：保留原有底色，并把该格的网格线（顶线）一并取主色 */
-          .date-cell-selected {
-            .date-cell-inner {
+          .va-calendar-date-cell-selected {
+            .va-calendar-date-cell-inner {
               color: var(--va-cp-calendar-primary-color, var(--va-primary-color));
               background: var(--va-cp-calendar-primary-bg-color, var(--va-primary-bg-color));
               border-top-color: var(--va-cp-calendar-primary-color, var(--va-primary-color));
@@ -932,8 +938,8 @@ function onKeydown(event: KeyboardEvent): void {
       }
     }
   }
-  .calendar-date-panel .date-cell-inner.date-cell-today {
-    .date-value {
+  .va-calendar-date-panel .va-calendar-date-cell-inner.va-calendar-date-cell-today {
+    .va-calendar-date-value {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -945,8 +951,8 @@ function onKeydown(event: KeyboardEvent): void {
       border-radius: 12px;
     }
   }
-  .calendar-month-panel .date-cell-inner.date-cell-today {
-    .date-value {
+  .va-calendar-month-panel .va-calendar-date-cell-inner.va-calendar-date-cell-today {
+    .va-calendar-date-value {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -957,43 +963,49 @@ function onKeydown(event: KeyboardEvent): void {
       border-radius: 12px;
     }
   }
-  .calendar-date-panel .calendar-date-cell.date-cell-disabled .date-cell-inner.date-cell-today .date-value {
+  .va-calendar-date-panel
+    .va-calendar-date-cell.va-calendar-date-cell-disabled
+    .va-calendar-date-cell-inner.va-calendar-date-cell-today
+    .va-calendar-date-value {
     background: var(--va-text-color-disabled);
   }
-  .calendar-month-panel .calendar-date-cell.date-cell-disabled .date-cell-inner.date-cell-today .date-value {
+  .va-calendar-month-panel
+    .va-calendar-date-cell.va-calendar-date-cell-disabled
+    .va-calendar-date-cell-inner.va-calendar-date-cell-today
+    .va-calendar-date-value {
     background: var(--va-text-color-disabled);
   }
 }
-.calendar-card {
+.va-calendar-card {
   width: 300px;
   max-width: 100%;
   box-sizing: border-box;
   border: 1px solid var(--va-border-color);
   border-radius: 4px;
-  .calendar-header-wrap {
+  .va-calendar-header-wrap {
     padding-left: 8px;
     padding-right: 8px;
-    .calendar-header-actions {
+    .va-calendar-header-actions {
       flex-wrap: wrap;
-      .calendar-year-select {
+      .va-calendar-year-select {
         min-width: 86px;
       }
-      .calendar-month-select {
+      .va-calendar-month-select {
         min-width: 70px;
       }
     }
   }
-  .calendar-display-wrap {
+  .va-calendar-display-wrap {
     display: flex;
     flex-direction: column;
     text-align: center;
     border-top: 1px solid var(--va-border-split-color);
     border-radius: 0 0 4px 4px;
-    .calendar-date-panel,
-    .calendar-month-panel {
-      .calendar-body {
-        .calendar-table {
-          .calendar-date-cell {
+    .va-calendar-date-panel,
+    .va-calendar-month-panel {
+      .va-calendar-body {
+        .va-calendar-table {
+          .va-calendar-date-cell {
             padding: 4px 0;
             &::before {
               position: absolute;
@@ -1007,7 +1019,7 @@ function onKeydown(event: KeyboardEvent): void {
               content: '';
               pointer-events: none;
             }
-            .date-cell-inner {
+            .va-calendar-date-cell-inner {
               display: inline-block;
               height: 24px;
               vertical-align: middle;
@@ -1018,12 +1030,12 @@ function onKeydown(event: KeyboardEvent): void {
                 color 0.2s;
             }
           }
-          .date-cell-disabled {
+          .va-calendar-date-cell-disabled {
             &::before {
               background: var(--va-fill-color-1);
             }
           }
-          .date-cell-inner.date-cell-today {
+          .va-calendar-date-cell-inner.va-calendar-date-cell-today {
             &::before {
               position: absolute;
               top: 0;
@@ -1035,51 +1047,52 @@ function onKeydown(event: KeyboardEvent): void {
               border-radius: 4px;
               content: '';
             }
-            .date-value {
+            .va-calendar-date-value {
               position: relative;
               z-index: 2;
               color: var(--va-cp-calendar-primary-color, var(--va-primary-color));
             }
           }
           /* 今天本身不可选且未被选中时，描边与文字一并退为中性色（选中态优先，保持白字） */
-          .calendar-date-cell.date-cell-disabled:not(.date-cell-selected) .date-cell-inner.date-cell-today {
+          .va-calendar-date-cell.va-calendar-date-cell-disabled:not(.va-calendar-date-cell-selected)
+            .va-calendar-date-cell-inner.va-calendar-date-cell-today {
             &::before {
               border-color: var(--va-text-color-disabled);
             }
-            .date-value {
+            .va-calendar-date-value {
               color: var(--va-text-color-disabled);
             }
           }
           /* 卡片形态的选中态是实心主色块：面板形态的浅底（`-bg-color`）配白字会看不清 */
-          .date-cell-selected {
-            .date-cell-inner {
+          .va-calendar-date-cell-selected {
+            .va-calendar-date-cell-inner {
               color: var(--va-text-color-solid);
               background: var(--va-cp-calendar-primary-color, var(--va-primary-color));
             }
             /* 选中与今天重叠时，文字以选中态为准 */
-            .date-cell-inner.date-cell-today .date-value {
+            .va-calendar-date-cell-inner.va-calendar-date-cell-today .va-calendar-date-value {
               color: var(--va-text-color-solid);
             }
           }
         }
       }
     }
-    .calendar-date-panel {
+    .va-calendar-date-panel {
       /* 日期区恒定六周，行高固定即可保证卡片高度稳定，无需再写死内容区高度 */
-      .calendar-body {
-        .calendar-table {
-          .calendar-date-cell {
+      .va-calendar-body {
+        .va-calendar-table {
+          .va-calendar-date-cell {
             height: 40px;
           }
         }
       }
     }
-    .calendar-month-panel {
-      .calendar-body {
-        .calendar-table {
-          .calendar-date-cell {
+    .va-calendar-month-panel {
+      .va-calendar-body {
+        .va-calendar-table {
+          .va-calendar-date-cell {
             height: 64px;
-            .date-cell-inner {
+            .va-calendar-date-cell-inner {
               width: 60px;
               padding: 0 8px;
             }
@@ -1091,17 +1104,17 @@ function onKeydown(event: KeyboardEvent): void {
 }
 /* 窄屏（≤480px）：头部操作区换行堆叠，年 / 月选择器各占半行、模式切换独占整行 */
 @media (max-width: 480px) {
-  .calendar-header-actions {
+  .va-calendar-header-actions {
     flex-wrap: wrap;
-    .calendar-year-select,
-    .calendar-month-select {
+    .va-calendar-year-select,
+    .va-calendar-month-select {
       width: calc(50% - 4px);
       margin-left: 0;
     }
-    .calendar-month-select {
+    .va-calendar-month-select {
       margin-left: 8px;
     }
-    .calendar-mode-radio {
+    .va-calendar-mode-radio {
       width: 100%;
       margin-top: 8px;
       margin-left: 0;

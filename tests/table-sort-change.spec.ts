@@ -31,7 +31,7 @@ function rowNames(wrapper: ReturnType<typeof mount>): string[] {
 }
 
 async function clickSorter(wrapper: ReturnType<typeof mount>): Promise<void> {
-  await wrapper.find('th.table-cell-has-sorter').trigger('click')
+  await wrapper.find('th.va-table-cell-has-sorter').trigger('click')
   await nextTick()
 }
 

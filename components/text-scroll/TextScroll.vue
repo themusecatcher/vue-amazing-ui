@@ -242,7 +242,7 @@ defineExpose({
   <div
     v-if="!vertical"
     ref="horizontalRef"
-    class="text-scroll-horizontal"
+    class="va-text-scroll-horizontal"
     :style="[
       scrollBoardStyle,
       `
@@ -262,16 +262,16 @@ defineExpose({
       v-for="groupIndex in 2"
       :key="groupIndex"
       :ref="groupIndex === 1 ? setGroupRef : undefined"
-      class="scroll-items-group"
-      :class="{ 'scroll-items-reset': reset }"
+      class="va-text-scroll-items-group"
+      :class="{ 'va-text-scroll-items-reset': reset }"
       v-on="groupIndex === 1 ? { animationiteration: onAnimationIteration } : {}"
     >
       <component
         :is="item.href ? 'a' : 'div'"
         v-for="(item, index) in normalizedItems"
         :key="index"
-        class="scroll-item"
-        :class="{ 'href-item': !ellipsis && item.href }"
+        class="va-text-scroll-item"
+        :class="{ 'va-text-scroll-href-item': !ellipsis && item.href }"
         :style="[plainItemStyle, `width: ${itemWidth};`]"
         :title="ellipsis ? null : item.title"
         :href="item.href"
@@ -282,7 +282,7 @@ defineExpose({
         <Ellipsis
           v-if="ellipsis"
           :max-width="itemWidth"
-          :class="item.href ? 'href-item' : null"
+          :class="item.href ? 'va-text-scroll-href-item' : null"
           :style="itemStyle"
           v-bind="ellipsisProps"
         >
@@ -295,7 +295,7 @@ defineExpose({
   <div
     v-else
     ref="verticalRef"
-    class="text-scroll-vertical"
+    class="va-text-scroll-vertical"
     :style="[
       scrollBoardStyle,
       `
@@ -309,24 +309,29 @@ defineExpose({
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
-    <TransitionGroup name="slide">
+    <TransitionGroup name="va-text-scroll-slide">
       <div
-        class="scroll-item-wrap"
+        class="va-text-scroll-item-wrap"
         v-for="(item, index) in normalizedItems"
         :key="index"
         v-show="activeIndex === index"
       >
         <component
           :is="item.href ? 'a' : 'div'"
-          class="scroll-item"
-          :class="{ 'href-item': !ellipsis && item.href }"
+          class="va-text-scroll-item"
+          :class="{ 'va-text-scroll-href-item': !ellipsis && item.href }"
           :style="plainItemStyle"
           :title="ellipsis ? null : item.title"
           :href="item.href"
           :target="item.target"
           @click="onClick(item)"
         >
-          <Ellipsis v-if="ellipsis" :class="item.href ? 'href-item' : null" :style="itemStyle" v-bind="ellipsisProps">
+          <Ellipsis
+            v-if="ellipsis"
+            :class="item.href ? 'va-text-scroll-href-item' : null"
+            :style="itemStyle"
+            v-bind="ellipsisProps"
+          >
             {{ item.title }}
           </Ellipsis>
           <template v-else>{{ item.title }}</template>
@@ -335,7 +340,7 @@ defineExpose({
     </TransitionGroup>
   </div>
 </template>
-<style lang="less" scoped>
+<style lang="less">
 /* 滚动条目文字声明 */
 .scroll-item-base() {
   font-size: 16px;
@@ -353,26 +358,26 @@ defineExpose({
   &:hover {
     color: var(--text-scroll-href-hover-color) !important;
   }
-  .ellipsis-container {
+  .va-ellipsis-container {
     cursor: inherit;
   }
 }
 /* 水平滚动 */
-.text-scroll-horizontal {
+.va-text-scroll-horizontal {
   overflow: hidden;
   display: flex;
   box-shadow: 0px 0px 5px var(--va-text-scroll-shadow-color, var(--va-border-color));
   border-radius: 6px;
   background-color: var(--va-text-scroll-bg-color, var(--va-bg-container-color));
-  .scroll-items-group {
+  .va-text-scroll-items-group {
     z-index: 1;
     display: flex;
     align-items: center;
     will-change: transform;
-    animation: horizontalScroll var(--text-scroll-duration) linear var(--text-scroll-delay)
+    animation: va-text-scroll-horizontal-scroll var(--text-scroll-duration) linear var(--text-scroll-delay)
       var(--text-scroll-iteration-count);
     animation-play-state: var(--text-scroll-play-state);
-    @keyframes horizontalScroll {
+    @keyframes va-text-scroll-horizontal-scroll {
       0% {
         transform: translateX(0);
       }
@@ -380,38 +385,38 @@ defineExpose({
         transform: translateX(-100%);
       }
     }
-    .scroll-item {
+    .va-text-scroll-item {
       margin-left: var(--text-scroll-item-gap);
       .scroll-item-base();
     }
-    :deep(.href-item) {
+    .va-text-scroll-href-item {
       .href-item-base();
     }
   }
-  .scroll-items-reset {
+  .va-text-scroll-items-reset {
     animation: none;
   }
 }
 /* 垂直滚动 */
-.slide-enter-active,
-.slide-leave-active {
+.va-text-scroll-slide-enter-active,
+.va-text-scroll-slide-leave-active {
   transition: all var(--text-scroll-duration) var(--text-scroll-timing-function);
 }
-.slide-enter-from {
+.va-text-scroll-slide-enter-from {
   transform: translateY(100%) scale(var(--text-scroll-scale));
   opacity: 0;
 }
-.slide-leave-to {
+.va-text-scroll-slide-leave-to {
   transform: translateY(-100%) scale(var(--text-scroll-scale));
   opacity: 0;
 }
-.text-scroll-vertical {
+.va-text-scroll-vertical {
   overflow: hidden;
   position: relative;
   box-shadow: 0px 0px 5px var(--va-text-scroll-shadow-color, var(--va-border-color));
   border-radius: 6px;
   background-color: var(--va-text-scroll-bg-color, var(--va-bg-container-color));
-  .scroll-item-wrap {
+  .va-text-scroll-item-wrap {
     position: absolute;
     left: 0;
     right: 0;
@@ -420,10 +425,10 @@ defineExpose({
     align-items: center;
     justify-content: center;
     padding: 0 var(--text-scroll-item-padding);
-    .scroll-item {
+    .va-text-scroll-item {
       .scroll-item-base();
     }
-    :deep(.href-item) {
+    .va-text-scroll-href-item {
       .href-item-base();
     }
   }

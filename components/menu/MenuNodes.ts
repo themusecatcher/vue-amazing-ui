@@ -41,8 +41,8 @@ import { flattenOverflowItems, renderOverflowIndicator } from './overflow'
  */
 
 // 子菜单列表（内嵌与浮层内同构）与分组列表的容器类名
-const SUBMENU_LIST_CLASS = 'menu-submenu-list'
-const GROUP_LIST_CLASS = 'menu-item-group-list'
+const SUBMENU_LIST_CLASS = 'va-menu-submenu-list'
+const GROUP_LIST_CLASS = 'va-menu-item-group-list'
 
 // 分组标题的缩进步长：小于菜单项的 inlineIndent，使分组标题与其下菜单项在视觉上分出层次
 const GROUP_TITLE_INDENT = 16
@@ -58,7 +58,7 @@ const POPUP_GAP = { horizontal: 8, vertical: 10 } as const
 /*
  * 收起态标题提示的面板盒外间距
  *
- * 面板为箭头预留 12px 槽位（见 `.menu-tooltip-popup` 的方向类），故可见卡片距锚点 16px
+ * 面板为箭头预留 12px 槽位（见 `.va-menu-tooltip-popup` 的方向类），故可见卡片距锚点 16px
  */
 const TOOLTIP_GAP = 4
 
@@ -72,28 +72,27 @@ const TIP_DELAY = 100
 /*
  * 弹出浮层的过渡
  *
- * 类名与关键帧统一带 `menu-` 前缀：过渡类由浮层宿主落在面板上（无法用选择器作用域收口），
- * 前缀可避免与宿主页面 / 动画库的裸名撞名。
+ * 过渡类名统一带 `va-menu-` 前缀，避免与宿主页面 / 动画库的裸名撞名。
  */
 const POPUP_TRANSITION: TransitionProps = {
-  name: 'menu-zoom',
-  enterFromClass: 'menu-zoom-enter',
-  enterActiveClass: 'menu-zoom-enter',
-  enterToClass: 'menu-zoom-enter menu-zoom-enter-active',
-  leaveFromClass: 'menu-zoom-leave',
-  leaveActiveClass: 'menu-zoom-leave menu-zoom-leave-active',
-  leaveToClass: 'menu-zoom-leave menu-zoom-leave-active'
+  name: 'va-menu-zoom',
+  enterFromClass: 'va-menu-zoom-enter',
+  enterActiveClass: 'va-menu-zoom-enter',
+  enterToClass: 'va-menu-zoom-enter va-menu-zoom-enter-active',
+  leaveFromClass: 'va-menu-zoom-leave',
+  leaveActiveClass: 'va-menu-zoom-leave va-menu-zoom-leave-active',
+  leaveToClass: 'va-menu-zoom-leave va-menu-zoom-leave-active'
 }
 
 // 收起态悬浮标题提示的浮层过渡：与浮层提示同口径（缩放 0.8 起步、时长 0.1s），复用同一组关键帧
 const TOOLTIP_TRANSITION: TransitionProps = {
-  name: 'menu-zoom-fast',
-  enterFromClass: 'menu-zoom-fast-enter',
-  enterActiveClass: 'menu-zoom-fast-enter',
-  enterToClass: 'menu-zoom-fast-enter menu-zoom-fast-enter-active',
-  leaveFromClass: 'menu-zoom-fast-leave',
-  leaveActiveClass: 'menu-zoom-fast-leave menu-zoom-fast-leave-active',
-  leaveToClass: 'menu-zoom-fast-leave menu-zoom-fast-leave-active'
+  name: 'va-menu-zoom-fast',
+  enterFromClass: 'va-menu-zoom-fast-enter',
+  enterActiveClass: 'va-menu-zoom-fast-enter',
+  enterToClass: 'va-menu-zoom-fast-enter va-menu-zoom-fast-enter-active',
+  leaveFromClass: 'va-menu-zoom-fast-leave',
+  leaveActiveClass: 'va-menu-zoom-fast-leave va-menu-zoom-fast-leave-active',
+  leaveToClass: 'va-menu-zoom-fast-leave va-menu-zoom-fast-leave-active'
 }
 
 /*
@@ -103,13 +102,13 @@ const TOOLTIP_TRANSITION: TransitionProps = {
  * 浮层内的更深层级仍走等比缩放（见 `popupHorizontal` 的判定）。
  */
 const POPUP_SLIDE_TRANSITION: TransitionProps = {
-  name: 'menu-slide',
-  enterFromClass: 'menu-slide-enter',
-  enterActiveClass: 'menu-slide-enter',
-  enterToClass: 'menu-slide-enter menu-slide-enter-active',
-  leaveFromClass: 'menu-slide-leave',
-  leaveActiveClass: 'menu-slide-leave menu-slide-leave-active',
-  leaveToClass: 'menu-slide-leave menu-slide-leave-active'
+  name: 'va-menu-slide',
+  enterFromClass: 'va-menu-slide-enter',
+  enterActiveClass: 'va-menu-slide-enter',
+  enterToClass: 'va-menu-slide-enter va-menu-slide-enter-active',
+  leaveFromClass: 'va-menu-slide-leave',
+  leaveActiveClass: 'va-menu-slide-leave va-menu-slide-leave-active',
+  leaveToClass: 'va-menu-slide-leave va-menu-slide-leave-active'
 }
 
 /** 内嵌子菜单展开收起：先落定像素高度，再由过渡推进到目标高度（`auto` 无法参与过渡） */
@@ -190,7 +189,7 @@ export default defineComponent({
       }
       // 组件式写法下图标来自插槽，编译产物是数组（可能含多个节点）；配置式则是单个节点或渲染函数
       const node = typeof icon === 'function' ? icon(item) : icon
-      return isVNode(node) || Array.isArray(node) ? withNodeClassAll(node, 'menu-item-icon') : null
+      return isVNode(node) || Array.isArray(node) ? withNodeClassAll(node, 'va-menu-item-icon') : null
     }
 
     /**
@@ -207,8 +206,8 @@ export default defineComponent({
     ): VNodeChild {
       const showNoIcon = collapsed && level === 1 && !iconNode && typeof label === 'string'
       return showNoIcon
-        ? h('div', { class: 'menu-inline-collapsed-noicon' }, (label as string).charAt(0))
-        : h('span', { class: 'menu-title-content' }, [renderValue(label)])
+        ? h('div', { class: 'va-menu-inline-collapsed-noicon' }, (label as string).charAt(0))
+        : h('span', { class: 'va-menu-title-content' }, [renderValue(label)])
     }
 
     /** inline 模式按层级缩进；其余模式的间距由样式表统一给出 */
@@ -234,7 +233,7 @@ export default defineComponent({
       }
       return renderProbeShell(`menu-overflow-probe-${index}`, (el) => setProbeEl(index, el), [
         renderIcon(node.icon, node),
-        h('span', { class: 'menu-title-content' }, [renderValue(node.label)])
+        h('span', { class: 'va-menu-title-content' }, [renderValue(node.label)])
       ])
     }
 
@@ -251,7 +250,7 @@ export default defineComponent({
         (el) => {
           indicatorEl = el instanceof HTMLElement ? el : null
         },
-        [h('span', { class: 'menu-title-content' }, [renderIndicatorContent()])]
+        [h('span', { class: 'va-menu-title-content' }, [renderIndicatorContent()])]
       )
     }
 
@@ -261,7 +260,11 @@ export default defineComponent({
       setEl: (el: Element | ComponentPublicInstance | null) => void,
       children: VNodeChild[]
     ): VNode {
-      return h('li', { key, class: ['menu-item', 'menu-overflow-probe'], 'aria-hidden': 'true', ref: setEl }, children)
+      return h(
+        'li',
+        { key, class: ['va-menu-item', 'va-menu-overflow-probe'], 'aria-hidden': 'true', ref: setEl },
+        children
+      )
     }
 
     /** 在调用方传入的节点上补类名（不额外包一层元素）；非 VNode 原样返回 */
@@ -283,7 +286,7 @@ export default defineComponent({
       expandIcon: ((info: MenuExpandIconInfo) => VNodeChild) | undefined,
       info: MenuExpandIconInfo
     ): VNodeChild {
-      return withNodeClassAll(expandIcon?.(info), 'menu-submenu-expand-icon')
+      return withNodeClassAll(expandIcon?.(info), 'va-menu-submenu-expand-icon')
     }
 
     function clearCloseTimer(key: MenuKey): void {
@@ -461,14 +464,14 @@ export default defineComponent({
                 anchor: itemEl,
                 placement: 'right',
                 offset: TOOLTIP_GAP,
-                // 开启箭头：几何由 `.menu-tooltip-popup` 的方向类驱动
+                // 开启箭头：几何由 `.va-menu-tooltip-popup` 的方向类驱动
                 arrow: true,
-                arrowClass: 'menu-tooltip-arrow',
-                panelClass: 'menu-tooltip-popup',
+                arrowClass: 'va-menu-tooltip-arrow',
+                panelClass: 'va-menu-tooltip-popup',
                 defaultZIndex: menu.subMenuZIndex,
                 transitionProps: TOOLTIP_TRANSITION
               },
-              { default: () => h('div', { class: 'menu-tooltip-card' }, [tipContent]) }
+              { default: () => h('div', { class: 'va-menu-tooltip-card' }, [tipContent]) }
             )
           : null
       return h(
@@ -476,12 +479,12 @@ export default defineComponent({
         {
           key,
           class: [
-            'menu-item',
+            'va-menu-item',
             {
-              'menu-item-active': active,
-              'menu-item-selected': menu.selectedKeys.value.includes(key),
-              'menu-item-disabled': disabled,
-              'menu-item-danger': !!node.danger
+              'va-menu-item-active': active,
+              'va-menu-item-selected': menu.selectedKeys.value.includes(key),
+              'va-menu-item-disabled': disabled,
+              'va-menu-item-danger': !!node.danger
             },
             node.class
           ],
@@ -559,11 +562,11 @@ export default defineComponent({
       const arrow =
         !horizontal && expandIcon
           ? renderExpandIcon(expandIcon, { ...node, isOpen: open })
-          : h('i', { class: 'menu-submenu-arrow', 'aria-hidden': 'true' })
+          : h('i', { class: 'va-menu-submenu-arrow', 'aria-hidden': 'true' })
       const titleNode = h(
         'div',
         {
-          class: 'menu-submenu-title',
+          class: 'va-menu-submenu-title',
           style: inline ? indentStyle(level) : undefined,
           role: 'menuitem',
           tabindex: disabled ? undefined : -1,
@@ -590,7 +593,7 @@ export default defineComponent({
         { class: SUBMENU_LIST_CLASS, role: 'menu' },
         renderNodes(node.children, level + 1, keyPath)
       )
-      const popupClass = ['menu-submenu-popup', `menu-${theme}`, node.popupClassName]
+      const popupClass = ['va-menu-submenu-popup', `va-menu-${theme}`, node.popupClassName]
         .filter((item): item is string => !!item)
         .join(' ')
       const titleEl = inline ? undefined : titleEls.get(key)
@@ -599,7 +602,7 @@ export default defineComponent({
         childrenNode = h(
           Transition,
           {
-            name: 'menu-motion-collapse',
+            name: 'va-menu-motion-collapse',
             appear: level === 1,
             onEnter: onCollapseEnter,
             onAfterEnter: onCollapseAfter,
@@ -638,13 +641,13 @@ export default defineComponent({
         {
           key,
           class: [
-            'menu-submenu',
-            `menu-submenu-${menu.mode.value}`,
+            'va-menu-submenu',
+            `va-menu-submenu-${menu.mode.value}`,
             {
-              'menu-submenu-active': active,
-              'menu-submenu-open': open,
-              'menu-submenu-selected': menu.selectedSubMenuKeys.value.includes(key),
-              'menu-submenu-disabled': disabled
+              'va-menu-submenu-active': active,
+              'va-menu-submenu-open': open,
+              'va-menu-submenu-selected': menu.selectedSubMenuKeys.value.includes(key),
+              'va-menu-submenu-disabled': disabled
             },
             node.class
           ],
@@ -673,7 +676,7 @@ export default defineComponent({
         'li',
         {
           key: `menu-group-${index}`,
-          class: ['menu-item-group', node.class],
+          class: ['va-menu-item-group', node.class],
           style: node.style,
           role: 'presentation',
           // 分组标题只是分组说明，点击它不应触达菜单的选中逻辑
@@ -683,7 +686,7 @@ export default defineComponent({
           h(
             'div',
             {
-              class: 'menu-item-group-title',
+              class: 'va-menu-item-group-title',
               style: groupIndentStyle(level),
               title: typeof node.label === 'string' ? node.label : undefined
             },
@@ -701,7 +704,7 @@ export default defineComponent({
       if ('type' in node && node.type === 'divider') {
         return h('li', {
           key: `menu-divider-${index}`,
-          class: ['menu-item-divider', { 'menu-item-divider-dashed': !!node.dashed }, node.class],
+          class: ['va-menu-item-divider', { 'va-menu-item-divider-dashed': !!node.dashed }, node.class],
           style: node.style,
           role: 'separator'
         })
@@ -725,9 +728,9 @@ export default defineComponent({
     return () => {
       const classList: string[] = []
       if (props.isRoot) {
-        classList.push('menu-wrap', 'menu-root', `menu-${menu.mode.value}`, `menu-${menu.theme.value}`)
+        classList.push('va-menu-wrap', 'va-menu-root', `va-menu-${menu.mode.value}`, `va-menu-${menu.theme.value}`)
         if (menu.inlineCollapsed.value) {
-          classList.push('menu-inline-collapsed')
+          classList.push('va-menu-inline-collapsed')
         }
       }
       const children = renderNodes(props.nodes, props.level, props.parentKeys)

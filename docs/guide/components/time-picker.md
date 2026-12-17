@@ -117,12 +117,12 @@ _点击 `TimePicker` 后可在浮层中选择或输入某一时间_
 
 <br/>
 
-<Space vertical>
+<va-space vertical>
   <p><code>v-model:value</code>：绑定毫秒时间戳</p>
-  <TimePicker v-model:value="basicValue" placeholder="请选择时间" />
+  <va-time-picker v-model:value="basicValue" placeholder="请选择时间" />
   <p><code>v-model:formatted-value</code>：绑定字符串，格式由 <code>value-format</code> 决定</p>
-  <TimePicker v-model:formatted-value="basicFixedTextValue" value-format="HH:mm:ss" placeholder="请选择时间" />
-</Space>
+  <va-time-picker v-model:formatted-value="basicFixedTextValue" value-format="HH:mm:ss" placeholder="请选择时间" />
+</va-space>
 
 ::: details Show Code
 
@@ -138,12 +138,12 @@ const basicValue = ref<number | null>(initialTime(8))
 const basicFixedTextValue = ref<string | null>('09:00:00')
 </script>
 <template>
-  <Space vertical>
+  <va-space vertical>
     <p><code>v-model:value</code>：绑定毫秒时间戳</p>
-    <TimePicker v-model:value="basicValue" placeholder="请选择时间" />
+    <va-time-picker v-model:value="basicValue" placeholder="请选择时间" />
     <p><code>v-model:formatted-value</code>：绑定字符串，格式由 <code>value-format</code> 决定</p>
-    <TimePicker v-model:formatted-value="basicFixedTextValue" value-format="HH:mm:ss" placeholder="请选择时间" />
-  </Space>
+    <va-time-picker v-model:formatted-value="basicFixedTextValue" value-format="HH:mm:ss" placeholder="请选择时间" />
+  </va-space>
 </template>
 ```
 
@@ -155,25 +155,25 @@ _在 `TimePicker` 选择框底部显示自定义的内容_
 
 <br/>
 
-<Space vertical>
+<va-space vertical>
   <p>绑定 <code>v-model:open</code> 并接收 <code>openChange</code></p>
-  <TimePicker
+  <va-time-picker
     v-model:value="addonValue"
     v-model:open="addonOpen"
     placeholder="请选择时间"
     @open-change="onAddonOpenChange"
   >
     <template #renderExtraFooter>
-      <Button size="small" type="primary" @click="closeAddonPanel">OK</Button>
+      <va-button size="small" type="primary" @click="closeAddonPanel">OK</va-button>
     </template>
-  </TimePicker>
+  </va-time-picker>
   <p>只绑定 <code>v-model:open</code>（不接收 <code>openChange</code>）</p>
-  <TimePicker v-model:value="addonValue2" v-model:open="addonOpen2" placeholder="请选择时间">
+  <va-time-picker v-model:value="addonValue2" v-model:open="addonOpen2" placeholder="请选择时间">
     <template #renderExtraFooter>
-      <Button size="small" type="primary" @click="closeAddonPanel">OK</Button>
+      <va-button size="small" type="primary" @click="closeAddonPanel">OK</va-button>
     </template>
-  </TimePicker>
-</Space>
+  </va-time-picker>
+</va-space>
 
 ::: details Show Code
 
@@ -193,20 +193,20 @@ function onOpenChange(openState: boolean) {
 }
 </script>
 <template>
-  <Space vertical>
+  <va-space vertical>
     <p>绑定 <code>v-model:open</code> 并接收 <code>openChange</code></p>
-    <TimePicker v-model:value="value" v-model:open="open" placeholder="请选择时间" @open-change="onOpenChange">
+    <va-time-picker v-model:value="value" v-model:open="open" placeholder="请选择时间" @open-change="onOpenChange">
       <template #renderExtraFooter>
-        <Button size="small" type="primary" @click="closePanel">OK</Button>
+        <va-button size="small" type="primary" @click="closePanel">OK</va-button>
       </template>
-    </TimePicker>
+    </va-time-picker>
     <p>只绑定 <code>v-model:open</code>（不接收 <code>openChange</code>）</p>
-    <TimePicker v-model:value="value2" v-model:open="open2" placeholder="请选择时间">
+    <va-time-picker v-model:value="value2" v-model:open="open2" placeholder="请选择时间">
       <template #renderExtraFooter>
-        <Button size="small" type="primary" @click="closePanel">OK</Button>
+        <va-button size="small" type="primary" @click="closePanel">OK</va-button>
       </template>
-    </TimePicker>
-  </Space>
+    </va-time-picker>
+  </va-space>
 </template>
 ```
 
@@ -220,14 +220,14 @@ _`use12Hours` 启用 `12` 小时制，默认的 `format` 为 `hh:mm:ss a`_
 
 <br/>
 
-<Space vertical>
+<va-space vertical>
   <p>默认 <code>format</code>（<code>hh:mm:ss a</code>）：小时补零</p>
-  <TimePicker v-model:value="h12Value" use12-hours placeholder="请选择时间" />
+  <va-time-picker v-model:value="h12Value" use12-hours placeholder="请选择时间" />
   <p>显式 <code>format="h:mm:ss a"</code>：小时不补零</p>
-  <TimePicker v-model:value="h12FormatValue" use12-hours format="h:mm:ss a" placeholder="请选择时间" />
+  <va-time-picker v-model:value="h12FormatValue" use12-hours format="h:mm:ss a" placeholder="请选择时间" />
   <p>显式 <code>format="h:mm a"</code>：只到分（面板只有时 / 分两列）</p>
-  <TimePicker v-model:value="h12ShortValue" use12-hours format="h:mm a" placeholder="请选择时间" />
-</Space>
+  <va-time-picker v-model:value="h12ShortValue" use12-hours format="h:mm a" placeholder="请选择时间" />
+</va-space>
 
 ::: details Show Code
 
@@ -239,14 +239,14 @@ const h12FormatValue = ref<number | null>(null)
 const h12ShortValue = ref<number | null>(null)
 </script>
 <template>
-  <Space vertical>
+  <va-space vertical>
     <p>默认 <code>format</code>（<code>hh:mm:ss a</code>）：小时补零</p>
-    <TimePicker v-model:value="h12Value" use12-hours placeholder="请选择时间" />
+    <va-time-picker v-model:value="h12Value" use12-hours placeholder="请选择时间" />
     <p>显式 <code>format="h:mm:ss a"</code>：小时不补零</p>
-    <TimePicker v-model:value="h12FormatValue" use12-hours format="h:mm:ss a" placeholder="请选择时间" />
+    <va-time-picker v-model:value="h12FormatValue" use12-hours format="h:mm:ss a" placeholder="请选择时间" />
     <p>显式 <code>format="h:mm a"</code>：只到分（面板只有时 / 分两列）</p>
-    <TimePicker v-model:value="h12ShortValue" use12-hours format="h:mm a" placeholder="请选择时间" />
-  </Space>
+    <va-time-picker v-model:value="h12ShortValue" use12-hours format="h:mm a" placeholder="请选择时间" />
+  </va-space>
 </template>
 ```
 
@@ -254,7 +254,7 @@ const h12ShortValue = ref<number | null>(null)
 
 ## 禁用
 
-<TimePicker v-model:value="disabledValue" disabled placeholder="请选择时间" />
+<va-time-picker v-model:value="disabledValue" disabled placeholder="请选择时间" />
 
 ::: details Show Code
 
@@ -265,7 +265,7 @@ import { set } from 'date-fns'
 const disabledValue = ref<number | null>(set(new Date(), { hours: 12, minutes: 8, seconds: 23, milliseconds: 0 }).getTime())
 </script>
 <template>
-  <TimePicker v-model:value="disabledValue" disabled placeholder="请选择时间" />
+  <va-time-picker v-model:value="disabledValue" disabled placeholder="请选择时间" />
 </template>
 ```
 
@@ -277,7 +277,7 @@ _浮层中的列随 `format` 变化，略去其中某一部分时对应的列随
 
 <br/>
 
-<TimePicker v-model:value="hourMinuteValue" format="HH:mm" placeholder="请选择时间" />
+<va-time-picker v-model:value="hourMinuteValue" format="HH:mm" placeholder="请选择时间" />
 
 ::: details Show Code
 
@@ -288,7 +288,7 @@ import { set } from 'date-fns'
 const hourMinuteValue = ref<number | null>(set(new Date(), { hours: 12, minutes: 8, seconds: 0, milliseconds: 0 }).getTime())
 </script>
 <template>
-  <TimePicker v-model:value="hourMinuteValue" format="HH:mm" placeholder="请选择时间" />
+  <va-time-picker v-model:value="hourMinuteValue" format="HH:mm" placeholder="请选择时间" />
 </template>
 ```
 
@@ -300,7 +300,7 @@ _使用 `hourStep` `minuteStep` `secondStep` 按步长展示可选的时分秒_
 
 <br/>
 
-<TimePicker
+<va-time-picker
   v-model:value="intervalValue"
   :minute-step="intervalMinuteStep"
   :second-step="intervalSecondStep"
@@ -317,7 +317,7 @@ const intervalMinuteStep = 15
 const intervalSecondStep = 10
 </script>
 <template>
-  <TimePicker
+  <va-time-picker
     v-model:value="intervalValue"
     :minute-step="intervalMinuteStep"
     :second-step="intervalSecondStep"
@@ -334,11 +334,11 @@ _三种大小的输入框，大的用在表单中，中的为默认_
 
 <br/>
 
-<Space vertical>
-  <TimePicker v-model:value="sizeValue" size="large" placeholder="请选择时间" />
-  <TimePicker v-model:value="sizeValue" placeholder="请选择时间" />
-  <TimePicker v-model:value="sizeValue" size="small" placeholder="请选择时间" />
-</Space>
+<va-space vertical>
+  <va-time-picker v-model:value="sizeValue" size="large" placeholder="请选择时间" />
+  <va-time-picker v-model:value="sizeValue" placeholder="请选择时间" />
+  <va-time-picker v-model:value="sizeValue" size="small" placeholder="请选择时间" />
+</va-space>
 
 ::: details Show Code
 
@@ -349,11 +349,11 @@ import { set } from 'date-fns'
 const sizeValue = ref<number | null>(set(new Date(), { hours: 12, minutes: 8, seconds: 23, milliseconds: 0 }).getTime())
 </script>
 <template>
-  <Space vertical>
-    <TimePicker v-model:value="sizeValue" size="large" placeholder="请选择时间" />
-    <TimePicker v-model:value="sizeValue" placeholder="请选择时间" />
-    <TimePicker v-model:value="sizeValue" size="small" placeholder="请选择时间" />
-  </Space>
+  <va-space vertical>
+    <va-time-picker v-model:value="sizeValue" size="large" placeholder="请选择时间" />
+    <va-time-picker v-model:value="sizeValue" placeholder="请选择时间" />
+    <va-time-picker v-model:value="sizeValue" size="small" placeholder="请选择时间" />
+  </va-space>
 </template>
 ```
 
@@ -365,11 +365,11 @@ _通过 `suffixIcon` 插槽自定义选择框后缀图标_
 
 <br/>
 
-<TimePicker v-model:value="suffixValue" placeholder="请选择时间">
+<va-time-picker v-model:value="suffixValue" placeholder="请选择时间">
   <template #suffixIcon>
     <SmileOutlined />
   </template>
-</TimePicker>
+</va-time-picker>
 
 ::: details Show Code
 
@@ -380,11 +380,11 @@ import { SmileOutlined } from '@ant-design/icons-vue'
 const suffixValue = ref<number | null>(null)
 </script>
 <template>
-  <TimePicker v-model:value="suffixValue" placeholder="请选择时间">
+  <va-time-picker v-model:value="suffixValue" placeholder="请选择时间">
     <template #suffixIcon>
       <SmileOutlined />
     </template>
-  </TimePicker>
+  </va-time-picker>
 </template>
 ```
 
@@ -396,14 +396,14 @@ _`value` 和 `@change` 需要配合使用，也可以直接使用 `v-model`_
 
 <br/>
 
-<Space vertical>
+<va-space vertical>
   <p>使用 <code>value</code> 和 <code>@change</code></p>
-  <TimePicker :value="controlledValue" placeholder="请选择时间" @change="onControlledChange" />
+  <va-time-picker :value="controlledValue" placeholder="请选择时间" @change="onControlledChange" />
   <p>使用 <code>v-model</code></p>
-  <TimePicker v-model:value="controlledValue" placeholder="请选择时间" />
+  <va-time-picker v-model:value="controlledValue" placeholder="请选择时间" />
   <p>只传 <code>value</code> 不回写（不响应变更）</p>
-  <TimePicker :value="fixedValue" placeholder="请选择时间" />
-</Space>
+  <va-time-picker :value="fixedValue" placeholder="请选择时间" />
+</va-space>
 
 ::: details Show Code
 
@@ -421,14 +421,14 @@ function onControlledChange(
 }
 </script>
 <template>
-  <Space vertical>
+  <va-space vertical>
     <p>使用 <code>value</code> 和 <code>@change</code></p>
-    <TimePicker :value="controlledValue" placeholder="请选择时间" @change="onControlledChange" />
+    <va-time-picker :value="controlledValue" placeholder="请选择时间" @change="onControlledChange" />
     <p>使用 <code>v-model</code></p>
-    <TimePicker v-model:value="controlledValue" placeholder="请选择时间" />
+    <va-time-picker v-model:value="controlledValue" placeholder="请选择时间" />
     <p>只传 <code>value</code> 不回写（不响应变更）</p>
-    <TimePicker :value="fixedValue" placeholder="请选择时间" />
-  </Space>
+    <va-time-picker :value="fixedValue" placeholder="请选择时间" />
+  </va-space>
 </template>
 ```
 
@@ -440,7 +440,7 @@ _`type` 为 `timerange` 时使用时间范围选择器_
 
 <br/>
 
-<TimePicker v-model:value="rangePickerValue" type="timerange" :placeholder="rangePlaceholder" />
+<va-time-picker v-model:value="rangePickerValue" type="timerange" :placeholder="rangePlaceholder" />
 
 ::: details Show Code
 
@@ -451,7 +451,7 @@ const rangeValue = ref<[number | null, number | null] | null>(null)
 const rangePlaceholder: [string, string] = ['开始时间', '结束时间']
 </script>
 <template>
-  <TimePicker v-model:value="rangeValue" type="timerange" :placeholder="rangePlaceholder" />
+  <va-time-picker v-model:value="rangeValue" type="timerange" :placeholder="rangePlaceholder" />
 </template>
 ```
 
@@ -465,8 +465,8 @@ _单选形态绑定 `change`、`ok`、`openChange`、`focus`、`blur`，范围�
 
 <br/>
 
-<Space vertical>
-  <TimePicker
+<va-space vertical>
+  <va-time-picker
     v-model:value="eventValue"
     placeholder="请选择时间"
     @change="onEventChange"
@@ -475,7 +475,7 @@ _单选形态绑定 `change`、`ok`、`openChange`、`focus`、`blur`，范围�
     @focus="onEventFocus"
     @blur="onEventBlur"
   />
-  <TimePicker
+  <va-time-picker
     v-model:value="eventRangeValue"
     type="timerange"
     :placeholder="rangePlaceholder"
@@ -484,7 +484,7 @@ _单选形态绑定 `change`、`ok`、`openChange`、`focus`、`blur`，范围�
     @ok="onEventOk"
     @open-change="onEventOpenChange"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -530,8 +530,8 @@ function onEventBlur(event: FocusEvent): void {
 }
 </script>
 <template>
-  <Space vertical>
-    <TimePicker
+  <va-space vertical>
+    <va-time-picker
       v-model:value="eventValue"
       placeholder="请选择时间"
       @change="onEventChange"
@@ -540,7 +540,7 @@ function onEventBlur(event: FocusEvent): void {
       @focus="onEventFocus"
       @blur="onEventBlur"
     />
-    <TimePicker
+    <va-time-picker
       v-model:value="eventRangeValue"
       type="timerange"
       :placeholder="rangePlaceholder"
@@ -549,7 +549,7 @@ function onEventBlur(event: FocusEvent): void {
       @ok="onEventOk"
       @open-change="onEventOpenChange"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -561,7 +561,7 @@ _面板收起时按 `Enter` 展开面板；展开后按 `Tab` 把键盘交给面
 
 <br/>
 
-<TimePicker v-model:value="keyboardValue" placeholder="请选择时间" />
+<va-time-picker v-model:value="keyboardValue" placeholder="请选择时间" />
 
 ::: details Show Code
 
@@ -571,7 +571,7 @@ import { ref } from 'vue'
 const keyboardValue = ref<number | null>(null)
 </script>
 <template>
-  <TimePicker v-model:value="keyboardValue" placeholder="请选择时间" />
+  <va-time-picker v-model:value="keyboardValue" placeholder="请选择时间" />
 </template>
 ```
 
@@ -579,15 +579,15 @@ const keyboardValue = ref<number | null>(null)
 
 ## 无边框
 
-<Space vertical>
-  <TimePicker v-model:value="borderedValue" :bordered="false" placeholder="请选择时间" />
-  <TimePicker
+<va-space vertical>
+  <va-time-picker v-model:value="borderedValue" :bordered="false" placeholder="请选择时间" />
+  <va-time-picker
     v-model:value="borderedRangeValue"
     type="timerange"
     :bordered="false"
     :placeholder="rangePlaceholder"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -599,15 +599,15 @@ const borderedRangeValue = ref<[number | null, number | null] | null>(null)
 const rangePlaceholder: [string, string] = ['开始时间', '结束时间']
 </script>
 <template>
-  <Space vertical>
-    <TimePicker v-model:value="borderedValue" :bordered="false" placeholder="请选择时间" />
-    <TimePicker
+  <va-space vertical>
+    <va-time-picker v-model:value="borderedValue" :bordered="false" placeholder="请选择时间" />
+    <va-time-picker
       v-model:value="borderedRangeValue"
       type="timerange"
       :bordered="false"
       :placeholder="rangePlaceholder"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -619,17 +619,17 @@ _使用 `status` 添加校验状态，可选 `error` 与 `warning`_
 
 <br/>
 
-<Space vertical>
-  <TimePicker v-model:value="errorValue" status="error" placeholder="请选择时间" />
-  <TimePicker v-model:value="warningValue" status="warning" placeholder="请选择时间" />
-  <TimePicker v-model:value="errorRangeValue" type="timerange" status="error" :placeholder="rangePlaceholder" />
-  <TimePicker
+<va-space vertical>
+  <va-time-picker v-model:value="errorValue" status="error" placeholder="请选择时间" />
+  <va-time-picker v-model:value="warningValue" status="warning" placeholder="请选择时间" />
+  <va-time-picker v-model:value="errorRangeValue" type="timerange" status="error" :placeholder="rangePlaceholder" />
+  <va-time-picker
     v-model:value="warningRangeValue"
     type="timerange"
     status="warning"
     :placeholder="rangePlaceholder"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -643,17 +643,17 @@ const warningRangeValue = ref<[number | null, number | null] | null>(null)
 const rangePlaceholder: [string, string] = ['开始时间', '结束时间']
 </script>
 <template>
-  <Space vertical>
-    <TimePicker v-model:value="errorValue" status="error" placeholder="请选择时间" />
-    <TimePicker v-model:value="warningValue" status="warning" placeholder="请选择时间" />
-    <TimePicker v-model:value="errorRangeValue" type="timerange" status="error" :placeholder="rangePlaceholder" />
-    <TimePicker
+  <va-space vertical>
+    <va-time-picker v-model:value="errorValue" status="error" placeholder="请选择时间" />
+    <va-time-picker v-model:value="warningValue" status="warning" placeholder="请选择时间" />
+    <va-time-picker v-model:value="errorRangeValue" type="timerange" status="error" :placeholder="rangePlaceholder" />
+    <va-time-picker
       v-model:value="warningRangeValue"
       type="timerange"
       status="warning"
       :placeholder="rangePlaceholder"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -665,24 +665,24 @@ _通过 `placement` 手动指定弹出的位置_
 
 <br/>
 
-<Space vertical>
-  <TimePicker v-model:value="placementBottomLeftValue" placement="bottomLeft" placeholder="左下" />
-  <TimePicker v-model:value="placementBottomRightValue" placement="bottomRight" placeholder="右下" />
-  <TimePicker v-model:value="placementTopLeftValue" placement="topLeft" placeholder="左上" />
-  <TimePicker v-model:value="placementTopRightValue" placement="topRight" placeholder="右上" />
-  <TimePicker
+<va-space vertical>
+  <va-time-picker v-model:value="placementBottomLeftValue" placement="bottomLeft" placeholder="左下" />
+  <va-time-picker v-model:value="placementBottomRightValue" placement="bottomRight" placeholder="右下" />
+  <va-time-picker v-model:value="placementTopLeftValue" placement="topLeft" placeholder="左上" />
+  <va-time-picker v-model:value="placementTopRightValue" placement="topRight" placeholder="右上" />
+  <va-time-picker
     v-model:value="placementRangeBottomLeftValue"
     type="timerange"
     placement="bottomLeft"
     :placeholder="rangePlaceholder"
   />
-  <TimePicker
+  <va-time-picker
     v-model:value="placementRangeTopLeftValue"
     type="timerange"
     placement="topLeft"
     :placeholder="rangePlaceholder"
   />
-</Space>
+</va-space>
 
 ::: details Show Code
 
@@ -698,24 +698,24 @@ const placementRangeTopLeftValue = ref<[number | null, number | null] | null>(nu
 const rangePlaceholder: [string, string] = ['开始时间', '结束时间']
 </script>
 <template>
-  <Space vertical>
-    <TimePicker v-model:value="placementBottomLeftValue" placement="bottomLeft" placeholder="左下" />
-    <TimePicker v-model:value="placementBottomRightValue" placement="bottomRight" placeholder="右下" />
-    <TimePicker v-model:value="placementTopLeftValue" placement="topLeft" placeholder="左上" />
-    <TimePicker v-model:value="placementTopRightValue" placement="topRight" placeholder="右上" />
-    <TimePicker
+  <va-space vertical>
+    <va-time-picker v-model:value="placementBottomLeftValue" placement="bottomLeft" placeholder="左下" />
+    <va-time-picker v-model:value="placementBottomRightValue" placement="bottomRight" placeholder="右下" />
+    <va-time-picker v-model:value="placementTopLeftValue" placement="topLeft" placeholder="左上" />
+    <va-time-picker v-model:value="placementTopRightValue" placement="topRight" placeholder="右上" />
+    <va-time-picker
       v-model:value="placementRangeBottomLeftValue"
       type="timerange"
       placement="bottomLeft"
       :placeholder="rangePlaceholder"
     />
-    <TimePicker
+    <va-time-picker
       v-model:value="placementRangeTopLeftValue"
       type="timerange"
       placement="topLeft"
       :placeholder="rangePlaceholder"
     />
-  </Space>
+  </va-space>
 </template>
 ```
 
@@ -729,10 +729,10 @@ const rangePlaceholder: [string, string] = ['开始时间', '结束时间']
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| value <Tag color="cyan">v-model</Tag> | 双向绑定值，毫秒时间戳；范围形态为两段元组；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值，缺省无选中值） | [TimePickerValue](#timepickervalue-type) | undefined |
+| value <va-tag color="cyan">v-model</va-tag> | 双向绑定值，毫秒时间戳；范围形态为两段元组；传入即受控，不传时组件自持（可用 `defaultValue` 指定初值，缺省无选中值） | [TimePickerValue](#timepickervalue-type) | undefined |
 | defaultValue | 非受控初始值，未绑 `v-model:value` 时生效 | [TimePickerValue](#timepickervalue-type) | undefined |
-| open <Tag color="cyan">v-model</Tag> | 面板是否展开；传入即受控，内部触发只经 `update:open` / `openChange` 上报（不传时由组件内部维护，缺省收起） | boolean | undefined |
-| formattedValue <Tag color="cyan">v-model</Tag> | 字符串轨道的双向绑定值，传入时以它为准（受控）；显示格式由 `format` / `valueFormat` 决定 | [TimePickerFormattedValue](#timepickerformattedvalue-type) | undefined |
+| open <va-tag color="cyan">v-model</va-tag> | 面板是否展开；传入即受控，内部触发只经 `update:open` / `openChange` 上报（不传时由组件内部维护，缺省收起） | boolean | undefined |
+| formattedValue <va-tag color="cyan">v-model</va-tag> | 字符串轨道的双向绑定值，传入时以它为准（受控）；显示格式由 `format` / `valueFormat` 决定 | [TimePickerFormattedValue](#timepickerformattedvalue-type) | undefined |
 | type | 选择形态：`time` 为单选，`timerange` 为范围（双段输入） | [TimePickerType](#timepickertype-type) | 'time' |
 | format | 时间展示格式，未传时按 [DefaultFormat](#defaultformat-value)，参考 [format](https://date-fns.org/v4.1.0/docs/format) | string | undefined |
 | valueFormat | 绑定值格式，默认与 `format` 相同 | string | undefined |

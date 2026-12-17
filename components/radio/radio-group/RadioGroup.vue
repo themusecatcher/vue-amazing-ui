@@ -101,8 +101,8 @@ provide(radioGroupContextKey, {
 </script>
 <template>
   <div
-    class="radio-group-wrap"
-    :class="{ 'radio-group-vertical': vertical && !button }"
+    class="va-radio-group-wrap"
+    :class="{ 'va-radio-group-vertical': vertical && !button }"
     :style="`--radio-group-gap: ${gapValue};
       --radio-group-button-overlap: ${buttonOverlap}px;`"
     v-bind="$attrs"
@@ -124,13 +124,13 @@ provide(radioGroupContextKey, {
     <slot v-else></slot>
   </div>
 </template>
-<style lang="less" scoped>
-.radio-group-wrap {
+<style lang="less">
+.va-radio-group-wrap {
   display: inline-flex;
   flex-wrap: wrap;
   gap: var(--radio-group-gap);
 }
-.radio-group-vertical {
+.va-radio-group-vertical {
   flex-direction: column;
   flex-wrap: nowrap;
 }

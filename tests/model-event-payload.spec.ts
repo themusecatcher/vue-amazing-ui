@@ -30,7 +30,7 @@ describe('受控模式：事件载荷取本次操作结果', () => {
     })
     await nextTick()
 
-    await wrapper.find('.table-td-expand button.expand-btn').trigger('click')
+    await wrapper.find('.va-table-td-expand button.va-table-expand-btn').trigger('click')
     await nextTick()
 
     expect(wrapper.emitted('expand')?.[0]?.[0]).toBe(true)

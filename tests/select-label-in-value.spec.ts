@@ -57,7 +57,7 @@ async function flush(): Promise<void> {
 }
 
 async function clickOption(index: number): Promise<void> {
-  const optionEl = document.querySelectorAll('.select-option')[index] as HTMLElement
+  const optionEl = document.querySelectorAll('.va-select-option')[index] as HTMLElement
   optionEl.click()
   await flush()
 }
@@ -71,7 +71,7 @@ describe('Select labelInValue', () => {
     })
     await flush()
 
-    expect(wrapper.find('.select-item').text()).toBe('Lucy (101)')
+    expect(wrapper.find('.va-select-item').text()).toBe('Lucy (101)')
   })
 
   it('回填文本优先取入参 label（即使该值不在 options 中）', async () => {
@@ -82,7 +82,7 @@ describe('Select labelInValue', () => {
     })
     await flush()
 
-    expect(wrapper.find('.select-item').text()).toBe('历史快照')
+    expect(wrapper.find('.va-select-item').text()).toBe('历史快照')
   })
 
   it('change / select 载荷包装为 { label, value, key, originLabel }', async () => {
@@ -138,7 +138,7 @@ describe('Select labelInValue', () => {
     })
     await flush()
 
-    const removeEl = document.querySelector('.select-selection-item-remove') as HTMLElement
+    const removeEl = document.querySelector('.va-select-selection-item-remove') as HTMLElement
     removeEl.click()
     await flush()
 

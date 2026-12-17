@@ -10,7 +10,7 @@ import Dialog from 'components/dialog'
  *
  * 本轮把 Modal 与 Dialog 各自实现的 `FOCUSABLE_SELECTOR` / `getFocusableEls` / `trapTab`
  * 收敛为共享的 `trapTabFocus(e, container, fallbackEl)`，两处差异只剩兜底元素
- * （Modal → `.modal-wrap`，Dialog → `.dialog-wrap`）。
+ * （Modal → `.va-modal-wrap`，Dialog → `.va-dialog-wrap`）。
  *
  * 焦点锁定是纯键盘可访问性保障：一旦接线丢失，Tab 会直接跑到背景页面，
  * 但不会有任何类型错误或视觉提示，因此必须由测试兜住。
@@ -53,17 +53,17 @@ const cases = [
     name: 'Modal',
     mountOpen: (slots: { default: () => VNode[] }, props: Record<string, unknown> = {}) =>
       mount(Modal, { props: { open: true, title: '焦点', ...props }, slots, attachTo: document.body }),
-    containerSelector: '.modal-container',
-    bodySelector: '.modal-body-wrap',
-    wrapSelector: '.modal-wrap'
+    containerSelector: '.va-modal-container',
+    bodySelector: '.va-modal-body-wrap',
+    wrapSelector: '.va-modal-wrap'
   },
   {
     name: 'Dialog',
     mountOpen: (slots: { default: () => VNode[] }, props: Record<string, unknown> = {}) =>
       mount(Dialog, { props: { open: true, title: '焦点', ...props }, slots, attachTo: document.body }),
-    containerSelector: '.dialog-container',
-    bodySelector: '.dialog-body-wrap',
-    wrapSelector: '.dialog-wrap'
+    containerSelector: '.va-dialog-container',
+    bodySelector: '.va-dialog-body-wrap',
+    wrapSelector: '.va-dialog-wrap'
   }
 ] as const
 

@@ -111,12 +111,12 @@ describe('Upload base64 读取的 loading 复位', () => {
 
     await triggerFileChange(wrapper, testFile())
     await flushPromises()
-    expect(wrapper.find('.file-uploading').exists()).toBe(true)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(true)
 
     const reader = pendingReaders[0]
     reader.onprogress?.({ loaded: 2, total: 2 } as ProgressEvent)
     await flushPromises()
-    expect(wrapper.find('.file-uploading').exists()).toBe(false)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(false)
     wrapper.unmount()
   })
 
@@ -127,23 +127,23 @@ describe('Upload base64 读取的 loading 复位', () => {
     await triggerFileChange(wrapper, testFile())
     await flushPromises()
     // 读取中：展示 loading
-    expect(wrapper.find('.file-uploading').exists()).toBe(true)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(true)
 
     const reader = pendingReaders[0]
     // 只派发未读满的进度（模拟规范允许的「不派发 loaded === total」的实现差异）
     reader.onprogress?.({ loaded: 1, total: 2 } as ProgressEvent)
     await flushPromises()
-    expect(wrapper.find('.file-uploading').exists()).toBe(true)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(true)
 
     reader.result = 'data:text/plain;base64,eA=='
     reader.onload?.({ target: reader } as unknown as ProgressEvent<FileReader>)
     await flushPromises()
     // onload 之后、onloadend 之前仍处于 loading，保证不会出现「空白帧」
-    expect(wrapper.find('.file-uploading').exists()).toBe(true)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(true)
 
     reader.onloadend?.(new Event('loadend'))
     await flushPromises()
-    expect(wrapper.find('.file-uploading').exists()).toBe(false)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(false)
     expect(wrapper.emitted('success')).toBeTruthy()
     wrapper.unmount()
   })
@@ -173,7 +173,7 @@ describe('Upload base64 读取的 loading 复位', () => {
 
     await triggerFileChange(wrapper, testFile())
     await flushPromises()
-    expect(wrapper.find('.file-uploading').exists()).toBe(true)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(true)
 
     const reader = pendingReaders[0]
     reader.error = new Error('read failed')
@@ -181,7 +181,7 @@ describe('Upload base64 读取的 loading 复位', () => {
     reader.onloadend?.(new Event('loadend'))
     await flushPromises()
 
-    expect(wrapper.find('.file-uploading').exists()).toBe(false)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(false)
     expect(wrapper.emitted('error')).toBeTruthy()
     // 统一出口只透传诊断价值更高的原始错误（Event 对象无堆栈，不再随日志输出）
     expect(errorSpy).toHaveBeenCalledWith(
@@ -197,21 +197,21 @@ describe('Upload base64 读取的 loading 复位', () => {
 
     await triggerFileChange(wrapper, testFile())
     await flushPromises()
-    expect(wrapper.find('.file-uploading').exists()).toBe(true)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(true)
 
     const reader = pendingReaders[0]
     reader.onabort?.(new Event('abort'))
     reader.onloadend?.(new Event('loadend'))
     await flushPromises()
 
-    expect(wrapper.find('.file-uploading').exists()).toBe(false)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(false)
     wrapper.unmount()
   })
 })
 
 /** happy-dom 没有可构造的 DataTransfer，直接把 files 挂到 drop 事件上 */
 async function triggerDrop(wrapper: ReturnType<typeof mount>, files: File[]): Promise<void> {
-  const target = wrapper.find('.upload-item')
+  const target = wrapper.find('.va-upload-item')
   const event = new Event('drop', { bubbles: true, cancelable: true })
   Object.defineProperty(event, 'dataTransfer', { value: { files } })
   target.element.dispatchEvent(event)
@@ -393,7 +393,7 @@ describe('Upload 单文件模式下的空投放', () => {
     expect((wrapper.emitted('reject')?.[0]?.[0] as unknown[]).length).toBe(1)
     expect(beforeUpload).not.toHaveBeenCalled()
     expect(wrapper.emitted('update:fileList')).toBeUndefined()
-    expect(wrapper.find('.file-uploading').exists()).toBe(false)
+    expect(wrapper.find('.va-upload-file-uploading').exists()).toBe(false)
     expect(errorSpy).not.toHaveBeenCalled()
     wrapper.unmount()
     errorSpy.mockRestore()

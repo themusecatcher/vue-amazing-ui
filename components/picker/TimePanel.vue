@@ -226,11 +226,11 @@ function handleKeydown(event: KeyboardEvent): boolean {
 defineExpose({ handleKeydown })
 </script>
 <template>
-  <div class="picker-time-panel" :class="{ 'picker-time-panel-active': panelActive }">
-    <div v-if="!hideHeader" class="picker-time-panel-header">
-      <div class="picker-time-panel-view">{{ headerText }}</div>
+  <div class="va-picker-time-panel" :class="{ 'va-picker-time-panel-active': panelActive }">
+    <div v-if="!hideHeader" class="va-picker-time-panel-header">
+      <div class="va-picker-time-panel-view">{{ headerText }}</div>
     </div>
-    <div class="picker-time-panel-content">
+    <div class="va-picker-time-panel-content">
       <TimeUnitColumn
         v-if="layout.showHour"
         :units="hourUnits"
@@ -270,26 +270,26 @@ defineExpose({ handleKeydown })
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.picker-time-panel {
+<style lang="less">
+.va-picker-time-panel {
   display: flex;
   flex-direction: column;
   width: auto;
   min-width: auto;
   transition: opacity 0.3s;
-  .picker-time-panel-header {
+  .va-picker-time-panel-header {
     display: flex;
     padding: 0 8px;
     color: var(--va-text-color-1);
     border-bottom: 1px solid var(--va-border-split-color);
-    .picker-time-panel-view {
+    .va-picker-time-panel-view {
       flex: auto;
       min-height: 40px;
       font-weight: 600;
       line-height: 40px;
     }
   }
-  .picker-time-panel-content {
+  .va-picker-time-panel-content {
     display: flex;
     flex: auto;
     height: 224px;

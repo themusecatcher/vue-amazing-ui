@@ -144,14 +144,14 @@ const triggerSlotProps = computed<ColorPickerTriggerSlotProps>(() => ({
   value: valueModel.value
 }))
 // 面板皮肤：由组件自持的面板容器承担，使用者的 panelStyle / panelClass 追加在其上
-const mergedPanelClass = computed(() => ['color-picker-panel-container', props.panelClass].filter(Boolean).join(' '))
+const mergedPanelClass = computed(() => ['va-color-picker-panel-container', props.panelClass].filter(Boolean).join(' '))
 // 主题变量随组件壳下发，面板经 Teleport 后不在壳内，需同样注入到面板上
 const themeVars = computed(() => ({
   '--color-picker-primary-color-hover': 'var(--va-cp-color-picker-primary-color-hover, var(--va-primary-color-hover))',
   '--color-picker-primary-color-focus': 'var(--va-cp-color-picker-primary-color, var(--va-primary-color))',
   '--color-picker-primary-shadow-color': 'var(--va-cp-color-picker-primary-bg-color, var(--va-primary-bg-color))'
 }))
-const panelTransitionProps: TransitionProps = { name: 'color-picker-zoom' }
+const panelTransitionProps: TransitionProps = { name: 'va-color-picker-zoom' }
 const layerHandleStyle = computed(() => {
   const style: CSSProperties = {
     width: HANDLE_SIZE,
@@ -262,7 +262,7 @@ const colorPickerHeight = computed(() => {
   }
   return `${heightMap[props.size]}px`
 })
-// 外壳样式：内置触发器按 width / height 撑满触发区；自定义触发器由 .color-picker-custom-trigger 随内容
+// 外壳样式：内置触发器按 width / height 撑满触发区；自定义触发器由 .va-color-picker-custom-trigger 随内容
 // 自适应（内联 width: 100% 会撑成整行）。主题变量随外壳下发，面板另行注入（见 themeVars）
 const wrapperStyle = computed(() => {
   if (showTrigger.value) return themeVars.value
@@ -943,8 +943,8 @@ function onClear() {
        透传属性（class / style / id / 事件等）自动落到外壳这一处，面板定制走 panelClass / panelStyle -->
   <div
     ref="wrapperRef"
-    class="color-picker"
-    :class="{ 'color-picker-custom-trigger': showTrigger }"
+    class="va-color-picker"
+    :class="{ 'va-color-picker-custom-trigger': showTrigger }"
     :style="wrapperStyle"
     :role="showTrigger ? 'button' : undefined"
     :tabindex="showTrigger ? 0 : -1"
@@ -974,34 +974,34 @@ function onClear() {
       @outside-click="requestOpen(false)"
     >
       <div
-        class="color-picker-panel"
-        :class="{ 'panel-with-actions': actions.length }"
+        class="va-color-picker-panel"
+        :class="{ 'va-color-picker-panel-with-actions': actions.length }"
         role="dialog"
         aria-label="颜色选择器"
         tabindex="-1"
       >
-        <div ref="palleteRef" class="color-picker-pallete" @pointerdown="handlePalletePointerDown">
+        <div ref="palleteRef" class="va-color-picker-pallete" @pointerdown="handlePalletePointerDown">
           <div
-            class="color-picker-pallete-layer"
+            class="va-color-picker-pallete-layer"
             :style="{ backgroundImage: `linear-gradient(90deg, white, hsl(${displayedHue}, 100%, 50%))` }"
           ></div>
           <div
-            class="color-picker-pallete-layer pallete-layer-shadowed"
+            class="va-color-picker-pallete-layer va-color-picker-pallete-layer-shadowed"
             style="background-image: linear-gradient(180deg, rgba(0, 0, 0, 0%), rgba(0, 0, 0, 100%))"
           ></div>
-          <div class="color-picker-handle" :style="layerHandleStyle">
-            <div class="color-picker-handle-fill" :style="layerHandleFillStyle"></div>
+          <div class="va-color-picker-handle" :style="layerHandleStyle">
+            <div class="va-color-picker-handle-fill" :style="layerHandleFillStyle"></div>
           </div>
         </div>
-        <div class="color-picker-preview">
-          <div class="color-picker-preview-sliders">
-            <div class="color-picker-slider" :style="sliderStyle">
+        <div class="va-color-picker-preview">
+          <div class="va-color-picker-preview-sliders">
+            <div class="va-color-picker-slider" :style="sliderStyle">
               <div ref="hueRailRef" :style="sliderRailStyle" @pointerdown="handleHueSliderPointerDown">
                 <div
                   :style="`position: absolute; top: 0px; bottom: 0; left: ${BORDER_RADIUS}; right: ${BORDER_RADIUS}`"
                 >
-                  <div class="color-picker-handle" :style="sliderColorHandleStyle">
-                    <div class="color-picker-handle-fill" :style="sliderColorHandleFillStyle"></div>
+                  <div class="va-color-picker-handle" :style="sliderColorHandleStyle">
+                    <div class="va-color-picker-handle-fill" :style="sliderColorHandleFillStyle"></div>
                   </div>
                 </div>
               </div>
@@ -1009,8 +1009,8 @@ function onClear() {
             <div
               v-if="showAlpha"
               ref="alphaRailRef"
-              class="color-picker-slider"
-              :class="{ 'slider-empty': !rgbaComputed }"
+              class="va-color-picker-slider"
+              :class="{ 'va-color-picker-slider-empty': !rgbaComputed }"
               :style="sliderStyle"
               @pointerdown="handleAlphaSliderPointerDown"
             >
@@ -1025,38 +1025,41 @@ function onClear() {
                     overflow: hidden;
                   `"
               >
-                <div class="color-picker-checkboard"></div>
-                <div class="color-picker-slider-image" :style="`background-image: ${alphaRailBackgroundImage}`"></div>
+                <div class="va-color-picker-checkboard"></div>
+                <div
+                  class="va-color-picker-slider-image"
+                  :style="`background-image: ${alphaRailBackgroundImage}`"
+                ></div>
               </div>
               <div
                 v-if="rgbaComputed"
                 :style="`position: absolute; top: 0px; bottom: 0; left: ${BORDER_RADIUS}; right: ${BORDER_RADIUS}`"
               >
-                <div class="color-picker-handle" :style="sliderAlphaHandleStyle">
-                  <div class="color-picker-handle-fill" :style="sliderAlphaHandleFillStyle"></div>
+                <div class="va-color-picker-handle" :style="sliderAlphaHandleStyle">
+                  <div class="va-color-picker-handle-fill" :style="sliderAlphaHandleFillStyle"></div>
                 </div>
               </div>
             </div>
           </div>
-          <div v-if="showPreview" class="color-picker-preview-circle">
-            <span class="color-picker-circle-fill" :style="`background: ${circleColor || '#000000'};`"></span>
+          <div v-if="showPreview" class="va-color-picker-preview-circle">
+            <span class="va-color-picker-circle-fill" :style="`background: ${circleColor || '#000000'};`"></span>
             <input
-              class="color-picker-circle-input"
+              class="va-color-picker-circle-input"
               type="color"
               :value="circleColor || '#000000'"
               @change.stop="handleColorInputChange"
             />
           </div>
         </div>
-        <div class="color-picker-input">
+        <div class="va-color-picker-input">
           <div
-            class="color-picker-input-mode"
+            class="va-color-picker-input-mode"
             :style="{ cursor: modes.length <= 1 ? '' : 'pointer' }"
             @click="onUpdateMode"
           >
             {{ displayedModeComputed }}
           </div>
-          <div class="color-picker-input-group">
+          <div class="va-color-picker-input-group">
             <template v-if="displayedMode === 'hex'">
               <Input
                 size="small"
@@ -1081,28 +1084,28 @@ function onClear() {
             </template>
           </div>
         </div>
-        <div v-if="parsedSwatches.length" class="color-picker-swatches">
+        <div v-if="parsedSwatches.length" class="va-color-picker-swatches">
           <!-- 色板可聚焦：Enter 选色与鼠标点击等效，保证键盘可达；
                role / aria-label 让读屏器把色板识别为按钮并播报其色值 -->
           <div
             tabindex="0"
             role="button"
             :aria-label="swatch.value"
-            class="color-picker-swatch"
+            class="va-color-picker-swatch"
             v-for="(swatch, index) in parsedSwatches"
             :key="index"
             @click="onSwatch(swatch)"
             @keydown.enter="onSwatch(swatch)"
           >
-            <div class="color-picker-swatch-fill" :style="`background: ${swatch.legalValue};`"></div>
+            <div class="va-color-picker-swatch-fill" :style="`background: ${swatch.legalValue};`"></div>
           </div>
         </div>
       </div>
-      <div v-if="actions.length" class="color-picker-actions">
+      <div v-if="actions.length" class="va-color-picker-actions">
         <Button v-if="actions.includes('confirm')" type="primary" size="small" @click="onConfirm">确认</Button>
         <Button v-if="actions.includes('clear')" size="small" @click="onClear">清除</Button>
       </div>
-      <div v-if="showFooter" class="color-picker-footer">
+      <div v-if="showFooter" class="va-color-picker-footer">
         <slot name="footer">{{ footer }}</slot>
       </div>
     </Popup>
@@ -1111,21 +1114,21 @@ function onClear() {
     <!-- 内置触发器：尺寸由外壳给定（width / height 内联在外壳上），展示区撑满外壳 -->
     <div
       v-else
-      class="color-picker-display"
-      :class="[`color-picker-${size}`, { 'color-picker-disabled': disabled }]"
+      class="va-color-picker-display"
+      :class="[`va-color-picker-${size}`, { 'va-color-picker-disabled': disabled }]"
       :style="displayStyle"
       role="button"
       tabindex="0"
       aria-haspopup="dialog"
       :aria-expanded="panelExpanded"
     >
-      <div class="color-picker-wrap">
-        <div class="color-picker-fill">
-          <div class="color-picker-checkboard"></div>
+      <div class="va-color-picker-wrap">
+        <div class="va-color-picker-fill">
+          <div class="va-color-picker-checkboard"></div>
           <div
             :style="`position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: ${hslaComputed ? toHslaString(hslaComputed) : ''};`"
           ></div>
-          <div v-if="valueModel && hslaComputed" class="color-picker-value" :style="{ color: labelColor }">
+          <div v-if="valueModel && hslaComputed" class="va-color-picker-value" :style="{ color: labelColor }">
             <slot name="label" :color="valueModel">
               <component :is="renderLabelContent" />
             </slot>
@@ -1135,36 +1138,36 @@ function onClear() {
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.color-picker-panel {
+<style lang="less">
+.va-color-picker-panel {
   padding: 12px;
-  .color-picker-pallete {
+  .va-color-picker-pallete {
     height: 180px;
     position: relative;
     margin-bottom: 8px;
     cursor: crosshair;
     touch-action: none;
-    .color-picker-pallete-layer {
+    .va-color-picker-pallete-layer {
       position: absolute;
       left: 0;
       right: 0;
       top: 0;
       bottom: 0;
     }
-    .pallete-layer-shadowed {
+    .va-color-picker-pallete-layer-shadowed {
       box-shadow: inset 0 0 2px 0 rgba(0, 0, 0, 0.24);
     }
   }
-  .color-picker-preview {
+  .va-color-picker-preview {
     display: flex;
-    .color-picker-preview-sliders {
+    .va-color-picker-preview-sliders {
       flex: 1 0 auto;
-      .color-picker-slider {
+      .va-color-picker-slider {
         margin-bottom: 8px;
         position: relative;
         cursor: pointer;
         touch-action: none;
-        &.slider-empty {
+        &.va-color-picker-slider-empty {
           cursor: default;
         }
         &::after {
@@ -1178,7 +1181,7 @@ function onClear() {
           box-shadow: inset 0 0 2px 0 rgba(0, 0, 0, 0.24);
           pointer-events: none;
         }
-        .color-picker-checkboard {
+        .va-color-picker-checkboard {
           background: white;
           position: absolute;
           left: 0;
@@ -1204,7 +1207,7 @@ function onClear() {
             bottom: 0;
           }
         }
-        .color-picker-slider-image {
+        .va-color-picker-slider-image {
           position: absolute;
           left: 0;
           right: 0;
@@ -1213,7 +1216,7 @@ function onClear() {
         }
       }
     }
-    .color-picker-preview-circle {
+    .va-color-picker-preview-circle {
       position: relative;
       height: 30px;
       width: 30px;
@@ -1221,12 +1224,12 @@ function onClear() {
       border-radius: 50%;
       box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 1px inset;
       overflow: hidden;
-      .color-picker-circle-fill {
+      .va-color-picker-circle-fill {
         display: block;
         width: 30px;
         height: 30px;
       }
-      .color-picker-circle-input {
+      .va-color-picker-circle-input {
         position: absolute;
         top: 0;
         left: 0;
@@ -1237,60 +1240,60 @@ function onClear() {
       }
     }
   }
-  .color-picker-handle {
+  .va-color-picker-handle {
     z-index: 1;
     box-shadow: 0 0 2px 0 var(--va-text-color-3);
     position: absolute;
     background-color: white;
     overflow: hidden;
-    .color-picker-handle-fill {
+    .va-color-picker-handle-fill {
       border: 2px solid white;
     }
   }
-  .color-picker-input {
+  .va-color-picker-input {
     display: flex;
     align-items: center;
-    .color-picker-input-mode {
+    .va-color-picker-input-mode {
       width: 72px;
       text-align: center;
     }
-    .color-picker-input-group {
+    .va-color-picker-input-group {
       display: inline-flex;
       width: 100%;
       flex-wrap: nowrap;
       vertical-align: bottom;
-      :deep(.input-wrap) {
+      .va-input-wrap {
         flex-grow: 1;
         flex-basis: 0;
         &:not(:first-child) {
           margin-left: -1px;
-          .input-container {
+          .va-input-container {
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
           }
         }
         &:not(:last-child) {
-          .input-container {
+          .va-input-container {
             border-top-right-radius: 0;
             border-bottom-right-radius: 0;
           }
         }
-        .input-container {
+        .va-input-container {
           padding: 1px 4px;
         }
-        .input-item {
+        .va-input-item {
           text-align: center;
         }
       }
     }
   }
-  .color-picker-swatches {
+  .va-color-picker-swatches {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     position: relative;
     margin-top: 10px;
-    .color-picker-swatch {
+    .va-color-picker-swatch {
       width: 18px;
       height: 18px;
       background-image:
@@ -1303,7 +1306,7 @@ function onClear() {
         4px -4px,
         -4px 0px;
       background-repeat: repeat;
-      .color-picker-swatch-fill {
+      .va-color-picker-swatch-fill {
         position: relative;
         width: 100%;
         height: 100%;
@@ -1313,7 +1316,7 @@ function onClear() {
       }
       &:focus {
         outline: none;
-        .color-picker-swatch-fill::after {
+        .va-color-picker-swatch-fill::after {
           position: absolute;
           top: 0;
           right: 0;
@@ -1327,56 +1330,56 @@ function onClear() {
     }
   }
 }
-.panel-with-actions {
+.va-color-picker-panel-with-actions {
   padding-bottom: 8px;
 }
-.color-picker-actions {
+.va-color-picker-actions {
   display: flex;
   gap: 8px;
   border-top: 1px solid var(--va-border-split-color);
   padding: 8px 12px;
   justify-content: flex-end;
 }
-.color-picker-footer {
+.va-color-picker-footer {
   border-top: 1px solid var(--va-border-split-color);
   padding: 8px 12px;
 }
-.color-picker {
+.va-color-picker {
   display: inline-block;
   outline: none;
   font-size: 14px;
 }
-.color-picker-custom-trigger {
+.va-color-picker-custom-trigger {
   display: inline-flex;
   outline: none;
 }
-.color-picker-display {
+.va-color-picker-display {
   display: inline-block;
   width: 100%;
   height: 100%;
   border-radius: 4px;
   position: relative;
   outline: none;
-  &:not(.color-picker-disabled):hover {
-    .color-picker-wrap {
+  &:not(.va-color-picker-disabled):hover {
+    .va-color-picker-wrap {
       border-color: var(--va-cp-color-picker-primary-color-hover, var(--va-primary-color-hover));
     }
   }
-  &:not(.color-picker-disabled):focus,
+  &:not(.va-color-picker-disabled):focus,
   &[aria-expanded='true'] {
-    .color-picker-wrap {
+    .va-color-picker-wrap {
       border-color: var(--va-cp-color-picker-primary-color, var(--va-primary-color));
       box-shadow: 0 0 0 2px
         var(--color-picker-primary-shadow-color, var(--va-cp-color-picker-primary-bg-color, var(--va-primary-bg-color)));
     }
   }
-  .color-picker-wrap {
+  .va-color-picker-wrap {
     height: 100%;
     cursor: pointer;
     border: 1px solid var(--va-border-color);
     border-radius: 4px;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    .color-picker-fill {
+    .va-color-picker-fill {
       position: absolute;
       left: 4px;
       right: 4px;
@@ -1385,7 +1388,7 @@ function onClear() {
       display: flex;
       align-items: center;
       justify-content: center;
-      .color-picker-checkboard {
+      .va-color-picker-checkboard {
         background: white;
         position: absolute;
         left: 0;
@@ -1411,7 +1414,7 @@ function onClear() {
           bottom: 0;
         }
       }
-      .color-picker-value {
+      .va-color-picker-value {
         white-space: nowrap;
         position: relative;
         font-size: 14px;
@@ -1420,47 +1423,45 @@ function onClear() {
     }
   }
 }
-.color-picker-small {
-  .color-picker-wrap {
-    .color-picker-fill {
+.va-color-picker-small {
+  .va-color-picker-wrap {
+    .va-color-picker-fill {
       left: 3px;
       right: 3px;
       top: 3px;
       bottom: 3px;
-      .color-picker-value {
+      .va-color-picker-value {
         line-height: 1.2857142857142858;
       }
     }
   }
 }
-.color-picker-large {
-  .color-picker-wrap {
-    .color-picker-fill {
+.va-color-picker-large {
+  .va-color-picker-wrap {
+    .va-color-picker-fill {
       left: 5px;
       right: 5px;
       top: 5px;
       bottom: 5px;
-      .color-picker-value {
+      .va-color-picker-value {
         font-size: 16px;
         line-height: 1.875;
       }
     }
   }
 }
-.color-picker-disabled {
+.va-color-picker-disabled {
   cursor: not-allowed;
   /* 内层 wrap 铺满整个展示区且自带 pointer，需一并覆盖，否则悬浮在内层仍是小手 */
-  .color-picker-wrap {
+  .va-color-picker-wrap {
     cursor: not-allowed;
   }
 }
-</style>
-<style lang="less">
-/* 面板皮肤与动画必须留在全局：前者作用于 <Popup> 宿主编译出的面板节点（scope id 属宿主），
-   后者由 <Transition> 的类名落在同一个节点上；且 Teleport 到 body 后不在本组件 DOM 子树内，
-   scoped 与 :deep() 均选不中。收口口径：① 面板几何以 .color-picker-panel-container 收口；
-   ② 动画类与关键帧统一加 `color-picker-` 前缀，避免与宿主页面撞名 */
-.color-picker-panel-container {
+
+/* 面板皮肤与动画：面板由 <Popup> 渲染并 Teleport 到 body，动画类由 <Transition> 落在同一节点上，
+   样式按命名空间收口。收口口径：① 面板几何以 .va-color-picker-panel-container 收口；
+   ② 动画类统一加 `va-color-picker-` 前缀，避免与宿主页面撞名 */
+.va-color-picker-panel-container {
   width: 240px;
   padding: 0;
   font-size: 14px;
@@ -1473,24 +1474,24 @@ function onClear() {
     0 9px 28px 8px rgba(0, 0, 0, 0.05);
   outline: none;
 }
-.color-picker-zoom-enter-active,
-.color-picker-zoom-leave-active {
+.va-color-picker-zoom-enter-active,
+.va-color-picker-zoom-leave-active {
   animation-duration: 0.2s;
   animation-fill-mode: both;
 }
-.color-picker-zoom-enter-active {
-  animation-name: colorPickerZoomIn;
+.va-color-picker-zoom-enter-active {
+  animation-name: va-color-picker-zoom-in;
   animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
-.color-picker-zoom-leave-active {
-  animation-name: colorPickerZoomOut;
+.va-color-picker-zoom-leave-active {
+  animation-name: va-color-picker-zoom-out;
   animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
-.color-picker-zoom-enter-from,
-.color-picker-zoom-leave-to {
+.va-color-picker-zoom-enter-from,
+.va-color-picker-zoom-leave-to {
   opacity: 0;
 }
-@keyframes colorPickerZoomIn {
+@keyframes va-color-picker-zoom-in {
   0% {
     opacity: 0;
     transform: scale(0.9);
@@ -1500,7 +1501,7 @@ function onClear() {
     transform: scale(1);
   }
 }
-@keyframes colorPickerZoomOut {
+@keyframes va-color-picker-zoom-out {
   0% {
     opacity: 1;
     transform: scale(1);

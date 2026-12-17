@@ -155,16 +155,16 @@ _监听容器内节点的增删，并实时统计变更次数_
 
 <br/>
 
-<Flex vertical>
-  <Space :gap="8">
-    <Button type="primary" @click="addItem">新增节点</Button>
-    <Button @click="removeItem">删除节点</Button>
-    <Button @click="stop">停止观察</Button>
-    <Button @click="start">开始观察</Button>
-  </Space>
-  <Alert type="info" :message="`已观察到 ${mutationCount} 条变更记录`" />
+<va-flex vertical>
+  <va-space :gap="8">
+    <va-button type="primary" @click="addItem">新增节点</va-button>
+    <va-button @click="removeItem">删除节点</va-button>
+    <va-button @click="stop">停止观察</va-button>
+    <va-button @click="start">开始观察</va-button>
+  </va-space>
+  <va-alert type="info" :message="`已观察到 ${mutationCount} 条变更记录`" />
   <div ref="observerRef" class="observer-container"></div>
-</Flex>
+</va-flex>
 
 <style lang="less" scoped>
 .observer-container {
@@ -208,16 +208,16 @@ function removeItem() {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space :gap="8">
-      <Button type="primary" @click="addItem">新增节点</Button>
-      <Button @click="removeItem">删除节点</Button>
-      <Button @click="stop">停止观察</Button>
-      <Button @click="start">开始观察</Button>
-    </Space>
-    <Alert type="info" :message="`已观察到 ${mutationCount} 条变更记录`" />
+  <va-flex vertical>
+    <va-space :gap="8">
+      <va-button type="primary" @click="addItem">新增节点</va-button>
+      <va-button @click="removeItem">删除节点</va-button>
+      <va-button @click="stop">停止观察</va-button>
+      <va-button @click="start">开始观察</va-button>
+    </va-space>
+    <va-alert type="info" :message="`已观察到 ${mutationCount} 条变更记录`" />
     <div ref="observerRef" class="observer-container"></div>
-  </Flex>
+  </va-flex>
 </template>
 <style lang="less" scoped>
 .observer-container {

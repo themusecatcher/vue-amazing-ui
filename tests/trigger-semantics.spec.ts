@@ -54,9 +54,9 @@ const subjects: TriggerSubject[] = [
         props: { tooltip: '提示内容', to: false, showDelay: 0, hideDelay: 0, ...props },
         slots: { default: () => h('button', { class: 'subject-trigger' }, '触发') }
       }) as VueWrapper,
-    triggerSelector: '.tooltip-content',
-    panelSelector: '.tooltip-card-container',
-    panelInnerSelector: '.tooltip-card',
+    triggerSelector: '.va-tooltip-content',
+    panelSelector: '.va-tooltip-card-container',
+    panelInnerSelector: '.va-tooltip-card',
     hoverDelayProps: (delay) => ({ showDelay: delay, hideDelay: delay })
   },
   {
@@ -67,9 +67,9 @@ const subjects: TriggerSubject[] = [
         props: { menus: [{ key: '1', label: '1st' }], to: false, mouseEnterDelay: 0, mouseLeaveDelay: 0, ...props },
         slots: { default: () => h('button', { class: 'subject-trigger' }, '触发') }
       }) as VueWrapper,
-    triggerSelector: '.dropdown-trigger',
-    panelSelector: '.dropdown-overlay',
-    panelInnerSelector: '.dropdown-content',
+    triggerSelector: '.va-dropdown-trigger',
+    panelSelector: '.va-dropdown-overlay',
+    panelInnerSelector: '.va-dropdown-content',
     hoverDelayProps: (delay) => ({ mouseEnterDelay: delay, mouseLeaveDelay: delay })
   }
 ]
@@ -364,7 +364,7 @@ describe('触发语义一致性 · Tooltip 锚点模式', () => {
     expect(lastOpen(host.tooltip())).toBe(true)
     expect(panelShown(host.wrapper, tooltipSubject)).toBe(true)
 
-    clickOn(host.wrapper.element.querySelector('.tooltip-card') as Element)
+    clickOn(host.wrapper.element.querySelector('.va-tooltip-card') as Element)
     await flush()
     expect(panelShown(host.wrapper, tooltipSubject)).toBe(true)
 

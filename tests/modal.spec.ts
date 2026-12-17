@@ -24,11 +24,11 @@ describe('Modal 键盘与遮罩', () => {
     await flushPromises()
     kept.destroy()
     await flushPromises()
-    const aliveEl = document.body.querySelector(`.modal-container[data-key="${alive.key}"]`) as HTMLElement
+    const aliveEl = document.body.querySelector(`.va-modal-container[data-key="${alive.key}"]`) as HTMLElement
     expect(aliveEl.style.display).not.toBe('none')
 
     // 从 alive 的弹窗主体派发（等价于焦点在其中）：保留实例的关闭不影响其响应
-    const aliveBody = aliveEl.querySelector('.modal-body-wrap') as HTMLElement
+    const aliveBody = aliveEl.querySelector('.va-modal-body-wrap') as HTMLElement
     aliveBody.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await flushPromises()
     expect(aliveEl.style.display).toBe('none')
@@ -38,7 +38,7 @@ describe('Modal 键盘与遮罩', () => {
   it('焦点不在弹窗内时 Esc 不响应（元素级监听的既有边界）', async () => {
     const wrapper = mount(Modal, { props: { open: true, title: '标题' } })
     await wrapper.vm.$nextTick()
-    const el = document.body.querySelector('.modal-container') as HTMLElement
+    const el = document.body.querySelector('.va-modal-container') as HTMLElement
     expect(el.style.display).not.toBe('none')
 
     // 焦点在弹窗外时 keydown 不经过弹窗主体，Esc 不响应
@@ -63,12 +63,12 @@ describe('Modal 键盘与遮罩', () => {
     const higher = api!.create({ title: '高层', zIndex: 2000, maskClosable: true })
     const lower = api!.create({ title: '低层', zIndex: 1000, maskClosable: true })
     await flushPromises()
-    const masks = document.querySelectorAll('.modal-mask')
+    const masks = document.querySelectorAll('.va-modal-mask')
     // DOM 顺序与入栈顺序一致：高层遮罩在前
     masks[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
-    const higherEl = document.body.querySelector(`.modal-container[data-key="${higher.key}"]`) as HTMLElement
-    const lowerEl = document.body.querySelector(`.modal-container[data-key="${lower.key}"]`) as HTMLElement
+    const higherEl = document.body.querySelector(`.va-modal-container[data-key="${higher.key}"]`) as HTMLElement
+    const lowerEl = document.body.querySelector(`.va-modal-container[data-key="${lower.key}"]`) as HTMLElement
     // 关闭的是被点击遮罩所属的「高层」实例，而非入栈顺序最后的「低层」
     expect(higherEl.style.display).toBe('none')
     expect(lowerEl.style.display).not.toBe('none')
@@ -78,14 +78,14 @@ describe('Modal 键盘与遮罩', () => {
 
 // 回归守护：根节点是 Teleport 时 Vue 无法自动继承 attrs，会丢弃 class / style 并告警
 describe('Modal 属性透传', () => {
-  it('class / style 透传到最外层容器 .modal-wrap', async () => {
+  it('class / style 透传到最外层容器 .va-modal-wrap', async () => {
     const wrapper = mount(Modal, {
       props: { open: true, title: '标题' },
       attrs: { class: 'custom-class', style: 'color: red;' },
       attachTo: document.body
     })
     await wrapper.vm.$nextTick()
-    const wrap = document.body.querySelector<HTMLElement>('.modal-wrap')
+    const wrap = document.body.querySelector<HTMLElement>('.va-modal-wrap')
     expect(wrap?.classList.contains('custom-class')).toBe(true)
     expect(wrap?.getAttribute('style')).toContain('color: red')
     wrapper.unmount()

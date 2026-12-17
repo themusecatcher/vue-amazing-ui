@@ -42,7 +42,7 @@ function mountHost(initial: number, props: Partial<RateProps> = {}) {
 describe('Rate 的 change 在 update:value 之后派发', () => {
   it('点击新评分：@change 里读到的 v-model 值已是新值', async () => {
     const { wrapper, seen } = mountHost(0)
-    const stars = wrapper.findAll('.star-second')
+    const stars = wrapper.findAll('.va-rate-star-second')
     await stars[2].trigger('click')
 
     expect(seen).toEqual([3])
@@ -51,7 +51,7 @@ describe('Rate 的 change 在 update:value 之后派发', () => {
 
   it('点击当前评分清除（allowClear）：@change 里读到的是 0', async () => {
     const { wrapper, seen } = mountHost(3)
-    const stars = wrapper.findAll('.star-second')
+    const stars = wrapper.findAll('.va-rate-star-second')
     await stars[2].trigger('click')
 
     expect(seen).toEqual([0])
@@ -60,7 +60,7 @@ describe('Rate 的 change 在 update:value 之后派发', () => {
 
   it('键盘右移：@change 里读到的是递增后的值', async () => {
     const { wrapper, seen } = mountHost(0)
-    await wrapper.find('.rate-star').trigger('keydown', { key: 'ArrowRight' })
+    await wrapper.find('.va-rate-star').trigger('keydown', { key: 'ArrowRight' })
 
     expect(seen).toEqual([1])
     wrapper.unmount()
@@ -75,7 +75,7 @@ describe('Rate 的 change 在 update:value 之后派发', () => {
       },
       attachTo: document.body
     })
-    await wrapper.findAll('.star-second')[4].trigger('click')
+    await wrapper.findAll('.va-rate-star-second')[4].trigger('click')
 
     expect(seen).toEqual([5])
     wrapper.unmount()

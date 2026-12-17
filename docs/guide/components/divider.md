@@ -11,15 +11,15 @@ _区隔内容的分割线_
 
 ## 基本使用
 
-<Divider>Center Text</Divider>
-<Divider border-style="dashed">Center Text</Divider>
+<va-divider>Center Text</va-divider>
+<va-divider border-style="dashed">Center Text</va-divider>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Divider>Center Text</Divider>
-  <Divider border-style="dashed">Center Text</Divider>
+  <va-divider>Center Text</va-divider>
+  <va-divider border-style="dashed">Center Text</va-divider>
 </template>
 ```
 
@@ -27,15 +27,15 @@ _区隔内容的分割线_
 
 ## 中间无文字
 
-<Divider />
-<Divider border-style="dashed" />
+<va-divider />
+<va-divider border-style="dashed" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Divider />
-  <Divider border-style="dashed" />
+  <va-divider />
+  <va-divider border-style="dashed" />
 </template>
 ```
 
@@ -43,17 +43,17 @@ _区隔内容的分割线_
 
 ## 指定文字位置
 
-<Divider>Center Text</Divider>
-<Divider orientation="left">Left Text</Divider>
-<Divider orientation="right">Right Text</Divider>
+<va-divider>Center Text</va-divider>
+<va-divider orientation="left">Left Text</va-divider>
+<va-divider orientation="right">Right Text</va-divider>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Divider>Center Text</Divider>
-  <Divider orientation="left">Left Text</Divider>
-  <Divider orientation="right">Right Text</Divider>
+  <va-divider>Center Text</va-divider>
+  <va-divider orientation="left">Left Text</va-divider>
+  <va-divider orientation="right">Right Text</va-divider>
 </template>
 ```
 
@@ -63,15 +63,15 @@ _区隔内容的分割线_
 
 _文字居左(右)并距左(右)边 `120px`_
 
-<Divider orientation="left" :orientation-margin="120">Left Text</Divider>
-<Divider orientation="right" :orientation-margin="120">Right Text</Divider>
+<va-divider orientation="left" :orientation-margin="120">Left Text</va-divider>
+<va-divider orientation="right" :orientation-margin="120">Right Text</va-divider>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Divider orientation="left" :orientation-margin="120">Left Text</Divider>
-  <Divider orientation="right" :orientation-margin="120">Right Text</Divider>
+  <va-divider orientation="left" :orientation-margin="120">Left Text</va-divider>
+  <va-divider orientation="right" :orientation-margin="120">Right Text</va-divider>
 </template>
 ```
 
@@ -81,9 +81,9 @@ _文字居左(右)并距左(右)边 `120px`_
 
 <div>
   Text
-  <Divider vertical />
+  <va-divider vertical />
   <a href="#">Link</a>
-  <Divider vertical />
+  <va-divider vertical />
   <a href="#">Link</a>
 </div>
 
@@ -93,9 +93,9 @@ _文字居左(右)并距左(右)边 `120px`_
 <template>
   <div>
     Text
-    <Divider vertical />
+    <va-divider vertical />
     <a href="#">Link</a>
-    <Divider vertical />
+    <va-divider vertical />
     <a href="#">Link</a>
   </div>
 </template>
@@ -105,17 +105,17 @@ _文字居左(右)并距左(右)边 `120px`_
 
 ## 自定义垂直线高度
 
-<Divider vertical :border-width="3" :height="60" />
-<Divider vertical :border-width="3" :height="60" border-style="dashed" />
-<Divider vertical :border-width="3" :height="60" border-style="dotted" />
+<va-divider vertical :border-width="3" :height="60" />
+<va-divider vertical :border-width="3" :height="60" border-style="dashed" />
+<va-divider vertical :border-width="3" :height="60" border-style="dotted" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Divider vertical :border-width="3" :height="60" />
-  <Divider vertical :border-width="3" :height="60" border-style="dashed" />
-  <Divider vertical :border-width="3" :height="60" border-style="dotted" />
+  <va-divider vertical :border-width="3" :height="60" />
+  <va-divider vertical :border-width="3" :height="60" border-style="dashed" />
+  <va-divider vertical :border-width="3" :height="60" border-style="dotted" />
 </template>
 ```
 
@@ -123,27 +123,27 @@ _文字居左(右)并距左(右)边 `120px`_
 
 ## 自定义样式
 
-<Divider :border-width="3" border-color="orange" />
-<Divider :border-width="3" border-style="dashed" border-color="orange" />
-<Divider :border-width="3" border-style="dotted" border-color="orange" />
-<Flex style="height: 120px;">
-  <Divider vertical :border-width="3" border-color="orange" height="auto" />
-  <Divider vertical :border-width="3" border-style="dashed" border-color="orange" :height="120" />
-  <Divider vertical :border-width="3" border-style="dotted" border-color="orange" height="100%" />
-</Flex>
+<va-divider :border-width="3" border-color="orange" />
+<va-divider :border-width="3" border-style="dashed" border-color="orange" />
+<va-divider :border-width="3" border-style="dotted" border-color="orange" />
+<va-flex style="height: 120px;">
+  <va-divider vertical :border-width="3" border-color="orange" height="auto" />
+  <va-divider vertical :border-width="3" border-style="dashed" border-color="orange" :height="120" />
+  <va-divider vertical :border-width="3" border-style="dotted" border-color="orange" height="100%" />
+</va-flex>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Divider :border-width="3" border-color="orange" />
-  <Divider :border-width="3" border-style="dashed" border-color="orange" />
-  <Divider :border-width="3" border-style="dotted" border-color="orange" />
-  <Flex style="height: 120px;">
-    <Divider vertical :border-width="3" border-color="orange" height="auto" />
-    <Divider vertical :border-width="3" border-style="dashed" border-color="orange" :height="120" />
-    <Divider vertical :border-width="3" border-style="dotted" border-color="orange" height="100%" />
-  </Flex>
+  <va-divider :border-width="3" border-color="orange" />
+  <va-divider :border-width="3" border-style="dashed" border-color="orange" />
+  <va-divider :border-width="3" border-style="dotted" border-color="orange" />
+  <va-flex style="height: 120px;">
+    <va-divider vertical :border-width="3" border-color="orange" height="auto" />
+    <va-divider vertical :border-width="3" border-style="dashed" border-color="orange" :height="120" />
+    <va-divider vertical :border-width="3" border-style="dotted" border-color="orange" height="100%" />
+  </va-flex>
 </template>
 ```
 

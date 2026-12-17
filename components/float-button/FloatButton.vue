@@ -136,7 +136,7 @@ const tooltipBindings = computed(() => {
   if (!showTooltip.value) return {}
   return {
     placement: 'left' as const,
-    contentClass: 'float-btn-tooltip-content',
+    contentClass: 'va-float-btn-tooltip-content',
     ...props.tooltipProps
   }
 })
@@ -145,8 +145,8 @@ const tooltipBindings = computed(() => {
   <component
     :is="href ? 'a' : 'div'"
     tabindex="0"
-    class="float-btn-wrap"
-    :class="`float-btn-${type} float-btn-${shape}`"
+    class="va-float-btn-wrap"
+    :class="`va-float-btn-${type} va-float-btn-${shape}`"
     :style="`
       --float-btn-width: ${floatBtnWidth};
       --float-btn-height: ${floatBtnHeight};
@@ -163,21 +163,21 @@ const tooltipBindings = computed(() => {
     @mouseenter="onWrapMouseEnter"
     @mouseleave="onWrapMouseLeave"
   >
-    <component :is="showTooltip ? Tooltip : 'div'" class="float-btn-tooltip" v-bind="tooltipBindings">
+    <component :is="showTooltip ? Tooltip : 'div'" class="va-float-btn-tooltip" v-bind="tooltipBindings">
       <template #tooltip>
         <slot name="tooltip">{{ tooltip }}</slot>
       </template>
       <Badge v-bind="badgeProps">
-        <div class="float-btn-body">
-          <div class="float-btn-content">
-            <div v-if="showIcon" class="float-btn-icon">
-              <Transition name="fade">
+        <div class="va-float-btn-body">
+          <div class="va-float-btn-content">
+            <div v-if="showIcon" class="va-float-btn-icon">
+              <Transition name="va-float-btn-fade">
                 <slot v-if="!showMenu" name="icon">
                   <component v-if="icon" :is="icon" />
                 </slot>
                 <svg
                   v-else
-                  class="close-svg"
+                  class="va-float-btn-close-svg"
                   focusable="false"
                   data-icon="close"
                   width="1em"
@@ -193,51 +193,51 @@ const tooltipBindings = computed(() => {
                 </svg>
               </Transition>
             </div>
-            <div v-if="showDescription" class="float-btn-description">
+            <div v-if="showDescription" class="va-float-btn-description">
               <slot name="description">{{ description }}</slot>
             </div>
           </div>
         </div>
       </Badge>
     </component>
-    <Transition name="move">
-      <div v-show="showMenu" class="float-btn-menu">
+    <Transition name="va-float-btn-move">
+      <div v-show="showMenu" class="va-float-btn-menu">
         <slot name="menu"></slot>
       </div>
     </Transition>
   </component>
 </template>
-<style lang="less" scoped>
-.fade-move,
-.fade-enter-active,
-.fade-leave-active {
+<style lang="less">
+.va-float-btn-fade-move,
+.va-float-btn-fade-enter-active,
+.va-float-btn-fade-leave-active {
   transition:
     transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.fade-enter-from,
-.fade-leave-to {
+.va-float-btn-fade-enter-from,
+.va-float-btn-fade-leave-to {
   transform: scale(0.75);
   opacity: 0;
 }
-.fade-leave-active {
+.va-float-btn-fade-leave-active {
   position: absolute;
 }
-.move-enter-active,
-.move-leave-active {
+.va-float-btn-move-enter-active,
+.va-float-btn-move-leave-active {
   transform-origin: 0 0;
   transition: all 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
 }
-.move-leave-active {
+.va-float-btn-move-leave-active {
   pointer-events: none;
 }
-.move-enter-from,
-.move-leave-to {
+.va-float-btn-move-enter-from,
+.va-float-btn-move-leave-to {
   transform: translate3d(0, var(--float-btn-height), 0);
   transform-origin: 0 0;
   opacity: 0;
 }
-.float-btn-wrap {
+.va-float-btn-wrap {
   position: fixed;
   left: var(--float-btn-left);
   right: calc(var(--float-btn-right) + var(--va-scrollbar-width, 0px));
@@ -253,18 +253,18 @@ const tooltipBindings = computed(() => {
   cursor: pointer;
   outline: none;
   box-shadow: var(--va-popup-shadow);
-  .float-btn-tooltip {
+  .va-float-btn-tooltip {
     width: 100%;
     height: 100%;
-    :deep(.float-btn-tooltip-content) {
+    .va-float-btn-tooltip-content {
       width: 100%;
       height: 100%;
     }
-    :deep(.badge-wrap) {
+    .va-badge-wrap {
       vertical-align: top;
       width: 100%;
       height: 100%;
-      .badge-value:not(.only-dot) {
+      .va-badge-value:not(.va-badge-only-dot) {
         transform: translate(0, 0);
         transform-origin: center;
         top: -6px;
@@ -272,7 +272,7 @@ const tooltipBindings = computed(() => {
       }
     }
   }
-  .float-btn-body {
+  .va-float-btn-body {
     position: relative;
     width: 100%;
     height: 100%;
@@ -280,7 +280,7 @@ const tooltipBindings = computed(() => {
     justify-content: center;
     align-items: center;
     transition: all 0.2s;
-    .float-btn-content {
+    .va-float-btn-content {
       overflow: hidden;
       text-align: center;
       min-height: var(--float-btn-height);
@@ -289,28 +289,28 @@ const tooltipBindings = computed(() => {
       justify-content: center;
       align-items: center;
       padding: 2px 4px;
-      .float-btn-icon {
+      .va-float-btn-icon {
         font-size: 18px;
         line-height: 1;
-        .close-svg {
+        .va-float-btn-close-svg {
           display: inline-block;
           vertical-align: bottom;
         }
-        :deep(svg) {
+        svg {
           fill: currentColor;
         }
-        :deep(img) {
+        img {
           vertical-align: bottom;
         }
       }
     }
   }
-  .float-btn-menu {
+  .va-float-btn-menu {
     position: absolute;
     bottom: 100%;
     display: block;
     z-index: -1;
-    .float-btn-wrap {
+    .va-float-btn-wrap {
       position: static;
     }
     & > * {
@@ -318,21 +318,21 @@ const tooltipBindings = computed(() => {
     }
   }
 }
-.float-btn-default {
+.va-float-btn-default {
   background-color: var(--va-bg-elevated-color);
   transition: background-color 0.2s;
-  & > .float-btn-tooltip {
-    .float-btn-body {
+  & > .va-float-btn-tooltip {
+    .va-float-btn-body {
       background-color: var(--va-bg-elevated-color);
       transition: background-color 0.2s;
       &:hover {
         background-color: var(--va-fill-color-2);
       }
-      .float-btn-content {
-        .float-btn-icon {
+      .va-float-btn-content {
+        .va-float-btn-icon {
           color: var(--va-text-color-1);
         }
-        .float-btn-description {
+        .va-float-btn-description {
           display: flex;
           align-items: center;
           line-height: 16px;
@@ -344,21 +344,21 @@ const tooltipBindings = computed(() => {
   }
 }
 
-.float-btn-primary {
+.va-float-btn-primary {
   background-color: var(--va-cp-float-button-primary-color, var(--va-primary-color));
-  & > .float-btn-tooltip {
-    .float-btn-body {
+  & > .va-float-btn-tooltip {
+    .va-float-btn-body {
       background-color: var(--va-cp-float-button-primary-color, var(--va-primary-color));
       transition: background-color 0.2s;
       &:hover {
         background-color: var(--va-cp-float-button-primary-color-hover, var(--va-primary-color-hover));
       }
-      .float-btn-content {
-        .float-btn-icon {
+      .va-float-btn-content {
+        .va-float-btn-icon {
           color: var(--va-text-color-solid);
         }
       }
-      .float-btn-description {
+      .va-float-btn-description {
         display: flex;
         align-items: center;
         line-height: 16px;
@@ -368,32 +368,32 @@ const tooltipBindings = computed(() => {
     }
   }
 }
-.float-btn-circle {
+.va-float-btn-circle {
   border-radius: 50%;
-  :deep(.badge-wrap) {
-    .only-dot {
+  .va-badge-wrap {
+    .va-badge-only-dot {
       top: 5.857864376269049px;
       right: 5.857864376269049px;
     }
   }
-  & > .float-btn-tooltip {
-    .float-btn-body {
+  & > .va-float-btn-tooltip {
+    .va-float-btn-body {
       border-radius: 50%;
     }
   }
 }
-.float-btn-square {
+.va-float-btn-square {
   height: auto;
   min-height: var(--float-btn-height);
   border-radius: 8px;
-  :deep(.badge-wrap) {
-    .only-dot {
+  .va-badge-wrap {
+    .va-badge-only-dot {
       top: 2.3431457505076194px;
       right: 2.3431457505076194px;
     }
   }
-  & > .float-btn-tooltip {
-    .float-btn-body {
+  & > .va-float-btn-tooltip {
+    .va-float-btn-body {
       height: auto;
       border-radius: 8px;
     }

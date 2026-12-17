@@ -8,12 +8,12 @@ export interface LayoutHeaderSlots {
 defineSlots<LayoutHeaderSlots>()
 </script>
 <template>
-  <header class="layout-header-wrap">
+  <header class="va-layout-header-wrap">
     <slot></slot>
   </header>
 </template>
-<style lang="less" scoped>
-.layout-header-wrap {
+<style lang="less">
+.va-layout-header-wrap {
   flex: 0 0 auto;
   height: 64px;
   padding: 0 50px;

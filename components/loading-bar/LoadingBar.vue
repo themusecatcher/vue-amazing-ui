@@ -121,7 +121,7 @@ async function start(from = 0, to = 80, status: 'starting' | 'error' = 'starting
   loadingBarRef.value.style.transition = 'none' // 禁用过渡
   loadingBarRef.value.style.maxWidth = `${from}%`
   void loadingBarRef.value.offsetWidth // 触发浏览器回流(重排)
-  loadingBarRef.value.className = `loading-bar loading-bar-${status}`
+  loadingBarRef.value.className = `va-loading-bar va-loading-bar-${status}`
   loadingBarRef.value.style.transition = ''
   loadingBarRef.value.style.maxWidth = `${to}%`
 }
@@ -137,7 +137,7 @@ async function finish(): Promise<void> {
   if (!loadingBarRef.value) {
     return
   }
-  loadingBarRef.value.className = 'loading-bar loading-bar-finishing'
+  loadingBarRef.value.className = 'va-loading-bar va-loading-bar-finishing'
   loadingBarRef.value.style.maxWidth = '100%'
   void loadingBarRef.value.offsetWidth // 触发浏览器回流(重排)
   showLoadingBar.value = false
@@ -156,7 +156,7 @@ function error(): void {
     if (!loadingBarRef.value) {
       return
     }
-    loadingBarRef.value.className = 'loading-bar loading-bar-error'
+    loadingBarRef.value.className = 'va-loading-bar va-loading-bar-error'
     loadingBarRef.value.style.maxWidth = '100%'
     void loadingBarRef.value.offsetWidth
     showLoadingBar.value = false
@@ -179,7 +179,7 @@ emits('ready', { start, finish, error })
 <template>
   <Teleport :disabled="to === false" :to="to === false ? null : to">
     <Transition
-      name="fade-in"
+      name="va-loading-bar-fade-in"
       appear
       @after-enter="onAfterEnter"
       @after-leave="onAfterLeave"
@@ -189,7 +189,7 @@ emits('ready', { start, finish, error })
         v-bind="$attrs"
         v-if="initialDisplay"
         v-show="showLoadingBar"
-        class="loading-bar-wrap"
+        class="va-loading-bar-wrap"
         :class="containerClass"
         :style="[
           teleportThemeVars,
@@ -204,30 +204,30 @@ emits('ready', { start, finish, error })
         ]"
         :data-va-mode="teleportThemeMode"
       >
-        <div ref="loadingBarRef" class="loading-bar" :style="loadingBarStyleComputed"></div>
+        <div ref="loadingBarRef" class="va-loading-bar" :style="loadingBarStyleComputed"></div>
       </div>
     </Transition>
   </Teleport>
 </template>
-<style lang="less" scoped>
-.fade-in-enter-active {
+<style lang="less">
+.va-loading-bar-fade-in-enter-active {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.fade-in-leave-active {
+.va-loading-bar-fade-in-leave-active {
   transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.fade-in-enter-from,
-.fade-in-leave-to {
+.va-loading-bar-fade-in-enter-from,
+.va-loading-bar-fade-in-leave-to {
   opacity: 0;
 }
-.loading-bar-wrap {
+.va-loading-bar-wrap {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: var(--loading-bar-z-index, 9999);
   height: var(--loading-bar-size);
-  .loading-bar {
+  .va-loading-bar {
     width: 100%;
     /* 初始上限值放在样式表中（而非内联 style）：内联 style 会被 :style 绑定纳入 diff， */
     /* 组件重渲染时把进度值重置回 100%，破坏 JavaScript 驱动的进度动画 */
@@ -238,16 +238,16 @@ emits('ready', { start, finish, error })
     height: var(--loading-bar-size);
     border-radius: var(--loading-bar-size);
   }
-  .loading-bar-starting {
+  .va-loading-bar-starting {
     background: var(--loading-bar-color-loading);
   }
-  .loading-bar-finishing {
+  .va-loading-bar-finishing {
     background: var(--loading-bar-color-finish);
     transition:
       max-width 0.2s linear,
       background 0.2s linear;
   }
-  .loading-bar-error {
+  .va-loading-bar-error {
     background: var(--loading-bar-color-error);
     transition:
       max-width 0.2s linear,

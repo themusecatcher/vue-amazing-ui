@@ -51,12 +51,12 @@ function mountOf(panel: HTMLElement): HTMLElement {
 
 /** 当前承载层内的下拉面板挂载点（定位参照容器） */
 function panelMount(): HTMLElement {
-  return mountOf(document.querySelector<HTMLElement>('.select-panel-container')!)
+  return mountOf(document.querySelector<HTMLElement>('.va-select-panel-container')!)
 }
 
 /** 当前**可见**下拉面板的挂载点（同一页面同时只会有一个下拉展开） */
 function visibleMount(): HTMLElement | undefined {
-  const panel = [...document.querySelectorAll<HTMLElement>('.select-panel-container')].find(
+  const panel = [...document.querySelectorAll<HTMLElement>('.va-select-panel-container')].find(
     (el) => el.style.display !== 'none'
   )
   return panel ? mountOf(panel) : undefined
@@ -64,7 +64,7 @@ function visibleMount(): HTMLElement | undefined {
 
 /** 展开承载层内的下拉面板 */
 function openPanel(container: HTMLElement): void {
-  container.querySelector<HTMLElement>('.select-content-container')!.click()
+  container.querySelector<HTMLElement>('.va-select-content-container')!.click()
 }
 
 describe('浮层挂载点（同域模型）', () => {
@@ -84,7 +84,7 @@ describe('浮层挂载点（同域模型）', () => {
       { attachTo: document.body, global: { stubs: { transition: false } } }
     )
     await settle()
-    const card = document.querySelector<HTMLElement>('.modal-container')!
+    const card = document.querySelector<HTMLElement>('.va-modal-container')!
     expect(card.hasAttribute(FLOATING_MOUNT_ATTR)).toBe(true)
 
     openPanel(card)
@@ -109,7 +109,7 @@ describe('浮层挂载点（同域模型）', () => {
       { attachTo: document.body, global: { stubs: { transition: false } } }
     )
     await settle()
-    const container = document.querySelector<HTMLElement>('.drawer-container')!
+    const container = document.querySelector<HTMLElement>('.va-drawer-container')!
     expect(container.hasAttribute(FLOATING_MOUNT_ATTR)).toBe(true)
 
     openPanel(container)
@@ -133,7 +133,7 @@ describe('浮层挂载点（同域模型）', () => {
       { attachTo: document.body, global: { stubs: { transition: false } } }
     )
     await settle()
-    const container = document.querySelector<HTMLElement>('.dialog-container')!
+    const container = document.querySelector<HTMLElement>('.va-dialog-container')!
     expect(container.hasAttribute(FLOATING_MOUNT_ATTR)).toBe(true)
 
     openPanel(container)
@@ -168,8 +168,8 @@ describe('浮层挂载点（同域模型）', () => {
       { attachTo: document.body, global: { stubs: { transition: false } } }
     )
     await settle()
-    const modalCard = document.querySelector<HTMLElement>('.modal-container')!
-    const drawerContainer = document.querySelector<HTMLElement>('.drawer-container')!
+    const modalCard = document.querySelector<HTMLElement>('.va-modal-container')!
+    const drawerContainer = document.querySelector<HTMLElement>('.va-drawer-container')!
     expect(modalCard.hasAttribute(FLOATING_MOUNT_ATTR)).toBe(true)
     expect(drawerContainer.hasAttribute(FLOATING_MOUNT_ATTR)).toBe(true)
 
@@ -177,7 +177,7 @@ describe('浮层挂载点（同域模型）', () => {
     await settle()
     // 就近：挂进最内层（Modal 卡片），而不是外层抽屉
     expect(panelMount().parentElement).toBe(modalCard)
-    expect(panelMount().closest('.drawer-container')).toBeNull()
+    expect(panelMount().closest('.va-drawer-container')).toBeNull()
   })
 
   it('Popover 内容里的 Select 挂进 Popover 面板（递归）', async () => {
@@ -232,7 +232,7 @@ describe('浮层挂载点（同域模型）', () => {
       { attachTo: document.body, global: { stubs: { transition: false } } }
     )
     await settle()
-    const cards = [...document.querySelectorAll<HTMLElement>('.modal-container')]
+    const cards = [...document.querySelectorAll<HTMLElement>('.va-modal-container')]
     expect(cards).toHaveLength(2)
     const [cardA, cardB] = cards
 
@@ -268,7 +268,7 @@ describe('浮层挂载点（同域模型）', () => {
       { attachTo: document.body, global: { stubs: { transition: false } } }
     )
     await settle()
-    const card = document.querySelector<HTMLElement>('.modal-container')!
+    const card = document.querySelector<HTMLElement>('.va-modal-container')!
     expect(document.querySelector<HTMLElement>('.va-popup-container')!.parentElement).toBe(card)
   })
 
@@ -297,8 +297,8 @@ describe('浮层挂载点（同域模型）', () => {
       { attachTo: document.body, global: { stubs: { transition: false } } }
     )
     await settle()
-    const card = document.querySelector<HTMLElement>('.modal-container')!
-    const triggers = card.querySelectorAll<HTMLElement>('.select-content-container')
+    const card = document.querySelector<HTMLElement>('.va-modal-container')!
+    const triggers = card.querySelectorAll<HTMLElement>('.va-select-content-container')
     expect(triggers).toHaveLength(2)
 
     // to="body"：直挂 body（用户可强制逃出承载层）
@@ -309,7 +309,7 @@ describe('浮层挂载点（同域模型）', () => {
     // to: false：就地渲染在组件自身 DOM 内（不 Teleport）
     triggers[1].click()
     await settle()
-    expect(visibleMount()?.closest('.select-wrap')).not.toBeNull()
+    expect(visibleMount()?.closest('.va-select-wrap')).not.toBeNull()
   })
 
   it('承载层关闭后归还槽位（挂载但未打开不占位）', async () => {
@@ -488,7 +488,7 @@ describe('浮层挂载点（同域模型）', () => {
     expect(probe.zIndex.value).toBe(5030)
 
     // 关闭预览：归还 2 段 → 再次领取回落到起始层（若未归还则会继续停在 5030 之上）
-    document.querySelector<HTMLElement>('.preview-operation')!.click()
+    document.querySelector<HTMLElement>('.va-image-preview-operation')!.click()
     await settle()
     probe.allocate()
     expect(probe.zIndex.value).toBe(5000)

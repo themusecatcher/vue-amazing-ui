@@ -13,7 +13,7 @@ import Avatar from 'components/avatar/Avatar.vue'
 describe('Avatar 的 target 只随 href 下发', () => {
   it('无 href 时根节点为 div 且不带 target', () => {
     const wrapper = mount(Avatar, { props: { src: 'a.png', target: '_blank' } })
-    const root = wrapper.find('.avatar-wrap')
+    const root = wrapper.find('.va-avatar-wrap')
     expect(root.element.tagName).toBe('DIV')
     expect(root.attributes('target')).toBeUndefined()
     wrapper.unmount()
@@ -21,7 +21,7 @@ describe('Avatar 的 target 只随 href 下发', () => {
 
   it('有 href 时根节点为 a，target 按传入值下发', () => {
     const wrapper = mount(Avatar, { props: { src: 'a.png', href: 'https://example.com', target: '_blank' } })
-    const root = wrapper.find('.avatar-wrap')
+    const root = wrapper.find('.va-avatar-wrap')
     expect(root.element.tagName).toBe('A')
     expect(root.attributes('target')).toBe('_blank')
     wrapper.unmount()
@@ -29,7 +29,7 @@ describe('Avatar 的 target 只随 href 下发', () => {
 
   it('有 href 且未传 target 时回落为 _self', () => {
     const wrapper = mount(Avatar, { props: { src: 'a.png', href: 'https://example.com' } })
-    const root = wrapper.find('.avatar-wrap')
+    const root = wrapper.find('.va-avatar-wrap')
     expect(root.attributes('href')).toBe('https://example.com')
     expect(root.attributes('target')).toBe('_self')
     wrapper.unmount()

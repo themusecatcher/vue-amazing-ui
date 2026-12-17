@@ -184,7 +184,7 @@ describe('Teleport 浮层的主题转发', () => {
     await nextTick()
     await nextTick()
 
-    const modalWrap = document.body.querySelector('.modal-wrap') as HTMLElement
+    const modalWrap = document.body.querySelector('.va-modal-wrap') as HTMLElement
     expect(modalWrap).toBeTruthy()
     expect(modalWrap.getAttribute(MODE_ATTRIBUTE)).toBe('dark')
     expect(modalWrap.style.getPropertyValue('--va-primary-color')).toBe(darkRed())

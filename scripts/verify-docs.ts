@@ -260,14 +260,14 @@ readdirSync(docsDir)
 // ①②为确定性断言（FAIL）；②中的「用例数量」依赖人工判断（说明型章节常把多段代码并排、
 // Show Code 只覆盖其中一段），故降级为提示，不阻断。
 const LAYOUT_TAGS = new Set([
-  'Flex',
-  'Space',
-  'Row',
-  'Col',
-  'Divider',
+  'VaFlex',
+  'VaSpace',
+  'VaRow',
+  'VaCol',
+  'VaDivider',
   'GlobalElement',
   'ClientOnly',
-  'Tag',
+  'VaTag',
   'Title',
   'Text',
   'Link'

@@ -33,7 +33,7 @@ afterEach(() => {
 
 /** Modal 内容容器内的浮层面板（本用例里 Modal 内只有一个浮层） */
 function panel(): HTMLElement | null {
-  return document.querySelector<HTMLElement>('.modal-container .va-popup-panel')
+  return document.querySelector<HTMLElement>('.va-modal-container .va-popup-panel')
 }
 
 /** 面板自身的内联 display：`''` 表示仍处于显示态，`none` 表示已收起 */

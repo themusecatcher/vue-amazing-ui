@@ -8,12 +8,12 @@ export interface LayoutFooterSlots {
 defineSlots<LayoutFooterSlots>()
 </script>
 <template>
-  <footer class="layout-footer-wrap">
+  <footer class="va-layout-footer-wrap">
     <slot></slot>
   </footer>
 </template>
-<style lang="less" scoped>
-.layout-footer-wrap {
+<style lang="less">
+.va-layout-footer-wrap {
   flex: 0 0 auto;
   padding: 24px 50px;
   color: var(--layout-footer-color, var(--va-text-color-1));

@@ -137,7 +137,7 @@ onMounted(() => {
   const element = lazyWrapRef.value
   if (!element) return
   lazyObserver = new MutationObserver(() => {
-    lazyRenderCount.value = element.querySelectorAll('.waterfall-image').length
+    lazyRenderCount.value = element.querySelectorAll('.va-waterfall-image').length
   })
   lazyObserver.observe(element, { childList: true, subtree: true })
 })
@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
 
 ## 基本使用
 
-<Waterfall :images="images" />
+<va-waterfall :images="images" />
 
 ::: details Show Code
 
@@ -172,7 +172,7 @@ onBeforeMount(() => {
 })
 </script>
 <template>
-  <Waterfall :images="images" />
+  <va-waterfall :images="images" />
 </template>
 ```
 
@@ -184,7 +184,7 @@ onBeforeMount(() => {
 
 <br/>
 
-<Waterfall :images="images" :column-count="{ xs: 1, sm: 2, md: 3, lg: 4 }" />
+<va-waterfall :images="images" :column-count="{ xs: 1, sm: 2, md: 3, lg: 4 }" />
 
 ::: details Show Code
 
@@ -206,7 +206,7 @@ onBeforeMount(() => {
 })
 </script>
 <template>
-  <Waterfall :images="images" :column-count="{ xs: 1, sm: 2, md: 3, lg: 4 }" />
+  <va-waterfall :images="images" :column-count="{ xs: 1, sm: 2, md: 3, lg: 4 }" />
 </template>
 ```
 
@@ -218,7 +218,7 @@ onBeforeMount(() => {
 
 <br/>
 
-<Waterfall :images="images" :gap="[40, 8]" />
+<va-waterfall :images="images" :gap="[40, 8]" />
 
 ::: details Show Code
 
@@ -240,7 +240,7 @@ onBeforeMount(() => {
 })
 </script>
 <template>
-  <Waterfall :images="images" :gap="[40, 8]" />
+  <va-waterfall :images="images" :gap="[40, 8]" />
 </template>
 ```
 
@@ -252,9 +252,9 @@ onBeforeMount(() => {
 
 <br/>
 
-<Alert type="info" show-icon :message="clickMessage" :description="clickDescription" />
+<va-alert type="info" show-icon :message="clickMessage" :description="clickDescription" />
 <br/>
-<Waterfall :images="images" @click="handleClick" />
+<va-waterfall :images="images" @click="handleClick" />
 
 ::: details Show Code
 
@@ -295,9 +295,9 @@ onBeforeMount(() => {
 })
 </script>
 <template>
-  <Alert type="info" show-icon :message="clickMessage" :description="clickDescription" />
+  <va-alert type="info" show-icon :message="clickMessage" :description="clickDescription" />
   <br/>
-  <Waterfall :images="images" @click="handleClick" />
+  <va-waterfall :images="images" @click="handleClick" />
 </template>
 ```
 
@@ -309,14 +309,14 @@ onBeforeMount(() => {
 
 <br/>
 
-<Flex vertical>
-  <Space>
-    <Button @click="appendImages">追加 5 张</Button>
-    <Button @click="removeFirstImage">删除首张</Button>
-    <Button @click="clearImages">清空</Button>
-  </Space>
-  <Waterfall :images="dynamicImages" />
-</Flex>
+<va-flex vertical>
+  <va-space>
+    <va-button @click="appendImages">追加 5 张</va-button>
+    <va-button @click="removeFirstImage">删除首张</va-button>
+    <va-button @click="clearImages">清空</va-button>
+  </va-space>
+  <va-waterfall :images="dynamicImages" />
+</va-flex>
 
 ::: details Show Code
 
@@ -354,14 +354,14 @@ onBeforeMount(() => {
 })
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <Button @click="appendImages">追加 5 张</Button>
-      <Button @click="removeFirstImage">删除首张</Button>
-      <Button @click="clearImages">清空</Button>
-    </Space>
-    <Waterfall :images="dynamicImages" />
-  </Flex>
+  <va-flex vertical>
+    <va-space>
+      <va-button @click="appendImages">追加 5 张</va-button>
+      <va-button @click="removeFirstImage">删除首张</va-button>
+      <va-button @click="clearImages">清空</va-button>
+    </va-space>
+    <va-waterfall :images="dynamicImages" />
+  </va-flex>
 </template>
 ```
 
@@ -373,12 +373,12 @@ onBeforeMount(() => {
 
 <br/>
 
-<Flex vertical>
-  <Space>
-    <Button @click="reloadPlaceholder">重新加载</Button>
-  </Space>
-  <Waterfall :images="placeholderImages" />
-</Flex>
+<va-flex vertical>
+  <va-space>
+    <va-button @click="reloadPlaceholder">重新加载</va-button>
+  </va-space>
+  <va-waterfall :images="placeholderImages" />
+</va-flex>
 
 :::: details Show Code
 
@@ -416,12 +416,12 @@ function reloadPlaceholder() {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <Button @click="reloadPlaceholder">重新加载</Button>
-    </Space>
-    <Waterfall :images="placeholderImages" />
-  </Flex>
+  <va-flex vertical>
+    <va-space>
+      <va-button @click="reloadPlaceholder">重新加载</va-button>
+    </va-space>
+    <va-waterfall :images="placeholderImages" />
+  </va-flex>
 </template>
 ```
 
@@ -435,11 +435,11 @@ function reloadPlaceholder() {
 
 <div ref="lazyWrapRef">
   <div style="position: sticky; top: calc(var(--vp-nav-height, 64px) + 8px); z-index: 2; text-align: right">
-    <Tag :color="lazyRenderCount === lazyImages.length ? 'success' : 'processing'">
+    <va-tag :color="lazyRenderCount === lazyImages.length ? 'success' : 'processing'">
       已渲染 {{ lazyRenderCount }} / {{ lazyImages.length }} 张
-    </Tag>
+    </va-tag>
   </div>
-  <Waterfall :images="lazyImages" :lazy="true" :column-count="4" />
+  <va-waterfall :images="lazyImages" :lazy="true" :column-count="4" />
 </div>
 
 :::: details Show Code
@@ -470,7 +470,7 @@ onMounted(() => {
   const element = lazyWrapRef.value
   if (!element) return
   lazyObserver = new MutationObserver(() => {
-    lazyRenderCount.value = element.querySelectorAll('.waterfall-image').length
+    lazyRenderCount.value = element.querySelectorAll('.va-waterfall-image').length
   })
   lazyObserver.observe(element, { childList: true, subtree: true })
 })
@@ -481,11 +481,11 @@ onBeforeUnmount(() => {
 <template>
   <div ref="lazyWrapRef">
     <div style="position: sticky; top: calc(var(--vp-nav-height, 64px) + 8px); z-index: 2; text-align: right">
-      <Tag :color="lazyRenderCount === lazyImages.length ? 'success' : 'processing'">
+      <va-tag :color="lazyRenderCount === lazyImages.length ? 'success' : 'processing'">
         已渲染 {{ lazyRenderCount }} / {{ lazyImages.length }} 张
-      </Tag>
+      </va-tag>
     </div>
-    <Waterfall :images="lazyImages" :lazy="true" :column-count="4" />
+    <va-waterfall :images="lazyImages" :lazy="true" :column-count="4" />
   </div>
 </template>
 ```
@@ -494,43 +494,43 @@ onBeforeUnmount(() => {
 
 ## 瀑布流配置器
 
-<Row :gutter="24">
-  <Col :span="6">
-    <Flex vertical>
+<va-row :gutter="24">
+  <va-col :span="6">
+    <va-flex vertical>
       columnCount:
-      <Slider :min="1" :max="6" v-model:value="state.columnCount" />
-    </Flex>
-  </Col>
-  <Col :span="6">
-    <Flex vertical>
+      <va-slider :min="1" :max="6" v-model:value="state.columnCount" />
+    </va-flex>
+  </va-col>
+  <va-col :span="6">
+    <va-flex vertical>
       gap: 水平 / 垂直
-      <Flex gap="small">
-        <InputNumber v-model:value="state.horizontalGap" :min="0" :max="100" placeholder="水平" />
-        <InputNumber v-model:value="state.verticalGap" :min="0" :max="100" placeholder="垂直" />
-      </Flex>
-    </Flex>
-  </Col>
-  <Col :span="6">
-    <Flex vertical>
+      <va-flex gap="small">
+        <va-input-number v-model:value="state.horizontalGap" :min="0" :max="100" placeholder="水平" />
+        <va-input-number v-model:value="state.verticalGap" :min="0" :max="100" placeholder="垂直" />
+      </va-flex>
+    </va-flex>
+  </va-col>
+  <va-col :span="6">
+    <va-flex vertical>
       width:
-      <Slider :min="20" :max="100" :format-tooltip="formatPercent" v-model:value="state.width" />
-    </Flex>
-  </Col>
-  <Col :span="6">
-    <Flex vertical>
+      <va-slider :min="20" :max="100" :format-tooltip="formatPercent" v-model:value="state.width" />
+    </va-flex>
+  </va-col>
+  <va-col :span="6">
+    <va-flex vertical>
       borderRadius:
-      <Slider :min="0" :max="100" :format-tooltip="formatPixel" v-model:value="state.borderRadius" />
-    </Flex>
-  </Col>
-  <Col :span="6" style="margin-top: 20px">
-    <Flex vertical>
+      <va-slider :min="0" :max="100" :format-tooltip="formatPixel" v-model:value="state.borderRadius" />
+    </va-flex>
+  </va-col>
+  <va-col :span="6" style="margin-top: 20px">
+    <va-flex vertical>
       bgColor:
-      <ColorPicker v-model:value="state.bgColor" />
-    </Flex>
-  </Col>
-</Row>
+      <va-color-picker v-model:value="state.bgColor" />
+    </va-flex>
+  </va-col>
+</va-row>
 <br/>
-<Waterfall
+<va-waterfall
   :images="images"
   :column-count="state.columnCount"
   :gap="[state.horizontalGap, state.verticalGap]"
@@ -575,43 +575,43 @@ onBeforeMount(() => {
 })
 </script>
 <template>
-  <Row :gutter="24">
-    <Col :span="6">
-      <Flex vertical>
+  <va-row :gutter="24">
+    <va-col :span="6">
+      <va-flex vertical>
         columnCount:
-        <Slider :min="1" :max="6" v-model:value="state.columnCount" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex vertical>
+        <va-slider :min="1" :max="6" v-model:value="state.columnCount" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex vertical>
         gap: 水平 / 垂直
-        <Flex gap="small">
-          <InputNumber v-model:value="state.horizontalGap" :min="0" :max="100" />
-          <InputNumber v-model:value="state.verticalGap" :min="0" :max="100" />
-        </Flex>
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex vertical>
+        <va-flex gap="small">
+          <va-input-number v-model:value="state.horizontalGap" :min="0" :max="100" />
+          <va-input-number v-model:value="state.verticalGap" :min="0" :max="100" />
+        </va-flex>
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex vertical>
         width:
-        <Slider :min="20" :max="100" :format-tooltip="formatPercent" v-model:value="state.width" />
-      </Flex>
-    </Col>
-    <Col :span="6">
-      <Flex vertical>
+        <va-slider :min="20" :max="100" :format-tooltip="formatPercent" v-model:value="state.width" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6">
+      <va-flex vertical>
         borderRadius:
-        <Slider :min="0" :max="100" :format-tooltip="formatPixel" v-model:value="state.borderRadius" />
-      </Flex>
-    </Col>
-    <Col :span="6" style="margin-top: 20px">
-      <Flex vertical>
+        <va-slider :min="0" :max="100" :format-tooltip="formatPixel" v-model:value="state.borderRadius" />
+      </va-flex>
+    </va-col>
+    <va-col :span="6" style="margin-top: 20px">
+      <va-flex vertical>
         bgColor:
-        <ColorPicker v-model:value="state.bgColor" />
-      </Flex>
-    </Col>
-  </Row>
+        <va-color-picker v-model:value="state.bgColor" />
+      </va-flex>
+    </va-col>
+  </va-row>
   <br/>
-  <Waterfall
+  <va-waterfall
     :images="images"
     :column-count="state.columnCount"
     :gap="[state.horizontalGap, state.verticalGap]"

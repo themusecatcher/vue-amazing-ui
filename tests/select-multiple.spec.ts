@@ -46,30 +46,30 @@ async function flush(): Promise<void> {
 /** 当前可见的 tag 文本（排除折叠提示与被折叠项） */
 function visibleTagTexts(): string[] {
   const nodes = document.querySelectorAll(
-    '.select-selection-item:not(.select-selection-item-rest):not(.select-tag-hidden)'
+    '.va-select-selection-item:not(.va-select-selection-item-rest):not(.va-select-tag-hidden)'
   )
   return [...nodes].map((el) => el.textContent?.trim() ?? '')
 }
 
 /** 面板内选项文本 */
 function optionTexts(): string[] {
-  return [...document.querySelectorAll('.select-option')].map((el) => el.textContent?.trim() ?? '')
+  return [...document.querySelectorAll('.va-select-option')].map((el) => el.textContent?.trim() ?? '')
 }
 
 /** 折叠提示文本 */
 function restText(): string {
-  return document.querySelector('.select-selection-item-rest')?.textContent?.trim() ?? ''
+  return document.querySelector('.va-select-selection-item-rest')?.textContent?.trim() ?? ''
 }
 
 /** 面板是否处于展开态（面板用 v-show 控制显隐） */
 function panelOpened(): boolean {
-  const panel = document.querySelector('.select-panel-container') as HTMLElement | null
+  const panel = document.querySelector('.va-select-panel-container') as HTMLElement | null
   return Boolean(panel && panel.style.display !== 'none')
 }
 
 /** 点击面板中第 index 个选项（含 mousemove 高亮，模拟真实鼠标序列） */
 async function clickOption(index: number): Promise<void> {
-  const option = [...document.querySelectorAll('.select-option')][index] as HTMLElement
+  const option = [...document.querySelectorAll('.va-select-option')][index] as HTMLElement
   option.dispatchEvent(new MouseEvent('mouseenter'))
   option.dispatchEvent(new MouseEvent('click', { bubbles: true }))
   await flush()
@@ -81,7 +81,7 @@ function lastEmit(name: string): unknown[] | undefined {
 }
 
 function inputValue(): string {
-  return (wrapper?.find('.search-input').element as HTMLInputElement).value
+  return (wrapper?.find('.va-select-search-input').element as HTMLInputElement).value
 }
 
 describe('Select 多选模式的选中与取消', () => {
@@ -92,7 +92,7 @@ describe('Select 多选模式的选中与取消', () => {
       props: { mode: 'multiple', value: [], options: OPTIONS }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     expect(optionTexts()).toEqual(['北京市', '上海市', '纽约市'])
 
@@ -113,7 +113,7 @@ describe('Select 多选模式的选中与取消', () => {
       props: { mode: 'multiple', value: ['beijing', 'shanghai'], options: OPTIONS }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     expect(visibleTagTexts()).toEqual(['北京市', '上海市'])
 
@@ -131,7 +131,7 @@ describe('Select 多选模式的选中与取消', () => {
       props: { mode: 'multiple', value: ['beijing', 'shanghai'], options: OPTIONS, allowClear: true }
     })
     await flush()
-    await wrapper.find('.clear-svg').trigger('click')
+    await wrapper.find('.va-select-clear-svg').trigger('click')
     await flush()
     expect(lastEmit('update:value')?.[0]).toEqual([])
     expect(lastEmit('change')?.[0]).toEqual([])
@@ -152,14 +152,14 @@ describe('Select 多选的搜索能力', () => {
       props: { mode: 'multiple', value: [], options: OPTIONS }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     // 多选下输入框的可编辑性随「展开 / 聚焦」变化，故开面板后判定
-    expect(wrapper.find('.search-input').attributes('readonly')).toBeUndefined()
+    expect(wrapper.find('.va-select-search-input').attributes('readonly')).toBeUndefined()
 
     await wrapper.setProps({ showSearch: false })
     await flush()
-    expect(wrapper.find('.search-input').attributes('readonly')).toBeDefined()
+    expect(wrapper.find('.va-select-search-input').attributes('readonly')).toBeDefined()
   })
 
   it('tags 模式下 showSearch 为 false 时输入框仍可编辑', async () => {
@@ -169,7 +169,7 @@ describe('Select 多选的搜索能力', () => {
       props: { mode: 'tags', value: [], options: OPTIONS, showSearch: false }
     })
     await flush()
-    expect(wrapper.find('.search-input').attributes('readonly')).toBeUndefined()
+    expect(wrapper.find('.va-select-search-input').attributes('readonly')).toBeUndefined()
   })
 })
 
@@ -187,7 +187,7 @@ describe('Select 多选模式的标签移除', () => {
     await flush()
     expect(visibleTagTexts()).toEqual(['北京市', '上海市', '纽约市'])
 
-    await wrapper.find('.search-input').trigger('keydown', { key: 'Backspace' })
+    await wrapper.find('.va-select-search-input').trigger('keydown', { key: 'Backspace' })
     await flush()
     // 末位「纽约市」为禁用项 → 跳过，删除「上海市」
     expect(lastEmit('update:value')?.[0]).toEqual(['beijing', 'newyork'])
@@ -201,7 +201,7 @@ describe('Select 多选模式的标签移除', () => {
       props: { mode: 'multiple', value: ['beijing', 'shanghai'], options: OPTIONS }
     })
     await flush()
-    const removeBtns = document.querySelectorAll('.select-selection-item-remove')
+    const removeBtns = document.querySelectorAll('.va-select-selection-item-remove')
     expect(removeBtns.length).toBe(2)
     ;(removeBtns[0] as HTMLElement).dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
@@ -232,11 +232,11 @@ describe('Select 标签模式的输入提交', () => {
       props: { mode: 'tags', value: [], options: [] }
     })
     await flush()
-    await wrapper.find('.search-input').setValue('新标签')
+    await wrapper.find('.va-select-search-input').setValue('新标签')
     await flush()
     expect(optionTexts()).toEqual(['新标签'])
 
-    await wrapper.find('.search-input').trigger('keydown', { key: 'Enter' })
+    await wrapper.find('.va-select-search-input').trigger('keydown', { key: 'Enter' })
     await flush()
     expect(lastEmit('update:value')?.[0]).toEqual(['新标签'])
     expect(lastEmit('select')?.[0]).toBe('新标签')
@@ -250,9 +250,9 @@ describe('Select 标签模式的输入提交', () => {
       props: { mode: 'tags', value: [], options: [] }
     })
     await flush()
-    await wrapper.find('.search-input').setValue('失焦标签')
+    await wrapper.find('.va-select-search-input').setValue('失焦标签')
     await flush()
-    await wrapper.find('.search-input').trigger('blur')
+    await wrapper.find('.va-select-search-input').trigger('blur')
     await flush()
     expect(lastEmit('update:value')?.[0]).toEqual(['失焦标签'])
     expect(inputValue()).toBe('')
@@ -265,7 +265,7 @@ describe('Select 标签模式的输入提交', () => {
       props: { mode: 'tags', value: ['created'], options: OPTIONS }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     expect(optionTexts()).toEqual(['北京市', '上海市', '纽约市', 'created'])
   })
@@ -277,7 +277,7 @@ describe('Select 标签模式的输入提交', () => {
       props: { mode: 'tags', value: [], options: [], tokenSeparators: [','] }
     })
     await flush()
-    await wrapper.find('.search-input').setValue('a,b')
+    await wrapper.find('.va-select-search-input').setValue('a,b')
     await flush()
     expect(lastEmit('update:value')?.[0]).toEqual(['a', 'b'])
     expect(wrapper.emitted('select')?.map((args) => args[0])).toEqual(['a', 'b'])
@@ -305,7 +305,7 @@ describe('Select 多选模式的标签折叠', () => {
     expect(visibleTagTexts()).toEqual(['北京市', '上海市'])
     expect(restText()).toBe('省略1项')
     // 被折叠的 tag 仍渲染在 DOM 中（供 responsive 量宽），但不参与可见文本
-    expect(document.querySelectorAll('.select-tag-hidden').length).toBe(1)
+    expect(document.querySelectorAll('.va-select-tag-hidden').length).toBe(1)
   })
 
   it('未提供 maxTagPlaceholder 时使用默认折叠文案（+ N ...）', async () => {
@@ -366,16 +366,18 @@ describe('Select 面板开合时的高亮与滚动保持', () => {
   const LONG_OPTIONS: Option[] = [...Array(30)].map((_, index) => ({ label: `选项 ${index + 1}`, value: index + 1 }))
 
   function hoverTexts(): string[] {
-    return [...document.querySelectorAll('.select-option.option-hover')].map((el) => el.textContent?.trim() ?? '')
+    return [...document.querySelectorAll('.va-select-option.va-select-option-hover')].map(
+      (el) => el.textContent?.trim() ?? ''
+    )
   }
 
   function hoverOption(index: number): void {
-    const option = [...document.querySelectorAll('.select-option')][index] as HTMLElement
+    const option = [...document.querySelectorAll('.va-select-option')][index] as HTMLElement
     option.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
   }
 
   async function pressEscape(): Promise<void> {
-    const input = wrapper!.find('.search-input').element as HTMLInputElement
+    const input = wrapper!.find('.va-select-search-input').element as HTMLInputElement
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await flush()
   }
@@ -388,17 +390,17 @@ describe('Select 面板开合时的高亮与滚动保持', () => {
       props: { mode: 'multiple', value: [5], options: LONG_OPTIONS, virtual: false }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
 
-    const scrollContainer = document.querySelector('.scrollbar-container') as HTMLElement
+    const scrollContainer = document.querySelector('.va-scrollbar-container') as HTMLElement
     scrollContainer.scrollTop = 400
     hoverOption(19)
     await flush()
     expect(hoverTexts()).toEqual(['选项 20'])
 
     await pressEscape()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
 
     // 复位会把高亮拉回选中项并把滚动位置归零，故两项都断言
@@ -413,7 +415,7 @@ describe('Select 面板开合时的高亮与滚动保持', () => {
       props: { value: 25, options: LONG_OPTIONS, virtual: false }
     })
     await flush()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     expect(hoverTexts()).toEqual(['选项 25'])
 
@@ -422,7 +424,7 @@ describe('Select 面板开合时的高亮与滚动保持', () => {
     expect(hoverTexts()).toEqual(['选项 3'])
 
     await pressEscape()
-    await wrapper.find('.select-wrap').trigger('click')
+    await wrapper.find('.va-select-wrap').trigger('click')
     await flush()
     expect(hoverTexts()).toEqual(['选项 25'])
   })
@@ -437,7 +439,7 @@ describe('Select 移除图标插槽的判定', () => {
       slots: { removeIcon: () => [h('i', { class: 'custom-remove-icon' })] }
     })
     await flush()
-    expect(document.querySelector('.select-selection-item-remove .custom-remove-icon')).toBeTruthy()
+    expect(document.querySelector('.va-select-selection-item-remove .custom-remove-icon')).toBeTruthy()
   })
 
   it('removeIcon 插槽渲染为空时回落默认移除图标', async () => {
@@ -448,7 +450,7 @@ describe('Select 移除图标插槽的判定', () => {
       slots: { removeIcon: () => [] }
     })
     await flush()
-    const remove = document.querySelector('.select-selection-item-remove')
+    const remove = document.querySelector('.va-select-selection-item-remove')
     expect(remove).toBeTruthy()
     expect(remove?.querySelector('svg')).toBeTruthy()
     expect(remove?.querySelector('.custom-remove-icon')).toBeNull()

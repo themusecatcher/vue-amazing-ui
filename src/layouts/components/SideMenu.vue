@@ -38,16 +38,16 @@ watch(
 )
 </script>
 <template>
-  <Scrollbar class="side-menu" :class="`side-menu--${size}`" style="height: 100vh">
-    <Menu style="min-height: 100vh" v-model:selectedKeys="current" mode="inline" :theme="theme" :items="menuItems" />
-  </Scrollbar>
+  <va-scrollbar class="side-menu" :class="`side-menu--${size}`" style="height: 100vh">
+    <va-menu style="min-height: 100vh" v-model:selectedKeys="current" mode="inline" :theme="theme" :items="menuItems" />
+  </va-scrollbar>
 </template>
 <style lang="less" scoped>
 /* 菜单密度随侧栏档位收窄：字号、行高、左右内边距与项间距同步减小。
-   选择器带 `.menu-wrap` 以提高特异性，稳定覆盖 Menu 组件内部的 `.menu-item` 样式 */
+   选择器带 `.va-menu-wrap` 以提高特异性，稳定覆盖 Menu 组件内部的 `.va-menu-item` 样式 */
 .side-menu {
   &--lg {
-    :deep(.menu-wrap .menu-item) {
+    :deep(.va-menu-wrap .va-menu-item) {
       height: 38px;
       padding: 0 14px;
       font-size: 13px;
@@ -55,7 +55,7 @@ watch(
     }
   }
   &--md {
-    :deep(.menu-wrap .menu-item) {
+    :deep(.va-menu-wrap .va-menu-item) {
       height: 36px;
       margin: 3px 4px;
       padding: 0 12px;
@@ -64,7 +64,7 @@ watch(
     }
   }
   &--sm {
-    :deep(.menu-wrap .menu-item) {
+    :deep(.va-menu-wrap .va-menu-item) {
       height: 34px;
       margin: 2px 4px;
       padding: 0 10px;

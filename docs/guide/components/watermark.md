@@ -119,17 +119,17 @@ const fontStyleOptions = [
 
 ## 基本使用
 
-<Watermark content="Vue Amazing UI">
+<va-watermark content="Vue Amazing UI">
   <div style="height: 360px" />
-</Watermark>
+</va-watermark>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Watermark content="Vue Amazing UI">
+  <va-watermark content="Vue Amazing UI">
     <div style="height: 360px" />
-  </Watermark>
+  </va-watermark>
 </template>
 ```
 
@@ -137,17 +137,17 @@ const fontStyleOptions = [
 
 ## 平行布局水印
 
-<Watermark layout="parallel" content="Vue Amazing UI">
+<va-watermark layout="parallel" content="Vue Amazing UI">
   <div style="height: 360px" />
-</Watermark>
+</va-watermark>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Watermark layout="parallel" content="Vue Amazing UI">
+  <va-watermark layout="parallel" content="Vue Amazing UI">
     <div style="height: 360px" />
-  </Watermark>
+  </va-watermark>
 </template>
 ```
 
@@ -157,21 +157,21 @@ const fontStyleOptions = [
 
 _`content` 传数组即为多行水印，每个元素占一行；下方可调 `textStyle.textAlign` 对齐与 `textStyle.lineHeight` 行高，颜色、字号等其余文字样式见下方水印配置器_
 
-<Row :gutter="[24, 12]">
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      textAlign:<RadioGroup :options="alignOptions" v-model:value="multiLineModel.textAlign" button />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      lineHeight:<Slider v-model:value="multiLineModel.lineHeight" :step="1" :min="16" :max="80" />
-    </Flex>
-  </Col>
-</Row>
-<Watermark :content="['Vue Amazing UI', 'Hello World']" :text-style="multiLineModel">
+<va-row :gutter="[24, 12]">
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      textAlign:<va-radio-group :options="alignOptions" v-model:value="multiLineModel.textAlign" button />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      lineHeight:<va-slider v-model:value="multiLineModel.lineHeight" :step="1" :min="16" :max="80" />
+    </va-flex>
+  </va-col>
+</va-row>
+<va-watermark :content="['Vue Amazing UI', 'Hello World']" :text-style="multiLineModel">
   <div style="height: 400px" />
-</Watermark>
+</va-watermark>
 
 ::: details Show Code
 
@@ -202,21 +202,21 @@ const alignOptions = [
 ]
 </script>
 <template>
-  <Row :gutter="[24, 12]">
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        textAlign:<RadioGroup :options="alignOptions" v-model:value="multiLineModel.textAlign" button />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        lineHeight:<Slider v-model:value="multiLineModel.lineHeight" :step="1" :min="16" :max="80" />
-      </Flex>
-    </Col>
-  </Row>
-  <Watermark :content="['Vue Amazing UI', 'Hello World']" :text-style="multiLineModel">
+  <va-row :gutter="[24, 12]">
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        textAlign:<va-radio-group :options="alignOptions" v-model:value="multiLineModel.textAlign" button />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        lineHeight:<va-slider v-model:value="multiLineModel.lineHeight" :step="1" :min="16" :max="80" />
+      </va-flex>
+    </va-col>
+  </va-row>
+  <va-watermark :content="['Vue Amazing UI', 'Hello World']" :text-style="multiLineModel">
     <div style="height: 400px" />
-  </Watermark>
+  </va-watermark>
 </template>
 ```
 
@@ -224,9 +224,9 @@ const alignOptions = [
 
 ## 实时水印
 
-<Watermark :content="realTime" :text-style="{ fontFamily: 'Helvetica Neue' }">
+<va-watermark :content="realTime" :text-style="{ fontFamily: 'Helvetica Neue' }">
   <div style="height: 360px" />
-</Watermark>
+</va-watermark>
 
 ::: details Show Code
 
@@ -249,9 +249,9 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <Watermark :content="realTime" :text-style="{ fontFamily: 'Helvetica Neue' }">
+  <va-watermark :content="realTime" :text-style="{ fontFamily: 'Helvetica Neue' }">
     <div style="height: 360px" />
-  </Watermark>
+  </va-watermark>
 </template>
 ```
 
@@ -261,27 +261,27 @@ onBeforeUnmount(() => {
 
 _`image` 指定图片地址，未设置宽高时按原图比例推算单元格尺寸；下方可调 `layout` 布局、`rotate` 旋转与 `imageOpacity` 透明度_
 
-<Flex vertical>
-  <Flex>
-    <Flex vertical :gap="8">
-      layout: <RadioGroup :options="layoutOptions" v-model:value="imageModel.layout" button />
-    </Flex>
-    <Flex vertical :gap="8" :width="240">
-      rotate: <Slider v-model:value="imageModel.rotate" :step="1" :min="-180" :max="180" />
-    </Flex>
-    <Flex vertical :gap="8" :width="240">
-      imageOpacity: <Slider v-model:value="imageModel.opacity" :step="0.01" :min="0" :max="1" />
-    </Flex>
-  </Flex>
-  <Watermark
+<va-flex vertical>
+  <va-flex>
+    <va-flex vertical :gap="8">
+      layout: <va-radio-group :options="layoutOptions" v-model:value="imageModel.layout" button />
+    </va-flex>
+    <va-flex vertical :gap="8" :width="240">
+      rotate: <va-slider v-model:value="imageModel.rotate" :step="1" :min="-180" :max="180" />
+    </va-flex>
+    <va-flex vertical :gap="8" :width="240">
+      imageOpacity: <va-slider v-model:value="imageModel.opacity" :step="0.01" :min="0" :max="1" />
+    </va-flex>
+  </va-flex>
+  <va-watermark
     :layout="imageModel.layout"
     :rotate="imageModel.rotate"
     :image-opacity="imageModel.opacity"
     image="https://avatars.githubusercontent.com/u/46012811?v=4"
   >
     <div style="height: 360px" />
-  </Watermark>
-</Flex>
+  </va-watermark>
+</va-flex>
 
 ::: details Show Code
 
@@ -305,25 +305,25 @@ const layoutOptions = [
 ]
 </script>
 <template>
-  <Flex vertical>
-    <Flex>
-      <Flex vertical :gap="8"> layout: <RadioGroup :options="layoutOptions" v-model:value="imageModel.layout" button /> </Flex>
-      <Flex vertical :gap="8" :width="240">
-        rotate: <Slider v-model:value="imageModel.rotate" :step="1" :min="-180" :max="180" />
-      </Flex>
-      <Flex vertical :gap="8" :width="240">
-        imageOpacity: <Slider v-model:value="imageModel.opacity" :step="0.01" :min="0" :max="1" />
-      </Flex>
-    </Flex>
-    <Watermark
+  <va-flex vertical>
+    <va-flex>
+      <va-flex vertical :gap="8"> layout: <va-radio-group :options="layoutOptions" v-model:value="imageModel.layout" button /> </va-flex>
+      <va-flex vertical :gap="8" :width="240">
+        rotate: <va-slider v-model:value="imageModel.rotate" :step="1" :min="-180" :max="180" />
+      </va-flex>
+      <va-flex vertical :gap="8" :width="240">
+        imageOpacity: <va-slider v-model:value="imageModel.opacity" :step="0.01" :min="0" :max="1" />
+      </va-flex>
+    </va-flex>
+    <va-watermark
       :layout="imageModel.layout"
       :rotate="imageModel.rotate"
       :image-opacity="imageModel.opacity"
       image="https://avatars.githubusercontent.com/u/46012811?v=4"
     >
       <div style="height: 360px" />
-    </Watermark>
-  </Flex>
+    </va-watermark>
+  </va-flex>
 </template>
 ```
 
@@ -333,7 +333,7 @@ const layoutOptions = [
 
 _开启后水印钉住视口，页面滚动时始终覆盖整屏；需要水印随文档滚动时，用非全屏水印包住页面根内容即可_
 
-<Watermark v-if="show" fullscreen content="Vue Amazing UI"></Watermark> <Space align="center"> fullscreen: <Switch v-model:value="show" /> </Space>
+<va-watermark v-if="show" fullscreen content="Vue Amazing UI"></va-watermark> <va-space align="center"> fullscreen: <va-switch v-model:value="show" /> </va-space>
 
 ::: details Show Code
 
@@ -343,8 +343,8 @@ import { ref } from 'vue'
 const show = ref(false)
 </script>
 <template>
-  <Watermark v-if="show" fullscreen content="Vue Amazing UI"></Watermark>
-  <Space align="center"> fullscreen: <Switch v-model:value="show" /> </Space>
+  <va-watermark v-if="show" fullscreen content="Vue Amazing UI"></va-watermark>
+  <va-space align="center"> fullscreen: <va-switch v-model:value="show" /> </va-space>
 </template>
 ```
 
@@ -356,39 +356,39 @@ _水印是装饰层（默认 `z-index: 90`），始终位于 `Tooltip` 等浮层
 
 <br/>
 
-<Watermark content="Vue Amazing UI" :gap="[60, 60]">
-  <Flex
+<va-watermark content="Vue Amazing UI" :gap="[60, 60]">
+  <va-flex
     align="center"
     justify="center"
     style="height: 240px; border: 1px dashed var(--va-border-color); border-radius: 8px"
   >
-    <Tooltip placement="top">
+    <va-tooltip placement="top">
       <template #tooltip>
         <div style="width: 168px; line-height: 1.6">我是浮层，水印在我下方：气泡覆盖到哪里，那里的水印就看不见了</div>
       </template>
-      <Button>Hover me</Button>
-    </Tooltip>
-  </Flex>
-</Watermark>
+      <va-button>Hover me</va-button>
+    </va-tooltip>
+  </va-flex>
+</va-watermark>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Watermark content="Vue Amazing UI" :gap="[60, 60]">
-    <Flex
+  <va-watermark content="Vue Amazing UI" :gap="[60, 60]">
+    <va-flex
       align="center"
       justify="center"
       style="height: 240px; border: 1px dashed var(--va-border-color); border-radius: 8px"
     >
-      <Tooltip placement="top">
+      <va-tooltip placement="top">
         <template #tooltip>
           <div style="width: 168px; line-height: 1.6">我是浮层，水印在我下方：气泡覆盖到哪里，那里的水印就看不见了</div>
         </template>
-        <Button>Hover me</Button>
-      </Tooltip>
-    </Flex>
-  </Watermark>
+        <va-button>Hover me</va-button>
+      </va-tooltip>
+    </va-flex>
+  </va-watermark>
 </template>
 ```
 
@@ -398,87 +398,87 @@ _水印是装饰层（默认 `z-index: 90`），始终位于 `Tooltip` 等浮层
 
 _下方表单覆盖组件的常用属性，改动实时生效；图片水印与全屏模式见上方用例，多行文字的对齐与行高见「多行水印」_
 
-<Row :gutter="[24, 12]">
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      content:<Input v-model:value="model.content" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      width:<InputNumber v-model:value="model.width" :step="1" :min="0" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      height:<InputNumber v-model:value="model.height" :step="1" :min="0" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      layout:<RadioGroup :options="layoutOptions" v-model:value="model.layout" button />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      rotate:<Slider v-model:value="model.rotate" :step="1" :min="-180" :max="180" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      zIndex:<Slider v-model:value="model.zIndex" :step="1" :min="0" :max="100" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      gap:<Flex>
-        <InputNumber v-model:value="model.gap[0]" :min="0" placeholder="gapX" />
-        <InputNumber v-model:value="model.gap[1]" :min="0" placeholder="gapY" />
-      </Flex>
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      offset:<Flex>
-        <InputNumber v-model:value="model.offset[0]" :min="0" placeholder="offsetLeft" />
-        <InputNumber v-model:value="model.offset[1]" :min="0" placeholder="offsetTop" />
-      </Flex>
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      color:<ColorPicker v-model:value="model.textStyle.color" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      fontSize:<Slider v-model:value="model.textStyle.fontSize" :step="1" :min="0" :max="100" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      fontWeight:<InputNumber v-model:value="model.textStyle.fontWeight" :step="100" :min="100" :max="1000" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      fontFamily:<Input v-model:value="model.textStyle.fontFamily" />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      fontStyle:<RadioGroup :options="fontStyleOptions" v-model:value="model.textStyle.fontStyle" button />
-    </Flex>
-  </Col>
-  <Col :span="8">
-    <Flex gap="small" vertical>
-      fontVariant:<RadioGroup :options="variantOptions" v-model:value="model.textStyle.fontVariant" button />
-    </Flex>
-  </Col>
-</Row>
+<va-row :gutter="[24, 12]">
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      content:<va-input v-model:value="model.content" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      width:<va-input-number v-model:value="model.width" :step="1" :min="0" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      height:<va-input-number v-model:value="model.height" :step="1" :min="0" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      layout:<va-radio-group :options="layoutOptions" v-model:value="model.layout" button />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      rotate:<va-slider v-model:value="model.rotate" :step="1" :min="-180" :max="180" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      zIndex:<va-slider v-model:value="model.zIndex" :step="1" :min="0" :max="100" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      gap:<va-flex>
+        <va-input-number v-model:value="model.gap[0]" :min="0" placeholder="gapX" />
+        <va-input-number v-model:value="model.gap[1]" :min="0" placeholder="gapY" />
+      </va-flex>
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      offset:<va-flex>
+        <va-input-number v-model:value="model.offset[0]" :min="0" placeholder="offsetLeft" />
+        <va-input-number v-model:value="model.offset[1]" :min="0" placeholder="offsetTop" />
+      </va-flex>
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      color:<va-color-picker v-model:value="model.textStyle.color" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      fontSize:<va-slider v-model:value="model.textStyle.fontSize" :step="1" :min="0" :max="100" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      fontWeight:<va-input-number v-model:value="model.textStyle.fontWeight" :step="100" :min="100" :max="1000" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      fontFamily:<va-input v-model:value="model.textStyle.fontFamily" />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      fontStyle:<va-radio-group :options="fontStyleOptions" v-model:value="model.textStyle.fontStyle" button />
+    </va-flex>
+  </va-col>
+  <va-col :span="8">
+    <va-flex gap="small" vertical>
+      fontVariant:<va-radio-group :options="variantOptions" v-model:value="model.textStyle.fontVariant" button />
+    </va-flex>
+  </va-col>
+</va-row>
 
 <div style="margin-top: 20px">
-  <Watermark v-bind="model">
+  <va-watermark v-bind="model">
     <p class="paragraph-text">
       《麦田里的守望者》（英语：The Catcher in the
       Rye），为美国作家J.D.塞林格于1951年发表的长篇小说。这部有争议的作品原本是面向成年读者的，但迅速因其青春期焦虑和隔绝的主题而在青少年读者中流行。
@@ -496,7 +496,7 @@ _下方表单覆盖组件的常用属性，改动实时生效；图片水印与�
       src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/6.jpg"
       alt="示例图片"
     />
-  </Watermark>
+  </va-watermark>
 </div>
 
 <style lang="less" scoped>
@@ -578,87 +578,87 @@ const variantOptions = [
 ]
 </script>
 <template>
-  <Row :gutter="[24, 12]">
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        content:<Input v-model:value="model.content" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        width:<InputNumber v-model:value="model.width" :step="1" :min="0" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        height:<InputNumber v-model:value="model.height" :step="1" :min="0" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        layout:<RadioGroup :options="layoutOptions" v-model:value="model.layout" button />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        rotate:<Slider v-model:value="model.rotate" :step="1" :min="-180" :max="180" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        zIndex:<Slider v-model:value="model.zIndex" :step="1" :min="0" :max="100" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        gap:<Flex>
-          <InputNumber v-model:value="model.gap[0]" :min="0" placeholder="gapX" />
-          <InputNumber v-model:value="model.gap[1]" :min="0" placeholder="gapY" />
-        </Flex>
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        offset:<Flex>
-          <InputNumber v-model:value="model.offset[0]" :min="0" placeholder="offsetLeft" />
-          <InputNumber v-model:value="model.offset[1]" :min="0" placeholder="offsetTop" />
-        </Flex>
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        color:<ColorPicker v-model:value="model.textStyle.color" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        fontSize:<Slider v-model:value="model.textStyle.fontSize" :step="1" :min="0" :max="100" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        fontWeight:<InputNumber v-model:value="model.textStyle.fontWeight" :step="100" :min="100" :max="1000" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        fontFamily:<Input v-model:value="model.textStyle.fontFamily" />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        fontStyle:<RadioGroup :options="fontStyleOptions" v-model:value="model.textStyle.fontStyle" button />
-      </Flex>
-    </Col>
-    <Col :span="8">
-      <Flex gap="small" vertical>
-        fontVariant:<RadioGroup :options="variantOptions" v-model:value="model.textStyle.fontVariant" button />
-      </Flex>
-    </Col>
-  </Row>
+  <va-row :gutter="[24, 12]">
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        content:<va-input v-model:value="model.content" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        width:<va-input-number v-model:value="model.width" :step="1" :min="0" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        height:<va-input-number v-model:value="model.height" :step="1" :min="0" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        layout:<va-radio-group :options="layoutOptions" v-model:value="model.layout" button />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        rotate:<va-slider v-model:value="model.rotate" :step="1" :min="-180" :max="180" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        zIndex:<va-slider v-model:value="model.zIndex" :step="1" :min="0" :max="100" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        gap:<va-flex>
+          <va-input-number v-model:value="model.gap[0]" :min="0" placeholder="gapX" />
+          <va-input-number v-model:value="model.gap[1]" :min="0" placeholder="gapY" />
+        </va-flex>
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        offset:<va-flex>
+          <va-input-number v-model:value="model.offset[0]" :min="0" placeholder="offsetLeft" />
+          <va-input-number v-model:value="model.offset[1]" :min="0" placeholder="offsetTop" />
+        </va-flex>
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        color:<va-color-picker v-model:value="model.textStyle.color" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        fontSize:<va-slider v-model:value="model.textStyle.fontSize" :step="1" :min="0" :max="100" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        fontWeight:<va-input-number v-model:value="model.textStyle.fontWeight" :step="100" :min="100" :max="1000" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        fontFamily:<va-input v-model:value="model.textStyle.fontFamily" />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        fontStyle:<va-radio-group :options="fontStyleOptions" v-model:value="model.textStyle.fontStyle" button />
+      </va-flex>
+    </va-col>
+    <va-col :span="8">
+      <va-flex gap="small" vertical>
+        fontVariant:<va-radio-group :options="variantOptions" v-model:value="model.textStyle.fontVariant" button />
+      </va-flex>
+    </va-col>
+  </va-row>
 
   <div style="margin-top: 20px">
-    <Watermark v-bind="model">
+    <va-watermark v-bind="model">
       <p class="paragraph-text">
         《麦田里的守望者》（英语：The Catcher in the
         Rye），为美国作家J.D.塞林格于1951年发表的长篇小说。这部有争议的作品原本是面向成年读者的，但迅速因其青春期焦虑和隔绝的主题而在青少年读者中流行。
@@ -676,7 +676,7 @@ const variantOptions = [
         src="https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/6.jpg"
         alt="示例图片"
       />
-    </Watermark>
+    </va-watermark>
   </div>
 </template>
 

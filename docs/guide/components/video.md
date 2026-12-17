@@ -30,7 +30,7 @@ const pause = () => {
 
 ## 基本使用
 
-<Video
+<va-video
   :src="src"
   :poster="poster"
   width="100%"
@@ -54,7 +54,7 @@ function onPause() {
 }
 </script>
 <template>
-  <Video
+  <va-video
     :src="src"
     :poster="poster"
     width="100%"
@@ -69,7 +69,7 @@ function onPause() {
 
 ## 自定义视频和图标尺寸
 
-<Video
+<va-video
   :src="src"
   :poster="poster"
   :width="400"
@@ -86,7 +86,7 @@ const src = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultr
 const poster = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultra.jpg')
 </script>
 <template>
-  <Video
+  <va-video
     :src="src"
     :poster="poster"
     :width="400"
@@ -104,7 +104,7 @@ _在未设置封面时，自动截取视频第 `second` 秒指定帧作为封面
 
 <br/>
 
-<Video
+<va-video
   :src="src"
   :second="3"
   width="100%"
@@ -119,7 +119,7 @@ import { ref } from 'vue'
 const src = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultra.mp4')
 </script>
 <template>
-  <Video
+  <va-video
     :src="src"
     :second="3"
     width="100%"
@@ -132,7 +132,7 @@ const src = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultr
 
 ## 自定义视频封面和内容的缩放规则
 
-<Video
+<va-video
   :src="src"
   :poster="poster"
   fit="cover"
@@ -149,7 +149,7 @@ const src = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultr
 const poster = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultra.jpg')
 </script>
 <template>
-  <Video
+  <va-video
     :src="src"
     :poster="poster"
     fit="cover"
@@ -178,7 +178,7 @@ _据一般规则，媒体内容将在满足以下至少一个的条件下[自动
 
 <br/>
 
-<Video
+<va-video
   :src="src"
   :poster="poster"
   autoplay
@@ -196,7 +196,7 @@ const src = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultr
 const poster = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultra.jpg')
 </script>
 <template>
-  <Video
+  <va-video
     :src="src"
     :poster="poster"
     autoplay
@@ -211,7 +211,7 @@ const poster = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/u
 
 ## 隐藏播放控件
 
-<Video
+<va-video
   :src="src"
   :poster="poster"
   :controls="false"
@@ -228,7 +228,7 @@ const src = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultr
 const poster = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultra.jpg')
 </script>
 <template>
-  <Video
+  <va-video
     :src="src"
     :poster="poster"
     :controls="false"
@@ -242,7 +242,7 @@ const poster = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/u
 
 ## 隐藏暂停图标
 
-<Video
+<va-video
   :src="src"
   :poster="poster"
   :play-icon="false"
@@ -259,7 +259,7 @@ const src = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultr
 const poster = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/ultra.jpg')
 </script>
 <template>
-  <Video
+  <va-video
     :src="src"
     :poster="poster"
     :play-icon="false"
@@ -273,19 +273,19 @@ const poster = ref('https://cdn.jsdelivr.net/gh/themusecatcher/resources@0.1.2/u
 
 ## 使用 Methods
 
-<Flex vertical>
-  <Space>
-    <Button type="primary" @click="play">播放</Button>
-    <Button @click="pause">暂停</Button>
-  </Space>
-  <Video
+<va-flex vertical>
+  <va-space>
+    <va-button type="primary" @click="play">播放</va-button>
+    <va-button @click="pause">暂停</va-button>
+  </va-space>
+  <va-video
     ref="video"
     :src="src"
     :poster="poster"
     width="100%"
     height="56.25%"
   />
-</Flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -304,19 +304,19 @@ const pause = () => {
 }
 </script>
 <template>
-  <Flex vertical>
-    <Space>
-      <Button type="primary" @click="play">播放</Button>
-      <Button @click="pause">暂停</Button>
-    </Space>
-    <Video
+  <va-flex vertical>
+    <va-space>
+      <va-button type="primary" @click="play">播放</va-button>
+      <va-button @click="pause">暂停</va-button>
+    </va-space>
+    <va-video
       ref="video"
       :src="src"
       :poster="poster"
       width="100%"
       height="56.25%"
     />
-  </Flex>
+  </va-flex>
 </template>
 ```
 

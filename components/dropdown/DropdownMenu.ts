@@ -12,9 +12,8 @@ import type { MenuOption } from './Dropdown.vue'
  * （按需引入静默缺样式）。`.ts` 辅助模块是 `development/component-design.md` §单组件目录的辅助文件
  * 明示允许的形态（同 `ModalRenderHost.ts`）。
  *
- * 由此带来的样式归属：渲染函数创建的 VNode **不带** `Dropdown.vue` 的 scope id（Vue 仅在组件自身 render
- * 期通过 `createBaseVNode` 的 `scopeId: currentScopeId` 打标），故菜单内容样式写在 `Dropdown.vue` 的
- * **全局** `<style>` 块内，并以 `.dropdown-overlay` 收口 —— 与该文件「面板壳 / 箭头 / 动画走全局」同因。
+ * 由此带来的样式归属：菜单内容样式写在 `Dropdown.vue` 的 `<style>` 块内（全局命名空间方案），
+ * 并以 `.va-dropdown-overlay` 收口。
  *
  * 子菜单：每级都是独立的浮层面板（复用 `Popup` 宿主），锚点取本级标题元素，方向 `rightTop`
  * 并开启翻转。
@@ -49,7 +48,7 @@ function renderLoadingIcon(): VNode {
   return h(
     'svg',
     {
-      class: 'dropdown-menu-item-loading',
+      class: 'va-dropdown-menu-item-loading',
       focusable: 'false',
       'data-icon': 'loading',
       width: '1em',
@@ -74,7 +73,7 @@ function renderExpandIcon(): VNode {
   return h(
     'svg',
     {
-      class: 'dropdown-menu-item-arrow-icon',
+      class: 'va-dropdown-menu-item-arrow-icon',
       focusable: 'false',
       'data-icon': 'right',
       width: '1em',
@@ -114,13 +113,13 @@ function renderItemContent(
     option.href ? 'a' : 'div',
     {
       ...elementProps,
-      class: 'dropdown-menu-item-content',
+      class: 'va-dropdown-menu-item-content',
       href: option.href,
       target: option.href ? option.target : undefined
     },
     [
-      iconNode ? h('span', { class: 'dropdown-menu-item-icon' }, [iconNode]) : null,
-      h('span', { class: 'dropdown-menu-item-label' }, renderItemLabel(option, context)),
+      iconNode ? h('span', { class: 'va-dropdown-menu-item-icon' }, [iconNode]) : null,
+      h('span', { class: 'va-dropdown-menu-item-label' }, renderItemLabel(option, context)),
       tail
     ]
   )
@@ -132,10 +131,10 @@ function renderItem(option: MenuOption, index: number, context: DropdownMenuCont
     {
       key: option.key ?? index,
       class: [
-        'dropdown-menu-item',
+        'va-dropdown-menu-item',
         {
-          'dropdown-menu-item-disabled': option.disabled,
-          'dropdown-menu-item-danger': option.danger
+          'va-dropdown-menu-item-disabled': option.disabled,
+          'va-dropdown-menu-item-danger': option.danger
         }
       ],
       role: 'menuitem',
@@ -149,12 +148,12 @@ function renderOptions(options: MenuOption[], context: DropdownMenuContext | nul
   return options.map((option, index) => {
     const type = option.type ?? 'item'
     if (type === 'divider') {
-      return h('li', { key: option.key ?? index, class: 'dropdown-menu-divider', role: 'separator' })
+      return h('li', { key: option.key ?? index, class: 'va-dropdown-menu-divider', role: 'separator' })
     }
     if (type === 'group') {
-      return h('li', { key: option.key ?? index, class: 'dropdown-menu-group', role: 'presentation' }, [
-        h('div', { class: 'dropdown-menu-group-title' }, renderItemLabel(option, context)),
-        h('ul', { class: 'dropdown-menu-group-list' }, renderOptions(option.children ?? [], context))
+      return h('li', { key: option.key ?? index, class: 'va-dropdown-menu-group', role: 'presentation' }, [
+        h('div', { class: 'va-dropdown-menu-group-title' }, renderItemLabel(option, context)),
+        h('ul', { class: 'va-dropdown-menu-group-list' }, renderOptions(option.children ?? [], context))
       ])
     }
     if (option.children?.length) {
@@ -222,7 +221,7 @@ const DropdownSubMenu = defineComponent({
       const title = renderItemContent(
         option,
         context,
-        h('span', { class: 'dropdown-menu-item-arrow' }, [renderExpandIcon()]),
+        h('span', { class: 'va-dropdown-menu-item-arrow' }, [renderExpandIcon()]),
         {
           ref: titleRef,
           onMouseenter: openSubMenu,
@@ -234,11 +233,11 @@ const DropdownSubMenu = defineComponent({
         'li',
         {
           class: [
-            'dropdown-menu-item',
-            'dropdown-menu-item-submenu',
+            'va-dropdown-menu-item',
+            'va-dropdown-menu-item-submenu',
             {
-              'dropdown-menu-item-disabled': option.disabled,
-              'dropdown-menu-item-danger': option.danger
+              'va-dropdown-menu-item-disabled': option.disabled,
+              'va-dropdown-menu-item-danger': option.danger
             }
           ],
           role: 'menuitem',
@@ -256,7 +255,7 @@ const DropdownSubMenu = defineComponent({
               shift: true,
               offset: 12,
               arrow: false,
-              panelClass: 'dropdown-overlay dropdown-submenu-overlay',
+              panelClass: 'va-dropdown-overlay va-dropdown-submenu-overlay',
               defaultZIndex: FLOATING_LAYER_Z_INDEX.select,
               transitionProps: submenuTransitionProps,
               onMouseenter: openSubMenu,
@@ -277,13 +276,13 @@ const DropdownSubMenu = defineComponent({
  * 缓动分进出场：enter 用 `motionEaseOutCirc`、leave 用 `motionEaseInOutCirc`。
  */
 const submenuTransitionProps = {
-  name: 'dropdown-zoom',
-  enterFromClass: 'dropdown-zoom-enter',
-  enterActiveClass: 'dropdown-zoom-enter',
-  enterToClass: 'dropdown-zoom-enter dropdown-zoom-enter-active',
-  leaveFromClass: 'dropdown-zoom-leave',
-  leaveActiveClass: 'dropdown-zoom-leave dropdown-zoom-leave-active',
-  leaveToClass: 'dropdown-zoom-leave dropdown-zoom-leave-active'
+  name: 'va-dropdown-zoom',
+  enterFromClass: 'va-dropdown-zoom-enter',
+  enterActiveClass: 'va-dropdown-zoom-enter',
+  enterToClass: 'va-dropdown-zoom-enter va-dropdown-zoom-enter-active',
+  leaveFromClass: 'va-dropdown-zoom-leave',
+  leaveActiveClass: 'va-dropdown-zoom-leave va-dropdown-zoom-leave-active',
+  leaveToClass: 'va-dropdown-zoom-leave va-dropdown-zoom-leave-active'
 }
 /** 下拉菜单（内部组件）：菜单项列表容器，递归自引用以支持任意层级 */
 export const DropdownMenu = defineComponent({
@@ -293,6 +292,6 @@ export const DropdownMenu = defineComponent({
   },
   setup(props) {
     const context = injectFromChain(dropdownMenuContextKey) ?? null
-    return () => h('ul', { class: 'dropdown-menu', role: 'menu' }, renderOptions(props.options, context))
+    return () => h('ul', { class: 'va-dropdown-menu', role: 'menu' }, renderOptions(props.options, context))
   }
 })

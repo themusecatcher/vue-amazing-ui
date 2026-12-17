@@ -221,30 +221,30 @@ function handleClick(key: string | number) {
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
     <p class="mb10"><code>activeKey</code> 传入 <code>number[]</code> | <code>string[]</code>，所有面板可同时展开</p>
-    <Collapse :items="collapseItems" v-model:active-key="activeKey" @change="onChange" />
+    <va-collapse :items="collapseItems" v-model:active-key="activeKey" @change="onChange" />
     <h2 class="mt30 mb10">手风琴</h2>
     <p class="mb10"
       >只允许单个内容区域展开，只需 <code>activeKey</code> 传入 <code>number</code> | <code>string</code> 即可</p
     >
-    <Collapse :items="collapseItems" v-model:active-key="accordionActiveKey" />
+    <va-collapse :items="collapseItems" v-model:active-key="accordionActiveKey" />
     <h2 class="mt30 mb10">无边框</h2>
-    <Collapse :items="collapseItems" v-model:active-key="borderlessActiveKey" :bordered="false" />
+    <va-collapse :items="collapseItems" v-model:active-key="borderlessActiveKey" :bordered="false" />
     <h2 class="mt30 mb10">禁用</h2>
-    <Flex vertical>
-      <Collapse disabled :items="collapseItems" v-model:active-key="disabledActiveKey" />
-      <Collapse :items="disabledCollapseItems" v-model:active-key="disabledItemActiveKey" />
-    </Flex>
+    <va-flex vertical>
+      <va-collapse disabled :items="collapseItems" v-model:active-key="disabledActiveKey" />
+      <va-collapse :items="disabledCollapseItems" v-model:active-key="disabledItemActiveKey" />
+    </va-flex>
     <h2 class="mt30 mb10">幽灵折叠面板</h2>
-    <Collapse :items="collapseItems" v-model:active-key="ghostActiveKey" ghost />
+    <va-collapse :items="collapseItems" v-model:active-key="ghostActiveKey" ghost />
     <h2 class="mt30 mb10">面板嵌套</h2>
-    <Collapse :items="collapseItems" v-model:active-key="nestOuterActiveKey">
+    <va-collapse :items="collapseItems" v-model:active-key="nestOuterActiveKey">
       <template #content="{ key }">
-        <Collapse v-if="key === '1'" :items="nestCollapseItems" v-model:active-key="nestInnerActiveKey" />
+        <va-collapse v-if="key === '1'" :items="nestCollapseItems" v-model:active-key="nestInnerActiveKey" />
       </template>
-    </Collapse>
+    </va-collapse>
     <h2 class="mt30 mb10">自定义面板</h2>
     <p class="mb10">自定义各个面板的背景色、圆角、边距</p>
-    <Collapse
+    <va-collapse
       style="background-color: #fff"
       :items="collapseItems"
       v-model:active-key="customActiveKey"
@@ -257,7 +257,7 @@ function handleClick(key: string | number) {
       }"
     />
     <h2 class="mt30 mb10">自定义样式</h2>
-    <Collapse
+    <va-collapse
       :items="customStyleItems"
       v-model:active-key="customStyleActiveKey"
       :header-style="{ fontSize: '16px', color: '#ff6900' }"
@@ -265,13 +265,13 @@ function handleClick(key: string | number) {
       :arrow-style="{ fontSize: '14px', height: '25px' }"
     />
     <h2 class="mt30 mb10">自定义箭头</h2>
-    <Flex vertical>
-      <Collapse
+    <va-flex vertical>
+      <va-collapse
         :items="customArrowItems"
         :arrow-style="{ color: '#ff6900' }"
         v-model:active-key="customArrowActiveKey1"
       />
-      <Collapse
+      <va-collapse
         :items="customArrowItems"
         :arrow-style="{ color: '#ff6900' }"
         v-model:active-key="customArrowActiveKey2"
@@ -280,26 +280,26 @@ function handleClick(key: string | number) {
           <DoubleRightOutlined v-if="key === '2'" :rotate="active ? 90 : 0" />
           <RightCircleFilled v-if="key === '3'" :rotate="active ? 90 : 0" />
         </template>
-      </Collapse>
-    </Flex>
+      </va-collapse>
+    </va-flex>
     <h2 class="mt30 mb10">隐藏箭头</h2>
-    <Collapse :items="collapseItems" v-model:active-key="hideArrowActiveKey" :show-arrow="false" />
+    <va-collapse :items="collapseItems" v-model:active-key="hideArrowActiveKey" :show-arrow="false" />
     <h2 class="mt30 mb10">箭头位置</h2>
-    <Flex vertical>
-      <RadioGroup :options="positionOptions" v-model:value="arrowPlacement" button button-style="solid" />
-      <Collapse :items="collapseItems" v-model:active-key="arrowPlaceActiveKey" :arrow-placement="arrowPlacement" />
-    </Flex>
+    <va-flex vertical>
+      <va-radio-group :options="positionOptions" v-model:value="arrowPlacement" button button-style="solid" />
+      <va-collapse :items="collapseItems" v-model:active-key="arrowPlaceActiveKey" :arrow-placement="arrowPlacement" />
+    </va-flex>
     <h2 class="mt30 mb10">面板额外内容</h2>
-    <Collapse :items="extraCollapseItems" v-model:active-key="extraActiveKey">
+    <va-collapse :items="extraCollapseItems" v-model:active-key="extraActiveKey">
       <template #extra="{ key }">
         <StarFilled v-if="key === '1'" @click.stop="handleClick(key)" />
         <StarOutlined v-if="key === '3'" @click.stop="handleClick(key)" />
       </template>
-    </Collapse>
+    </va-collapse>
     <h2 class="mt30 mb10">可复制</h2>
-    <Collapse :items="collapseItems" v-model:active-key="copyableActiveKey" lang="template" copyable />
+    <va-collapse :items="collapseItems" v-model:active-key="copyableActiveKey" lang="template" copyable />
     <h2 class="mt30 mb10">自定义复制按钮</h2>
-    <Collapse
+    <va-collapse
       :items="collapseItems"
       v-model:active-key="customCopyActiveKey"
       lang="javascript"
@@ -313,6 +313,6 @@ function handleClick(key: string | number) {
       <template #lang="{ key }">
         <span v-if="key === '2'">typescript</span>
       </template>
-    </Collapse>
+    </va-collapse>
   </div>
 </template>

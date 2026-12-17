@@ -183,31 +183,31 @@ defineExpose({ focus, blur })
 </script>
 <template>
   <div
-    class="input-search-wrap"
-    :class="`input-search-${size}`"
+    class="va-input-search-wrap"
+    :class="`va-input-search-${size}`"
     :style="`
       --input-search-width: ${inputSearchWidth};
     `"
   >
-    <span v-if="showBefore" class="input-search-addon-before" :class="`addon-before-${size}`">
+    <span v-if="showBefore" class="va-input-search-addon-before" :class="`va-input-search-addon-before-${size}`">
       <slot name="addonBefore">{{ addonBefore }}</slot>
     </span>
     <div
-      class="input-search-container"
+      class="va-input-search-container"
       :class="[
-        `input-search-${size}`,
+        `va-input-search-${size}`,
         {
-          'input-search-before': showBefore,
-          'input-search-disabled': disabled
+          'va-input-search-before': showBefore,
+          'va-input-search-disabled': disabled
         }
       ]"
     >
-      <span v-if="showPrefix" class="input-search-prefix">
+      <span v-if="showPrefix" class="va-input-search-prefix">
         <slot name="prefix">{{ prefix }}</slot>
       </span>
       <input
         ref="inputRef"
-        class="input-search"
+        class="va-input-search"
         type="text"
         :value="innerValue"
         :placeholder="placeholder"
@@ -221,10 +221,15 @@ defineExpose({ focus, blur })
         @blur="onBlur"
         @keydown.enter.prevent="onInputSearch"
       />
-      <span v-if="showInputSuffix" class="input-search-suffix">
-        <span v-if="showClear" class="input-search-clear" :class="{ 'clear-hidden': !innerValue }" @click="onClear">
+      <span v-if="showInputSuffix" class="va-input-search-suffix">
+        <span
+          v-if="showClear"
+          class="va-input-search-clear"
+          :class="{ 'va-input-search-clear-hidden': !innerValue }"
+          @click="onClear"
+        >
           <svg
-            class="clear-svg"
+            class="va-input-search-clear-svg"
             focusable="false"
             data-icon="close-circle"
             width="1em"
@@ -238,15 +243,21 @@ defineExpose({ focus, blur })
             ></path>
           </svg>
         </span>
-        <span v-if="showCount" class="input-search-count">{{ showCountNum }}</span>
-        <span v-if="showSuffix" class="suffix-item">
+        <span v-if="showCount" class="va-input-search-count">{{ showCountNum }}</span>
+        <span v-if="showSuffix" class="va-input-search-suffix-item">
           <slot name="suffix">{{ suffix }}</slot>
         </span>
       </span>
     </div>
-    <span class="input-search-button" @click="onSearch" @keydown.enter.prevent="onSearch">
+    <span class="va-input-search-button" @click="onSearch" @keydown.enter.prevent="onSearch">
       <slot name="search">
-        <Button class="search-btn" :size="size" :disabled="disabled" :loading="loading" v-bind="searchProps">
+        <Button
+          class="va-input-search-search-btn"
+          :size="size"
+          :disabled="disabled"
+          :loading="loading"
+          v-bind="searchProps"
+        >
           <template v-if="icon" #icon>
             <slot name="icon">
               <svg
@@ -270,20 +281,20 @@ defineExpose({ focus, blur })
     </span>
   </div>
 </template>
-<style lang="less" scoped>
-.input-search-wrap {
+<style lang="less">
+.va-input-search-wrap {
   --input-search-radius: 6px;
   width: var(--input-search-width);
   position: relative;
   display: inline-flex;
   align-items: center;
-  &.input-search-small {
+  &.va-input-search-small {
     --input-search-radius: 4px;
   }
-  &.input-search-large {
+  &.va-input-search-large {
     --input-search-radius: 8px;
   }
-  .input-search-addon-before {
+  .va-input-search-addon-before {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -301,20 +312,20 @@ defineExpose({ focus, blur })
     border-bottom-right-radius: 0;
     border-right: 0;
     transition: all 0.3s;
-    :deep(svg) {
+    svg {
       fill: currentColor;
     }
   }
-  .addon-before-small {
+  .va-input-search-addon-before-small {
     height: 24px;
   }
-  .addon-before-middle {
+  .va-input-search-addon-before-middle {
     height: 32px;
   }
-  .addon-before-large {
+  .va-input-search-addon-before-large {
     height: 40px;
   }
-  .input-search-container {
+  .va-input-search-container {
     font-size: 14px;
     color: var(--va-text-color-1);
     line-height: 1.5714285714285714;
@@ -337,16 +348,16 @@ defineExpose({ focus, blur })
       box-shadow: var(--va-cp-input-search-focus-shadow, var(--va-focus-shadow));
       outline: 0;
     }
-    .input-search-prefix {
+    .va-input-search-prefix {
       margin-right: 4px;
       display: flex;
       flex: none;
       align-items: center;
-      :deep(svg) {
+      svg {
         fill: currentColor;
       }
     }
-    .input-search {
+    .va-input-search {
       font-size: 14px;
       color: inherit;
       line-height: 1.5714285714285714;
@@ -372,18 +383,18 @@ defineExpose({ focus, blur })
     input:-ms-input-placeholder {
       color: var(--va-text-color-disabled);
     }
-    .input-search-suffix {
+    .va-input-search-suffix {
       margin-left: 4px;
       display: flex;
       flex: none;
       gap: 8px;
       align-items: center;
-      .input-search-clear {
+      .va-input-search-clear {
         display: inline-flex;
         justify-content: center;
         align-items: center;
         cursor: pointer;
-        .clear-svg {
+        .va-input-search-clear-svg {
           display: inline-block;
           font-size: 12px;
           color: var(--va-text-color-disabled);
@@ -393,37 +404,37 @@ defineExpose({ focus, blur })
           }
         }
       }
-      .clear-hidden {
+      .va-input-search-clear-hidden {
         visibility: hidden;
       }
-      .input-search-count {
+      .va-input-search-count {
         color: var(--va-text-color-3);
       }
-      .suffix-item {
+      .va-input-search-suffix-item {
         display: flex;
         flex: none;
         align-items: center;
-        :deep(svg) {
+        svg {
           fill: currentColor;
         }
       }
     }
   }
-  .input-search-small {
+  .va-input-search-small {
     height: 24px;
     padding: 0 7px;
     border-radius: var(--input-search-radius);
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
-  .input-search-middle {
+  .va-input-search-middle {
     height: 32px;
     padding: 4px 11px;
     border-radius: var(--input-search-radius);
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
-  .input-search-large {
+  .va-input-search-large {
     height: 40px;
     padding: 7px 11px;
     font-size: 16px;
@@ -431,16 +442,16 @@ defineExpose({ focus, blur })
     border-radius: var(--input-search-radius);
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
-    .input-search {
+    .va-input-search {
       font-size: 16px;
       line-height: 1.5;
     }
   }
-  .input-search-before {
+  .va-input-search-before {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
-  .input-search-disabled {
+  .va-input-search-disabled {
     color: var(--va-text-color-disabled);
     background-color: var(--va-fill-color-1);
     cursor: not-allowed;
@@ -451,7 +462,7 @@ defineExpose({ focus, blur })
       border-color: var(--va-border-color);
       box-shadow: none;
     }
-    .input-search {
+    .va-input-search {
       color: var(--va-text-color-disabled);
       background-color: transparent;
       cursor: not-allowed;
@@ -459,13 +470,13 @@ defineExpose({ focus, blur })
   }
   &:hover,
   &:focus-within {
-    .input-search-button :deep(.btn-wrap) {
-      &:not(.btn-primary):not(.btn-danger):not(.btn-link):not(.btn-disabled) {
+    .va-input-search-button .va-btn-wrap {
+      &:not(.va-btn-primary):not(.va-btn-danger):not(.va-btn-link):not(.va-btn-disabled) {
         border-left-color: var(--va-cp-input-search-primary-color-hover, var(--va-primary-color-hover));
       }
     }
   }
-  .input-search-button {
+  .va-input-search-button {
     position: relative;
     margin-left: -1px;
     border-left: 0;
@@ -480,7 +491,7 @@ defineExpose({ focus, blur })
     border-bottom-left-radius: 0;
     transition: all 0.3s;
     line-height: 1;
-    :deep(.btn-wrap) {
+    .va-btn-wrap {
       padding-top: 0;
       padding-bottom: 0;
       border-top-left-radius: 0;
@@ -488,7 +499,7 @@ defineExpose({ focus, blur })
       border-bottom-right-radius: var(--input-search-radius);
       border-bottom-left-radius: 0;
       transition: all 0.2s;
-      &:not(.btn-primary):not(.btn-danger):not(.btn-link):not(.btn-disabled) {
+      &:not(.va-btn-primary):not(.va-btn-danger):not(.va-btn-link):not(.va-btn-disabled) {
         color: var(--va-text-color-3);
       }
       &::before {
@@ -504,7 +515,7 @@ defineExpose({ focus, blur })
       }
     }
   }
-  :deep(.input-search-button > *) {
+  .va-input-search-button > * {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     border-top-right-radius: var(--input-search-radius);

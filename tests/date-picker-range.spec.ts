@@ -48,7 +48,7 @@ async function flush(): Promise<void> {
 
 /** 按 title（`yyyy-MM-dd`）定位日期格：范围形态同一日期只会出现在一个面板中 */
 function findCell(dateText: string): HTMLElement | undefined {
-  return Array.from(document.querySelectorAll<HTMLElement>('.picker-panel-cell')).find(
+  return Array.from(document.querySelectorAll<HTMLElement>('.va-picker-panel-cell')).find(
     (cell) => cell.getAttribute('title') === dateText
   )
 }
@@ -68,23 +68,23 @@ describe('范围格类名', () => {
   const context = { value: [START, END] as [number, number], viewDate: VIEW_DATE }
 
   it('区间底色只覆盖严格内部，两端由起止类名表达', () => {
-    expect(getRangeCellClassNames(START, context)['picker-panel-cell-in-range']).toBe(false)
-    expect(getRangeCellClassNames(MIDDLE, context)['picker-panel-cell-in-range']).toBe(true)
-    expect(getRangeCellClassNames(END, context)['picker-panel-cell-in-range']).toBe(false)
+    expect(getRangeCellClassNames(START, context)['va-picker-panel-cell-in-range']).toBe(false)
+    expect(getRangeCellClassNames(MIDDLE, context)['va-picker-panel-cell-in-range']).toBe(true)
+    expect(getRangeCellClassNames(END, context)['va-picker-panel-cell-in-range']).toBe(false)
 
-    expect(getRangeCellClassNames(START, context)['picker-panel-cell-range-start']).toBe(true)
-    expect(getRangeCellClassNames(END, context)['picker-panel-cell-range-end']).toBe(true)
-    expect(getRangeCellClassNames(MIDDLE, context)['picker-panel-cell-range-start']).toBe(false)
+    expect(getRangeCellClassNames(START, context)['va-picker-panel-cell-range-start']).toBe(true)
+    expect(getRangeCellClassNames(END, context)['va-picker-panel-cell-range-end']).toBe(true)
+    expect(getRangeCellClassNames(MIDDLE, context)['va-picker-panel-cell-range-start']).toBe(false)
   })
 
   it('只选到一段时命中单段端点类名', () => {
     const singleStart = getRangeCellClassNames(START, { value: [START, null], viewDate: VIEW_DATE })
-    expect(singleStart['picker-panel-cell-range-start']).toBe(true)
-    expect(singleStart['picker-panel-cell-range-start-single']).toBe(true)
+    expect(singleStart['va-picker-panel-cell-range-start']).toBe(true)
+    expect(singleStart['va-picker-panel-cell-range-start-single']).toBe(true)
 
     const singleEnd = getRangeCellClassNames(END, { value: [null, END], viewDate: VIEW_DATE })
-    expect(singleEnd['picker-panel-cell-range-end']).toBe(true)
-    expect(singleEnd['picker-panel-cell-range-end-single']).toBe(true)
+    expect(singleEnd['va-picker-panel-cell-range-end']).toBe(true)
+    expect(singleEnd['va-picker-panel-cell-range-end-single']).toBe(true)
   })
 
   it('悬浮预览只在两端齐全且有序时生效', () => {
@@ -93,7 +93,7 @@ describe('范围格类名', () => {
       hoverValue: [START, END],
       viewDate: VIEW_DATE
     })
-    expect(hovered['picker-panel-cell-range-hover']).toBe(true)
+    expect(hovered['va-picker-panel-cell-range-hover']).toBe(true)
 
     // 两端顺序颠倒（起点晚于终点）时不产生预览
     const reversed = getRangeCellClassNames(MIDDLE, {
@@ -101,7 +101,7 @@ describe('范围格类名', () => {
       hoverValue: [END, START],
       viewDate: VIEW_DATE
     })
-    expect(reversed['picker-panel-cell-range-hover']).toBe(false)
+    expect(reversed['va-picker-panel-cell-range-hover']).toBe(false)
   })
 
   it('区间判定不计入两端', () => {
@@ -120,13 +120,13 @@ describe('范围格类名', () => {
       viewDate: VIEW_DATE
     })
     // 悬浮端点类名照常落在跨月格上：面板的悬浮底色规则据此判定该格是否吃底色
-    expect(hovered['picker-panel-cell-range-hover-end']).toBe(true)
+    expect(hovered['va-picker-panel-cell-range-hover-end']).toBe(true)
 
     const inRange = getRangeCellClassNames(outOfView, {
       value: [START, new Date(2026, 1, 10).getTime()],
       viewDate: VIEW_DATE
     })
-    expect(inRange['picker-panel-cell-in-range']).toBe(true)
+    expect(inRange['va-picker-panel-cell-in-range']).toBe(true)
   })
 
   it('越界判定以边界当日为零点比较，同日不算越界', () => {
@@ -150,10 +150,10 @@ describe('范围格类名', () => {
 describe('范围形态的面板结构', () => {
   it('渲染左右两个日期面板，右面板为左面板的下一月', async () => {
     await mountRange({ value: [START, END] })
-    const panels = document.querySelectorAll('.picker-range-panel-layout .picker-range-panel')
+    const panels = document.querySelectorAll('.va-picker-range-panel-layout .va-picker-range-panel')
     expect(panels).toHaveLength(2)
 
-    const headers = Array.from(document.querySelectorAll('.picker-panel-view')).map((el) => el.textContent?.trim())
+    const headers = Array.from(document.querySelectorAll('.va-picker-panel-view')).map((el) => el.textContent?.trim())
     expect(headers).toHaveLength(2)
     expect(headers[0]).toContain('2026')
     expect(headers[1]).not.toBe(headers[0])
@@ -161,88 +161,88 @@ describe('范围形态的面板结构', () => {
 
   it('两侧头部结构一致：左面板隐去「下一」组、右面板隐去「上一」组并保留占位', async () => {
     await mountRange({ value: [START, END] })
-    const panels = document.querySelectorAll('.picker-range-panel-layout .picker-range-panel')
+    const panels = document.querySelectorAll('.va-picker-range-panel-layout .va-picker-range-panel')
     const isHidden = (panel: Element, selector: string): boolean | undefined =>
-      panel.querySelector(selector)?.classList.contains('picker-panel-nav-hidden')
+      panel.querySelector(selector)?.classList.contains('va-picker-panel-nav-hidden')
 
     // 两侧头部结构相同（各 4 个导航按钮）：视图区才会落在同一水平位置
-    expect(panels[0].querySelectorAll('.picker-panel-header > button')).toHaveLength(4)
-    expect(panels[1].querySelectorAll('.picker-panel-header > button')).toHaveLength(4)
+    expect(panels[0].querySelectorAll('.va-picker-panel-header > button')).toHaveLength(4)
+    expect(panels[1].querySelectorAll('.va-picker-panel-header > button')).toHaveLength(4)
 
     // 隐去的是整组导航（含「跨单位」按钮），本体隐去、占位保留
-    expect(isHidden(panels[0], '.picker-panel-next')).toBe(true)
-    expect(isHidden(panels[0], '.picker-panel-super-next')).toBe(true)
-    expect(isHidden(panels[0], '.picker-panel-prev')).toBe(false)
-    expect(isHidden(panels[0], '.picker-panel-super-prev')).toBe(false)
-    expect(isHidden(panels[1], '.picker-panel-prev')).toBe(true)
-    expect(isHidden(panels[1], '.picker-panel-super-prev')).toBe(true)
-    expect(isHidden(panels[1], '.picker-panel-next')).toBe(false)
-    expect(isHidden(panels[1], '.picker-panel-super-next')).toBe(false)
+    expect(isHidden(panels[0], '.va-picker-panel-next')).toBe(true)
+    expect(isHidden(panels[0], '.va-picker-panel-super-next')).toBe(true)
+    expect(isHidden(panels[0], '.va-picker-panel-prev')).toBe(false)
+    expect(isHidden(panels[0], '.va-picker-panel-super-prev')).toBe(false)
+    expect(isHidden(panels[1], '.va-picker-panel-prev')).toBe(true)
+    expect(isHidden(panels[1], '.va-picker-panel-super-prev')).toBe(true)
+    expect(isHidden(panels[1], '.va-picker-panel-next')).toBe(false)
+    expect(isHidden(panels[1], '.va-picker-panel-super-next')).toBe(false)
   })
 
   it('触发器渲染两段文本与分隔符', async () => {
     await mountRange({ value: [START, END] })
-    const trigger = document.querySelector('.picker-trigger')
-    expect(trigger?.querySelectorAll('.picker-trigger-range-item')).toHaveLength(2)
-    expect(trigger?.querySelector('.picker-trigger-range-separator')).not.toBeNull()
+    const trigger = document.querySelector('.va-picker-trigger')
+    expect(trigger?.querySelectorAll('.va-picker-trigger-range-item')).toHaveLength(2)
+    expect(trigger?.querySelector('.va-picker-trigger-range-separator')).not.toBeNull()
 
-    const inputs = trigger?.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')
+    const inputs = trigger?.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')
     expect(inputs?.[0]?.value).toBe('2026-01-10')
     expect(inputs?.[1]?.value).toBe('2026-01-20')
   })
 
   it('校验态下范围激活条随状态取色', async () => {
     await mountRange({ value: [START, END], status: 'error' })
-    const trigger = document.querySelector('.picker-trigger')
-    expect(trigger?.classList.contains('picker-trigger-status-error')).toBe(true)
-    expect(trigger?.querySelector('.picker-trigger-range-active-bar')).not.toBeNull()
+    const trigger = document.querySelector('.va-picker-trigger')
+    expect(trigger?.classList.contains('va-picker-trigger-status-error')).toBe(true)
+    expect(trigger?.querySelector('.va-picker-trigger-range-active-bar')).not.toBeNull()
 
     // 底色由样式声明承载、DOM 断言不到 → 直接核对源码：两个校验态分支都覆盖了激活条颜色
     const source = readFileSync(join(process.cwd(), 'components', 'picker', 'PickerTrigger.vue'), 'utf8')
-    const errorBlock = source.match(/&\.picker-trigger-status-error \{[\s\S]*?\n  \}/)?.[0] ?? ''
-    const warningBlock = source.match(/&\.picker-trigger-status-warning \{[\s\S]*?\n  \}/)?.[0] ?? ''
-    expect(errorBlock).toContain('.picker-trigger-range-active-bar')
+    const errorBlock = source.match(/&\.va-picker-trigger-status-error \{[\s\S]*?\n  \}/)?.[0] ?? ''
+    const warningBlock = source.match(/&\.va-picker-trigger-status-warning \{[\s\S]*?\n  \}/)?.[0] ?? ''
+    expect(errorBlock).toContain('.va-picker-trigger-range-active-bar')
     expect(errorBlock).toContain('background: var(--va-error-color)')
-    expect(warningBlock).toContain('.picker-trigger-range-active-bar')
+    expect(warningBlock).toContain('.va-picker-trigger-range-active-bar')
     expect(warningBlock).toContain('background: var(--va-warning-color)')
   })
 
   it('面板上渲染随激活段移动的指示箭头', async () => {
     await mountRange({ value: [START, END] })
-    const arrow = document.querySelector('.datepicker-range-arrow')
+    const arrow = document.querySelector('.va-datepicker-range-arrow')
     expect(arrow).not.toBeNull()
     expect(arrow?.getAttribute('style')).toContain('left:')
   })
 
   it('指示箭头只在左侧对齐的方位渲染', async () => {
     await mountRange({ value: [START, END], placement: 'bottomRight' })
-    expect(document.querySelector('.datepicker-range-arrow')).toBeNull()
+    expect(document.querySelector('.va-datepicker-range-arrow')).toBeNull()
   })
 
   it('左上方位仍保留指示箭头（翻转后按实际方位判定）', async () => {
     await mountRange({ value: [START, END], placement: 'topLeft' })
-    expect(document.querySelector('.datepicker-range-arrow')).not.toBeNull()
+    expect(document.querySelector('.va-datepicker-range-arrow')).not.toBeNull()
   })
 
   it('showArrow 传 false 时强制隐藏指示箭头', async () => {
     await mountRange({ value: [START, END], showArrow: false })
-    expect(document.querySelector('.datepicker-range-arrow')).toBeNull()
+    expect(document.querySelector('.va-datepicker-range-arrow')).toBeNull()
   })
 
   it('showArrow 传 true 时右侧对齐方位也展示指示箭头', async () => {
     await mountRange({ value: [START, END], placement: 'bottomRight', showArrow: true })
-    expect(document.querySelector('.datepicker-range-arrow')).not.toBeNull()
+    expect(document.querySelector('.va-datepicker-range-arrow')).not.toBeNull()
   })
 
   it('指示箭头与面板同底（取面板底色变量，暗色下才不会显成更暗的补丁）', () => {
-    // 底色由样式声明承载、DOM 断言不到 → 直接核对源码：箭头必须与 .picker-panel 取同一条底色变量链
+    // 底色由样式声明承载、DOM 断言不到 → 直接核对源码：箭头必须与 .va-picker-panel 取同一条底色变量链
     const panelSource = readFileSync(join(process.cwd(), 'components', 'picker', 'PickerPanel.vue'), 'utf8')
     const panelBg = panelSource.match(/background: (var\(--picker-panel-bg-color,[^;]+\));/)?.[1]
     expect(panelBg).toBe('var(--picker-panel-bg-color, var(--va-bg-elevated-color))')
 
     const arrowSources = ['date-picker/DatePicker.vue', 'time-picker/TimePicker.vue'].map((file) => {
       const source = readFileSync(join(process.cwd(), 'components', file), 'utf8')
-      return source.match(/\.(?:date|time)picker-range-arrow \{[\s\S]*?\n\}/)?.[0] ?? ''
+      return source.match(/\.va-(?:date|time)picker-range-arrow \{[\s\S]*?\n\}/)?.[0] ?? ''
     })
     arrowSources.forEach((arrowBlock) => {
       expect(arrowBlock).toContain(`background-color: ${panelBg}`)
@@ -253,19 +253,19 @@ describe('范围形态的面板结构', () => {
 
   it('面板过渡名与实际方位无关（首帧方位未回填也不会取到反向动效）', async () => {
     const range = await mountRange({ value: [START, END] })
-    expect(range.findComponent(Popup).props('transitionProps')).toEqual({ name: 'datepicker-zoom' })
+    expect(range.findComponent(Popup).props('transitionProps')).toEqual({ name: 'va-datepicker-zoom' })
   })
 
   it('日期格标记月首与月末（范围预览据此在跨月边界收边）', async () => {
     await mountRange({ value: [START, END] })
 
     const first = findCell('2026-01-01')
-    expect(first?.classList.contains('picker-panel-cell-start')).toBe(true)
-    expect(first?.classList.contains('picker-panel-cell-end')).toBe(false)
+    expect(first?.classList.contains('va-picker-panel-cell-start')).toBe(true)
+    expect(first?.classList.contains('va-picker-panel-cell-end')).toBe(false)
 
     const last = findCell('2026-01-31')
-    expect(last?.classList.contains('picker-panel-cell-end')).toBe(true)
-    expect(last?.classList.contains('picker-panel-cell-start')).toBe(false)
+    expect(last?.classList.contains('va-picker-panel-cell-end')).toBe(true)
+    expect(last?.classList.contains('va-picker-panel-cell-start')).toBe(false)
   })
 })
 
@@ -316,7 +316,7 @@ describe('范围形态的选择语义', () => {
 
   it('清空按钮把两条轨道同时置空', async () => {
     const range = await mountRange({ value: [START, END] })
-    document.querySelector<HTMLElement>('.picker-trigger-clear')?.click()
+    document.querySelector<HTMLElement>('.va-picker-trigger-clear')?.click()
     await flush()
 
     expect(range.emitted('change')?.at(-1)).toEqual([null, null])
@@ -326,7 +326,7 @@ describe('范围形态的选择语义', () => {
   it('选中跨月补齐日时面板视图切到该月（两侧面板一起翻页）', async () => {
     await mountRange({ value: [START, END] })
     const headers = () =>
-      Array.from(document.querySelectorAll('.picker-panel-view')).map((el) => el.textContent?.trim() ?? '')
+      Array.from(document.querySelectorAll('.va-picker-panel-view')).map((el) => el.textContent?.trim() ?? '')
     expect(headers()[0]).toContain('2026年1月')
     expect(headers()[1]).toContain('2026年2月')
 
@@ -343,18 +343,18 @@ describe('范围形态的选择语义', () => {
     findCell('2026-01-10')?.click()
     await flush()
 
-    expect(findCell('2026-01-05')?.classList.contains('picker-panel-cell-disabled')).toBe(true)
-    expect(findCell('2026-01-15')?.classList.contains('picker-panel-cell-disabled')).toBe(false)
+    expect(findCell('2026-01-05')?.classList.contains('va-picker-panel-cell-disabled')).toBe(true)
+    expect(findCell('2026-01-15')?.classList.contains('va-picker-panel-cell-disabled')).toBe(false)
   })
 
   it('聚焦终点段后早于起点的日期被禁用', async () => {
     await mountRange({ value: [START, END] })
-    expect(findCell('2026-01-05')?.classList.contains('picker-panel-cell-disabled')).toBe(false)
+    expect(findCell('2026-01-05')?.classList.contains('va-picker-panel-cell-disabled')).toBe(false)
 
-    document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')[1]?.focus()
+    document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')[1]?.focus()
     await flush()
 
-    expect(findCell('2026-01-05')?.classList.contains('picker-panel-cell-disabled')).toBe(true)
+    expect(findCell('2026-01-05')?.classList.contains('va-picker-panel-cell-disabled')).toBe(true)
   })
 
   it('已有完整区间时改起点保持展开并切到终点段', async () => {
@@ -387,7 +387,7 @@ describe('范围形态的选择语义', () => {
     findCell('2026-01-05')?.click() // 改起点 → 保持展开并切到终点段
     await flush()
 
-    const inputs = document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')
+    const inputs = document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')
     expect(document.activeElement).toBe(inputs[1])
   })
 
@@ -399,14 +399,14 @@ describe('范围形态的选择语义', () => {
     findCell('2026-01-30')?.click() // 选终点 → 提交并收起
     await flush()
 
-    const items = document.querySelectorAll('.picker-trigger-range-item')
-    expect(items[1]?.classList.contains('picker-trigger-range-item-active')).toBe(true)
+    const items = document.querySelectorAll('.va-picker-trigger-range-item')
+    expect(items[1]?.classList.contains('va-picker-trigger-range-item-active')).toBe(true)
   })
 })
 
 describe('范围形态的双段输入', () => {
   function rangeInputs(): HTMLInputElement[] {
-    return Array.from(document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner'))
+    return Array.from(document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner'))
   }
 
   it('聚焦第二段后，面板选择写入终点段', async () => {
@@ -479,16 +479,16 @@ describe('范围形态的双段输入', () => {
     expect(rangeInputs()[0]?.value).toBe('2026-01-18')
 
     // 预览文本取提示色，且只作用于该段
-    const items = document.querySelectorAll('.picker-trigger-range-item')
-    expect(items[0]?.classList.contains('picker-trigger-input-placeholder')).toBe(true)
-    expect(items[1]?.classList.contains('picker-trigger-input-placeholder')).toBe(false)
+    const items = document.querySelectorAll('.va-picker-trigger-range-item')
+    expect(items[0]?.classList.contains('va-picker-trigger-input-placeholder')).toBe(true)
+    expect(items[1]?.classList.contains('va-picker-trigger-input-placeholder')).toBe(false)
 
     // 移出被悬浮的那一格即取消预览：鼠标因此停在本面板的
     // 内边距、两面板之间的空隙、时间列或预设侧栏时都不会滞留预览
     findCell('2026-01-18')?.dispatchEvent(new MouseEvent('mouseleave'))
     await flush()
     expect(rangeInputs()[0]?.value).toBe('2026-01-10')
-    expect(items[0]?.classList.contains('picker-trigger-input-placeholder')).toBe(false)
+    expect(items[0]?.classList.contains('va-picker-trigger-input-placeholder')).toBe(false)
 
     // 逐格清除不会吃掉「移入另一格」的预览：同一 tick 内 leave → enter 以最后一格为准
     findCell('2026-01-18')?.dispatchEvent(new MouseEvent('mouseleave'))
@@ -500,50 +500,50 @@ describe('范围形态的双段输入', () => {
   it('悬浮下一月补齐日时该格带悬浮端类名', async () => {
     await mountRange({ value: [START, null] })
     // 激活终点段：悬浮的日期成为预览终点，跨月补齐日据此拿到悬浮端类名
-    document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')[1]?.focus()
+    document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')[1]?.focus()
     await flush()
 
-    const leftPanel = document.querySelectorAll('.picker-range-panel')[0]
-    const cell = Array.from(leftPanel.querySelectorAll<HTMLElement>('.picker-panel-cell')).find(
+    const leftPanel = document.querySelectorAll('.va-picker-range-panel')[0]
+    const cell = Array.from(leftPanel.querySelectorAll<HTMLElement>('.va-picker-panel-cell')).find(
       (item) => item.getAttribute('title') === '2026-02-01'
     )
     // 左面板视图为 2026-01：该格是下一月补齐日，不属于视图月
-    expect(cell?.classList.contains('picker-panel-cell-in-view')).toBe(false)
+    expect(cell?.classList.contains('va-picker-panel-cell-in-view')).toBe(false)
 
     cell?.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
-    expect(cell?.classList.contains('picker-panel-cell-range-hover-end')).toBe(true)
+    expect(cell?.classList.contains('va-picker-panel-cell-range-hover-end')).toBe(true)
   })
 
   it('下划线挂在触发器根下，定位基准为触发器而非输入区', async () => {
     await mountRange({ value: [START, END] })
-    const bar = document.querySelector('.picker-trigger-range-active-bar')
+    const bar = document.querySelector('.va-picker-trigger-range-active-bar')
     expect(bar).not.toBeNull()
     // 下划线相对触发器根定位，才能贴住触发器底部边框
-    expect(bar?.parentElement?.classList.contains('picker-trigger')).toBe(true)
+    expect(bar?.parentElement?.classList.contains('va-picker-trigger')).toBe(true)
   })
 })
 
 /** 点击面板底部的「确定」（日期时间形态的提交入口） */
 function clickOk(): void {
-  document.querySelector<HTMLElement>('.picker-panel-ok .btn-wrap')?.click()
+  document.querySelector<HTMLElement>('.va-picker-panel-ok .va-btn-wrap')?.click()
 }
 
 /** 激活段在触发器上的下标（0 起点 / 1 终点） */
 function activeTriggerSide(): number {
-  const items = Array.from(document.querySelectorAll('.picker-trigger-range-item'))
-  return items.findIndex((item) => item.classList.contains('picker-trigger-range-item-active'))
+  const items = Array.from(document.querySelectorAll('.va-picker-trigger-range-item'))
+  return items.findIndex((item) => item.classList.contains('va-picker-trigger-range-item-active'))
 }
 
 describe('日期时间范围形态', () => {
   it('渲染单个日期时间面板与「确定」，不渲染「此刻」', async () => {
     await mountRange({ type: 'datetimerange', value: null, defaultTime: DEFAULT_TIME })
 
-    expect(document.querySelectorAll('.picker-range-panel-layout .picker-datetime-panel')).toHaveLength(1)
+    expect(document.querySelectorAll('.va-picker-range-panel-layout .va-picker-datetime-panel')).toHaveLength(1)
     // 日期列与时间列同现：单个面板内并排，而非左右两个日期面板
-    expect(document.querySelectorAll('.picker-time-panel')).toHaveLength(1)
-    expect(document.querySelector('.picker-panel-ok')).not.toBeNull()
-    expect(document.querySelector('.picker-panel-now')).toBeNull()
+    expect(document.querySelectorAll('.va-picker-time-panel')).toHaveLength(1)
+    expect(document.querySelector('.va-picker-panel-ok')).not.toBeNull()
+    expect(document.querySelector('.va-picker-panel-now')).toBeNull()
   })
 
   it('面板选择只落草稿，点「确定」才提交并切到终点段', async () => {
@@ -598,11 +598,11 @@ describe('日期时间范围形态', () => {
   it('时间面板头部未传 format 时只展示时刻（形态默认格式不参与头部）', async () => {
     await mountRange({ type: 'datetimerange', value: [START_AT_NINE, END_AT_EIGHTEEN] })
 
-    const header = () => document.querySelector('.picker-time-panel-view')?.textContent?.trim()
+    const header = () => document.querySelector('.va-picker-time-panel-view')?.textContent?.trim()
     expect(header()).toBe('09:30:15')
 
     // 切到终点段：头部随该段的值变化
-    document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')[1]?.focus()
+    document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')[1]?.focus()
     await flush()
     expect(header()).toBe('18:45:05')
   })
@@ -614,7 +614,7 @@ describe('日期时间范围形态', () => {
       format: 'yyyy-MM-dd HH:mm:ss'
     })
 
-    expect(document.querySelector('.picker-time-panel-view')?.textContent?.trim()).toBe('2026-01-10 09:30:15')
+    expect(document.querySelector('.va-picker-time-panel-view')?.textContent?.trim()).toBe('2026-01-10 09:30:15')
   })
 
   it('禁用时间按当前激活段注入（disabledTime 接收段标识）', async () => {
@@ -642,7 +642,7 @@ describe('日期时间范围形态', () => {
     await flush()
 
     // 失焦由「点击面板外部」触发：此刻输入框展示的是草稿，不能当成手输提交
-    document.querySelector<HTMLInputElement>('.picker-trigger-input-inner')?.dispatchEvent(new FocusEvent('blur'))
+    document.querySelector<HTMLInputElement>('.va-picker-trigger-input-inner')?.dispatchEvent(new FocusEvent('blur'))
     await flush()
 
     expect(range.emitted('change')).toBeUndefined()
@@ -653,7 +653,7 @@ describe('日期时间范围形态', () => {
     await mountRange({ type: 'datetimerange', value: [START, null], disabledTime })
 
     // 切到终点段（该段为空）：判定基准应落在起点那一日，而不是「默认时分秒 / 当前时刻」
-    document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')[1]?.focus()
+    document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')[1]?.focus()
     await flush()
 
     const endSideCalls = disabledTime.mock.calls.filter(([, side]) => side === 'end')
@@ -673,13 +673,13 @@ describe('日期时间范围形态', () => {
       disabledTime
     })
 
-    document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')[1]?.focus()
+    document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')[1]?.focus()
     await flush()
     findCell('2026-01-20')?.click()
     await flush()
 
     // 草稿原样保留（不把 08:30 校正到该日首个可选值 10:00）
-    expect(document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner')[1]?.value).toBe(
+    expect(document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner')[1]?.value).toBe(
       '2026-01-20 08:30:00'
     )
     expect(range.emitted('change')).toBeUndefined()
@@ -695,34 +695,34 @@ describe('日期时间范围形态', () => {
     await mountRange({ type: 'datetimerange', value: null, defaultTime: DEFAULT_TIME })
 
     const inputs = (): HTMLInputElement[] =>
-      Array.from(document.querySelectorAll<HTMLInputElement>('.picker-trigger-input-inner'))
-    const startItem = (): Element | undefined => document.querySelectorAll('.picker-trigger-range-item')[0]
+      Array.from(document.querySelectorAll<HTMLInputElement>('.va-picker-trigger-input-inner'))
+    const startItem = (): Element | undefined => document.querySelectorAll('.va-picker-trigger-range-item')[0]
 
     // 悬浮日期格：输入框显示悬浮日期（该段转提示色 + 展示悬浮日期本身）
     findCell('2026-01-15')?.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
     expect(inputs()[0]?.value).toBe('2026-01-15 00:00:00')
-    expect(startItem()?.classList.contains('picker-trigger-input-placeholder')).toBe(true)
+    expect(startItem()?.classList.contains('va-picker-trigger-input-placeholder')).toBe(true)
 
     // 点选该日期：悬浮预览立即清掉，输入框回真实草稿值
     findCell('2026-01-15')?.click()
     await flush()
     expect(inputs()[0]?.value).toBe('2026-01-15 08:30:00')
-    expect(startItem()?.classList.contains('picker-trigger-input-placeholder')).toBe(false)
+    expect(startItem()?.classList.contains('va-picker-trigger-input-placeholder')).toBe(false)
   })
 
   it('区间内的日期格叠加范围类名（日期时间形态与日期形态同口径）', async () => {
     await mountRange({ type: 'datetimerange', value: [START, END], defaultTime: DEFAULT_TIME })
 
-    expect(findCell('2026-01-15')?.classList.contains('picker-panel-cell-in-range')).toBe(true)
-    expect(findCell('2026-01-10')?.classList.contains('picker-panel-cell-range-start')).toBe(true)
-    expect(findCell('2026-01-20')?.classList.contains('picker-panel-cell-range-end')).toBe(true)
+    expect(findCell('2026-01-15')?.classList.contains('va-picker-panel-cell-in-range')).toBe(true)
+    expect(findCell('2026-01-10')?.classList.contains('va-picker-panel-cell-range-start')).toBe(true)
+    expect(findCell('2026-01-20')?.classList.contains('va-picker-panel-cell-range-end')).toBe(true)
   })
 })
 
 describe('预设选项', () => {
   function presetItems(): HTMLElement[] {
-    return Array.from(document.querySelectorAll<HTMLElement>('.picker-presets-item'))
+    return Array.from(document.querySelectorAll<HTMLElement>('.va-picker-presets-item'))
   }
 
   it('点击范围预设立即提交整个区间并收起', async () => {
@@ -759,7 +759,7 @@ describe('预设选项', () => {
   it('预设标签支持 VNode', async () => {
     await mountRange({ presets: [{ label: h('span', { class: 'preset-label' }, '自定义'), value: [START, END] }] })
 
-    expect(document.querySelector('.picker-presets-item .preset-label')?.textContent).toBe('自定义')
+    expect(document.querySelector('.va-picker-presets-item .preset-label')?.textContent).toBe('自定义')
   })
 
   it('悬浮预设时在面板上按已选区间预览，移出后恢复且不改变已选值', async () => {
@@ -769,14 +769,14 @@ describe('预设选项', () => {
     await flush()
 
     // 预设悬浮按「已选区间」渲染（真区间底色与端点），而非格子悬浮的虚线预览
-    expect(findCell('2026-01-15')?.classList.contains('picker-panel-cell-in-range')).toBe(true)
-    expect(findCell('2026-01-10')?.classList.contains('picker-panel-cell-range-start')).toBe(true)
-    expect(findCell('2026-01-20')?.classList.contains('picker-panel-cell-range-end')).toBe(true)
-    expect(findCell('2026-01-15')?.classList.contains('picker-panel-cell-range-hover')).toBe(false)
+    expect(findCell('2026-01-15')?.classList.contains('va-picker-panel-cell-in-range')).toBe(true)
+    expect(findCell('2026-01-10')?.classList.contains('va-picker-panel-cell-range-start')).toBe(true)
+    expect(findCell('2026-01-20')?.classList.contains('va-picker-panel-cell-range-end')).toBe(true)
+    expect(findCell('2026-01-15')?.classList.contains('va-picker-panel-cell-range-hover')).toBe(false)
 
     presetItems()[0]?.dispatchEvent(new MouseEvent('mouseleave'))
     await flush()
-    expect(findCell('2026-01-15')?.classList.contains('picker-panel-cell-in-range')).toBe(false)
+    expect(findCell('2026-01-15')?.classList.contains('va-picker-panel-cell-in-range')).toBe(false)
 
     expect(range.emitted('change')).toBeUndefined()
   })
@@ -794,34 +794,34 @@ describe('预设选项', () => {
   it('未传预设时不渲染侧栏，面板宽度类也不生效', async () => {
     await mountRange({ value: null })
 
-    expect(document.querySelector('.picker-presets')).toBeNull()
-    expect(document.querySelector('.picker-panel-has-presets')).toBeNull()
+    expect(document.querySelector('.va-picker-presets')).toBeNull()
+    expect(document.querySelector('.va-picker-panel-has-presets')).toBeNull()
   })
 
   it('侧栏与面板主体并列，页脚只覆盖主体宽度', async () => {
     await mountRange({ type: 'date', presets: [{ label: '锚点', value: START }] })
 
-    const panel = document.querySelector('.picker-panel.picker-panel-has-presets')
+    const panel = document.querySelector('.va-picker-panel.va-picker-panel-has-presets')
     expect(panel).not.toBeNull()
     // 侧栏是面板 body 的直接子元素（与主体列并排），而不是塞进主体内部
-    expect(panel?.querySelector(':scope > .picker-panel-body > .picker-presets')).not.toBeNull()
-    expect(panel?.querySelector(':scope > .picker-panel-body > .picker-panel-main')).not.toBeNull()
+    expect(panel?.querySelector(':scope > .va-picker-panel-body > .va-picker-presets')).not.toBeNull()
+    expect(panel?.querySelector(':scope > .va-picker-panel-body > .va-picker-panel-main')).not.toBeNull()
     // 页脚挂在主体列内 → 不横跨到侧栏下方
-    const footer = panel?.querySelector('.picker-panel-footer')
-    expect(footer?.parentElement?.classList.contains('picker-panel-main')).toBe(true)
+    const footer = panel?.querySelector('.va-picker-panel-footer')
+    expect(footer?.parentElement?.classList.contains('va-picker-panel-main')).toBe(true)
   })
 
   it('日期时间形态的侧栏同样与主体并列，页脚只覆盖日期时间列', async () => {
     await mountRange({ type: 'datetime', presets: [{ label: '锚点', value: START }] })
 
-    const panel = document.querySelector('.picker-panel.picker-datetime-panel.picker-panel-has-presets')
+    const panel = document.querySelector('.va-picker-panel.va-picker-datetime-panel.va-picker-panel-has-presets')
     expect(panel).not.toBeNull()
-    expect(panel?.querySelector(':scope > .picker-panel-body > .picker-presets')).not.toBeNull()
+    expect(panel?.querySelector(':scope > .va-picker-panel-body > .va-picker-presets')).not.toBeNull()
     // 主体列内含日期列与时间列，页脚落在主体列内
-    expect(panel?.querySelector('.picker-panel-main .picker-date-panel-main')).not.toBeNull()
-    expect(panel?.querySelector('.picker-panel-main .picker-time-panel')).not.toBeNull()
-    const footer = panel?.querySelector('.picker-panel-footer')
-    expect(footer?.parentElement?.classList.contains('picker-panel-main')).toBe(true)
+    expect(panel?.querySelector('.va-picker-panel-main .va-picker-date-panel-main')).not.toBeNull()
+    expect(panel?.querySelector('.va-picker-panel-main .va-picker-time-panel')).not.toBeNull()
+    const footer = panel?.querySelector('.va-picker-panel-footer')
+    expect(footer?.parentElement?.classList.contains('va-picker-panel-main')).toBe(true)
   })
 
   it('与形态不匹配的预设值被忽略（范围形态收到单个时间戳时不提交）', async () => {

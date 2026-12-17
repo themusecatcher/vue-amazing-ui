@@ -53,35 +53,35 @@ function onChange(index: number): void {
 </script>
 <template>
   <div
-    class="steps-wrap"
+    class="va-steps-wrap"
     :class="{
-      'steps-small': size === 'small',
-      'steps-vertical': vertical,
-      'steps-label-bottom': !vertical && (labelPlacement === 'bottom' || dotted),
-      'steps-dotted': dotted
+      'va-steps-small': size === 'small',
+      'va-steps-vertical': vertical,
+      'va-steps-label-bottom': !vertical && (labelPlacement === 'bottom' || dotted),
+      'va-steps-dotted': dotted
     }"
     :style="`
       --steps-width: ${totalWidth};
     `"
   >
     <div
-      class="steps-item"
+      class="va-steps-item"
       :class="{
-        'steps-finish': currentStep > index + 1,
-        'steps-process': currentStep === index + 1,
-        'steps-wait': currentStep < index + 1
+        'va-steps-finish': currentStep > index + 1,
+        'va-steps-process': currentStep === index + 1,
+        'va-steps-wait': currentStep < index + 1
       }"
       v-for="(item, index) in items"
       :key="index"
     >
-      <div tabindex="0" class="steps-info-wrap" @click="onChange(index + 1)">
-        <div class="steps-tail"></div>
-        <div class="steps-icon">
+      <div tabindex="0" class="va-steps-info-wrap" @click="onChange(index + 1)">
+        <div class="va-steps-tail"></div>
+        <div class="va-steps-icon">
           <template v-if="!dotted">
-            <span v-if="currentStep <= index + 1" class="steps-num">{{ index + 1 }}</span>
+            <span v-if="currentStep <= index + 1" class="va-steps-num">{{ index + 1 }}</span>
             <svg
               v-else
-              class="icon-svg"
+              class="va-steps-icon-svg"
               focusable="false"
               data-icon="check"
               width="1em"
@@ -96,54 +96,54 @@ function onChange(index: number): void {
             </svg>
           </template>
           <template v-else>
-            <span class="steps-dot"></span>
+            <span class="va-steps-dot"></span>
           </template>
         </div>
-        <div class="steps-content">
-          <div class="steps-title">{{ item.title }}</div>
-          <div v-if="item.description" class="steps-description">{{ item.description }}</div>
+        <div class="va-steps-content">
+          <div class="va-steps-title">{{ item.title }}</div>
+          <div v-if="item.description" class="va-steps-description">{{ item.description }}</div>
         </div>
       </div>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.steps-wrap {
+<style lang="less">
+.va-steps-wrap {
   display: flex;
   gap: 16px;
   width: var(--steps-width);
   transition: all 0.3s;
-  &:not(.steps-label-bottom) {
-    .steps-item .steps-info-wrap {
-      .steps-tail {
+  &:not(.va-steps-label-bottom) {
+    .va-steps-item .va-steps-info-wrap {
+      .va-steps-tail {
         display: none;
       }
     }
   }
-  .steps-item {
+  .va-steps-item {
     position: relative;
     overflow: hidden;
     flex: 1; // 弹性盒模型对象的子元素都有相同的长度，且忽略它们内部的内容
     vertical-align: top;
     &:last-child {
       flex: none;
-      .steps-info-wrap {
-        .steps-content .steps-title {
+      .va-steps-info-wrap {
+        .va-steps-content .va-steps-title {
           padding-right: 0;
           &::after {
             display: none;
           }
         }
-        .steps-tail {
+        .va-steps-tail {
           display: none;
         }
       }
     }
-    .steps-info-wrap {
+    .va-steps-info-wrap {
       display: inline-block;
       vertical-align: top;
       outline: none;
-      .steps-tail {
+      .va-steps-tail {
         height: 9px;
         position: absolute;
         top: 12px;
@@ -161,7 +161,7 @@ function onChange(index: number): void {
           content: '';
         }
       }
-      .steps-icon {
+      .va-steps-icon {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -173,31 +173,31 @@ function onChange(index: number): void {
         background-color: var(--va-fill-color-2);
         border: 1px solid transparent;
         transition: all 0.3s;
-        .steps-num {
+        .va-steps-num {
           display: inline-block;
           font-size: 16px;
           line-height: 1;
           color: var(--va-text-color-2);
           transition: all 0.3s;
         }
-        .icon-svg {
+        .va-steps-icon-svg {
           display: inline-block;
           font-size: 16px;
           color: var(--va-cp-steps-primary-color, var(--va-primary-color));
           transition: all 0.3s;
         }
-        .steps-dot {
+        .va-steps-dot {
           width: 100%;
           height: 100%;
           border-radius: 50%;
           transition: all 0.3s;
         }
       }
-      .steps-content {
+      .va-steps-content {
         display: inline-block;
         vertical-align: top;
         transition: all 0.3s;
-        .steps-title {
+        .va-steps-title {
           position: relative;
           display: inline-block;
           color: var(--va-text-color-3);
@@ -218,7 +218,7 @@ function onChange(index: number): void {
             transition: all 0.3s;
           }
         }
-        .steps-description {
+        .va-steps-description {
           max-width: 140px;
           font-size: 14px;
           color: var(--va-text-color-3);
@@ -229,105 +229,105 @@ function onChange(index: number): void {
       }
     }
   }
-  .steps-finish {
-    .steps-info-wrap {
+  .va-steps-finish {
+    .va-steps-info-wrap {
       cursor: pointer;
-      .steps-tail {
+      .va-steps-tail {
         &::after {
           background-color: var(--va-cp-steps-primary-color, var(--va-primary-color));
         }
       }
-      .steps-icon {
+      .va-steps-icon {
         background-color: var(--va-cp-steps-primary-bg-color, var(--va-primary-bg-color));
         border-color: var(--va-cp-steps-primary-bg-color, var(--va-primary-bg-color));
-        .steps-dot {
+        .va-steps-dot {
           background: var(--va-cp-steps-primary-color, var(--va-primary-color));
         }
       }
-      .steps-content {
-        .steps-title {
+      .va-steps-content {
+        .va-steps-title {
           color: var(--va-text-color-1);
           &::after {
             background-color: var(--va-cp-steps-primary-color, var(--va-primary-color));
           }
         }
-        .steps-description {
+        .va-steps-description {
           color: var(--va-text-color-3);
         }
       }
       &:hover {
-        .steps-icon {
+        .va-steps-icon {
           border-color: var(--va-cp-steps-primary-color, var(--va-primary-color));
         }
-        .steps-content {
-          .steps-title,
-          .steps-description {
+        .va-steps-content {
+          .va-steps-title,
+          .va-steps-description {
             color: var(--va-cp-steps-primary-color, var(--va-primary-color));
           }
         }
       }
     }
   }
-  .steps-process {
-    .steps-info-wrap {
-      .steps-icon {
+  .va-steps-process {
+    .va-steps-info-wrap {
+      .va-steps-icon {
         background-color: var(--va-cp-steps-primary-color, var(--va-primary-color));
         border: 1px solid var(--va-text-color-disabled);
         border-color: var(--va-cp-steps-primary-color, var(--va-primary-color));
-        .steps-num {
+        .va-steps-num {
           color: var(--va-text-color-solid);
         }
-        .steps-dot {
+        .va-steps-dot {
           background: var(--va-cp-steps-primary-color, var(--va-primary-color));
         }
       }
-      .steps-content {
-        .steps-title,
-        .steps-description {
+      .va-steps-content {
+        .va-steps-title,
+        .va-steps-description {
           color: var(--va-text-color-1);
         }
       }
     }
   }
-  .steps-wait {
-    .steps-info-wrap {
+  .va-steps-wait {
+    .va-steps-info-wrap {
       cursor: pointer;
       &:hover {
-        .steps-icon {
+        .va-steps-icon {
           border-color: var(--va-cp-steps-primary-color, var(--va-primary-color));
-          .steps-num {
+          .va-steps-num {
             color: var(--va-cp-steps-primary-color, var(--va-primary-color));
           }
         }
-        .steps-content {
-          .steps-title,
-          .steps-description {
+        .va-steps-content {
+          .va-steps-title,
+          .va-steps-description {
             color: var(--va-cp-steps-primary-color, var(--va-primary-color));
           }
         }
       }
-      .steps-icon {
-        .steps-dot {
+      .va-steps-icon {
+        .va-steps-dot {
           background: var(--va-text-color-disabled);
         }
       }
     }
   }
 }
-.steps-small {
+.va-steps-small {
   gap: 12px;
-  .steps-item {
-    .steps-info-wrap {
-      .steps-icon {
+  .va-steps-item {
+    .va-steps-info-wrap {
+      .va-steps-icon {
         width: 24px;
         height: 24px;
-        .steps-num,
-        .icon-svg {
+        .va-steps-num,
+        .va-steps-icon-svg {
           font-size: 12px;
         }
       }
-      .steps-content {
-        .steps-title {
+      .va-steps-content {
+        .va-steps-title {
           font-size: 14px;
           line-height: 24px;
           padding-right: 12px;
@@ -339,24 +339,24 @@ function onChange(index: number): void {
     }
   }
 }
-.steps-label-bottom {
+.va-steps-label-bottom {
   gap: 0;
-  .steps-item {
+  .va-steps-item {
     overflow: visible;
-    .steps-info-wrap {
-      .steps-tail {
+    .va-steps-info-wrap {
+      .va-steps-tail {
         margin-left: 56px;
         padding: 4px 24px;
       }
-      .steps-icon {
+      .va-steps-icon {
         margin-left: 40px;
       }
-      .steps-content {
+      .va-steps-content {
         display: block;
         width: 112px;
         margin-top: 12px;
         text-align: center;
-        .steps-title {
+        .va-steps-title {
           padding-right: 0;
           &::after {
             display: none;
@@ -366,11 +366,11 @@ function onChange(index: number): void {
     }
   }
 }
-.steps-dotted {
-  .steps-item {
+.va-steps-dotted {
+  .va-steps-item {
     overflow: visible;
-    .steps-info-wrap {
-      .steps-tail {
+    .va-steps-info-wrap {
+      .va-steps-tail {
         height: 3px;
         top: 2.5px;
         width: 100%;
@@ -384,7 +384,7 @@ function onChange(index: number): void {
           margin-left: 12px;
         }
       }
-      .steps-icon {
+      .va-steps-icon {
         position: absolute;
         width: 8px;
         height: 8px;
@@ -395,38 +395,38 @@ function onChange(index: number): void {
         border: 0;
         vertical-align: top;
       }
-      .steps-content {
+      .va-steps-content {
         width: 140px;
         margin-top: 20px;
-        .steps-title {
+        .va-steps-title {
           line-height: 1.5714285714285714;
         }
       }
     }
   }
-  .steps-process {
-    .steps-info-wrap .steps-icon {
+  .va-steps-process {
+    .va-steps-info-wrap .va-steps-icon {
       transform: scale(1.25);
     }
   }
 }
-.steps-vertical {
+.va-steps-vertical {
   display: inline-flex;
   flex-direction: column;
   gap: 0;
-  .steps-item {
+  .va-steps-item {
     flex: 1 0 auto;
     overflow: visible;
     &:last-child {
       flex: 1 0 auto;
     }
     &:not(:last-child) {
-      .steps-info-wrap {
-        .steps-tail {
+      .va-steps-info-wrap {
+        .va-steps-tail {
           display: block;
         }
-        .steps-content {
-          .steps-title {
+        .va-steps-content {
+          .va-steps-title {
             &::after {
               display: none;
             }
@@ -434,8 +434,8 @@ function onChange(index: number): void {
         }
       }
     }
-    .steps-info-wrap {
-      .steps-tail {
+    .va-steps-info-wrap {
+      .va-steps-tail {
         top: 0;
         left: 15px;
         width: 1px;
@@ -446,43 +446,43 @@ function onChange(index: number): void {
           height: 100%;
         }
       }
-      .steps-icon {
+      .va-steps-icon {
         float: left;
         margin-right: 16px;
       }
-      .steps-content {
+      .va-steps-content {
         display: block;
         min-height: 48px;
         overflow: hidden;
-        .steps-title {
+        .va-steps-title {
           line-height: 32px;
         }
-        .steps-description {
+        .va-steps-description {
           padding-bottom: 12px;
         }
       }
     }
   }
 }
-.steps-small.steps-vertical {
-  .steps-item {
-    .steps-info-wrap {
-      .steps-tail {
+.va-steps-small.va-steps-vertical {
+  .va-steps-item {
+    .va-steps-info-wrap {
+      .va-steps-tail {
         left: 11px;
         padding: 30px 0 6px;
       }
-      .steps-content {
-        .steps-title {
+      .va-steps-content {
+        .va-steps-title {
           line-height: 24px;
         }
       }
     }
   }
 }
-.steps-vertical.steps-dotted {
-  .steps-item {
-    .steps-info-wrap {
-      .steps-tail {
+.va-steps-vertical.va-steps-dotted {
+  .va-steps-item {
+    .va-steps-info-wrap {
+      .va-steps-tail {
         top: 12px;
         left: 0;
         margin: 0;
@@ -491,21 +491,21 @@ function onChange(index: number): void {
           margin-left: 3.5px;
         }
       }
-      .steps-icon {
+      .va-steps-icon {
         position: static;
         margin-top: 12px;
         margin-left: 0;
         background: none;
       }
-      .steps-content {
+      .va-steps-content {
         width: inherit;
         margin: 0;
       }
     }
   }
-  .steps-process {
-    .steps-info-wrap {
-      .steps-icon {
+  .va-steps-process {
+    .va-steps-info-wrap {
+      .va-steps-icon {
         position: relative;
         margin-top: 11px;
         top: 0;
@@ -514,20 +514,20 @@ function onChange(index: number): void {
     }
   }
 }
-.steps-small.steps-vertical.steps-dotted {
-  .steps-item {
-    .steps-info-wrap {
-      .steps-tail {
+.va-steps-small.va-steps-vertical.va-steps-dotted {
+  .va-steps-item {
+    .va-steps-info-wrap {
+      .va-steps-tail {
         top: 8px;
       }
-      .steps-icon {
+      .va-steps-icon {
         margin-top: 8px;
       }
     }
   }
-  .steps-process {
-    .steps-info-wrap {
-      .steps-icon {
+  .va-steps-process {
+    .va-steps-info-wrap {
+      .va-steps-icon {
         margin-top: 7px;
       }
     }

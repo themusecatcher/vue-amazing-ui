@@ -48,17 +48,19 @@ async function flush(): Promise<void> {
 
 /** 面板内的渲染顺序：分组标题与选项混排，用类名区分 */
 function panelTexts(): string[] {
-  return [...document.querySelectorAll('.select-option-group, .select-option')].map(
+  return [...document.querySelectorAll('.va-select-option-group, .va-select-option')].map(
     (el) => el.textContent?.trim() ?? ''
   )
 }
 
 function hoverTexts(): string[] {
-  return [...document.querySelectorAll('.select-option.option-hover')].map((el) => el.textContent?.trim() ?? '')
+  return [...document.querySelectorAll('.va-select-option.va-select-option-hover')].map(
+    (el) => el.textContent?.trim() ?? ''
+  )
 }
 
 async function pressKey(key: string): Promise<void> {
-  const input = wrapper!.find('.search-input').element as HTMLInputElement
+  const input = wrapper!.find('.va-select-search-input').element as HTMLInputElement
   input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
   await flush()
 }
@@ -74,9 +76,9 @@ describe('Select 分组子选项（fieldNames.options）', () => {
     expect(panelTexts()).toEqual(['Manager', 'Jack', 'Lucy', 'Engineer', 'Yiminghe'])
     // 分组标题不可高亮：默认高亮为第一组的首个子项
     expect(hoverTexts()).toEqual(['Jack'])
-    // 子选项带 option-grouped 类（左缩进一级），分组标题不带
-    expect(document.querySelectorAll('.select-option.option-grouped')).toHaveLength(3)
-    expect(document.querySelector('.select-option-group.option-grouped')).toBeNull()
+    // 子选项带 va-select-option-grouped 类（左缩进一级），分组标题不带
+    expect(document.querySelectorAll('.va-select-option.va-select-option-grouped')).toHaveLength(3)
+    expect(document.querySelector('.va-select-option-group.va-select-option-grouped')).toBeNull()
   })
 
   it('键盘导航跳过分组标题，change 第 3 参为扁平候选下标', async () => {
@@ -128,11 +130,11 @@ describe('Select 分组子选项（fieldNames.options）', () => {
       props: { options: GROUP_OPTIONS, defaultOpen: true, showSearch: true, optionFilterProp: 'label' }
     })
     await flush()
-    await wrapper.find('.search-input').setValue('Lucy')
+    await wrapper.find('.va-select-search-input').setValue('Lucy')
     await flush()
     expect(panelTexts()).toEqual(['Manager', 'Lucy'])
 
-    await wrapper.find('.search-input').setValue('Yiminghe')
+    await wrapper.find('.va-select-search-input').setValue('Yiminghe')
     await flush()
     expect(panelTexts()).toEqual(['Engineer', 'Yiminghe'])
   })

@@ -864,7 +864,7 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Table
+    <va-table
       :columns="columns"
       :data-source="dataSource"
       :pagination="{
@@ -881,30 +881,30 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
           <a> hello {{ record.name }} </a>
         </template>
         <template v-else-if="column.key === 'sex'">
-          <Tag v-if="record.sex === 'boy'" color="volcano">{{ record.sex }}</Tag>
-          <Tag v-else-if="record.sex === 'girl'" color="magenta">{{ record.sex }}</Tag>
+          <va-tag v-if="record.sex === 'boy'" color="volcano">{{ record.sex }}</va-tag>
+          <va-tag v-else-if="record.sex === 'girl'" color="magenta">{{ record.sex }}</va-tag>
         </template>
         <template v-else-if="column.key === 'action'">
           <span>
             <a>Invite {{ record.name }}</a>
-            <Divider vertical />
+            <va-divider vertical />
             <a>Delete</a>
           </span>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">加载中</h2>
-    <Flex vertical>
-      <Table :columns="columns" loading />
-      <Table :columns="columns" loading :spin-props="{ indicator: 'dynamic-circle' }" />
-    </Flex>
+    <va-flex vertical>
+      <va-table :columns="columns" loading />
+      <va-table :columns="columns" loading :spin-props="{ indicator: 'dynamic-circle' }" />
+    </va-flex>
     <h2 class="mt30 mb10">暂无数据</h2>
-    <Flex vertical>
-      <Table :columns="columns" />
-      <Table :columns="columns" :empty-props="{ description: 'no data', image: 'filled' }" />
-    </Flex>
+    <va-flex vertical>
+      <va-table :columns="columns" />
+      <va-table :columns="columns" :empty-props="{ description: 'no data', image: 'filled' }" />
+    </va-flex>
     <h2 class="mt30 mb10">带边框</h2>
-    <Table
+    <va-table
       :columns="columns"
       :data-source="dataSource"
       :pagination="{
@@ -920,124 +920,128 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
           <a> hello {{ record.name }} </a>
         </template>
         <template v-else-if="column.key === 'sex'">
-          <Tag v-if="record.sex === 'boy'" color="volcano">{{ record.sex }}</Tag>
-          <Tag v-else-if="record.sex === 'girl'" color="magenta">{{ record.sex }}</Tag>
+          <va-tag v-if="record.sex === 'boy'" color="volcano">{{ record.sex }}</va-tag>
+          <va-tag v-else-if="record.sex === 'girl'" color="magenta">{{ record.sex }}</va-tag>
         </template>
         <template v-else-if="column.key === 'action'">
           <span>
             <a>Invite {{ record.name }}</a>
-            <Divider vertical />
+            <va-divider vertical />
             <a>Delete</a>
           </span>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">自定义样式</h2>
     <p class="mb10">使用 <code>rowClassName</code> 和 <code>Column.className</code> 自定义表格样式</p>
-    <Flex vertical>
-      <Space align="center"> bordered: <Switch v-model:value="customStyleBordered" /> </Space>
-      <Table
+    <va-flex vertical>
+      <va-space align="center"> bordered: <va-switch v-model:value="customStyleBordered" /> </va-space>
+      <va-table
         :columns="columnsCustomStyle"
         :data-source="dataSourceCustomStyle"
         :row-class-name="rowClassName"
         :bordered="customStyleBordered"
       />
-    </Flex>
+    </va-flex>
     <h2 class="mt30 mb10">三种尺寸</h2>
     <p class="mb10">另两种紧凑型的列表；小型列表适用于对话框内</p>
-    <Flex vertical>
-      <Space align="center"> bordered: <Switch v-model:value="sizeBordered" /> </Space>
-      <Space align="center">
-        size: <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-      </Space>
-      <Table :columns="columnsSize" :data-source="dataSourceSize" :bordered="sizeBordered" :size="size" />
-    </Flex>
+    <va-flex vertical>
+      <va-space align="center"> bordered: <va-switch v-model:value="sizeBordered" /> </va-space>
+      <va-space align="center">
+        size: <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+      </va-space>
+      <va-table :columns="columnsSize" :data-source="dataSourceSize" :bordered="sizeBordered" :size="size" />
+    </va-flex>
     <h2 class="mt30 mb10">列对齐方式</h2>
-    <Flex vertical>
-      <Space align="center"> bordered: <Switch v-model:value="alignBordered" /> </Space>
-      <Space align="center">
-        align: <RadioGroup :options="alignOptions" v-model:value="align" button button-style="solid" />
-      </Space>
-      <Table :columns="columnsAlign" :data-source="dataSourceAlign" :bordered="alignBordered" />
-    </Flex>
+    <va-flex vertical>
+      <va-space align="center"> bordered: <va-switch v-model:value="alignBordered" /> </va-space>
+      <va-space align="center">
+        align: <va-radio-group :options="alignOptions" v-model:value="align" button button-style="solid" />
+      </va-space>
+      <va-table :columns="columnsAlign" :data-source="dataSourceAlign" :bordered="alignBordered" />
+    </va-flex>
     <h2 class="mt30 mb10">斑马条纹</h2>
-    <Flex vertical>
-      <Space align="center"> bordered: <Switch v-model:value="stripedBordered" /> </Space>
-      <Table :columns="columnsStriped" :data-source="dataSourcesStriped" striped :bordered="stripedBordered" />
-    </Flex>
+    <va-flex vertical>
+      <va-space align="center"> bordered: <va-switch v-model:value="stripedBordered" /> </va-space>
+      <va-table :columns="columnsStriped" :data-source="dataSourcesStriped" striped :bordered="stripedBordered" />
+    </va-flex>
     <h2 class="mt30 mb10">页头和页脚</h2>
-    <Flex vertical>
-      <Space align="center"> bordered: <Switch v-model:value="headerFooterbordered" /> </Space>
-      <Table :columns="columns" :data-source="dataSource" :bordered="headerFooterbordered">
+    <va-flex vertical>
+      <va-space align="center"> bordered: <va-switch v-model:value="headerFooterbordered" /> </va-space>
+      <va-table :columns="columns" :data-source="dataSource" :bordered="headerFooterbordered">
         <template #header> Header firstData name: {{ dataSource[0].name }} </template>
         <template #bodyCell="{ column, text }">
           <template v-if="column.key === 'name'">
             <a> hello {{ text }} </a>
           </template>
           <template v-else-if="column.key === 'sex'">
-            <Tag v-if="text === 'boy'" color="volcano">{{ text }}</Tag>
-            <Tag v-else-if="text === 'girl'" color="magenta">{{ text }}</Tag>
+            <va-tag v-if="text === 'boy'" color="volcano">{{ text }}</va-tag>
+            <va-tag v-else-if="text === 'girl'" color="magenta">{{ text }}</va-tag>
           </template>
           <template v-else-if="column.key === 'action'">
             <span>
               <a>Invite</a>
-              <Divider vertical />
+              <va-divider vertical />
               <a>Delete</a>
             </span>
           </template>
         </template>
         <template #footer> Footer lastData name: {{ dataSource[dataSource.length - 1].name }} </template>
-      </Table>
-    </Flex>
+      </va-table>
+    </va-flex>
     <h2 class="mt30 mb10">单元格自动省略</h2>
     <p class="mb10">设置 <code>column.ellipsis</code> 可以让单元格内容根据宽度自动省略</p>
-    <Table :columns="columnsEllipsis" :data-source="dataSource">
+    <va-table :columns="columnsEllipsis" :data-source="dataSource">
       <template #bodyCell="{ column, text }">
         <template v-if="column.dataIndex === 'name'">
           <a>{{ text }}</a>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">合并单元格</h2>
     <p class="mb10">
       表头只支持列合并，使用 <code>column</code> 里的 <code>colSpan</code> 进行设置；表格支持行/列合并，使用
       <code>customCell</code> 将单元格属性 <code>colSpan</code> 或 <code>rowSpan</code> 设为
       <code>0</code> 时，设置的表格不会渲染
     </p>
-    <Table :columns="columnsMerge" :data-source="dataSourceMerge" bordered>
+    <va-table :columns="columnsMerge" :data-source="dataSourceMerge" bordered>
       <template #bodyCell="{ column, text }">
         <template v-if="column.dataIndex === 'name'">
           <a href="javascript:;">{{ text }}</a>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">可编辑单元格</h2>
-    <Flex vertical>
-      <Space><Button type="primary" :icon="h(PlusOutlined)" @click="handleCellAdd">新增</Button></Space>
-      <Table :columns="columnsCellEditable" :data-source="dataSourceCellEditable" bordered>
+    <va-flex vertical>
+      <va-space><va-button type="primary" :icon="h(PlusOutlined)" @click="handleCellAdd">新增</va-button></va-space>
+      <va-table :columns="columnsCellEditable" :data-source="dataSourceCellEditable" bordered>
         <template #bodyCell="{ column, text, record }">
           <template v-if="column.dataIndex === 'name'">
             <div class="editable-cell">
-              <Flex v-if="cellEditableData[record.key]" justify="space-between" align="center">
-                <Input v-model:value="cellEditableData[record.key].name" @enter="handleCellSave(record.key)" />
+              <va-flex v-if="cellEditableData[record.key]" justify="space-between" align="center">
+                <va-input v-model:value="cellEditableData[record.key].name" @enter="handleCellSave(record.key)" />
                 <CheckOutlined class="cell-icon-check" @click="handleCellSave(record.key)" />
-              </Flex>
-              <Flex v-else justify="space-between" align="center">
+              </va-flex>
+              <va-flex v-else justify="space-between" align="center">
                 {{ text || ' ' }}
                 <EditOutlined class="cell-icon" @click="handleCellEdit(record.key)" />
-              </Flex>
+              </va-flex>
             </div>
           </template>
           <template v-else-if="column.dataIndex === 'action'">
-            <Popconfirm v-if="dataSourceCellEditable.length" title="Sure to delete?" @ok="handleCellDelete(record.key)">
+            <va-popconfirm
+              v-if="dataSourceCellEditable.length"
+              title="Sure to delete?"
+              @ok="handleCellDelete(record.key)"
+            >
               <a>delete</a>
-            </Popconfirm>
+            </va-popconfirm>
           </template>
         </template>
-      </Table>
-    </Flex>
+      </va-table>
+    </va-flex>
     <h2 class="mt30 mb10">可编辑行</h2>
-    <Table
+    <va-table
       :columns="columnsRowEditable"
       :data-source="dataSourceRowEditable"
       bordered
@@ -1049,7 +1053,7 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
     >
       <template #bodyCell="{ column, text, record }">
         <template v-if="['name', 'address'].includes(column.dataIndex)">
-          <Input
+          <va-input
             v-if="rowEditableData[record.key]"
             v-model:value="rowEditableData[record.key][column.dataIndex]"
             style="margin: -5px 0"
@@ -1059,7 +1063,7 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
           </template>
         </template>
         <template v-else-if="column.dataIndex === 'age'">
-          <InputNumber
+          <va-input-number
             v-if="rowEditableData[record.key]"
             width="100%"
             v-model:value="rowEditableData[record.key][column.dataIndex]"
@@ -1072,20 +1076,20 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
         <template v-else-if="column.dataIndex === 'action'">
           <span v-if="rowEditableData[record.key]">
             <a @click="handleRowSave(record.key)">Save</a>
-            <Divider vertical />
-            <Popconfirm title="Sure to cancel?" @ok="handleRowCancel(record.key)">
+            <va-divider vertical />
+            <va-popconfirm title="Sure to cancel?" @ok="handleRowCancel(record.key)">
               <a>Cancel</a>
-            </Popconfirm>
+            </va-popconfirm>
           </span>
           <span v-else>
             <a @click="handleRowEdit(record.key)">Edit</a>
           </span>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">可展开</h2>
     <p class="mb10">当表格内容较多不能一次性完全展示时</p>
-    <Table
+    <va-table
       :columns="columnsExpandable"
       :data-source="dataSourceExpandable"
       :expand-column-width="100"
@@ -1108,7 +1112,7 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
           <a>Delete</a>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">固定列</h2>
     <p class="mb10"
       >对于列数很多的数据，可以固定前后的列，横向滚动查看其它数据，需要和 <code>scroll.x</code> 配合使用</p
@@ -1117,23 +1121,23 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
       >建议指定 <code>scroll.x</code> 为大于表格宽度的固定值或百分比，且非固定列宽度之和不要超过
       <code>scroll.x</code></p
     >
-    <Table :columns="columnsFixColumn" :data-source="dataSourceFixColumn" :scroll="{ x: 1600 }">
+    <va-table :columns="columnsFixColumn" :data-source="dataSourceFixColumn" :scroll="{ x: 1600 }">
       <template #bodyCell="{ column }">
         <template v-if="column.key === 'action'">
           <a>action</a>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">固定表头</h2>
     <p class="mb10">方便一页内展示大量数据</p>
-    <Table :columns="columnsFixHeader" :data-source="dataSourceFixHeader" :scroll="{ y: 240 }" />
+    <va-table :columns="columnsFixHeader" :data-source="dataSourceFixHeader" :scroll="{ y: 240 }" />
     <h2 class="mt30 mb10">固定头和列</h2>
     <p class="mb10">适合同时展示有大量数据和数据列</p>
     <p class="mb10"
       >建议指定 <code>scroll.x</code> 为大于表格宽度的固定值或百分比，且非固定列宽度之和不要超过
       <code>scroll.x</code></p
     >
-    <Table
+    <va-table
       :columns="columnsFixHeaderAndColumn"
       :data-source="dataSourceFixHeaderAndColumn"
       :scroll="{ x: 1500, y: 300 }"
@@ -1143,10 +1147,10 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
           <a>action</a>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">随页面滚动的固定表头和滚动条</h2>
     <p class="mb10">对于长表格，可以设置跟随页面固定表头和滚动条，方便查看表头和使用滚动条</p>
-    <Table
+    <va-table
       :columns="columnsFixHeaderAndScrollbar"
       :data-source="dataSourceFixHeaderAndScrollbar"
       sticky
@@ -1157,57 +1161,69 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
           <a>action</a>
         </template>
       </template>
-    </Table>
+    </va-table>
     <h2 class="mt30 mb10">表头分组</h2>
     <p class="mb10"><code>columns[n]</code> 可以内嵌 <code>children</code>，以渲染分组表头</p>
-    <Flex vertical>
-      <Space align="center"> bordered: <Switch v-model:value="groupBordered" /> </Space>
-      <Table
+    <va-flex vertical>
+      <va-space align="center"> bordered: <va-switch v-model:value="groupBordered" /> </va-space>
+      <va-table
         :columns="columnsHeaderGroup"
         :data-source="dataSourceHeaderGroup"
         :bordered="groupBordered"
         :scroll="{ x: 1500, y: 240 }"
       />
-    </Flex>
+    </va-flex>
     <h2 class="mt30 mb10">表格排序</h2>
-    <Flex vertical>
-      <Space align="center"> bordered: <Switch v-model:value="sortBordered" /> </Space>
-      <Table :columns="columnsSort" :data-source="dataSourceSort" :bordered="sortBordered" @sortChange="onSortChange" />
-    </Flex>
+    <va-flex vertical>
+      <va-space align="center"> bordered: <va-switch v-model:value="sortBordered" /> </va-space>
+      <va-table
+        :columns="columnsSort"
+        :data-source="dataSourceSort"
+        :bordered="sortBordered"
+        @sortChange="onSortChange"
+      />
+    </va-flex>
     <h2 class="mt30 mb10">可选择</h2>
     <p class="mb10">可通过 <code>rowSelection</code> 属性来自定义选择功能</p>
-    <Flex vertical>
-      <Row :gutter="[24, 12]">
-        <Col :span="6">
-          <Space gap="small" vertical> bordered: <Switch v-model:value="selectionBordered" /> </Space>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
-            columnTitle: <Input v-model:value="rowSelection.columnTitle" placeholder="columnTitle" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Flex gap="small" vertical>
-            columnWidth: <Slider v-model:value="rowSelection.columnWidth" :min="32" :max="120" />
-          </Flex>
-        </Col>
-        <Col :span="6">
-          <Space gap="small" vertical> fixed: <Switch v-model:value="rowSelection.fixed" /> </Space>
-        </Col>
-        <Col :span="6">
-          <Space gap="small" vertical> hideSelectAll: <Switch v-model:value="rowSelection.hideSelectAll" /> </Space>
-        </Col>
-        <Col :span="6">
-          <Space gap="small" vertical>
+    <va-flex vertical>
+      <va-row :gutter="[24, 12]">
+        <va-col :span="6">
+          <va-space gap="small" vertical> bordered: <va-switch v-model:value="selectionBordered" /> </va-space>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
+            columnTitle: <va-input v-model:value="rowSelection.columnTitle" placeholder="columnTitle" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-flex gap="small" vertical>
+            columnWidth: <va-slider v-model:value="rowSelection.columnWidth" :min="32" :max="120" />
+          </va-flex>
+        </va-col>
+        <va-col :span="6">
+          <va-space gap="small" vertical> fixed: <va-switch v-model:value="rowSelection.fixed" /> </va-space>
+        </va-col>
+        <va-col :span="6">
+          <va-space gap="small" vertical>
+            hideSelectAll: <va-switch v-model:value="rowSelection.hideSelectAll" />
+          </va-space>
+        </va-col>
+        <va-col :span="6">
+          <va-space gap="small" vertical>
             type:
-            <RadioGroup :options="selectionTypeOptions" v-model:value="rowSelection.type" button button-style="solid" />
-          </Space>
-        </Col>
-      </Row>
-      <Space>
-        <Button @click="clear">清空</Button>
-      </Space>
-      <Table
+            <va-radio-group
+              :options="selectionTypeOptions"
+              v-model:value="rowSelection.type"
+              button
+              button-style="solid"
+            />
+          </va-space>
+        </va-col>
+      </va-row>
+      <va-space>
+        <va-button @click="clear">清空</va-button>
+      </va-space>
+      <va-table
         :columns="columnsSelection"
         :data-source="dataSourceSelection"
         :row-selection="rowSelection"
@@ -1220,8 +1236,8 @@ function onSortChange(column: TableColumn, currentDataSource: Record<string, any
             <a>{{ text }}</a>
           </template>
         </template>
-      </Table>
-    </Flex>
+      </va-table>
+    </va-flex>
   </div>
 </template>
 <style lang="less" scoped>

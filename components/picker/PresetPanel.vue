@@ -28,12 +28,12 @@ function onPresetLeave() {
 }
 </script>
 <template>
-  <div v-if="presets.length" class="picker-presets">
+  <div v-if="presets.length" class="va-picker-presets">
     <ul>
       <li
         v-for="(preset, index) in presets"
         :key="index"
-        class="picker-presets-item"
+        class="va-picker-presets-item"
         @click="onPresetClick(preset, $event)"
         @mouseenter="onPresetEnter(preset)"
         @mouseleave="onPresetLeave"
@@ -44,8 +44,8 @@ function onPresetLeave() {
     </ul>
   </div>
 </template>
-<style lang="less" scoped>
-.picker-presets {
+<style lang="less">
+.va-picker-presets {
   display: flex;
   flex: none;
   flex-direction: column;
@@ -63,7 +63,7 @@ function onPresetLeave() {
     border-inline-end: 1px solid var(--va-border-split-color);
   }
 }
-.picker-presets-item {
+.va-picker-presets-item {
   padding-block: 1px;
   padding-inline: 8px;
   overflow: hidden;
@@ -74,7 +74,7 @@ function onPresetLeave() {
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.3s;
-  & + .picker-presets-item {
+  & + .va-picker-presets-item {
     margin-top: 8px;
   }
   &:hover {

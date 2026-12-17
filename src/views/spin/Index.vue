@@ -56,149 +56,167 @@ const rotate = ref(false)
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="basicSpinning" /> </Flex>
-      <Spin style="width: 100%" :spinning="basicSpinning">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="basicSpinning" /> </va-flex>
+      <va-spin style="width: 100%" :spinning="basicSpinning">
         <p class="spin-content">
           当 spinning 为 false 时，不显示 loading 状态；当 spinning 为 true 时，显示 loading 效果；如果不设置 tip
           描述文案时，则只有 loading 效果水平垂直居中；如果设置了 tip 描述文案，则 loading 效果和 tip
           描述文案一起水平垂直居中。
         </p>
-      </Spin>
-    </Flex>
+      </va-spin>
+    </va-flex>
     <h2 class="mt30 mb10">八点轮</h2>
     <p class="mb10"><code>indicator</code> 取值 <code>dot-wheel</code></p>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="dotWheelSpinning" /> </Flex>
-      <Spin style="width: 100%" :spinning="dotWheelSpinning" indicator="dot-wheel">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="dotWheelSpinning" /> </va-flex>
+      <va-spin style="width: 100%" :spinning="dotWheelSpinning" indicator="dot-wheel">
         <p class="spin-content">
           当 spinning 为 false 时，不显示 loading 状态；当 spinning 为 true 时，显示 loading 效果；如果不设置 tip
           描述文案时，则只有 loading 效果水平垂直居中；如果设置了 tip 描述文案，则 loading 效果和 tip
           描述文案一起水平垂直居中。
         </p>
-      </Spin>
-    </Flex>
+      </va-spin>
+    </va-flex>
     <h2 class="mt30 mb10">八线轮</h2>
     <p class="mb10"><code>indicator</code> 取值 <code>line-wheel</code></p>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="lineWheelSpinning" /> </Flex>
-      <Spin style="width: 100%" :spinning="lineWheelSpinning" indicator="line-wheel">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="lineWheelSpinning" /> </va-flex>
+      <va-spin style="width: 100%" :spinning="lineWheelSpinning" indicator="line-wheel">
         <p class="spin-content">
           当 spinning 为 false 时，不显示 loading 状态；当 spinning 为 true 时，显示 loading 效果；如果不设置 tip
           描述文案时，则只有 loading 效果水平垂直居中；如果设置了 tip 描述文案，则 loading 效果和 tip
           描述文案一起水平垂直居中。
         </p>
-      </Spin>
-    </Flex>
+      </va-spin>
+    </va-flex>
     <h2 class="mt30 mb10">圆环</h2>
     <p class="mb10"><code>indicator</code> 取值 <code>ring-circle</code></p>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="ringCircleSpinning" /> </Flex>
-      <Spin style="width: 100%" :spinning="ringCircleSpinning" indicator="ring-circle">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="ringCircleSpinning" /> </va-flex>
+      <va-spin style="width: 100%" :spinning="ringCircleSpinning" indicator="ring-circle">
         <p class="spin-content">
           当 spinning 为 false 时，不显示 loading 状态；当 spinning 为 true 时，显示 loading 效果；如果不设置 tip
           描述文案时，则只有 loading 效果水平垂直居中；如果设置了 tip 描述文案，则 loading 效果和 tip
           描述文案一起水平垂直居中。
         </p>
-      </Spin>
-    </Flex>
+      </va-spin>
+    </va-flex>
     <h2 class="mt30 mb10">圆环轨道</h2>
     <p class="mb10"><code>indicator</code> 取值 <code>ring-rail</code></p>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="ringRailSpinning" /> </Flex>
-      <Spin style="width: 100%" :spinning="ringRailSpinning" indicator="ring-rail">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="ringRailSpinning" /> </va-flex>
+      <va-spin style="width: 100%" :spinning="ringRailSpinning" indicator="ring-rail">
         <p class="spin-content">
           当 spinning 为 false 时，不显示 loading 状态；当 spinning 为 true 时，显示 loading 效果；如果不设置 tip
           描述文案时，则只有 loading 效果水平垂直居中；如果设置了 tip 描述文案，则 loading 效果和 tip
           描述文案一起水平垂直居中。
         </p>
-      </Spin>
-    </Flex>
+      </va-spin>
+    </va-flex>
     <h2 class="mt30 mb10">动态圆环</h2>
     <p class="mb10"><code>indicator</code> 取值 <code>dynamic-circle</code></p>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="dynamicCircleSpinning" /> </Flex>
-      <Spin style="width: 100%" :spinning="dynamicCircleSpinning" indicator="dynamic-circle">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="dynamicCircleSpinning" /> </va-flex>
+      <va-spin style="width: 100%" :spinning="dynamicCircleSpinning" indicator="dynamic-circle">
         <p class="spin-content">
           当 spinning 为 false 时，不显示 loading 状态；当 spinning 为 true 时，显示 loading 效果；如果不设置 tip
           描述文案时，则只有 loading 效果水平垂直居中；如果设置了 tip 描述文案，则 loading 效果和 tip
           描述文案一起水平垂直居中。
         </p>
-      </Spin>
-    </Flex>
+      </va-spin>
+    </va-flex>
     <h2 class="mt30 mb10">翻转双环</h2>
     <p class="mb10"><code>indicator</code> 取值 <code>magic-ring</code></p>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="magicRingSpinning" /> </Flex>
-      <Spin style="width: 100%" :spinning="magicRingSpinning" indicator="magic-ring">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="magicRingSpinning" /> </va-flex>
+      <va-spin style="width: 100%" :spinning="magicRingSpinning" indicator="magic-ring">
         <p class="spin-content">
           当 spinning 为 false 时，不显示 loading 状态；当 spinning 为 true 时，显示 loading 效果；如果不设置 tip
           描述文案时，则只有 loading 效果水平垂直居中；如果设置了 tip 描述文案，则 loading 效果和 tip
           描述文案一起水平垂直居中。
         </p>
-      </Spin>
-    </Flex>
+      </va-spin>
+    </va-flex>
     <h2 class="mt30 mb10">各种大小</h2>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="sizeSpinning" /> </Flex>
-      <Space vertical>
-        <Space>
-          <Spin class="spin-size" :spinning="sizeSpinning" size="small" />
-          <Spin class="spin-size" :spinning="sizeSpinning" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="large" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="dot-wheel" />
-          <Spin class="spin-size" :spinning="sizeSpinning" indicator="dot-wheel" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="dot-wheel" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="line-wheel" />
-          <Spin class="spin-size" :spinning="sizeSpinning" indicator="line-wheel" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="line-wheel" />
-        </Space>
-        <Space>
-          <Spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="ring-circle" />
-          <Spin class="spin-size" :spinning="sizeSpinning" indicator="ring-circle" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="ring-circle" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="ring-rail" />
-          <Spin class="spin-size" :spinning="sizeSpinning" indicator="ring-rail" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="ring-rail" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="dynamic-circle" />
-          <Spin class="spin-size" :spinning="sizeSpinning" indicator="dynamic-circle" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="dynamic-circle" />
-        </Space>
-        <Space>
-          <Spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="magic-ring" />
-          <Spin class="spin-size" :spinning="sizeSpinning" indicator="magic-ring" />
-          <Spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="magic-ring" />
-        </Space>
-      </Space>
-    </Flex>
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="sizeSpinning" /> </va-flex>
+      <va-space vertical>
+        <va-space>
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="small" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="large" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="dot-wheel" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" indicator="dot-wheel" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="dot-wheel" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="line-wheel" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" indicator="line-wheel" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="line-wheel" />
+        </va-space>
+        <va-space>
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="ring-circle" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" indicator="ring-circle" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="ring-circle" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="ring-rail" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" indicator="ring-rail" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="ring-rail" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="dynamic-circle" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" indicator="dynamic-circle" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="dynamic-circle" />
+        </va-space>
+        <va-space>
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="small" indicator="magic-ring" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" indicator="magic-ring" />
+          <va-spin class="spin-size" :spinning="sizeSpinning" size="large" indicator="magic-ring" />
+        </va-space>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">自定义描述文案</h2>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="tipSpinning" /> </Flex>
-      <Space vertical>
-        <RadioGroup :options="sizeOptions" v-model:value="tipSize" button button-style="solid" />
-        <Space>
-          <Spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" />
-          <Spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="dot-wheel" />
-          <Spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="line-wheel" />
-          <Spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="ring-circle" />
-          <Spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="ring-rail" />
-          <Spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="dynamic-circle" />
-          <Spin class="spin-item" :size="tipSize" :spinning="tipSpinning" indicator="magic-ring">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="tipSpinning" /> </va-flex>
+      <va-space vertical>
+        <va-radio-group :options="sizeOptions" v-model:value="tipSize" button button-style="solid" />
+        <va-space>
+          <va-spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" />
+          <va-spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="dot-wheel" />
+          <va-spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="line-wheel" />
+          <va-spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="ring-circle" />
+          <va-spin class="spin-item" :size="tipSize" tip="加载中..." :spinning="tipSpinning" indicator="ring-rail" />
+          <va-spin
+            class="spin-item"
+            :size="tipSize"
+            tip="加载中..."
+            :spinning="tipSpinning"
+            indicator="dynamic-circle"
+          />
+          <va-spin class="spin-item" :size="tipSize" :spinning="tipSpinning" indicator="magic-ring">
             <template #tip>加载中...</template>
-          </Spin>
-        </Space>
-      </Space>
-    </Flex>
+          </va-spin>
+        </va-space>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">自定义样式</h2>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="colorSpinning" /> </Flex>
-      <Space vertical>
-        <RadioGroup :options="sizeOptions" v-model:value="colorSize" button button-style="solid" />
-        <Space>
-          <Spin class="spin-item" :size="colorSize" color="#fadb14" :spinning="colorSpinning" />
-          <Spin class="spin-item" :size="colorSize" color="#fadb14" :spinning="colorSpinning" indicator="dot-wheel" />
-          <Spin class="spin-item" :size="colorSize" color="#fadb14" :spinning="colorSpinning" indicator="line-wheel" />
-          <Spin
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="colorSpinning" /> </va-flex>
+      <va-space vertical>
+        <va-radio-group :options="sizeOptions" v-model:value="colorSize" button button-style="solid" />
+        <va-space>
+          <va-spin class="spin-item" :size="colorSize" color="#fadb14" :spinning="colorSpinning" />
+          <va-spin
+            class="spin-item"
+            :size="colorSize"
+            color="#fadb14"
+            :spinning="colorSpinning"
+            indicator="dot-wheel"
+          />
+          <va-spin
+            class="spin-item"
+            :size="colorSize"
+            color="#fadb14"
+            :spinning="colorSpinning"
+            indicator="line-wheel"
+          />
+          <va-spin
             class="spin-item"
             :size="colorSize"
             color="#fadb14"
@@ -206,7 +224,7 @@ const rotate = ref(false)
             :spin-circle-percent="50"
             indicator="ring-circle"
           />
-          <Spin
+          <va-spin
             class="spin-item"
             :size="colorSize"
             color="#fadb14"
@@ -215,14 +233,14 @@ const rotate = ref(false)
             :spinning="colorSpinning"
             indicator="ring-rail"
           />
-          <Spin
+          <va-spin
             class="spin-item"
             :size="colorSize"
             color="#fadb14"
             :spinning="colorSpinning"
             indicator="dynamic-circle"
           />
-          <Spin
+          <va-spin
             class="spin-item"
             :size="colorSize"
             color="#fadb14"
@@ -230,61 +248,61 @@ const rotate = ref(false)
             :spinning="colorSpinning"
             indicator="magic-ring"
           />
-        </Space>
-      </Space>
-    </Flex>
+        </va-space>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">延迟显示</h2>
     <p class="mb10">打开开关后，加载效果需等 <code>delay</code> 时长才出现，从而避免请求过快时闪烁</p>
-    <Flex vertical>
-      <Flex align="center"> loading state:<Switch v-model:value="delaySpinning" /> </Flex>
-      <Flex align="center"> delay:<InputNumber v-model:value="delay" :min="0" /> ms </Flex>
-      <Spin style="width: 100%" :spinning="delaySpinning" :delay="delay" tip="加载中...">
+    <va-flex vertical>
+      <va-flex align="center"> loading state:<va-switch v-model:value="delaySpinning" /> </va-flex>
+      <va-flex align="center"> delay:<va-input-number v-model:value="delay" :min="0" /> ms </va-flex>
+      <va-spin style="width: 100%" :spinning="delaySpinning" :delay="delay" tip="加载中...">
         <p class="spin-content spin-content-fixed">
           请求进行中时，此区域会变淡且不可交互；若在这段时间内请求已经结束（再次关闭开关），加载效果不会出现。
         </p>
-      </Spin>
-    </Flex>
+      </va-spin>
+    </va-flex>
     <h2 class="mt30 mb10">自定义指示符</h2>
     <p class="mb10">
       通过 <code>indicator</code> 传入 <code>VNode</code> 或渲染函数，或用 <code>#indicator</code> 插槽，替换内置指示符
     </p>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="indicatorSpinning" /> </Flex>
-      <Space>
-        <Spin class="spin-item" :spinning="indicatorSpinning" :indicator="customIndicatorVNode" />
-        <Spin class="spin-item" :spinning="indicatorSpinning" :indicator="customIndicatorFn" />
-        <Spin class="spin-item" :spinning="indicatorSpinning">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="indicatorSpinning" /> </va-flex>
+      <va-space>
+        <va-spin class="spin-item" :spinning="indicatorSpinning" :indicator="customIndicatorVNode" />
+        <va-spin class="spin-item" :spinning="indicatorSpinning" :indicator="customIndicatorFn" />
+        <va-spin class="spin-item" :spinning="indicatorSpinning">
           <template #indicator>
             <LoadingOutlined spin style="font-size: 24px; color: var(--va-warning-color)" />
           </template>
-        </Spin>
-      </Space>
-    </Flex>
+        </va-spin>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">宽度贴合内容</h2>
     <p class="mb10">
       内容比父容器窄时，<code>fitContent</code> 让遮罩与加载效果一起按内容宽度居中；不开启时二者以父容器为基准
     </p>
-    <Flex vertical>
-      <Flex align="center"> Loading state:<Switch v-model:value="fitContentSpinning" /> </Flex>
-      <Space vertical width="100%" align="stretch">
-        <Flex vertical gap="small">
+    <va-flex vertical>
+      <va-flex align="center"> Loading state:<va-switch v-model:value="fitContentSpinning" /> </va-flex>
+      <va-space vertical width="100%" align="stretch">
+        <va-flex vertical gap="small">
           <span class="spin-parent-label">不开启：遮罩与加载效果以父容器为基准</span>
           <div class="spin-parent">
-            <Spin :spinning="fitContentSpinning">
+            <va-spin :spinning="fitContentSpinning">
               <p class="spin-content spin-content-narrow">内容盒宽度固定为 600px</p>
-            </Spin>
+            </va-spin>
           </div>
-        </Flex>
-        <Flex vertical gap="small">
+        </va-flex>
+        <va-flex vertical gap="small">
           <span class="spin-parent-label">开启 <code>fitContent</code>：遮罩与加载效果随 600px 内容盒居中</span>
           <div class="spin-parent">
-            <Spin fit-content :spinning="fitContentSpinning">
+            <va-spin fit-content :spinning="fitContentSpinning">
               <p class="spin-content spin-content-narrow">内容盒宽度固定为 600px</p>
-            </Spin>
+            </va-spin>
           </div>
-        </Flex>
-      </Space>
-    </Flex>
+        </va-flex>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">动画速度、环宽与配色</h2>
     <p class="mb10">
       通过 <code>speed</code> 调节动画周期（值越小越快），<code>spinCircleWidth</code> 调节
@@ -293,15 +311,17 @@ const rotate = ref(false)
       <code>color</code> 的浅一档）；开启 <code>rotate</code> 后，<code>dot-wheel</code> /
       <code>line-wheel</code> 出现时会整体旋转一圈
     </p>
-    <Space vertical>
-      <Flex align="center"> loading state:<Switch v-model:value="rotateSpinning" /> </Flex>
-      <Flex align="center"> speed:<InputNumber v-model:value="speed" :min="1" :step="100" /> ms </Flex>
-      <Flex align="center"> spinCircleWidth:<InputNumber v-model:value="circleWidth" :min="6" :max="26" /> % </Flex>
-      <Flex align="center"> color:<ColorPicker :width="200" v-model:value="color" /> </Flex>
-      <Flex align="center"> magicRingColor:<ColorPicker :width="200" v-model:value="ringColor" /> </Flex>
-      <Flex align="center"> rotate:<Switch v-model:value="rotate" /> </Flex>
-      <Space>
-        <Spin
+    <va-space vertical>
+      <va-flex align="center"> loading state:<va-switch v-model:value="rotateSpinning" /> </va-flex>
+      <va-flex align="center"> speed:<va-input-number v-model:value="speed" :min="1" :step="100" /> ms </va-flex>
+      <va-flex align="center">
+        spinCircleWidth:<va-input-number v-model:value="circleWidth" :min="6" :max="26" /> %
+      </va-flex>
+      <va-flex align="center"> color:<va-color-picker :width="200" v-model:value="color" /> </va-flex>
+      <va-flex align="center"> magicRingColor:<va-color-picker :width="200" v-model:value="ringColor" /> </va-flex>
+      <va-flex align="center"> rotate:<va-switch v-model:value="rotate" /> </va-flex>
+      <va-space>
+        <va-spin
           class="spin-item"
           :spinning="rotateSpinning"
           :speed="speed"
@@ -309,7 +329,7 @@ const rotate = ref(false)
           :rotate="rotate"
           indicator="dot-wheel"
         />
-        <Spin
+        <va-spin
           class="spin-item"
           :spinning="rotateSpinning"
           :speed="speed"
@@ -317,7 +337,7 @@ const rotate = ref(false)
           :rotate="rotate"
           indicator="line-wheel"
         />
-        <Spin
+        <va-spin
           class="spin-item"
           :spinning="rotateSpinning"
           :speed="speed"
@@ -326,8 +346,8 @@ const rotate = ref(false)
           :spin-circle-width="circleWidth"
           indicator="magic-ring"
         />
-      </Space>
-    </Space>
+      </va-space>
+    </va-space>
   </div>
 </template>
 <style lang="less" scoped>
@@ -364,7 +384,7 @@ const rotate = ref(false)
 }
 /* 叠加组件根类名提高特异性：组件根节点为 width / height 100%，同特异性下会随样式注入顺序反转， */
 /* 提高一级即可稳定覆盖，无需 !important */
-div.spin-wrap.spin-item {
+div.va-spin-wrap.spin-item {
   width: 100px;
   height: 100px;
 }

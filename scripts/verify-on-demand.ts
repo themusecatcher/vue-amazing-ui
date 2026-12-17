@@ -38,17 +38,17 @@ const failures: string[] = []
 /** canary：按需引入后，消费方产物 CSS 中必须命中的选择器 */
 const CANARIES = [
   {
-    pattern: /\.tooltip-card-container\s+\.tooltip-arrow/,
-    label: 'Tooltip 全局面板壳 / 箭头（同一 SFC 的第二个 <style> 块）'
+    pattern: /\.va-tooltip-card-container\s+\.va-tooltip-arrow/,
+    label: 'Tooltip 面板壳 / 箭头'
   },
   { pattern: /\.va-popup-arrow/, label: 'Popup 作用域样式（Tooltip 的依赖组件）' },
-  { pattern: /\.select-panel/, label: 'Select 自身样式' },
-  { pattern: /\.datepicker-panel-container/, label: 'DatePicker 自身样式（含内联的 picker 内核面板样式）' },
-  { pattern: /\.timepicker-panel-container/, label: 'TimePicker 自身样式（含内联的 picker 内核面板样式）' },
+  { pattern: /\.va-select-panel-container/, label: 'Select 自身样式' },
+  { pattern: /\.va-datepicker-panel-container/, label: 'DatePicker 自身样式（含内联的 picker 内核面板样式）' },
+  { pattern: /\.va-timepicker-panel-container/, label: 'TimePicker 自身样式（含内联的 picker 内核面板样式）' },
   { pattern: /\.swiper/, label: '第三方样式 swiper（vendor-styles）' },
-  { pattern: /\.tag-wrap/, label: "手动裸目录引入的 Tag 样式（单段目录：import 'vue-amazing-ui/es/tag/style'）" },
+  { pattern: /\.va-tag-wrap/, label: "手动裸目录引入的 Tag 样式（单段目录：import 'vue-amazing-ui/es/tag/style'）" },
   {
-    pattern: /\.grid-row-wrap/,
+    pattern: /\.va-grid-row-wrap/,
     label: "手动裸目录引入的 Row 样式（嵌套目录：import 'vue-amazing-ui/es/grid/row/style'）"
   }
 ]
@@ -83,13 +83,13 @@ export default defineConfig({
 // 故该 canary 命中即证明「入口替消费方注入了依赖组件样式」
 const CONSUMER_APP = `<template>
   <div class="page">
-    <Tooltip tooltip="按需引入的箭头">
+    <va-tooltip tooltip="按需引入的箭头">
       <button>hover me</button>
-    </Tooltip>
-    <Select :options="[{ label: 'apple', value: 1 }]" :model-value="1" />
-    <Swiper />
-    <DatePicker />
-    <TimePicker />
+    </va-tooltip>
+    <va-select :options="[{ label: 'apple', value: 1 }]" :model-value="1" />
+    <va-swiper />
+    <va-date-picker />
+    <va-time-picker />
   </div>
 </template>
 `

@@ -122,7 +122,7 @@ onMounted(() => {
   const element = lazyWrapRef.value
   if (!element) return
   lazyObserver = new MutationObserver(() => {
-    lazyRenderCount.value = element.querySelectorAll('.waterfall-image').length
+    lazyRenderCount.value = element.querySelectorAll('.va-waterfall-image').length
   })
   lazyObserver.observe(element, { childList: true, subtree: true })
 })
@@ -134,34 +134,34 @@ onBeforeUnmount(() => {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Waterfall :images="images" />
+    <va-waterfall :images="images" />
     <h2 class="mt30 mb10">响应式列数</h2>
-    <Waterfall :images="images" :column-count="{ xs: 1, sm: 2, md: 3, lg: 4 }" />
+    <va-waterfall :images="images" :column-count="{ xs: 1, sm: 2, md: 3, lg: 4 }" />
     <h2 class="mt30 mb10">间隙</h2>
-    <Waterfall :images="images" :gap="[40, 8]" />
+    <va-waterfall :images="images" :gap="[40, 8]" />
     <h2 class="mt30 mb10">点击事件</h2>
     <p class="mb10">
       <code>click</code> 回调会拿到当前图片与下标；图片带 <code>link</code> 时同样先派发事件，可在回调中
       <code>preventDefault()</code> 拦截跳转（下方示例即如此）。未设 <code>link</code> 的格子不进入
       <code>Tab</code> 序列，<code>click</code> 也就没有键盘等价路径（需要键盘可达时请为图片提供 <code>link</code>）
     </p>
-    <Alert class="mb10" type="info" show-icon :message="clickMessage" :description="clickDescription" />
-    <Waterfall :images="images" @click="handleClick" />
+    <va-alert class="mb10" type="info" show-icon :message="clickMessage" :description="clickDescription" />
+    <va-waterfall :images="images" @click="handleClick" />
     <h2 class="mt30 mb10">动态增删</h2>
-    <Space>
-      <Button @click="appendImages">追加 5 张</Button>
-      <Button @click="removeFirstImage">删除首张</Button>
-      <Button @click="clearImages">清空</Button>
-    </Space>
-    <Waterfall :images="dynamicImages" class="mt20" />
+    <va-space>
+      <va-button @click="appendImages">追加 5 张</va-button>
+      <va-button @click="removeFirstImage">删除首张</va-button>
+      <va-button @click="clearImages">清空</va-button>
+    </va-space>
+    <va-waterfall :images="dynamicImages" class="mt20" />
     <h2 class="mt30 mb10">加载占位</h2>
     <p class="mb10">
       为图片提供
       <code>aspectRatio</code
       >（宽高比）后无需等待尺寸测量即可生成占位框，图片加载完成前显示骨架；加载失败时保留位置并显示失败图标。网络较快时骨架一闪而过，可点击「重新加载」或限速网络观察。
     </p>
-    <Button class="mb20" @click="reloadPlaceholder">重新加载</Button>
-    <Waterfall :images="placeholderImages" />
+    <va-button class="mb20" @click="reloadPlaceholder">重新加载</va-button>
+    <va-waterfall :images="placeholderImages" />
     <h2 class="mt30 mb10">按需渲染</h2>
     <p class="mb10">
       开启 <code>lazy</code> 后只渲染可视区下方约一屏的内容，滚动接近底部时按批追加；右上角计数随追加实时更新，全部
@@ -169,49 +169,49 @@ onBeforeUnmount(() => {
     </p>
     <div ref="lazyWrapRef">
       <div style="position: sticky; top: 8px; z-index: 2; text-align: right">
-        <Tag :color="lazyRenderCount === lazyImages.length ? 'success' : 'processing'">
+        <va-tag :color="lazyRenderCount === lazyImages.length ? 'success' : 'processing'">
           已渲染 {{ lazyRenderCount }} / {{ lazyImages.length }} 张
-        </Tag>
+        </va-tag>
       </div>
-      <Waterfall :images="lazyImages" :lazy="true" :column-count="4" />
+      <va-waterfall :images="lazyImages" :lazy="true" :column-count="4" />
     </div>
     <h2 class="mt30 mb10">瀑布流配置器</h2>
-    <Row :gutter="24">
-      <Col :span="6">
-        <Flex vertical>
+    <va-row :gutter="24">
+      <va-col :span="6">
+        <va-flex vertical>
           columnCount:
-          <Slider :min="1" :max="6" v-model:value="state.columnCount" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex vertical>
+          <va-slider :min="1" :max="6" v-model:value="state.columnCount" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex vertical>
           gap: 水平 / 垂直
-          <Flex gap="small">
-            <InputNumber v-model:value="state.horizontalGap" :min="0" :max="100" placeholder="水平" />
-            <InputNumber v-model:value="state.verticalGap" :min="0" :max="100" placeholder="垂直" />
-          </Flex>
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex vertical>
+          <va-flex gap="small">
+            <va-input-number v-model:value="state.horizontalGap" :min="0" :max="100" placeholder="水平" />
+            <va-input-number v-model:value="state.verticalGap" :min="0" :max="100" placeholder="垂直" />
+          </va-flex>
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex vertical>
           width:
-          <Slider :min="20" :max="100" :format-tooltip="formatPercent" v-model:value="state.width" />
-        </Flex>
-      </Col>
-      <Col :span="6">
-        <Flex vertical>
+          <va-slider :min="20" :max="100" :format-tooltip="formatPercent" v-model:value="state.width" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6">
+        <va-flex vertical>
           borderRadius:
-          <Slider :min="0" :max="100" :format-tooltip="formatPixel" v-model:value="state.borderRadius" />
-        </Flex>
-      </Col>
-      <Col :span="6" class="mt20">
-        <Flex vertical>
+          <va-slider :min="0" :max="100" :format-tooltip="formatPixel" v-model:value="state.borderRadius" />
+        </va-flex>
+      </va-col>
+      <va-col :span="6" class="mt20">
+        <va-flex vertical>
           bgColor:
-          <ColorPicker v-model:value="state.bgColor" />
-        </Flex>
-      </Col>
-    </Row>
-    <Waterfall
+          <va-color-picker v-model:value="state.bgColor" />
+        </va-flex>
+      </va-col>
+    </va-row>
+    <va-waterfall
       class="mt30"
       :images="images"
       :column-count="state.columnCount"

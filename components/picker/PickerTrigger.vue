@@ -194,31 +194,31 @@ defineExpose({ focus, blur })
 <template>
   <div
     ref="triggerRef"
-    class="picker-trigger"
+    class="va-picker-trigger"
     :class="{
-      'picker-trigger-small': size === 'small',
-      'picker-trigger-large': size === 'large',
-      'picker-trigger-focused': open || focused,
-      'picker-trigger-disabled': disabled,
-      'picker-trigger-borderless': !bordered,
-      'picker-trigger-status-error': status === 'error',
-      'picker-trigger-status-warning': status === 'warning'
+      'va-picker-trigger-small': size === 'small',
+      'va-picker-trigger-large': size === 'large',
+      'va-picker-trigger-focused': open || focused,
+      'va-picker-trigger-disabled': disabled,
+      'va-picker-trigger-borderless': !bordered,
+      'va-picker-trigger-status-error': status === 'error',
+      'va-picker-trigger-status-warning': status === 'warning'
     }"
     @click="onTriggerClick"
   >
-    <div class="picker-trigger-input" :class="{ 'picker-trigger-input-placeholder': !range && preview }">
+    <div class="va-picker-trigger-input" :class="{ 'va-picker-trigger-input-placeholder': !range && preview }">
       <template v-if="range">
         <span
           ref="startItemRef"
-          class="picker-trigger-range-item"
+          class="va-picker-trigger-range-item"
           :class="{
-            'picker-trigger-range-item-active': activeIndex === 0,
-            'picker-trigger-input-placeholder': previewIndex === 0
+            'va-picker-trigger-range-item-active': activeIndex === 0,
+            'va-picker-trigger-input-placeholder': previewIndex === 0
           }"
         >
           <input
             ref="inputRef"
-            class="picker-trigger-input-inner"
+            class="va-picker-trigger-input-inner"
             :value="inputTexts[0]"
             :size="inputSize"
             :placeholder="placeholders?.[0] ?? ''"
@@ -230,20 +230,20 @@ defineExpose({ focus, blur })
             @keydown.enter="onTextSubmit('enter', 0)"
           />
         </span>
-        <span ref="separatorRef" class="picker-trigger-range-separator">
+        <span ref="separatorRef" class="va-picker-trigger-range-separator">
           <slot name="separator" />
         </span>
         <span
           ref="endItemRef"
-          class="picker-trigger-range-item"
+          class="va-picker-trigger-range-item"
           :class="{
-            'picker-trigger-range-item-active': activeIndex === 1,
-            'picker-trigger-input-placeholder': previewIndex === 1
+            'va-picker-trigger-range-item-active': activeIndex === 1,
+            'va-picker-trigger-input-placeholder': previewIndex === 1
           }"
         >
           <input
             ref="endInputRef"
-            class="picker-trigger-input-inner"
+            class="va-picker-trigger-input-inner"
             :value="inputTexts[1]"
             :size="inputSize"
             :placeholder="placeholders?.[1] ?? ''"
@@ -259,7 +259,7 @@ defineExpose({ focus, blur })
       <input
         v-else
         ref="inputRef"
-        class="picker-trigger-input-inner"
+        class="va-picker-trigger-input-inner"
         :value="inputText"
         :size="inputSize"
         :placeholder="placeholder"
@@ -270,21 +270,21 @@ defineExpose({ focus, blur })
         @blur="onBlur"
         @keydown.enter="onTextSubmit('enter')"
       />
-      <span class="picker-trigger-suffix">
+      <span class="va-picker-trigger-suffix">
         <slot name="suffix">
           <component :is="suffixIcon" v-if="suffixIcon" />
           <PickerIcon v-else :name="icon" />
         </slot>
       </span>
-      <span v-if="showClear" class="picker-trigger-clear" role="button" aria-label="清除" @click="onClear">
+      <span v-if="showClear" class="va-picker-trigger-clear" role="button" aria-label="清除" @click="onClear">
         <PickerIcon name="close-circle" />
       </span>
     </div>
-    <span v-if="range" class="picker-trigger-range-active-bar" :style="activeBarStyle" />
+    <span v-if="range" class="va-picker-trigger-range-active-bar" :style="activeBarStyle" />
   </div>
 </template>
-<style lang="less" scoped>
-.picker-trigger {
+<style lang="less">
+.va-picker-trigger {
   position: relative;
   display: inline-flex;
   box-sizing: border-box;
@@ -302,62 +302,62 @@ defineExpose({ focus, blur })
   &:hover {
     border-color: var(--picker-primary-color-hover, var(--va-primary-color-hover));
   }
-  &.picker-trigger-focused {
+  &.va-picker-trigger-focused {
     border-color: var(--picker-primary-color, var(--va-primary-color));
     box-shadow: 0 0 0 2px var(--picker-primary-shadow-color, var(--va-primary-bg-color));
   }
-  &.picker-trigger-disabled {
+  &.va-picker-trigger-disabled {
     background: var(--va-fill-color-1);
     cursor: not-allowed;
     &:hover {
       border-color: var(--va-border-color);
     }
-    .picker-trigger-input-inner,
-    .picker-trigger-suffix {
+    .va-picker-trigger-input-inner,
+    .va-picker-trigger-suffix {
       color: var(--va-text-color-disabled);
       cursor: not-allowed;
     }
   }
-  .picker-trigger-input-inner:disabled {
+  .va-picker-trigger-input-inner:disabled {
     cursor: not-allowed;
   }
-  &.picker-trigger-borderless {
+  &.va-picker-trigger-borderless {
     background: transparent;
     border-color: transparent;
     box-shadow: none;
   }
-  &.picker-trigger-status-error {
+  &.va-picker-trigger-status-error {
     border-color: var(--va-error-color);
     &:hover {
       border-color: var(--va-error-color);
     }
-    &.picker-trigger-focused {
+    &.va-picker-trigger-focused {
       border-color: var(--va-error-color);
       box-shadow: 0 0 0 2px var(--va-error-bg-color);
     }
-    .picker-trigger-range-active-bar {
+    .va-picker-trigger-range-active-bar {
       background: var(--va-error-color);
     }
   }
-  &.picker-trigger-status-warning {
+  &.va-picker-trigger-status-warning {
     border-color: var(--va-warning-color);
     &:hover {
       border-color: var(--va-warning-color);
     }
-    &.picker-trigger-focused {
+    &.va-picker-trigger-focused {
       border-color: var(--va-warning-color);
       box-shadow: 0 0 0 2px var(--va-warning-bg-color);
     }
-    .picker-trigger-range-active-bar {
+    .va-picker-trigger-range-active-bar {
       background: var(--va-warning-color);
     }
   }
-  .picker-trigger-input {
+  .va-picker-trigger-input {
     position: relative;
     display: inline-flex;
     align-items: center;
     width: 100%;
-    .picker-trigger-input-inner {
+    .va-picker-trigger-input-inner {
       flex: auto;
       min-width: 1px;
       height: auto;
@@ -379,18 +379,18 @@ defineExpose({ focus, blur })
       }
     }
   }
-  .picker-trigger-input-placeholder .picker-trigger-input-inner {
+  .va-picker-trigger-input-placeholder .va-picker-trigger-input-inner {
     color: var(--va-text-color-disabled);
   }
-  .picker-trigger-range-item {
+  .va-picker-trigger-range-item {
     display: inline-flex;
     flex: auto;
     min-width: 0;
-    .picker-trigger-input-inner {
+    .va-picker-trigger-input-inner {
       width: 100%;
     }
   }
-  .picker-trigger-range-separator {
+  .va-picker-trigger-range-separator {
     display: flex;
     flex: none;
     align-items: center;
@@ -400,7 +400,7 @@ defineExpose({ focus, blur })
     line-height: 1;
     transition: all 0.2s;
   }
-  .picker-trigger-range-active-bar {
+  .va-picker-trigger-range-active-bar {
     position: absolute;
     bottom: -1px;
     height: 2px;
@@ -412,10 +412,10 @@ defineExpose({ focus, blur })
       opacity 0.2s;
     pointer-events: none;
   }
-  &.picker-trigger-focused .picker-trigger-range-active-bar {
+  &.va-picker-trigger-focused .va-picker-trigger-range-active-bar {
     opacity: 1;
   }
-  .picker-trigger-clear {
+  .va-picker-trigger-clear {
     position: absolute;
     top: 50%;
     right: 0;
@@ -433,10 +433,10 @@ defineExpose({ focus, blur })
       color: var(--va-text-color-3);
     }
   }
-  &:hover .picker-trigger-clear {
+  &:hover .va-picker-trigger-clear {
     opacity: 1;
   }
-  .picker-trigger-suffix {
+  .va-picker-trigger-suffix {
     display: flex;
     flex: none;
     align-self: center;
@@ -446,12 +446,12 @@ defineExpose({ focus, blur })
     pointer-events: none;
   }
 }
-.picker-trigger-small {
+.va-picker-trigger-small {
   padding: 0 7px;
 }
-.picker-trigger-large {
+.va-picker-trigger-large {
   padding: 6.5px 11px;
-  .picker-trigger-input .picker-trigger-input-inner {
+  .va-picker-trigger-input .va-picker-trigger-input-inner {
     font-size: 16px;
   }
 }

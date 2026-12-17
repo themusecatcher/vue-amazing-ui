@@ -35,24 +35,26 @@ async function flush(): Promise<void> {
 
 /** 触发器回填文本 */
 function triggerText(): string {
-  return wrapper?.find('.cascader-item').text().trim() ?? ''
+  return wrapper?.find('.va-cascader-item').text().trim() ?? ''
 }
 
 /** 当前面板中的列 */
 function menus(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>('.cascader-menu')]
+  return [...document.querySelectorAll<HTMLElement>('.va-cascader-menu')]
 }
 
 /** 当前高亮（激活）选项文本 */
 function activeTexts(): string[] {
-  return [...document.querySelectorAll<HTMLElement>('.option-active')].map((el) => el.textContent?.trim() ?? '')
+  return [...document.querySelectorAll<HTMLElement>('.va-cascader-option-active')].map(
+    (el) => el.textContent?.trim() ?? ''
+  )
 }
 
 /** 各列选项文本 */
 function columnTexts(columnIndex: number): string[] {
   const menu = menus()[columnIndex]
   if (!menu) return []
-  return [...menu.querySelectorAll('.cascader-option')].map((el) => el.textContent?.trim() ?? '')
+  return [...menu.querySelectorAll('.va-cascader-option')].map((el) => el.textContent?.trim() ?? '')
 }
 
 async function openPanel(): Promise<void> {
@@ -62,7 +64,7 @@ async function openPanel(): Promise<void> {
 }
 
 async function clickOption(label: string): Promise<void> {
-  const target = [...document.querySelectorAll<HTMLElement>('.cascader-option')].find(
+  const target = [...document.querySelectorAll<HTMLElement>('.va-cascader-option')].find(
     (el) => el.textContent?.trim() === label
   )
   expect(target, `未找到选项「${label}」`).toBeTruthy()
@@ -93,7 +95,7 @@ describe('Cascader 基础行为', () => {
       props: { options: OPTIONS, multiple: true, placeholder: '请选择地区' }
     })
     await flush()
-    expect(wrapper.find('.cascader-placeholder').text()).toBe('请选择地区')
+    expect(wrapper.find('.va-cascader-placeholder').text()).toBe('请选择地区')
   })
 
   it('单选重新打开按当前 value 复位展开列', async () => {
@@ -134,7 +136,7 @@ describe('Cascader 展开方式与自定义触发器', () => {
     })
     await flush()
     await openPanel()
-    const firstColumnOption = document.querySelector<HTMLElement>('.cascader-option')
+    const firstColumnOption = document.querySelector<HTMLElement>('.va-cascader-option')
     firstColumnOption?.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
     await flush()
     expect(menus().length).toBe(2)
@@ -148,8 +150,8 @@ describe('Cascader 展开方式与自定义触发器', () => {
       slots: { default: () => '切换城市' }
     })
     await flush()
-    expect(wrapper.find('.cascader-content-container').exists()).toBe(false)
-    expect(wrapper.find('.cascader-custom-trigger').text()).toBe('切换城市')
+    expect(wrapper.find('.va-cascader-content-container').exists()).toBe(false)
+    expect(wrapper.find('.va-cascader-custom-trigger').text()).toBe('切换城市')
 
     await openPanel()
     expect(menus().length).toBe(1)
@@ -195,14 +197,14 @@ describe('Cascader 值变更', () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: OPTIONS } })
     await flush()
     await openPanel()
-    await wrapper.find('.search-input').trigger('focus')
+    await wrapper.find('.va-cascader-search-input').trigger('focus')
     await clickOption('浙江')
     await clickOption('杭州')
     await clickOption('西湖')
 
     expect(wrapper.findComponent(Popup).props('show')).toBe(false)
     // 关闭面板只是收起浮层，焦点仍在输入框：光标样式不能跟着面板一起消失
-    expect(wrapper.find('.search-input').classes()).toContain('caret-show')
+    expect(wrapper.find('.va-cascader-search-input').classes()).toContain('va-cascader-caret-show')
   })
 
   it('点击清除图标后回写空路径', async () => {
@@ -211,7 +213,7 @@ describe('Cascader 值变更', () => {
       props: { options: OPTIONS, value: ['zhejiang', 'hangzhou', 'xihu'], allowClear: true }
     })
     await flush()
-    const clearIcon = wrapper.find('.clear-svg')
+    const clearIcon = wrapper.find('.va-cascader-clear-svg')
     expect(clearIcon.exists()).toBe(true)
     await clearIcon.trigger('click')
 
@@ -229,11 +231,11 @@ describe('Cascader 值变更', () => {
     await clickOption('浙江')
     expect(menus().length).toBe(2)
 
-    await wrapper.find('.clear-svg').trigger('click')
+    await wrapper.find('.va-cascader-clear-svg').trigger('click')
     // 收起动画期间列内容保持不变，避免「右列先消失、首列再淡出」
     expect(menus().length).toBe(2)
     await flush()
-    expect(wrapper.find('.cascader-wrap').classes()).not.toContain('cascader-open')
+    expect(wrapper.find('.va-cascader-wrap').classes()).not.toContain('va-cascader-open')
     expect(wrapper.emitted('change')?.[0][0]).toEqual([])
   })
 
@@ -260,29 +262,29 @@ describe('Cascader 搜索', () => {
     await flush()
     await openPanel()
 
-    const input = wrapper.find('.search-input').element as HTMLInputElement
+    const input = wrapper.find('.va-cascader-search-input').element as HTMLInputElement
     input.value = '西'
     input.dispatchEvent(new Event('input', { bubbles: true }))
     await flush()
     await sleep(20)
 
     expect(columnTexts(0)).toEqual(['浙江 / 杭州 / 西湖'])
-    const keyword = document.querySelector('.cascader-option-keyword')
+    const keyword = document.querySelector('.va-cascader-option-keyword')
     expect(keyword?.textContent).toBe('西')
   })
 
   it('输入法合成期间隐藏占位文本，避免与拼音重叠', async () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: OPTIONS, showSearch: true } })
     await flush()
-    expect(wrapper.find('.cascader-placeholder').exists()).toBe(true)
+    expect(wrapper.find('.va-cascader-placeholder').exists()).toBe(true)
 
-    await wrapper.find('.search-input').trigger('compositionstart')
+    await wrapper.find('.va-cascader-search-input').trigger('compositionstart')
     await flush()
-    expect(wrapper.find('.cascader-placeholder').exists()).toBe(false)
+    expect(wrapper.find('.va-cascader-placeholder').exists()).toBe(false)
 
-    await wrapper.find('.search-input').trigger('compositionend')
+    await wrapper.find('.va-cascader-search-input').trigger('compositionend')
     await flush()
-    expect(wrapper.find('.cascader-placeholder').exists()).toBe(true)
+    expect(wrapper.find('.va-cascader-placeholder').exists()).toBe(true)
   })
 
   it('showSearch 传 filter 函数时按函数判定命中', async () => {
@@ -298,7 +300,7 @@ describe('Cascader 搜索', () => {
     await flush()
     await openPanel()
 
-    const input = wrapper.find('.search-input').element as HTMLInputElement
+    const input = wrapper.find('.va-cascader-search-input').element as HTMLInputElement
     input.value = '任意'
     input.dispatchEvent(new Event('input', { bubbles: true }))
     await flush()
@@ -312,13 +314,13 @@ describe('Cascader 搜索', () => {
     await flush()
     await openPanel()
 
-    const input = wrapper.find('.search-input').element as HTMLInputElement
+    const input = wrapper.find('.va-cascader-search-input').element as HTMLInputElement
     input.value = '不存在'
     input.dispatchEvent(new Event('input', { bubbles: true }))
     await flush()
     await sleep(20)
 
-    expect(document.querySelector('.cascader-panel-empty')).toBeTruthy()
+    expect(document.querySelector('.va-cascader-panel-empty')).toBeTruthy()
   })
 })
 
@@ -341,7 +343,7 @@ describe('Cascader 多选', () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: OPTIONS, multiple: true } })
     await flush()
     await openPanel()
-    const checkbox = document.querySelector<HTMLElement>('.cascader-option-checkbox')
+    const checkbox = document.querySelector<HTMLElement>('.va-cascader-option-checkbox')
     checkbox?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
 
@@ -356,7 +358,7 @@ describe('Cascader 多选', () => {
     })
     await flush()
     await openPanel()
-    const checkbox = document.querySelector<HTMLElement>('.cascader-option-checkbox')
+    const checkbox = document.querySelector<HTMLElement>('.va-cascader-option-checkbox')
     checkbox?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
 
@@ -400,7 +402,7 @@ describe('Cascader 多选', () => {
     })
     await flush()
     await openPanel()
-    const checkbox = document.querySelector<HTMLElement>('.cascader-option-checkbox')
+    const checkbox = document.querySelector<HTMLElement>('.va-cascader-option-checkbox')
     checkbox?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flush()
 
@@ -435,8 +437,8 @@ describe('Cascader 多选', () => {
     })
     await flush()
     // 杭州下仅剩「西湖」可勾选，父级折叠为「杭州」；浙江下「宁波」未选，不折叠
-    expect(wrapper.find('.cascader-selection-item').text()).toContain('杭州')
-    expect(wrapper.find('.cascader-selection-item').text()).not.toContain('浙江')
+    expect(wrapper.find('.va-cascader-selection-item').text()).toContain('杭州')
+    expect(wrapper.find('.va-cascader-selection-item').text()).not.toContain('浙江')
   })
 
   it('多选回填顺序跟随值中路径的先后，可折叠分支在首次出现处收敛', async () => {
@@ -450,7 +452,7 @@ describe('Cascader 多选', () => {
     })
     await flush()
     // 浙江两个分支全选折叠为「浙江」，但它排在江苏之后（值里的先后），而不是按选项树序排到最前
-    expect(wrapper.findAll('.cascader-selection-item').map((el) => el.text())).toEqual(['江苏', '浙江'])
+    expect(wrapper.findAll('.va-cascader-selection-item').map((el) => el.text())).toEqual(['江苏', '浙江'])
   })
 
   it('已选路径渲染为 tag，超出 maxTagCount 的部分折叠', async () => {
@@ -467,10 +469,10 @@ describe('Cascader 多选', () => {
       }
     })
     await flush()
-    const tags = wrapper.findAll('.cascader-selection-item')
+    const tags = wrapper.findAll('.va-cascader-selection-item')
     // 浙江下尚有「鄞州」未选，折叠到「杭州」；江苏仅一个子项，折叠到「江苏」
     expect(tags[0].text()).toContain('杭州')
-    expect(wrapper.find('.cascader-selection-item-rest').text()).toContain('+ 1')
+    expect(wrapper.find('.va-cascader-selection-item-rest').text()).toContain('+ 1')
   })
 
   it('responsive 折叠为输入框预留占位，避免 tag 占满整行后输入框换行', async () => {
@@ -488,13 +490,13 @@ describe('Cascader 多选', () => {
     const clientWidthSpy = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (
       this: HTMLElement
     ) {
-      return this.classList.contains('cascader-content-container') ? 210 : 0
+      return this.classList.contains('va-cascader-content-container') ? 210 : 0
     })
     const offsetWidthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
       this: HTMLElement
     ) {
-      if (this.classList.contains('cascader-selection-item-rest')) return 55
-      if (this.classList.contains('cascader-selection-item')) return 71
+      if (this.classList.contains('va-cascader-selection-item-rest')) return 55
+      if (this.classList.contains('va-cascader-selection-item')) return 71
       return 0
     })
     wrapper = mount(Cascader, {
@@ -514,7 +516,7 @@ describe('Cascader 多选', () => {
     resizeCallback([] as unknown as ResizeObserverEntry[], {} as ResizeObserver)
     await flush()
     // 2 个 tag（71 + 4） + 折叠提示（55 + 4） = 209 > 210 - 输入框占位（4 + 4），故只保留 1 个
-    expect(wrapper.find('.cascader-selection-item-rest').text()).toContain('+ 2')
+    expect(wrapper.find('.va-cascader-selection-item-rest').text()).toContain('+ 2')
     clientWidthSpy.mockRestore()
     offsetWidthSpy.mockRestore()
     globalThis.ResizeObserver = realResizeObserver
@@ -527,9 +529,9 @@ describe('Cascader 多选', () => {
       slots: { tagRender: (params: { label: string }) => `TAG:${params.label}` }
     })
     await flush()
-    expect(wrapper.find('.cascader-selection-item').text()).toBe('TAG:杭州')
+    expect(wrapper.find('.va-cascader-selection-item').text()).toBe('TAG:杭州')
     // 自定义 tag 的皮肤由使用者接管，包裹层不再附加默认 chip 皮肤
-    expect(wrapper.find('.cascader-selection-item').classes()).toContain('cascader-selection-item-custom')
+    expect(wrapper.find('.va-cascader-selection-item').classes()).toContain('va-cascader-selection-item-custom')
   })
 })
 
@@ -540,11 +542,11 @@ describe('Cascader 触发器布局与面板宽度', () => {
       props: { options: OPTIONS, multiple: true, value: [['zhejiang', 'hangzhou', 'xihu']] }
     })
     await flush()
-    const container = wrapper.find('.cascader-content-container')
+    const container = wrapper.find('.va-cascader-content-container')
     const classNames = [...container.element.children].map((el) => el.className)
-    expect(classNames.indexOf('cascader-selection-item')).toBeLessThan(classNames.indexOf('cascader-search'))
-    expect(wrapper.find('.arrow-svg').exists()).toBe(false)
-    expect(wrapper.find('.cascader-suffix').exists()).toBe(false)
+    expect(classNames.indexOf('va-cascader-selection-item')).toBeLessThan(classNames.indexOf('va-cascader-search'))
+    expect(wrapper.find('.va-cascader-arrow-svg').exists()).toBe(false)
+    expect(wrapper.find('.va-cascader-suffix').exists()).toBe(false)
   })
 
   it('单选保留后缀箭头，输入框位置不影响回填内容', async () => {
@@ -553,19 +555,19 @@ describe('Cascader 触发器布局与面板宽度', () => {
       props: { options: OPTIONS, value: ['zhejiang', 'hangzhou', 'xihu'] }
     })
     await flush()
-    expect(wrapper.find('.arrow-svg').exists()).toBe(true)
+    expect(wrapper.find('.va-cascader-arrow-svg').exists()).toBe(true)
     expect(triggerText()).toBe('浙江 / 杭州 / 西湖')
   })
 
   it('搜索态后缀切为搜索图标，收起后回落箭头', async () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: OPTIONS, showSearch: true } })
     await flush()
-    expect(wrapper.find('.arrow-svg').classes()).toContain('show-svg')
-    expect(wrapper.find('.search-svg').classes()).not.toContain('show-svg')
+    expect(wrapper.find('.va-cascader-arrow-svg').classes()).toContain('va-cascader-show-svg')
+    expect(wrapper.find('.va-cascader-search-svg').classes()).not.toContain('va-cascader-show-svg')
 
     await openPanel()
-    expect(wrapper.find('.arrow-svg').classes()).not.toContain('show-svg')
-    expect(wrapper.find('.search-svg').classes()).toContain('show-svg')
+    expect(wrapper.find('.va-cascader-arrow-svg').classes()).not.toContain('va-cascader-show-svg')
+    expect(wrapper.find('.va-cascader-search-svg').classes()).toContain('va-cascader-show-svg')
   })
 
   it('notFoundContent 传 null 时仍展开面板并回落默认空态', async () => {
@@ -573,7 +575,7 @@ describe('Cascader 触发器布局与面板宽度', () => {
     await flush()
     await openPanel()
     expect(wrapper.findComponent(Popup).props('show')).toBe(true)
-    expect(document.querySelector('.cascader-panel-empty')).toBeTruthy()
+    expect(document.querySelector('.va-cascader-panel-empty')).toBeTruthy()
   })
 
   it('面板宽度由列内容决定，不与选择器等宽；搜索结果与空态保留最小宽度', async () => {
@@ -634,12 +636,12 @@ describe('Cascader 非受控与异步加载', () => {
     await flush()
     await openPanel()
     await clickOption('浙江')
-    expect(document.querySelector('.cascader-option-loading-icon')).toBeTruthy()
+    expect(document.querySelector('.va-cascader-option-loading-icon')).toBeTruthy()
 
     await sleep(180)
     await flush()
     // 子项已到位：即使 options 是就地补写（数组引用不变）也要解除加载态
-    expect(document.querySelector('.cascader-option-loading-icon')).toBeNull()
+    expect(document.querySelector('.va-cascader-option-loading-icon')).toBeNull()
     expect(columnTexts(1)).toEqual(['杭州'])
   })
 
@@ -655,20 +657,20 @@ describe('Cascader 非受控与异步加载', () => {
     await flush()
     await openPanel()
     await clickOption('浙江')
-    expect(document.querySelector('.cascader-option-loading-icon')).toBeTruthy()
+    expect(document.querySelector('.va-cascader-option-loading-icon')).toBeTruthy()
 
     await sleep(180)
     await flush()
     // 没有子项可等：由 isLeaf 结束加载态，且不再显示展开箭头
-    expect(document.querySelector('.cascader-option-loading-icon')).toBeNull()
-    expect(document.querySelector('.cascader-option-expand-icon')).toBeNull()
+    expect(document.querySelector('.va-cascader-option-loading-icon')).toBeNull()
+    expect(document.querySelector('.va-cascader-option-expand-icon')).toBeNull()
   })
 
   it('键盘 ↓↑ 在当前激活列内移动，不自动展开子列', async () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: OPTIONS } })
     await flush()
     await openPanel()
-    const input = wrapper.find('.search-input')
+    const input = wrapper.find('.va-cascader-search-input')
 
     await input.trigger('keydown', { key: 'ArrowDown' })
     await flush()
@@ -684,7 +686,7 @@ describe('Cascader 非受控与异步加载', () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: OPTIONS } })
     await flush()
     await openPanel()
-    const input = wrapper.find('.search-input')
+    const input = wrapper.find('.va-cascader-search-input')
 
     await input.trigger('keydown', { key: 'ArrowDown' })
     await flush()
@@ -711,7 +713,7 @@ describe('Cascader 面板底部操作区', () => {
     })
     await flush()
     await openPanel()
-    const footer = document.querySelector('.cascader-panel-footer')
+    const footer = document.querySelector('.va-cascader-panel-footer')
     expect(footer).toBeTruthy()
     expect(footer?.querySelector('.demo-confirm')).toBeTruthy()
     wrapper.unmount()
@@ -720,7 +722,7 @@ describe('Cascader 面板底部操作区', () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: OPTIONS } })
     await flush()
     await openPanel()
-    expect(document.querySelector('.cascader-panel-footer')).toBeNull()
+    expect(document.querySelector('.va-cascader-panel-footer')).toBeNull()
   })
 })
 
@@ -733,7 +735,7 @@ describe('Cascader 插槽的空内容回落', () => {
     })
     await flush()
     await openPanel()
-    expect(document.querySelector('.cascader-panel-footer')).toBeNull()
+    expect(document.querySelector('.va-cascader-panel-footer')).toBeNull()
   })
 
   it('后缀图标插槽渲染为空时回落默认箭头', async () => {
@@ -743,8 +745,8 @@ describe('Cascader 插槽的空内容回落', () => {
       slots: { suffixIcon: () => [] }
     })
     await flush()
-    expect(wrapper.find('.cascader-suffix').exists()).toBe(false)
-    expect(wrapper.find('.arrow-svg').exists()).toBe(true)
+    expect(wrapper.find('.va-cascader-suffix').exists()).toBe(false)
+    expect(wrapper.find('.va-cascader-arrow-svg').exists()).toBe(true)
   })
 })
 
@@ -794,7 +796,7 @@ describe('Cascader 虚拟滚动', () => {
     await flush()
     await openPanel()
     expect(columnTexts(0).length).toBe(MANY.length)
-    expect(document.querySelectorAll('.cascader-virtual-placeholder').length).toBe(0)
+    expect(document.querySelectorAll('.va-cascader-virtual-placeholder').length).toBe(0)
   })
 
   it('显式开启时只渲染可视区选项，未渲染区用占位撑高', async () => {
@@ -804,7 +806,7 @@ describe('Cascader 虚拟滚动', () => {
     const rendered = columnTexts(0).length
     expect(rendered).toBeGreaterThan(0)
     expect(rendered).toBeLessThan(MANY.length)
-    expect(document.querySelectorAll('.cascader-virtual-placeholder').length).toBeGreaterThan(0)
+    expect(document.querySelectorAll('.va-cascader-virtual-placeholder').length).toBeGreaterThan(0)
   })
 
   it('选项数不超过一屏时全量渲染', async () => {
@@ -812,7 +814,7 @@ describe('Cascader 虚拟滚动', () => {
     await flush()
     await openPanel()
     expect(columnTexts(0).length).toBe(OPTIONS.length)
-    expect(document.querySelectorAll('.cascader-virtual-placeholder').length).toBe(0)
+    expect(document.querySelectorAll('.va-cascader-virtual-placeholder').length).toBe(0)
   })
 })
 
@@ -830,7 +832,7 @@ describe('Cascader 虚拟滚动的列状态维护', () => {
 
   /** 该列 Scrollbar 的滚动容器 */
   function columnContainer(columnIndex: number): HTMLElement {
-    const container = menus()[columnIndex]?.querySelector<HTMLElement>('.scrollbar-container')
+    const container = menus()[columnIndex]?.querySelector<HTMLElement>('.va-scrollbar-container')
     expect(container, `未找到第 ${columnIndex} 列滚动容器`).toBeTruthy()
     return container as HTMLElement
   }
@@ -863,7 +865,7 @@ describe('Cascader 虚拟滚动的列状态维护', () => {
     // 64 落在该列最大滚动量内（5 行 × 32 − 面板高 64）：超出最大量会被夹取，测不出「保持位置」
     await scrollColumn(0, 64)
 
-    const input = wrapper.find('.search-input')
+    const input = wrapper.find('.va-cascader-search-input')
     await input.trigger('keydown', { key: 'Escape' })
     await flush()
     await sleep(20)
@@ -926,7 +928,7 @@ describe('Cascader 重开面板后的激活项可见性', () => {
     await openPanel()
     expect(columnTexts(0), '首次打开应定位到选中项').toContain('省60')
 
-    const input = wrapper.find('.search-input')
+    const input = wrapper.find('.va-cascader-search-input')
     await input.trigger('keydown', { key: 'Escape' })
     await flush()
     await sleep(20)
@@ -959,8 +961,8 @@ describe('Cascader 全量渲染下的激活项定位', () => {
     const spy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: HTMLElement
     ): DOMRect {
-      if (this.classList.contains('scrollbar-container')) return rect(0, 64)
-      if (this.classList.contains('cascader-option') && this.parentElement) {
+      if (this.classList.contains('va-scrollbar-container')) return rect(0, 64)
+      if (this.classList.contains('va-cascader-option') && this.parentElement) {
         const index = Array.prototype.indexOf.call(this.parentElement.children, this)
         return rect(index * 32, index * 32 + 32)
       }
@@ -972,7 +974,7 @@ describe('Cascader 全量渲染下的激活项定位', () => {
       await openPanel()
       expect(columnTexts(0).length, '默认全量渲染').toBe(MANY.length)
       // 第 60 项占 1920~1952，超出视口底部 64 → 最小幅度滚动到 1952 - 64
-      expect(document.querySelector<HTMLElement>('.scrollbar-container')?.scrollTop).toBe(1888)
+      expect(document.querySelector<HTMLElement>('.va-scrollbar-container')?.scrollTop).toBe(1888)
     } finally {
       spy.mockRestore()
     }
@@ -989,7 +991,7 @@ describe('Cascader 虚拟列宽度锁定', () => {
     // jsdom 无布局：把测量层的实测宽度打成 200，其余元素为 0
     const origin = HTMLElement.prototype.getBoundingClientRect
     HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement): DOMRect {
-      const width = this.classList.contains('cascader-menu-measure') ? 200 : 0
+      const width = this.classList.contains('va-cascader-menu-measure') ? 200 : 0
       return { top: 0, left: 0, right: width, bottom: 0, width, height: 0, x: 0, y: 0, toJSON: () => ({}) } as DOMRect
     }
     try {
@@ -1001,7 +1003,7 @@ describe('Cascader 虚拟列宽度锁定', () => {
       expect(menus()[0].style.minWidth).toBe('208px')
 
       // 滚到中段：仍按整列宽度渲染，不随切片变化
-      const container = menus()[0].querySelector<HTMLElement>('.scrollbar-container')
+      const container = menus()[0].querySelector<HTMLElement>('.va-scrollbar-container')
       container!.scrollTop = 200
       container!.dispatchEvent(new Event('scroll'))
       await flush()
@@ -1022,19 +1024,19 @@ describe('Cascader 受控展开', () => {
     expect(wrapper.emitted('openChange')?.[0]).toEqual([true])
     expect(wrapper.emitted('dropdownVisibleChange')?.[0]).toEqual([true])
     // 受控：父侧未回写前面板不展开
-    expect(document.querySelector('.cascader-menu')).toBeNull()
+    expect(document.querySelector('.va-cascader-menu')).toBeNull()
 
     await wrapper.setProps({ open: true })
     await flush()
     await sleep(20)
-    expect(document.querySelector('.cascader-menu')).toBeTruthy()
+    expect(document.querySelector('.va-cascader-menu')).toBeTruthy()
   })
 
   it('展开态点击触发器派发 update:open(false)', async () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: OPTIONS, open: true } })
     await flush()
     await sleep(20)
-    expect(document.querySelector('.cascader-menu')).toBeTruthy()
+    expect(document.querySelector('.va-cascader-menu')).toBeTruthy()
     await wrapper.trigger('click')
     await flush()
     expect(wrapper.emitted('update:open')?.[0]).toEqual([false])
@@ -1048,7 +1050,7 @@ describe('Cascader 受控展开', () => {
     await flush()
     await sleep(20)
     expect(wrapper.emitted('update:open')?.[0]).toEqual([true])
-    expect(document.querySelector('.cascader-menu')).toBeTruthy()
+    expect(document.querySelector('.va-cascader-menu')).toBeTruthy()
   })
 })
 
@@ -1069,11 +1071,11 @@ describe('Cascader 虚拟滚动下的勾选态', () => {
     })
     await flush()
     await openPanel()
-    const options = [...document.querySelectorAll<HTMLElement>('.cascader-menu .cascader-option')]
+    const options = [...document.querySelectorAll<HTMLElement>('.va-cascader-menu .va-cascader-option')]
     expect(options.length).toBeLessThan(MANY.length)
-    const firstCheckbox = options[0].querySelector<HTMLElement>('.cascader-option-checkbox')
+    const firstCheckbox = options[0].querySelector<HTMLElement>('.va-cascader-option-checkbox')
     expect(firstCheckbox?.getAttribute('aria-checked')).toBe('mixed')
-    const secondCheckbox = options[1].querySelector<HTMLElement>('.cascader-option-checkbox')
+    const secondCheckbox = options[1].querySelector<HTMLElement>('.va-cascader-option-checkbox')
     expect(secondCheckbox?.getAttribute('aria-checked')).toBe('false')
   })
 })
@@ -1089,7 +1091,7 @@ describe('Cascader 搜索结果插槽参数', () => {
     })
     await flush()
     await openPanel()
-    await wrapper.find('.search-input').setValue('江')
+    await wrapper.find('.va-cascader-search-input').setValue('江')
     await flush()
     await sleep(20)
     const slot = document.querySelector<HTMLElement>('.slot-seg')
@@ -1120,7 +1122,7 @@ describe('Cascader 搜索结果中的禁用项', () => {
 
   /** 搜索结果行（按文本找） */
   function searchRow(text: string): HTMLElement | undefined {
-    return [...document.querySelectorAll<HTMLElement>('.cascader-menu .cascader-option')].find((el) =>
+    return [...document.querySelectorAll<HTMLElement>('.va-cascader-menu .va-cascader-option')].find((el) =>
       (el.textContent ?? '').includes(text)
     )
   }
@@ -1129,13 +1131,13 @@ describe('Cascader 搜索结果中的禁用项', () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: DISABLED_OPTIONS, showSearch: true } })
     await flush()
     await openPanel()
-    await wrapper.find('.search-input').setValue('江')
+    await wrapper.find('.va-cascader-search-input').setValue('江')
     await flush()
     await sleep(20)
 
     const row = searchRow('下沙')
     expect(row, '应命中禁用结果').toBeTruthy()
-    expect(row?.classList.contains('option-disabled')).toBe(true)
+    expect(row?.classList.contains('va-cascader-option-disabled')).toBe(true)
     expect(row?.getAttribute('aria-disabled')).toBe('true')
 
     row?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
@@ -1143,20 +1145,20 @@ describe('Cascader 搜索结果中的禁用项', () => {
     await sleep(20)
     expect(wrapper.emitted('change')).toBeUndefined()
     // 未选中：面板保持展开在搜索结果上，搜索文本未被清掉
-    expect(document.querySelector('.cascader-menu')).toBeTruthy()
-    expect((wrapper.find('.search-input').element as HTMLInputElement).value).toBe('江')
+    expect(document.querySelector('.va-cascader-menu')).toBeTruthy()
+    expect((wrapper.find('.va-cascader-search-input').element as HTMLInputElement).value).toBe('江')
   })
 
   it('键盘 ↓ 跳过禁用结果、hover 也不抢高亮', async () => {
     wrapper = mount(Cascader, { attachTo: document.body, props: { options: DISABLED_OPTIONS, showSearch: true } })
     await flush()
     await openPanel()
-    const input = wrapper.find('.search-input')
+    const input = wrapper.find('.va-cascader-search-input')
     await input.setValue('江')
     await flush()
     await sleep(20)
 
-    const hovered = () => document.querySelector('.cascader-option.option-hover')?.textContent ?? ''
+    const hovered = () => document.querySelector('.va-cascader-option.va-cascader-option-hover')?.textContent ?? ''
     expect(hovered()).toContain('西湖')
 
     // 禁用行上悬停 / 按 ↓ 都不应把高亮移到不可选中项

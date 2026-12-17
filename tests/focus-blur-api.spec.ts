@@ -24,27 +24,27 @@ function exposedMethods(wrapper: ReturnType<typeof mount>): { focus: () => void;
 }
 
 const methodCases: [string, Component, string][] = [
-  ['Input', Input, 'input.input-item'],
-  ['InputSearch', InputSearch, 'input.input-search'],
-  ['InputNumber', InputNumber, 'input.input-number'],
-  ['Textarea', Textarea, 'textarea.textarea-item']
+  ['Input', Input, 'input.va-input-item'],
+  ['InputSearch', InputSearch, 'input.va-input-search'],
+  ['InputNumber', InputNumber, 'input.va-input-number'],
+  ['Textarea', Textarea, 'textarea.va-textarea-item']
 ]
 
 const payloadCases: [string, Component, string][] = [
-  ['Input', Input, 'input.input-item'],
-  ['InputSearch', InputSearch, 'input.input-search'],
-  ['InputNumber', InputNumber, 'input.input-number'],
-  ['Textarea', Textarea, 'textarea.textarea-item'],
-  ['Select', Select, 'input.search-input'],
-  ['Cascader', Cascader, 'input.search-input'],
-  ['AutoComplete', AutoComplete, 'input.auto-complete-input']
+  ['Input', Input, 'input.va-input-item'],
+  ['InputSearch', InputSearch, 'input.va-input-search'],
+  ['InputNumber', InputNumber, 'input.va-input-number'],
+  ['Textarea', Textarea, 'textarea.va-textarea-item'],
+  ['Select', Select, 'input.va-select-search-input'],
+  ['Cascader', Cascader, 'input.va-cascader-search-input'],
+  ['AutoComplete', AutoComplete, 'input.va-auto-complete-input']
 ]
 
 // 容器曾误设 `tabindex="1"`：多一个焦点停靠点，且正 tabindex 会打乱整页 Tab 顺序
 const noExtraTabStopCases: [string, Component, string][] = [
-  ['Input', Input, '.input-container'],
-  ['InputSearch', InputSearch, '.input-search-container'],
-  ['InputNumber', InputNumber, '.input-number-wrap']
+  ['Input', Input, '.va-input-container'],
+  ['InputSearch', InputSearch, '.va-input-search-container'],
+  ['InputNumber', InputNumber, '.va-input-number-wrap']
 ]
 
 /** 在内部原生控件上派发一次真实焦点事件，断言父级收到的是同一个事件对象（零加工） */
@@ -101,10 +101,10 @@ describe('程序化控制焦点', () => {
 describe('InputNumber 上下箭头不抢走输入框焦点', () => {
   it('箭头的 mousedown 被阻止默认行为，焦点仍留在内部 input', () => {
     const wrapper = mount(InputNumber, { attachTo: document.body })
-    const field = wrapper.find('input.input-number').element as HTMLElement
+    const field = wrapper.find('input.va-input-number').element as HTMLElement
     field.focus()
 
-    const arrows = wrapper.findAll('.input-number-arrow')
+    const arrows = wrapper.findAll('.va-input-number-arrow')
     expect(arrows.length).toBeGreaterThan(0)
     arrows.forEach((arrow) => {
       // 箭头是不可聚焦的 span，浏览器默认会在 mousedown 时让 input 失焦；组件按事件逐个阻止

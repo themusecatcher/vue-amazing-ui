@@ -468,7 +468,7 @@ function reRendering(mutation: MutationRecord, watermarkElement?: HTMLElement) {
 }
 </script>
 <template>
-  <div ref="containerRef" class="watermark-wrap" style="position: relative">
+  <div ref="containerRef" class="va-watermark-wrap" style="position: relative">
     <slot></slot>
   </div>
 </template>

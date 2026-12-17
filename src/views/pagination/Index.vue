@@ -110,42 +110,42 @@ function pageSizeChange(page: number, pageSize: number) {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Pagination v-model:page="basicPage" :total="50" @change="onChange" />
+    <va-pagination v-model:page="basicPage" :total="50" @change="onChange" />
     <h2 class="mt30 mb10">自定义位置</h2>
-    <Flex vertical>
-      <Space align="center">
+    <va-flex vertical>
+      <va-space align="center">
         placement:
-        <RadioGroup :options="placementOptions" v-model:value="placement" button button-style="solid" />
-      </Space>
-      <Pagination v-model:page="placementPage" :total="total" :placement="placement" @change="onChange" />
-    </Flex>
+        <va-radio-group :options="placementOptions" v-model:value="placement" button button-style="solid" />
+      </va-space>
+      <va-pagination v-model:page="placementPage" :total="total" :placement="placement" @change="onChange" />
+    </va-flex>
     <h2 class="mt30 mb10">三种尺寸</h2>
-    <Flex vertical>
-      <Space align="center">
+    <va-flex vertical>
+      <va-space align="center">
         size:
-        <RadioGroup :options="sizeOptions" v-model:value="size" button button-style="solid" />
-      </Space>
-      <Pagination v-model:page="sizePage" :size="size" :total="total" show-quick-jumper @change="onChange" />
-    </Flex>
+        <va-radio-group :options="sizeOptions" v-model:value="size" button button-style="solid" />
+      </va-space>
+      <va-pagination v-model:page="sizePage" :size="size" :total="total" show-quick-jumper @change="onChange" />
+    </va-flex>
     <h2 class="mt30 mb10">自定义页码数量</h2>
-    <Flex vertical>
-      <Space align="center">
+    <va-flex vertical>
+      <va-space align="center">
         pageAmount:
-        <RadioGroup :options="pageAmountOptions" v-model:value="pageAmount" button button-style="solid" />
-      </Space>
-      <Pagination v-model:page="pageAmountPage" :total="total" :page-amount="pageAmount" @change="onChange" />
-    </Flex>
+        <va-radio-group :options="pageAmountOptions" v-model:value="pageAmount" button button-style="solid" />
+      </va-space>
+      <va-pagination v-model:page="pageAmountPage" :total="total" :page-amount="pageAmount" @change="onChange" />
+    </va-flex>
     <h2 class="mt30 mb10">无边框风格</h2>
-    <Flex vertical>
-      <Space align="center">
+    <va-flex vertical>
+      <va-space align="center">
         bordered:
-        <Switch v-model:value="bordered" />
-      </Space>
-      <Pagination v-model:page="borderedPage" :total="total" :bordered="bordered" @change="onChange" />
-      <Pagination v-model:page="borderedPage" :total="total" :bordered="bordered" disabled @change="onChange" />
-    </Flex>
+        <va-switch v-model:value="bordered" />
+      </va-space>
+      <va-pagination v-model:page="borderedPage" :total="total" :bordered="bordered" @change="onChange" />
+      <va-pagination v-model:page="borderedPage" :total="total" :bordered="bordered" disabled @change="onChange" />
+    </va-flex>
     <h2 class="mt30 mb10">自定义 pageSize 切换选项</h2>
-    <Pagination
+    <va-pagination
       v-model:page="changerPage"
       v-model:page-size="changerPageSize"
       :total="total"
@@ -154,51 +154,51 @@ function pageSizeChange(page: number, pageSize: number) {
       @pageSizeChange="pageSizeChange"
     />
     <h2 class="mt30 mb10">隐藏 pageSize 切换器</h2>
-    <Pagination v-model:page="hideChangerPage" :total="total" :show-size-changer="false" @change="onChange" />
+    <va-pagination v-model:page="hideChangerPage" :total="total" :show-size-changer="false" @change="onChange" />
     <h2 class="mt30 mb10">快速跳转</h2>
-    <Pagination v-model:page="quickJumperPage" :total="total" show-quick-jumper @change="onChange" />
+    <va-pagination v-model:page="quickJumperPage" :total="total" show-quick-jumper @change="onChange" />
     <h2 class="mt30 mb10">跳转确认按钮</h2>
     <p class="mb10">
       <code>goButton</code> 传 <code>true</code> 取默认文案「确定」，传字符串则作为自定义文案；有按钮时失焦不再自动跳转
     </p>
-    <Flex vertical>
-      <Pagination
+    <va-flex vertical>
+      <va-pagination
         v-model:page="goButtonPage"
         :total="total"
         :show-quick-jumper="{ goButton: true }"
         @change="onChange"
       />
-      <Pagination
+      <va-pagination
         v-model:page="goButtonPage"
         :total="total"
         :show-quick-jumper="{ goButton: '前往' }"
         @change="onChange"
       />
-    </Flex>
+    </va-flex>
     <h2 class="mt30 mb10">数据总数</h2>
-    <Flex vertical>
-      <Pagination v-model:page="totalTextPage" :total="total" show-total @change="onChange" />
-      <Pagination
+    <va-flex vertical>
+      <va-pagination v-model:page="totalTextPage" :total="total" show-total @change="onChange" />
+      <va-pagination
         v-model:page="totalTextPage"
         :total="total"
         :show-total="(total: number) => `Total ${total} items`"
         @change="onChange"
       />
-      <Pagination
+      <va-pagination
         v-model:page="totalTextPage"
         :total="total"
         :show-total="(total: number, range: number[]) => `${range[0]}-${range[1]} of ${total} items`"
         @change="onChange"
       />
-    </Flex>
+    </va-flex>
     <h2 class="mt30 mb10">禁用</h2>
-    <Pagination disabled v-model:page="disabledPage" :total="total" show-quick-jumper @change="onChange" />
+    <va-pagination disabled v-model:page="disabledPage" :total="total" show-quick-jumper @change="onChange" />
     <h2 class="mt30 mb10">自定义切换器与跳转框</h2>
     <p class="mb10">
       <code>changerProps</code> 透传给每页条数切换器（参考 Select Props），<code>jumperProps</code>
       透传给跳转输入框（参考 Input Props）
     </p>
-    <Pagination
+    <va-pagination
       v-model:page="customOptionsPage"
       v-model:page-size="customOptionsPageSize"
       :total="total"
@@ -209,75 +209,75 @@ function pageSizeChange(page: number, pageSize: number) {
       @pageSizeChange="pageSizeChange"
     />
     <h2 class="mt30 mb10">分页配置器</h2>
-    <Row :gutter="[24, 12]">
-      <Col :span="6">
-        <Space gap="small" vertical>
+    <va-row :gutter="[24, 12]">
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           bordered:
-          <Switch v-model:value="config.bordered" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-switch v-model:value="config.bordered" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           size:
-          <RadioGroup :options="sizeOptions" v-model:value="config.size" button button-style="solid" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-radio-group :options="sizeOptions" v-model:value="config.size" button button-style="solid" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           placement:
-          <RadioGroup :options="placementOptions" v-model:value="config.placement" button button-style="solid" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-radio-group :options="placementOptions" v-model:value="config.placement" button button-style="solid" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           pageAmount:
-          <RadioGroup :options="pageAmountOptions" v-model:value="config.pageAmount" button button-style="solid" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-radio-group :options="pageAmountOptions" v-model:value="config.pageAmount" button button-style="solid" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           disabled:
-          <Switch v-model:value="config.disabled" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-switch v-model:value="config.disabled" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           hideOnSinglePage:
-          <Switch v-model:value="config.hideOnSinglePage" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-switch v-model:value="config.hideOnSinglePage" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           showTotal:
-          <Switch v-model:value="config.showTotal" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-switch v-model:value="config.showTotal" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           showQuickJumper:
-          <Switch v-model:value="config.showQuickJumper" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-switch v-model:value="config.showQuickJumper" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           showSizeChanger:
-          <Switch v-model:value="config.showSizeChanger" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-switch v-model:value="config.showSizeChanger" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           total:
-          <RadioGroup :options="totalOptions" v-model:value="config.total" button button-style="solid" />
-        </Space>
-      </Col>
-      <Col :span="6">
-        <Space gap="small" vertical>
+          <va-radio-group :options="totalOptions" v-model:value="config.total" button button-style="solid" />
+        </va-space>
+      </va-col>
+      <va-col :span="6">
+        <va-space gap="small" vertical>
           showQuickJumper.goButton:
-          <Switch v-model:value="goButton" :disabled="!config.showQuickJumper" />
-        </Space>
-      </Col>
-    </Row>
-    <Pagination
+          <va-switch v-model:value="goButton" :disabled="!config.showQuickJumper" />
+        </va-space>
+      </va-col>
+    </va-row>
+    <va-pagination
       v-model:page="configPage"
       v-model:page-size="configPageSize"
       v-bind="config"

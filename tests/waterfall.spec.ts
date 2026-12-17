@@ -101,7 +101,7 @@ function delay(ms: number): Promise<void> {
 async function waitImages(count: number): Promise<void> {
   await nextTick()
   await vi.waitFor(() => {
-    expect(wrapper!.findAll('img.image-item')).toHaveLength(count)
+    expect(wrapper!.findAll('img.va-waterfall-image-item')).toHaveLength(count)
   })
   // 尺寸未就绪时先按占位比例落位，格子与 img 会提前存在：
   // 这里再等容器高度连续两轮不变，确保尺寸回填后的精化已经结束
@@ -119,7 +119,7 @@ function totalHeightOf(target: ReturnType<typeof mount>): number {
   return Number((style.match(/--waterfall-height:\s*(-?[\d.]+)px/) ?? [])[1])
 }
 function cellsOf(target: ReturnType<typeof mount>): { top: number; left: number; width: number; height: number }[] {
-  return target.findAll('.waterfall-image').map((element) => {
+  return target.findAll('.va-waterfall-image').map((element) => {
     const style = element.attributes('style') ?? ''
     const read = (key: string) => Number((style.match(new RegExp(`${key}:\\s*(-?[\\d.]+)px`)) ?? [])[1])
     return { top: read('top'), left: read('left'), width: read('width'), height: read('height') }
@@ -159,11 +159,11 @@ beforeEach(() => {
   Object.defineProperty(HTMLElement.prototype, 'getBoundingClientRect', {
     configurable: true,
     value(this: HTMLElement) {
-      if (!this.classList.contains('waterfall-wrap')) {
+      if (!this.classList.contains('va-waterfall-wrap')) {
         return originalRect ? originalRect.call(this) : ({ bottom: 0 } as DOMRect)
       }
       // 容器底边随已渲染张数下移（每格约 300px），据此验证「填满即停止」的判定
-      const rendered = this.querySelectorAll('.waterfall-image').length
+      const rendered = this.querySelectorAll('.va-waterfall-image').length
       return {
         bottom: forcedBottom ?? rendered * 300,
         top: 0,
@@ -228,7 +228,7 @@ describe('Waterfall - 布局算法', () => {
     await wrapper.setProps({ images: linked })
     await nextTick()
     expect(created.length).toBe(before)
-    expect(wrapper.find('a.waterfall-image').attributes('href')).toBe('https://example.com/detail')
+    expect(wrapper.find('a.va-waterfall-image').attributes('href')).toBe('https://example.com/detail')
   })
 
   it('gap 传数组时分别控制行间距与列间距', async () => {
@@ -277,7 +277,7 @@ describe('Waterfall - 布局算法', () => {
     await wrapper.setProps({ images: [c, b, a] })
     await waitImages(3)
     expect(created.length).toBe(before)
-    expect(wrapper.findAll('img.image-item').map((img) => img.attributes('src'))).toEqual([
+    expect(wrapper.findAll('img.va-waterfall-image-item').map((img) => img.attributes('src'))).toEqual([
       'https://cdn.com/img2.png',
       'https://cdn.com/img1.png',
       'https://cdn.com/img0.png'
@@ -287,7 +287,7 @@ describe('Waterfall - 布局算法', () => {
   it('点击图片派发原始数据与事件', async () => {
     wrapper = mount(Waterfall, { props: { images: list(2) } })
     await waitImages(2)
-    await wrapper.findAll('a.waterfall-image')[1].trigger('click')
+    await wrapper.findAll('a.va-waterfall-image')[1].trigger('click')
     const payload = wrapper.emitted('click')?.[0] as unknown[]
     expect(payload?.[0]).toMatchObject({ src: 'https://cdn.com/img1.png' })
     expect(payload?.[1]).toBe(1)
@@ -361,7 +361,7 @@ describe('Waterfall - 图片加载失败', () => {
     failUrls.delete('https://cdn.com/img0.png')
     await wrapper.setProps({ images: list(2, 'next') })
     await waitImages(2)
-    expect(wrapper.findAll('img.image-item')).toHaveLength(2)
+    expect(wrapper.findAll('img.va-waterfall-image-item')).toHaveLength(2)
   })
 })
 
@@ -403,19 +403,19 @@ describe('Waterfall - 边界处理', () => {
     wrapper = mount(Waterfall, { props: { images: list(3) } })
     await nextTick()
     // 尺寸未就绪：按 1:1 占位，列宽 73 → 高 73，骨架立刻可见
-    expect(wrapper.findAll('.placeholder-item')).toHaveLength(3)
+    expect(wrapper.findAll('.va-waterfall-placeholder-item')).toHaveLength(3)
     expect(Math.round(cellsOf(wrapper)[0].height)).toBe(73)
     expect(totalHeightOf(wrapper)).toBeGreaterThan(0)
     await waitImages(3)
     // 尺寸回填后按 4:3 精化；图片未加载完成前骨架保留
     expect(Math.round(cellsOf(wrapper)[0].height)).toBe(55)
-    expect(wrapper.findAll('.placeholder-item')).toHaveLength(3)
+    expect(wrapper.findAll('.va-waterfall-placeholder-item')).toHaveLength(3)
   })
 
   it('无图片时不渲染占位框，高度为 0', async () => {
     wrapper = mount(Waterfall, { props: { images: [] } })
     await nextTick()
-    expect(wrapper.findAll('.placeholder-item')).toHaveLength(0)
+    expect(wrapper.findAll('.va-waterfall-placeholder-item')).toHaveLength(0)
     expect(totalHeightOf(wrapper)).toBe(0)
   })
 
@@ -434,7 +434,7 @@ describe('Waterfall - 边界处理', () => {
     containerWidth = 0
     wrapper = mount(Waterfall, { props: { images: list(3) } })
     await nextTick()
-    expect(wrapper.findAll('img.image-item')).toHaveLength(0)
+    expect(wrapper.findAll('img.va-waterfall-image-item')).toHaveLength(0)
     // 隐藏期间完成尺寸预取后，恢复可见应重新布局
     containerWidth = 300
     StubResizeObserver.instances.at(-1)?.trigger()
@@ -463,8 +463,8 @@ describe('Waterfall - 占位与加载态', () => {
     // 容器 300、单列无间隙：0.5 的图高 600，2 的图高 150
     expect(Math.round(cells[0].height)).toBe(600)
     expect(Math.round(cells[1].height)).toBe(150)
-    expect(wrapper.findAll('.placeholder-item')).toHaveLength(2)
-    expect(wrapper.findAll('.placeholder-error')).toHaveLength(0)
+    expect(wrapper.findAll('.va-waterfall-placeholder-item')).toHaveLength(2)
+    expect(wrapper.findAll('.va-waterfall-placeholder-error')).toHaveLength(0)
   })
 
   it('图片加载完成后移除占位框，加载失败时保留位置并切换失败态', async () => {
@@ -472,15 +472,15 @@ describe('Waterfall - 占位与加载态', () => {
       props: { columnCount: 1, images: [{ src: 'https://cdn.com/ok.png', aspectRatio: 1 }] }
     })
     await nextTick()
-    await wrapper.find('img.image-item').trigger('load')
-    expect(wrapper.findAll('.placeholder-item')).toHaveLength(0)
+    await wrapper.find('img.va-waterfall-image-item').trigger('load')
+    expect(wrapper.findAll('.va-waterfall-placeholder-item')).toHaveLength(0)
 
     await wrapper.setProps({ images: [{ src: 'https://cdn.com/broken.png', aspectRatio: 1 }] })
     await nextTick()
-    await wrapper.find('img.image-item').trigger('error')
-    expect(wrapper.findAll('.placeholder-item')).toHaveLength(1)
-    expect(wrapper.find('.placeholder-item').classes()).toContain('placeholder-error')
-    expect(wrapper.find('.placeholder-icon').exists()).toBe(true)
+    await wrapper.find('img.va-waterfall-image-item').trigger('error')
+    expect(wrapper.findAll('.va-waterfall-placeholder-item')).toHaveLength(1)
+    expect(wrapper.find('.va-waterfall-placeholder-item').classes()).toContain('va-waterfall-placeholder-error')
+    expect(wrapper.find('.va-waterfall-placeholder-icon').exists()).toBe(true)
   })
 
   it('宽高比非法时回落尺寸预取，不产生非法定位', async () => {
@@ -530,7 +530,7 @@ describe('Waterfall - 按需渲染', () => {
     await waitImages(6)
     await wrapper.setProps({ images: list(3, 'shrink') })
     await waitImages(3)
-    expect(wrapper.findAll('img.image-item')).toHaveLength(3)
-    expect(wrapper.find('.waterfall-sentinel').exists()).toBe(true)
+    expect(wrapper.findAll('img.va-waterfall-image-item')).toHaveLength(3)
+    expect(wrapper.find('.va-waterfall-sentinel').exists()).toBe(true)
   })
 })

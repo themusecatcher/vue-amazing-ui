@@ -60,6 +60,20 @@ describe('useWave - 水波纹状态机', () => {
     expect(wave.value).toBe(true)
   })
 
+  it('endWave 在组件作用域扩散动画（va-<comp>-wave-spread）结束时不复位', () => {
+    const { wave, startWave, endWave } = useWave()
+    startWave()
+    endWave({ animationName: 'va-btn-wave-spread' } as AnimationEvent)
+    expect(wave.value).toBe(true)
+  })
+
+  it('endWave 在组件作用域淡出动画（va-<comp>-wave-opacity）结束时复位', () => {
+    const { wave, startWave, endWave } = useWave()
+    startWave()
+    endWave({ animationName: 'va-btn-wave-opacity' } as AnimationEvent)
+    expect(wave.value).toBe(false)
+  })
+
   it('endWave 在淡出动画（waveOpacity）结束时复位', () => {
     const { wave, startWave, endWave } = useWave()
     startWave()

@@ -52,19 +52,19 @@ const showExtra = computed(() => {
 })
 </script>
 <template>
-  <div class="list-item-wrap">
-    <div class="list-item-main">
-      <div v-if="showAvatar || showContent" class="list-item-meta">
-        <div v-if="showAvatar" class="list-item-avatar" :style="avatarStyle">
+  <div class="va-list-item-wrap">
+    <div class="va-list-item-main">
+      <div v-if="showAvatar || showContent" class="va-list-item-meta">
+        <div v-if="showAvatar" class="va-list-item-avatar" :style="avatarStyle">
           <slot name="avatar">
             <Avatar v-bind="avatarProps">{{ avatar }}</Avatar>
           </slot>
         </div>
-        <div v-if="showContent" class="list-item-content">
-          <p class="list-item-title" :style="titleStyle">
+        <div v-if="showContent" class="va-list-item-content">
+          <p class="va-list-item-title" :style="titleStyle">
             <slot name="title">{{ title }}</slot>
           </p>
-          <div class="list-item-description" :style="descriptionStyle">
+          <div class="va-list-item-description" :style="descriptionStyle">
             <slot name="description">{{ description }}</slot>
           </div>
         </div>
@@ -72,17 +72,17 @@ const showExtra = computed(() => {
       <div v-if="slotsExist.default" :style="contentStyle">
         <slot></slot>
       </div>
-      <div v-if="slotsExist.actions" class="list-item-actions" :style="actionsStyle">
+      <div v-if="slotsExist.actions" class="va-list-item-actions" :style="actionsStyle">
         <slot name="actions"></slot>
       </div>
     </div>
-    <div v-if="showExtra" class="list-item-extra" :style="extraStyle">
+    <div v-if="showExtra" class="va-list-item-extra" :style="extraStyle">
       <slot name="extra">{{ extra }}</slot>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.list-item-wrap {
+<style lang="less">
+.va-list-item-wrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -90,29 +90,29 @@ const showExtra = computed(() => {
   color: var(--va-text-color-1);
   max-width: 100%;
   transition: all 0.3s;
-  .list-item-main {
+  .va-list-item-main {
     display: flex;
     align-items: center;
     flex: 1;
-    .list-item-meta {
+    .va-list-item-meta {
       display: flex;
       flex: 1;
       align-items: flex-start;
       max-width: 100%;
-      .list-item-avatar {
+      .va-list-item-avatar {
         margin-right: 16px;
       }
-      .list-item-content {
+      .va-list-item-content {
         flex: 1 0;
         width: 0;
         color: var(--va-text-color-1);
-        .list-item-title {
-          margin-bottom: 4px;
+        .va-list-item-title {
+          margin: 0 0 4px;
           color: var(--va-text-color-1);
           font-size: 14px;
           font-weight: 700;
           line-height: 1.5714285714285714;
-          :deep(a) {
+          a {
             font-weight: 700;
             color: var(--va-text-color-1);
             transition: all 0.3s;
@@ -121,18 +121,18 @@ const showExtra = computed(() => {
             }
           }
         }
-        .list-item-description {
+        .va-list-item-description {
           color: var(--va-text-color-3);
           font-size: 14px;
           line-height: 1.5714285714285714;
         }
       }
     }
-    .list-item-actions {
+    .va-list-item-actions {
       flex: 0 0 auto;
       margin-left: 48px;
       font-size: 0;
-      :deep(svg) {
+      svg {
         fill: currentColor;
       }
       & > * {
@@ -161,7 +161,7 @@ const showExtra = computed(() => {
           }
         }
       }
-      & > :deep(a) {
+      & > a {
         /* 选择所有直接子元素且是 a 标签 */
         color: var(--va-link-color);
         transition: color 0.3s;
@@ -171,7 +171,7 @@ const showExtra = computed(() => {
       }
     }
   }
-  .list-item-extra {
+  .va-list-item-extra {
     margin-left: 24px;
   }
 }

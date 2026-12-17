@@ -45,7 +45,7 @@ function onShow(show: boolean) {
 
 _`BackTop` 会找到首个可滚动的祖先元素并且监听它的滚动事件_
 
-<BackTop @show="onShow" />
+<va-back-top @show="onShow" />
 
 ::: details Show Code
 
@@ -56,7 +56,7 @@ function onShow(show: boolean) {
 }
 </script>
 <template>
-  <BackTop @show="onShow" />
+  <va-back-top @show="onShow" />
 </template>
 ```
 
@@ -64,17 +64,17 @@ function onShow(show: boolean) {
 
 ## 自定义图标
 
-<BackTop :right="100" :icon="() => h(VerticalAlignTopOutlined)" />
-<BackTop :right="160">
+<va-back-top :right="100" :icon="() => h(VerticalAlignTopOutlined)" />
+<va-back-top :right="160">
   <template #icon>
     <DoubleLeftOutlined :rotate="90" />
   </template>
-</BackTop>
-<BackTop :right="220">
+</va-back-top>
+<va-back-top :right="220">
   <template #icon>
     <ArrowUpOutlined />
   </template>
-</BackTop>
+</va-back-top>
 
 ::: details Show Code
 
@@ -84,17 +84,17 @@ import { h } from 'vue'
 import { DoubleLeftOutlined, VerticalAlignTopOutlined, ArrowUpOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <BackTop :right="100" :icon="() => h(VerticalAlignTopOutlined)" />
-  <BackTop :right="160">
+  <va-back-top :right="100" :icon="() => h(VerticalAlignTopOutlined)" />
+  <va-back-top :right="160">
     <template #icon>
       <DoubleLeftOutlined :rotate="90" />
     </template>
-  </BackTop>
-  <BackTop :right="220">
+  </va-back-top>
+  <va-back-top :right="220">
     <template #icon>
       <ArrowUpOutlined />
     </template>
-  </BackTop>
+  </va-back-top>
 </template>
 ```
 
@@ -102,21 +102,21 @@ import { DoubleLeftOutlined, VerticalAlignTopOutlined, ArrowUpOutlined } from '@
 
 ## 自定义类型和形状
 
-<BackTop shape="square" :right="100" :bottom="100" />
-<BackTop shape="square" description="顶部" :right="160" :bottom="100" />
-<BackTop type="primary" :right="220" :bottom="100" />
-<BackTop type="primary" shape="square" :right="280" :bottom="100" />
-<BackTop type="primary" shape="square" description="顶部" :right="340" :bottom="100" />
+<va-back-top shape="square" :right="100" :bottom="100" />
+<va-back-top shape="square" description="顶部" :right="160" :bottom="100" />
+<va-back-top type="primary" :right="220" :bottom="100" />
+<va-back-top type="primary" shape="square" :right="280" :bottom="100" />
+<va-back-top type="primary" shape="square" description="顶部" :right="340" :bottom="100" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <BackTop shape="square" :right="100" :bottom="100" />
-  <BackTop shape="square" description="顶部" :right="160" :bottom="100" />
-  <BackTop type="primary" :right="220" :bottom="100" />
-  <BackTop type="primary" shape="square" :right="280" :bottom="100" />
-  <BackTop type="primary" shape="square" description="顶部" :right="340" :bottom="100" />
+  <va-back-top shape="square" :right="100" :bottom="100" />
+  <va-back-top shape="square" description="顶部" :right="160" :bottom="100" />
+  <va-back-top type="primary" :right="220" :bottom="100" />
+  <va-back-top type="primary" shape="square" :right="280" :bottom="100" />
+  <va-back-top type="primary" shape="square" description="顶部" :right="340" :bottom="100" />
 </template>
 ```
 
@@ -124,13 +124,13 @@ import { DoubleLeftOutlined, VerticalAlignTopOutlined, ArrowUpOutlined } from '@
 
 ## 文字描述
 
-<BackTop description="顶部" :right="100" :bottom="160" />
+<va-back-top description="顶部" :right="100" :bottom="160" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <BackTop description="顶部" :right="100" :bottom="160" />
+  <va-back-top description="顶部" :right="100" :bottom="160" />
 </template>
 ```
 
@@ -138,8 +138,8 @@ import { DoubleLeftOutlined, VerticalAlignTopOutlined, ArrowUpOutlined } from '@
 
 ## 悬浮提示
 
-<BackTop tooltip="回到顶部" :right="160" :bottom="160" />
-<BackTop
+<va-back-top tooltip="回到顶部" :right="160" :bottom="160" />
+<va-back-top
   type="primary"
   shape="square"
   tooltip="回到顶部"
@@ -161,8 +161,8 @@ import { DoubleLeftOutlined, VerticalAlignTopOutlined, ArrowUpOutlined } from '@
 
 ```vue
 <template>
-  <BackTop tooltip="回到顶部" :right="160" :bottom="160" />
-  <BackTop
+  <va-back-top tooltip="回到顶部" :right="160" :bottom="160" />
+  <va-back-top
     type="primary"
     shape="square"
     tooltip="回到顶部"
@@ -188,10 +188,10 @@ import { DoubleLeftOutlined, VerticalAlignTopOutlined, ArrowUpOutlined } from '@
 
 _尺寸 / 圆角变量仍可逐实例覆盖；主色请走 `theme.components.BackTop.primaryColor`（组件级主色，悬停色自动派生），阴影已统一为 `--va-popup-shadow`、不再单独覆盖_
 
-<ConfigProvider :theme="backTopTheme">
-  <BackTop :style="defaultCustomStyle" :right="280" :bottom="160" />
-  <BackTop :style="primaryCustomStyle" type="primary" shape="square" :right="350" :bottom="160" />
-  <BackTop
+<va-config-provider :theme="backTopTheme">
+  <va-back-top :style="defaultCustomStyle" :right="280" :bottom="160" />
+  <va-back-top :style="primaryCustomStyle" type="primary" shape="square" :right="350" :bottom="160" />
+  <va-back-top
     :style="primaryDescCustomStyle"
     type="primary"
     shape="square"
@@ -199,7 +199,7 @@ _尺寸 / 圆角变量仍可逐实例覆盖；主色请走 `theme.components.Bac
     :right="420"
     :bottom="160"
   />
-</ConfigProvider>
+</va-config-provider>
 
 ::: details Show Code
 
@@ -230,10 +230,10 @@ const primaryDescCustomStyle = {
 }
 </script>
 <template>
-  <ConfigProvider :theme="backTopTheme">
-    <BackTop :style="defaultCustomStyle" :right="280" :bottom="160" />
-    <BackTop :style="primaryCustomStyle" type="primary" shape="square" :right="350" :bottom="160" />
-    <BackTop
+  <va-config-provider :theme="backTopTheme">
+    <va-back-top :style="defaultCustomStyle" :right="280" :bottom="160" />
+    <va-back-top :style="primaryCustomStyle" type="primary" shape="square" :right="350" :bottom="160" />
+    <va-back-top
       :style="primaryDescCustomStyle"
       type="primary"
       shape="square"
@@ -241,7 +241,7 @@ const primaryDescCustomStyle = {
       :right="420"
       :bottom="160"
     />
-  </ConfigProvider>
+  </va-config-provider>
 </template>
 ```
 
@@ -251,21 +251,21 @@ const primaryDescCustomStyle = {
 
 _自定义滚动时触发显示回到顶部的高度_
 
-<BackTop :bottom="280" :visibility-height="300">
+<va-back-top :bottom="280" :visibility-height="300">
   <div style="width: 200px; height: 40px; line-height: 40px; text-align: center; font-size: 14px">
     可视高度：300px
   </div>
-</BackTop>
+</va-back-top>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <BackTop :bottom="280" :visibility-height="300">
+  <va-back-top :bottom="280" :visibility-height="300">
     <div style="width: 200px; height: 40px; line-height: 40px; text-align: center; font-size: 14px">
       可视高度：300px
     </div>
-  </BackTop>
+  </va-back-top>
 </template>
 ```
 
@@ -273,17 +273,17 @@ _自定义滚动时触发显示回到顶部的高度_
 
 ## 自定义位置
 
-<BackTop :right="260" :bottom="280">
+<va-back-top :right="260" :bottom="280">
   <div style="width: 200px; height: 40px; line-height: 40px; text-align: center; font-size: 14px">改变位置</div>
-</BackTop>
+</va-back-top>
 
 ::: details Show Code
 
 ```vue
 <template>
-  <BackTop :right="260" :bottom="280">
+  <va-back-top :right="260" :bottom="280">
     <div style="width: 200px; height: 40px; line-height: 40px; text-align: center; font-size: 14px">改变位置</div>
-  </BackTop>
+  </va-back-top>
 </template>
 ```
 
@@ -295,15 +295,15 @@ _通过 `zIndex` 调整按钮层级；按钮上的气泡为浮层（默认 `1070
 
 <br/>
 
-<BackTop tooltip="回到顶部" :right="280" />
-<BackTop tooltip="回到顶部" :z-index="3000" :right="340" />
+<va-back-top tooltip="回到顶部" :right="280" />
+<va-back-top tooltip="回到顶部" :z-index="3000" :right="340" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <BackTop tooltip="回到顶部" :right="280" />
-  <BackTop tooltip="回到顶部" :z-index="3000" :right="340" />
+  <va-back-top tooltip="回到顶部" :right="280" />
+  <va-back-top tooltip="回到顶部" :z-index="3000" :right="340" />
 </template>
 ```
 
@@ -331,9 +331,9 @@ _自定义设定监听哪个元素来触发 `BackTop`_
 
 <br/>
 
-<BackTop :listen-to="scrollContainer" :bottom="340" :visibility-height="10">
+<va-back-top :listen-to="scrollContainer" :bottom="340" :visibility-height="10">
   <div style="width: 200px; height: 40px; line-height: 40px; text-align: center; font-size: 14px"> 指定目标 </div>
-</BackTop>
+</va-back-top>
 <div ref="scrollContainer" style="width: 100%; overflow: auto; height: 100px; line-height: 1.57">
   这块应该写一个有意思的笑话。<br/>
   这块应该写一个有意思的笑话。<br/>
@@ -353,12 +353,12 @@ _自动监听 `Scrollbar` 来触发 `BackTop`_
 
 <br/>
 
-<Scrollbar style="width: 100%; height: 100px">
-  <BackTop :bottom="340" :right="260" :visibility-height="10">
+<va-scrollbar style="width: 100%; height: 100px">
+  <va-back-top :bottom="340" :right="260" :visibility-height="10">
     <div style="width: 200px; height: 40px; line-height: 40px; text-align: center; font-size: 14px">
       监听 Scrollbar
     </div>
-  </BackTop>
+  </va-back-top>
   这块应该写一个有意思的笑话。
   <br/>
   这块应该写一个有意思的笑话。
@@ -379,7 +379,7 @@ _自动监听 `Scrollbar` 来触发 `BackTop`_
   <br/>
   这块应该写一个有意思的笑话。
   <br/>
-</Scrollbar>
+</va-scrollbar>
 
 ::: details Show Code
 
@@ -389,9 +389,9 @@ import { ref } from 'vue'
 const scrollContainer = ref<HTMLDivElement>()
 </script>
 <template>
-  <BackTop :listen-to="scrollContainer" :bottom="340" :visibility-height="10">
+  <va-back-top :listen-to="scrollContainer" :bottom="340" :visibility-height="10">
     <div style="width: 200px; height: 40px; line-height: 40px; text-align: center; font-size: 14px"> 指定目标 </div>
-  </BackTop>
+  </va-back-top>
   <div ref="scrollContainer" style="width: 100%; overflow: auto; height: 100px; line-height: 1.57">
     这块应该写一个有意思的笑话。<br/>
     这块应该写一个有意思的笑话。<br/>
@@ -405,12 +405,12 @@ const scrollContainer = ref<HTMLDivElement>()
     这块应该写一个有意思的笑话。<br/>
   </div>
   <br/>
-  <Scrollbar style="width: 100%; height: 100px">
-    <BackTop :bottom="340" :right="260" :visibility-height="10">
+  <va-scrollbar style="width: 100%; height: 100px">
+    <va-back-top :bottom="340" :right="260" :visibility-height="10">
       <div style="width: 200px; height: 40px; line-height: 40px; text-align: center; font-size: 14px">
         监听 Scrollbar
       </div>
-    </BackTop>
+    </va-back-top>
     这块应该写一个有意思的笑话。
     <br/>
     这块应该写一个有意思的笑话。
@@ -431,7 +431,7 @@ const scrollContainer = ref<HTMLDivElement>()
     <br/>
     这块应该写一个有意思的笑话。
     <br/>
-  </Scrollbar>
+  </va-scrollbar>
 </template>
 ```
 

@@ -36,12 +36,12 @@ const showExtra = computed(() => {
 })
 </script>
 <template>
-  <div class="result-wrap">
-    <div class="result-image">
+  <div class="va-result-wrap">
+    <div class="va-result-image">
       <slot name="icon">
         <svg
           v-if="status === 'info'"
-          class="icon-svg icon-info"
+          class="va-result-icon-svg va-result-icon-info"
           focusable="false"
           data-icon="exclamation-circle"
           width="1em"
@@ -56,7 +56,7 @@ const showExtra = computed(() => {
         </svg>
         <svg
           v-if="status === 'success'"
-          class="icon-svg icon-success"
+          class="va-result-icon-svg va-result-icon-success"
           focusable="false"
           data-icon="check-circle"
           width="1em"
@@ -71,7 +71,7 @@ const showExtra = computed(() => {
         </svg>
         <svg
           v-if="status === 'warning'"
-          class="icon-svg icon-warning"
+          class="va-result-icon-svg va-result-icon-warning"
           focusable="false"
           data-icon="warning"
           width="1em"
@@ -86,7 +86,7 @@ const showExtra = computed(() => {
         </svg>
         <svg
           v-if="status === 'error'"
-          class="icon-svg icon-error"
+          class="va-result-icon-svg va-result-icon-error"
           focusable="false"
           data-icon="close-circle"
           width="1em"
@@ -99,7 +99,7 @@ const showExtra = computed(() => {
             d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm165.4 618.2l-66-.3L512 563.4l-99.3 118.4-66.1.3c-4.4 0-8-3.5-8-8 0-1.9.7-3.7 1.9-5.2l130.1-155L340.5 359a8.32 8.32 0 01-1.9-5.2c0-4.4 3.6-8 8-8l66.1.3L512 464.6l99.3-118.4 66-.3c4.4 0 8 3.5 8 8 0 1.9-.7 3.7-1.9 5.2L553.5 514l130 155c1.2 1.5 1.9 3.3 1.9 5.2 0 4.4-3.6 8-8 8z"
           ></path>
         </svg>
-        <svg v-if="status === '403'" class="result-icon" width="251" height="294">
+        <svg v-if="status === '403'" class="va-result-icon" width="251" height="294">
           <g fill="none" fill-rule="evenodd">
             <path
               d="M0 129.023v-2.084C0 58.364 55.591 2.774 124.165 2.774h2.085c68.574 0 124.165 55.59 124.165 124.165v2.084c0 68.575-55.59 124.166-124.165 124.166h-2.085C55.591 253.189 0 197.598 0 129.023"
@@ -359,7 +359,7 @@ const showExtra = computed(() => {
             ></path>
           </g>
         </svg>
-        <svg v-if="status === '404'" class="result-icon" width="252" height="294">
+        <svg v-if="status === '404'" class="va-result-icon" width="252" height="294">
           <defs><path d="M0 .387h251.772v251.772H0z"></path></defs>
           <g fill="none" fill-rule="evenodd">
             <g transform="translate(0 .012)">
@@ -626,7 +626,7 @@ const showExtra = computed(() => {
             ></path>
           </g>
         </svg>
-        <svg v-if="status === '500'" class="result-icon" width="254" height="294">
+        <svg v-if="status === '500'" class="va-result-icon" width="254" height="294">
           <defs>
             <path d="M0 .335h253.49v253.49H0z"></path>
             <path d="M0 293.665h253.49V.401H0z"></path>
@@ -946,77 +946,77 @@ const showExtra = computed(() => {
         </svg>
       </slot>
     </div>
-    <div v-if="showTitle" class="result-title">
+    <div v-if="showTitle" class="va-result-title">
       <slot name="title">{{ title }}</slot>
     </div>
-    <div v-if="showSubTitle" class="result-subtitle">
+    <div v-if="showSubTitle" class="va-result-subtitle">
       <slot name="subTitle">{{ subTitle }}</slot>
     </div>
-    <div v-if="showExtra" class="result-extra">
+    <div v-if="showExtra" class="va-result-extra">
       <slot name="extra">{{ extra }}</slot>
     </div>
-    <div v-if="slotsExist.default" class="result-content">
+    <div v-if="slotsExist.default" class="va-result-content">
       <slot></slot>
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.result-wrap {
+<style lang="less">
+.va-result-wrap {
   padding: 48px 32px;
   font-size: 14px;
   color: var(--va-text-color-1);
-  .result-image {
+  .va-result-image {
     margin-bottom: 24px;
     text-align: center;
-    .icon-svg {
+    .va-result-icon-svg {
       display: inline-block;
       vertical-align: bottom;
       font-size: 72px;
     }
-    :deep(svg) {
+    svg {
       font-size: 72px;
     }
-    .icon-info {
+    .va-result-icon-info {
       color: var(--va-info-color);
     }
-    .icon-success {
+    .va-result-icon-success {
       color: var(--va-success-color);
     }
-    .icon-warning {
+    .va-result-icon-warning {
       color: var(--va-warning-color);
     }
-    .icon-error {
+    .va-result-icon-error {
       color: var(--va-error-color);
     }
-    .result-icon {
+    .va-result-icon {
       display: inline-block;
       vertical-align: bottom;
     }
   }
-  .result-title {
+  .va-result-title {
     color: var(--va-text-color-1);
     font-size: 24px;
     line-height: 1.3333333333333333;
     margin: 8px 0;
     text-align: center;
   }
-  .result-subtitle {
+  .va-result-subtitle {
     color: var(--va-text-color-3);
     font-size: 14px;
     line-height: 1.5714285714285714;
     text-align: center;
   }
-  .result-extra {
+  .va-result-extra {
     margin-top: 24px;
     text-align: center;
   }
-  :deep(.result-extra > *) {
+  .va-result-extra > * {
     margin-right: 8px;
     &:last-child {
       margin-right: 0;
     }
   }
-  .result-content {
+  .va-result-content {
     margin-top: 24px;
     padding: 24px 40px;
     background-color: var(--va-fill-color-4);

@@ -95,11 +95,11 @@ function slideOffset(el: HTMLElement): number {
 }
 
 function slideEl(wrapper: CarouselWrapper): HTMLElement {
-  return wrapper.find('.carousel-flex-wrap').element as HTMLElement
+  return wrapper.find('.va-carousel-flex-wrap').element as HTMLElement
 }
 
 function carouselRootStyle(wrapper: CarouselWrapper): string {
-  return wrapper.find('.carousel-wrap').attributes('style') ?? ''
+  return wrapper.find('.va-carousel-wrap').attributes('style') ?? ''
 }
 
 function inst(wrapper: CarouselWrapper): CarouselInst {

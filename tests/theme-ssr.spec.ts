@@ -23,7 +23,7 @@ describe('ConfigProvider 主题的 SSR', () => {
     const html = await render({ theme: { seed: { primary: '#f5222d' }, mode: 'dark' } })
     expect(html).toContain('content')
     // 默认 abstract: false：变量与模式随包裹元素一起序列化，SSR 首帧即正确
-    expect(html).toContain('config-provider-wrap')
+    expect(html).toContain('va-config-provider-wrap')
     expect(html).toContain('data-va-mode="dark"')
     expect(html).toContain('--va-primary-color')
   })
@@ -31,13 +31,13 @@ describe('ConfigProvider 主题的 SSR', () => {
   it('abstract: true 不产出包裹元素，首帧沿用静态默认表（变量在客户端写 <html>）', async () => {
     const html = await render({ abstract: true, theme: { seed: { primary: '#f5222d' }, mode: 'dark' } })
     expect(html).toContain('content')
-    expect(html).not.toContain('config-provider-wrap')
+    expect(html).not.toContain('va-config-provider-wrap')
     expect(html).not.toContain('--va-primary-color')
   })
 
   it('abstract: false 时变量直接序列化进包裹元素，首帧即为自定义主题', async () => {
     const html = await render({ abstract: false, theme: { seed: { primary: '#f5222d' }, mode: 'dark' } })
-    expect(html).toContain('config-provider-wrap')
+    expect(html).toContain('va-config-provider-wrap')
     // 暗色下常态色取暗色色阶的第 6 档，不等于种子本身
     expect(html).toContain(`--va-primary-color:${derive({ primary: '#f5222d' }, 'dark')['--va-primary-color']}`)
     expect(html).toContain('data-va-mode="dark"')
@@ -51,20 +51,20 @@ describe('ConfigProvider 主题的 SSR', () => {
     const html = await render({
       theme: { seed: { primary: '#f5222d' }, components: { Button: { primaryColor: '#18a058' } } }
     })
-    expect(html).toContain('config-provider-wrap')
+    expect(html).toContain('va-config-provider-wrap')
     expect(html).toContain(`--va-button-primary-color:${deriveColorStates('#18a058').base}`)
   })
 
   it('未传 theme 时不输出任何变量（完全交给静态默认表）', async () => {
     const html = await render({ abstract: false })
-    expect(html).toContain('config-provider-wrap')
+    expect(html).toContain('va-config-provider-wrap')
     expect(html).not.toContain('--va-primary-color')
     expect(html).not.toContain('data-va-mode')
   })
 
   it('mode="auto" 时首帧不下发变量与模式属性（服务端无从得知系统偏好，避免 hydration mismatch）', async () => {
     const html = await render({ abstract: false, theme: { seed: { primary: '#f5222d' }, mode: 'auto' } })
-    expect(html).toContain('config-provider-wrap')
+    expect(html).toContain('va-config-provider-wrap')
     expect(html).toContain('content')
     expect(html).not.toContain('--va-primary-color')
     expect(html).not.toContain('data-va-mode')

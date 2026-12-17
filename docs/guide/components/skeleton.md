@@ -67,13 +67,13 @@ const avatarShapeOptions = ref([
 
 ## 基本使用
 
-<Skeleton />
+<va-skeleton />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Skeleton />
+  <va-skeleton />
 </template>
 ```
 
@@ -81,13 +81,13 @@ const avatarShapeOptions = ref([
 
 ## 复杂的组合
 
-<Skeleton avatar :paragraph="{ rows: 4 }" />
+<va-skeleton avatar :paragraph="{ rows: 4 }" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Skeleton avatar :paragraph="{ rows: 4 }" />
+  <va-skeleton avatar :paragraph="{ rows: 4 }" />
 </template>
 ```
 
@@ -95,10 +95,10 @@ const avatarShapeOptions = ref([
 
 ## 包含子组件
 
-<Button :loading="loading" @click="showSkeleton">Show Skeleton</Button>
+<va-button :loading="loading" @click="showSkeleton">Show Skeleton</va-button>
 <br/>
 <br/>
-<Skeleton :loading="loading">
+<va-skeleton :loading="loading">
   <div>
     <h4>Vue Amazing UI, a design language</h4>
     <br/>
@@ -107,7 +107,7 @@ const avatarShapeOptions = ref([
       resources, to help people create their product prototypes beautifully and efficiently.
     </p>
   </div>
-</Skeleton>
+</va-skeleton>
 
 <style lang="less" scoped>
 h4 {
@@ -129,10 +129,10 @@ const showSkeleton = () => {
 }
 </script>
 <template>
-  <Button :loading="loading" @click="showSkeleton">Show Skeleton</Button>
+  <va-button :loading="loading" @click="showSkeleton">Show Skeleton</va-button>
   <br/>
   <br/>
-  <Skeleton :loading="loading">
+  <va-skeleton :loading="loading">
     <div>
       <h4>Vue Amazing UI, a design language</h4>
       <br/>
@@ -141,7 +141,7 @@ const showSkeleton = () => {
         resources, to help people create their product prototypes beautifully and efficiently.
       </p>
     </div>
-  </Skeleton>
+  </va-skeleton>
 </template>
 ```
 
@@ -149,13 +149,13 @@ const showSkeleton = () => {
 
 ## 自定义标题和段落
 
-<Skeleton avatar :title="{ width: '24%' }" :paragraph="{ rows: 4, width: ['48%', '72%', '96%', '60%'] }" />
+<va-skeleton avatar :title="{ width: '24%' }" :paragraph="{ rows: 4, width: ['48%', '72%', '96%', '60%'] }" />
 
 ::: details Show Code
 
 ```vue
 <template>
-  <Skeleton avatar :title="{ width: '24%' }" :paragraph="{ rows: 4, width: ['48%', '72%', '96%', '60%'] }" />
+  <va-skeleton avatar :title="{ width: '24%' }" :paragraph="{ rows: 4, width: ['48%', '72%', '96%', '60%'] }" />
 </template>
 ```
 
@@ -163,38 +163,38 @@ const showSkeleton = () => {
 
 ## 按钮 / 输入框 / 图像 / 头像
 
-<Flex :gap="32">
-  <Flex vertical :gap="12" width="50%">
-    <Skeleton :animated="animated" :button="{ shape: buttonShape, size: size, block: block }" />
-    <Skeleton style="width: 200px" :animated="animated" :input="{ size: size }" />
-    <Skeleton :animated="animated" image />
-    <Skeleton :animated="animated" :avatar="{ shape: avatarShape, size: size }" :paragraph="{ rows: 2 }" />
-  </Flex>
-  <Flex vertical gap="large" width="50%">
-    <Space gap="large">
-      <Space align="center">
+<va-flex :gap="32">
+  <va-flex vertical :gap="12" width="50%">
+    <va-skeleton :animated="animated" :button="{ shape: buttonShape, size: size, block: block }" />
+    <va-skeleton style="width: 200px" :animated="animated" :input="{ size: size }" />
+    <va-skeleton :animated="animated" image />
+    <va-skeleton :animated="animated" :avatar="{ shape: avatarShape, size: size }" :paragraph="{ rows: 2 }" />
+  </va-flex>
+  <va-flex vertical gap="large" width="50%">
+    <va-space gap="large">
+      <va-space align="center">
         animated:
-        <Switch v-model:value="animated" />
-      </Space>
-      <Space align="center">
+        <va-switch v-model:value="animated" />
+      </va-space>
+      <va-space align="center">
         Button Block:
-        <Switch v-model:value="block" />
-      </Space>
-    </Space>
-    <Space align="center">
+        <va-switch v-model:value="block" />
+      </va-space>
+    </va-space>
+    <va-space align="center">
       Size:
-      <RadioGroup :options="sizeOptions" v-model:value="size" button />
-    </Space>
-    <Space align="center">
+      <va-radio-group :options="sizeOptions" v-model:value="size" button />
+    </va-space>
+    <va-space align="center">
       Button Shape:
-      <RadioGroup :options="buttonShapeOptions" v-model:value="buttonShape" button />
-    </Space>
-    <Space align="center">
+      <va-radio-group :options="buttonShapeOptions" v-model:value="buttonShape" button />
+    </va-space>
+    <va-space align="center">
       Avatar Shape:
-      <RadioGroup :options="avatarShapeOptions" v-model:value="avatarShape" button />
-    </Space>
-  </Flex>
-</Flex>
+      <va-radio-group :options="avatarShapeOptions" v-model:value="avatarShape" button />
+    </va-space>
+  </va-flex>
+</va-flex>
 
 ::: details Show Code
 
@@ -247,38 +247,38 @@ const avatarShapeOptions = ref([
 ])
 </script>
 <template>
-  <Flex :gap="32">
-    <Flex vertical :gap="12" width="50%">
-      <Skeleton :animated="animated" :button="{ shape: buttonShape, size: size, block: block }" />
-      <Skeleton style="width: 200px" :animated="animated" :input="{ size: size }" />
-      <Skeleton :animated="animated" image />
-      <Skeleton :animated="animated" :avatar="{ shape: avatarShape, size: size }" :paragraph="{ rows: 2 }" />
-    </Flex>
-    <Flex vertical gap="large" width="50%">
-      <Space gap="large">
-        <Space align="center">
+  <va-flex :gap="32">
+    <va-flex vertical :gap="12" width="50%">
+      <va-skeleton :animated="animated" :button="{ shape: buttonShape, size: size, block: block }" />
+      <va-skeleton style="width: 200px" :animated="animated" :input="{ size: size }" />
+      <va-skeleton :animated="animated" image />
+      <va-skeleton :animated="animated" :avatar="{ shape: avatarShape, size: size }" :paragraph="{ rows: 2 }" />
+    </va-flex>
+    <va-flex vertical gap="large" width="50%">
+      <va-space gap="large">
+        <va-space align="center">
           animated:
-          <Switch v-model:value="animated" />
-        </Space>
-        <Space align="center">
+          <va-switch v-model:value="animated" />
+        </va-space>
+        <va-space align="center">
           Button Block:
-          <Switch v-model:value="block" />
-        </Space>
-      </Space>
-      <Space align="center">
+          <va-switch v-model:value="block" />
+        </va-space>
+      </va-space>
+      <va-space align="center">
         Size:
-        <RadioGroup :options="sizeOptions" v-model:value="size" button />
-      </Space>
-      <Space align="center">
+        <va-radio-group :options="sizeOptions" v-model:value="size" button />
+      </va-space>
+      <va-space align="center">
         Button Shape:
-        <RadioGroup :options="buttonShapeOptions" v-model:value="buttonShape" button />
-      </Space>
-      <Space align="center">
+        <va-radio-group :options="buttonShapeOptions" v-model:value="buttonShape" button />
+      </va-space>
+      <va-space align="center">
         Avatar Shape:
-        <RadioGroup :options="avatarShapeOptions" v-model:value="avatarShape" button />
-      </Space>
-    </Flex>
-  </Flex>
+        <va-radio-group :options="avatarShapeOptions" v-model:value="avatarShape" button />
+      </va-space>
+    </va-flex>
+  </va-flex>
 </template>
 ```
 

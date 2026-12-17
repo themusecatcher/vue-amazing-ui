@@ -38,59 +38,59 @@ function onEnter(e: KeyboardEvent) {
   <div>
     <h1>{{ $route.name }} {{ $route.meta.title }}</h1>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Space gap="small" vertical>
-      <Alert type="info">
+    <va-space gap="small" vertical>
+      <va-alert type="info">
         .lazy:
         <br />
         默认情况下，v-model 会在每次 input 事件后更新数据 (IME 拼字阶段的状态例外)。
         <br />
         你可以添加 lazy 修饰符来改为在每次 change 事件后更新数据：
         <br />
-        {{ '<InputNumber v-model:value.lazy="basicValue" />' }}
-      </Alert>
-      <InputNumber
+        {{ '<va-input-number v-model:value.lazy="basicValue" />' }}
+      </va-alert>
+      <va-input-number
         :width="120"
         v-model:value="basicValue"
         placeholder="Basic usage"
         @change="onChange"
         @enter="onEnter"
       />
-      <InputNumber
+      <va-input-number
         :width="120"
         v-model:value.lazy="lazyValue"
         placeholder="Lazy usage"
         @change="onChange"
         @enter="onEnter"
       />
-    </Space>
+    </va-space>
     <h2 class="mt30 mb10">非受控模式</h2>
     <p class="mb10"
       >不传 v-model:value，用 defaultValue 指定初始值；输入、步进与精度格式化照常生效；placeholder
       只是占位提示，不能替代初值</p
     >
-    <InputNumber :width="120" :default-value="5" :precision="2" />
+    <va-input-number :width="120" :default-value="5" :precision="2" />
     <h2 class="mt30 mb10">步数为小数</h2>
-    <InputNumber :step="0.1" v-model:value="stepValue" />
+    <va-input-number :step="0.1" v-model:value="stepValue" />
     <h2 class="mt30 mb10">设置数值精度</h2>
-    <InputNumber :min="-10" :max="10" :step="0.6" :precision="2" v-model:value="precisionValue" />
+    <va-input-number :min="-10" :max="10" :step="0.6" :precision="2" v-model:value="precisionValue" />
     <h2 class="mt30 mb10">格式化展示</h2>
-    <Space>
-      <InputNumber
+    <va-space>
+      <va-input-number
         :width="120"
         v-model:value="formatValue1"
         :formatter="(value: string | number) => `$ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')"
         :parser="(value: string) => Number(value.replace(/\$\s?|(,*)/g, ''))"
       />
-      <InputNumber :width="120" v-model:value="formatValue2" :formatter="formatter" :parser="parser" />
-    </Space>
+      <va-input-number :width="120" v-model:value="formatValue2" :formatter="formatter" :parser="parser" />
+    </va-space>
     <h2 class="mt30 mb10">自定义最大最小值</h2>
-    <InputNumber :min="0" :max="10" v-model:value="rangeValue" />
+    <va-input-number :min="0" :max="10" v-model:value="rangeValue" />
     <h2 class="mt30 mb10">添加前缀图标 $</h2>
-    <InputNumber prefix="$" v-model:value="prefixValue" />
+    <va-input-number prefix="$" v-model:value="prefixValue" />
     <h2 class="mt30 mb10">禁用</h2>
-    <Space vertical>
-      <Space align="center">disabled: <Switch v-model:value="disabled" /></Space>
-      <InputNumber v-model:value="disabledValue" :disabled="disabled" />
-    </Space>
+    <va-space vertical>
+      <va-space align="center">disabled: <va-switch v-model:value="disabled" /></va-space>
+      <va-input-number v-model:value="disabledValue" :disabled="disabled" />
+    </va-space>
   </div>
 </template>

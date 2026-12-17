@@ -177,15 +177,15 @@ defineExpose({ focus, blur })
 <template>
   <label
     v-if="!mergedButton"
-    class="radio-container"
-    :class="{ 'radio-disabled': mergedDisabled, 'radio-focused': exposedSingleFocused }"
+    class="va-radio-container"
+    :class="{ 'va-radio-disabled': mergedDisabled, 'va-radio-focused': exposedSingleFocused }"
     @click="onSingleClick($event)"
     @mousedown="onMouseDown"
     v-bind="$attrs"
   >
     <input
       ref="singleInput"
-      class="radio-input"
+      class="va-radio-input"
       type="radio"
       :id="id"
       :value="value"
@@ -198,29 +198,29 @@ defineExpose({ focus, blur })
       @focus="onInputFocus"
       @blur="clearExposedFocus"
     />
-    <span class="radio-handle" :class="{ 'radio-checked': groupAwareChecked }">
+    <span class="va-radio-handle" :class="{ 'va-radio-checked': groupAwareChecked }">
       <span
         v-if="!mergedDisabled"
-        class="radio-wave"
-        :class="{ 'wave-active': wave && groupAwareChecked }"
+        class="va-radio-wave"
+        :class="{ 'va-radio-wave-active': wave && groupAwareChecked }"
         @animationend="endWave"
       ></span>
     </span>
-    <span v-if="slotsExist.default" class="radio-label">
+    <span v-if="slotsExist.default" class="va-radio-label">
       <slot></slot>
     </span>
   </label>
   <label
     v-else
-    class="radio-button-wrap"
+    class="va-radio-button-wrap"
     :class="{
-      'radio-button-single': !groupContext,
-      'radio-button-checked': groupAwareChecked,
-      'radio-button-disabled': mergedDisabled,
-      'radio-button-solid': mergedButtonStyle === 'solid',
-      'radio-button-small': mergedSize === 'small',
-      'radio-button-large': mergedSize === 'large',
-      'radio-focused': exposedSingleFocused
+      'va-radio-button-single': !groupContext,
+      'va-radio-button-checked': groupAwareChecked,
+      'va-radio-button-disabled': mergedDisabled,
+      'va-radio-button-solid': mergedButtonStyle === 'solid',
+      'va-radio-button-small': mergedSize === 'small',
+      'va-radio-button-large': mergedSize === 'large',
+      'va-radio-focused': exposedSingleFocused
     }"
     @click="onSingleClick($event)"
     @mousedown="onMouseDown"
@@ -228,7 +228,7 @@ defineExpose({ focus, blur })
   >
     <input
       ref="singleInput"
-      class="radio-input"
+      class="va-radio-input"
       type="radio"
       :id="id"
       :value="value"
@@ -241,19 +241,19 @@ defineExpose({ focus, blur })
       @focus="onInputFocus"
       @blur="clearExposedFocus"
     />
-    <span class="radio-label">
+    <span class="va-radio-label">
       <slot></slot>
     </span>
     <span
       v-if="!mergedDisabled"
-      class="radio-wave"
-      :class="{ 'wave-active': wave && groupAwareChecked }"
+      class="va-radio-wave"
+      :class="{ 'va-radio-wave-active': wave && groupAwareChecked }"
       @animationend="endWave"
     ></span>
   </label>
 </template>
-<style lang="less" scoped>
-.radio-input {
+<style lang="less">
+.va-radio-input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -265,7 +265,7 @@ defineExpose({ focus, blur })
   clip-path: inset(50%);
   pointer-events: none;
 }
-.radio-container {
+.va-radio-container {
   position: relative;
   display: inline-flex;
   align-items: baseline;
@@ -279,16 +279,16 @@ defineExpose({ focus, blur })
     overflow: hidden;
     content: '\a0';
   }
-  .radio-input:focus-visible + .radio-handle,
-  &.radio-focused .radio-handle {
-    box-shadow: 0 0 0 2px var(--va-cp-radio-focus-shadow, var(--va-focus-shadow));
+  .va-radio-input:focus-visible + .va-radio-handle,
+  &.va-radio-focused .va-radio-handle {
+    box-shadow: var(--va-cp-radio-focus-shadow, var(--va-focus-shadow));
   }
-  &:not(.radio-disabled):hover {
-    .radio-handle {
+  &:not(.va-radio-disabled):hover {
+    .va-radio-handle {
       border-color: var(--va-cp-radio-primary-color, var(--va-primary-color));
     }
   }
-  .radio-handle {
+  .va-radio-handle {
     /*
       如果所有项目的 flex-shrink 属性都为 1，当空间不足时，都将等比例缩小
       如果一个项目的 flex-shrink 属性为 0，其他项目都为 1，则空间不足时，前者不缩小。
@@ -321,17 +321,17 @@ defineExpose({ focus, blur })
       transition: all 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
       content: '';
     }
-    .radio-wave {
+    .va-radio-wave {
       box-sizing: border-box;
       animation-duration: 0.3s;
       animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
     }
-    .wave-active {
+    .va-radio-wave-active {
       visibility: hidden;
       border: 1px solid var(--va-cp-radio-primary-color, var(--va-primary-color));
-      animation-name: antRadioEffect;
+      animation-name: va-radio-effect;
       animation-fill-mode: both;
-      @keyframes antRadioEffect {
+      @keyframes va-radio-effect {
         from {
           transform: scale(1);
           opacity: 0.5;
@@ -343,10 +343,10 @@ defineExpose({ focus, blur })
       }
     }
   }
-  &:hover .radio-handle .wave-active {
+  &:hover .va-radio-handle .va-radio-wave-active {
     visibility: visible;
   }
-  .radio-checked {
+  .va-radio-checked {
     border-color: var(--va-cp-radio-primary-color, var(--va-primary-color));
     background-color: var(--va-cp-radio-primary-color, var(--va-primary-color));
     &::after {
@@ -355,15 +355,15 @@ defineExpose({ focus, blur })
       transition: all 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86);
     }
   }
-  .radio-label {
+  .va-radio-label {
     word-break: break-word;
     padding: 0 8px;
   }
 }
-.radio-disabled {
+.va-radio-disabled {
   color: var(--va-text-color-disabled);
   cursor: not-allowed;
-  .radio-handle {
+  .va-radio-handle {
     background-color: var(--va-fill-color-1);
     border-color: var(--va-border-color);
     cursor: not-allowed;
@@ -373,7 +373,7 @@ defineExpose({ focus, blur })
     }
   }
 }
-.radio-button-wrap {
+.va-radio-button-wrap {
   position: relative;
   display: inline-block;
   height: 32px;
@@ -389,10 +389,10 @@ defineExpose({ focus, blur })
   transition:
     all 0.2s,
     box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  &.radio-focused {
+  &.va-radio-focused {
     z-index: 1;
     border-color: var(--va-cp-radio-primary-color, var(--va-primary-color));
-    box-shadow: 0 0 0 2px var(--va-cp-radio-focus-shadow, var(--va-focus-shadow));
+    box-shadow: var(--va-cp-radio-focus-shadow, var(--va-focus-shadow));
   }
   &:first-child {
     border-left-width: 1px;
@@ -402,7 +402,7 @@ defineExpose({ focus, blur })
   &:not(:first-child) {
     margin-inline-start: calc(-1 * var(--radio-group-button-overlap, 0px));
   }
-  &:not(:first-child):not(.radio-button-single)::before {
+  &:not(:first-child):not(.va-radio-button-single)::before {
     position: absolute;
     top: -1px;
     left: -1px;
@@ -415,19 +415,23 @@ defineExpose({ focus, blur })
     transition: background-color 0.3s;
     content: '';
   }
+  /* 非首项的左边框以分隔线呈现，聚焦时同步着色，避免焦点边框缺一边 */
+  &.va-radio-focused:not(:first-child):not(.va-radio-button-single)::before {
+    background-color: var(--va-cp-radio-primary-color, var(--va-primary-color));
+  }
   &:last-child {
     border-start-end-radius: 6px;
     border-end-end-radius: 6px;
   }
-  &:not(.radio-button-disabled):hover {
+  &:not(.va-radio-button-disabled):hover {
     color: var(--va-cp-radio-primary-color, var(--va-primary-color));
   }
 }
-.radio-button-single {
+.va-radio-button-single {
   border-left-width: 1px;
   border-radius: 6px;
 }
-.radio-button-wrap.radio-button-checked:not(.radio-button-disabled) {
+.va-radio-button-wrap.va-radio-button-checked:not(.va-radio-button-disabled) {
   z-index: 1;
   color: var(--va-cp-radio-primary-color, var(--va-primary-color));
   background-color: var(--va-bg-container-color);
@@ -436,30 +440,30 @@ defineExpose({ focus, blur })
     background-color: var(--va-cp-radio-primary-color, var(--va-primary-color));
   }
 }
-.radio-button-wrap.radio-button-checked:not(.radio-button-disabled):hover {
+.va-radio-button-wrap.va-radio-button-checked:not(.va-radio-button-disabled):hover {
   color: var(--va-cp-radio-primary-color-hover, var(--va-primary-color-hover));
   border-color: var(--va-cp-radio-primary-color-hover, var(--va-primary-color-hover));
   &::before {
     background-color: var(--va-cp-radio-primary-color-hover, var(--va-primary-color-hover));
   }
 }
-.radio-button-wrap.radio-button-checked:not(.radio-button-disabled):active {
+.va-radio-button-wrap.va-radio-button-checked:not(.va-radio-button-disabled):active {
   color: var(--va-cp-radio-primary-color-active, var(--va-primary-color-active));
   border-color: var(--va-cp-radio-primary-color-active, var(--va-primary-color-active));
   &::before {
     background-color: var(--va-cp-radio-primary-color-active, var(--va-primary-color-active));
   }
 }
-.radio-button-disabled {
+.va-radio-button-disabled {
   color: var(--va-text-color-disabled);
   background-color: var(--va-fill-color-1);
   border-color: var(--va-border-color);
   cursor: not-allowed;
 }
-.radio-button-disabled.radio-button-checked {
+.va-radio-button-disabled.va-radio-button-checked {
   background-color: var(--va-fill-color-2);
 }
-.radio-button-solid.radio-button-checked:not(.radio-button-disabled) {
+.va-radio-button-solid.va-radio-button-checked:not(.va-radio-button-disabled) {
   color: var(--va-text-color-solid);
   background-color: var(--va-cp-radio-primary-color, var(--va-primary-color));
   border-color: var(--va-cp-radio-primary-color, var(--va-primary-color));
@@ -474,8 +478,8 @@ defineExpose({ focus, blur })
     border-color: var(--va-cp-radio-primary-color-active, var(--va-primary-color-active));
   }
 }
-.radio-button-small {
-  &.radio-button-wrap {
+.va-radio-button-small {
+  &.va-radio-button-wrap {
     height: 24px;
     padding-inline: 7px;
     line-height: 22px;
@@ -488,12 +492,12 @@ defineExpose({ focus, blur })
       border-end-end-radius: 4px;
     }
   }
-  &.radio-button-single {
+  &.va-radio-button-single {
     border-radius: 4px;
   }
 }
-.radio-button-large {
-  &.radio-button-wrap {
+.va-radio-button-large {
+  &.va-radio-button-wrap {
     height: 40px;
     font-size: 16px;
     line-height: 38px;
@@ -506,11 +510,11 @@ defineExpose({ focus, blur })
       border-end-end-radius: 8px;
     }
   }
-  &.radio-button-single {
+  &.va-radio-button-single {
     border-radius: 8px;
   }
 }
-.radio-wave {
+.va-radio-wave {
   position: absolute;
   pointer-events: none;
   top: -1px;
@@ -523,10 +527,10 @@ defineExpose({ focus, blur })
   animation-fill-mode: forwards;
   border-radius: inherit;
 }
-.wave-active {
+.va-radio-wave-active {
   z-index: 1;
-  animation-name: waveSpread, waveOpacity;
-  @keyframes waveSpread {
+  animation-name: va-radio-wave-spread, va-radio-wave-opacity;
+  @keyframes va-radio-wave-spread {
     from {
       box-shadow: 0 0 0 0 var(--va-cp-radio-primary-color, var(--va-primary-color));
     }
@@ -534,7 +538,7 @@ defineExpose({ focus, blur })
       box-shadow: 0 0 0 6px var(--va-cp-radio-primary-color, var(--va-primary-color));
     }
   }
-  @keyframes waveOpacity {
+  @keyframes va-radio-wave-opacity {
     from {
       opacity: 0.2;
     }

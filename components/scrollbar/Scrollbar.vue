@@ -490,7 +490,7 @@ defineExpose({
 </script>
 <template>
   <div
-    class="scrollbar-wrap"
+    class="va-scrollbar-wrap"
     :style="`
       --scrollbar-width: ${size}px;
       --scrollbar-height: ${size}px;
@@ -504,10 +504,15 @@ defineExpose({
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
-    <div ref="containerRef" class="scrollbar-container" :class="{ 'container-scroll': hasScroll }" @scroll="onScroll">
+    <div
+      ref="containerRef"
+      class="va-scrollbar-container"
+      :class="{ 'va-scrollbar-container-scroll': hasScroll }"
+      @scroll="onScroll"
+    >
       <div
         ref="contentRef"
-        class="scrollbar-content"
+        class="va-scrollbar-content"
         :class="contentClass"
         :style="[xScrollable ? { ...fitContentStyle, ...contentStyle } : contentStyle]"
       >
@@ -517,12 +522,12 @@ defineExpose({
     <div
       v-show="yScrollable"
       ref="verticalRailRef"
-      class="scrollbar-rail rail-vertical"
-      :class="`rail-vertical-${yPlacement}`"
+      class="va-scrollbar-rail va-scrollbar-rail-vertical"
+      :class="`va-scrollbar-rail-vertical-${yPlacement}`"
     >
       <div
-        class="scrollbar-track"
-        :class="{ 'track-visible': trigger === 'none' || showVerticalTrack }"
+        class="va-scrollbar-track"
+        :class="{ 'va-scrollbar-track-visible': trigger === 'none' || showVerticalTrack }"
         :style="verticalTrackStyle"
         @mouseenter="onEnterVerticalTrack"
         @mouseleave="onLeaveVerticalTrack"
@@ -532,12 +537,12 @@ defineExpose({
     <div
       v-show="xScrollable"
       ref="horizontalRailRef"
-      class="scrollbar-rail rail-horizontal"
-      :class="`rail-horizontal-${xPlacement}`"
+      class="va-scrollbar-rail va-scrollbar-rail-horizontal"
+      :class="`va-scrollbar-rail-horizontal-${xPlacement}`"
     >
       <div
-        class="scrollbar-track"
-        :class="{ 'track-visible': trigger === 'none' || showHorizontalTrack }"
+        class="va-scrollbar-track"
+        :class="{ 'va-scrollbar-track-visible': trigger === 'none' || showHorizontalTrack }"
         :style="horizontalTrackStyle"
         @mouseenter="onEnterHorizontalTrack"
         @mouseleave="onLeaveHorizontalTrack"
@@ -546,14 +551,14 @@ defineExpose({
     </div>
   </div>
 </template>
-<style lang="less" scoped>
-.scrollbar-wrap {
+<style lang="less">
+.va-scrollbar-wrap {
   overflow: hidden;
   position: relative;
   z-index: auto;
   height: 100%;
   width: 100%;
-  .scrollbar-container {
+  .va-scrollbar-container {
     width: 100%;
     height: 100%;
     min-height: inherit;
@@ -566,21 +571,21 @@ defineExpose({
       height: 0;
       display: none;
     }
-    .scrollbar-content {
+    .va-scrollbar-content {
       box-sizing: border-box;
       min-width: 100%;
     }
   }
-  .container-scroll {
+  .va-scrollbar-container-scroll {
     overflow: scroll;
   }
-  .scrollbar-rail {
+  .va-scrollbar-rail {
     position: absolute;
     pointer-events: none;
     user-select: none;
     background: var(--scrollbar-rail-color);
     -webkit-user-select: none;
-    .scrollbar-track {
+    .va-scrollbar-track {
       z-index: 9;
       position: absolute;
       cursor: pointer;
@@ -595,37 +600,37 @@ defineExpose({
         background-color: var(--va-scrollbar-color-hover, var(--va-text-color-3));
       }
     }
-    .track-visible {
+    .va-scrollbar-track-visible {
       opacity: 1;
       pointer-events: all;
     }
   }
-  .rail-vertical {
+  .va-scrollbar-rail-vertical {
     width: var(--scrollbar-width);
-    .scrollbar-track {
+    .va-scrollbar-track {
       width: var(--scrollbar-width);
       border-radius: var(--scrollbar-border-radius);
       bottom: 0;
     }
   }
-  .rail-vertical-left {
+  .va-scrollbar-rail-vertical-left {
     inset: var(--scrollbar-rail-vertical-left);
   }
-  .rail-vertical-right {
+  .va-scrollbar-rail-vertical-right {
     inset: var(--scrollbar-rail-vertical-right);
   }
-  .rail-horizontal {
+  .va-scrollbar-rail-horizontal {
     height: var(--scrollbar-height);
-    .scrollbar-track {
+    .va-scrollbar-track {
       height: var(--scrollbar-height);
       border-radius: var(--scrollbar-border-radius);
       right: 0;
     }
   }
-  .rail-horizontal-top {
+  .va-scrollbar-rail-horizontal-top {
     inset: var(--scrollbar-rail-horizontal-top);
   }
-  .rail-horizontal-bottom {
+  .va-scrollbar-rail-horizontal-bottom {
     inset: var(--scrollbar-rail-horizontal-bottom);
   }
 }

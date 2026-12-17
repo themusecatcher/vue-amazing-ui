@@ -35,35 +35,35 @@ describe('Col - 栅格断点随视口宽度切换', () => {
   it('视口处于 md 断点时应采用 md 配置', () => {
     setWindowWidth(1000)
     wrapper = mount(Col, { props: { xs: 24, md: 12 } })
-    expect(wrapper.classes()).toContain('col-12')
+    expect(wrapper.classes()).toContain('va-col-12')
   })
 
   it('resize 跌破 md 断点后应回落到 xs 配置', async () => {
     setWindowWidth(1000)
     wrapper = mount(Col, { props: { xs: 24, md: 12 } })
-    expect(wrapper.classes()).toContain('col-12')
+    expect(wrapper.classes()).toContain('va-col-12')
 
     await resizeTo(500)
-    expect(wrapper.classes()).toContain('col-24')
+    expect(wrapper.classes()).toContain('va-col-24')
   })
 
   it('断点优先级：宽视口优先命中更大的断点', async () => {
     setWindowWidth(1000)
     wrapper = mount(Col, { props: { xs: 24, md: 12, xl: 6 } })
-    expect(wrapper.classes()).toContain('col-12')
+    expect(wrapper.classes()).toContain('va-col-12')
 
     await resizeTo(1300)
-    expect(wrapper.classes()).toContain('col-6')
+    expect(wrapper.classes()).toContain('va-col-6')
   })
 
   it('对象形态断点可同时切换 span 与 offset', async () => {
     setWindowWidth(1000)
     wrapper = mount(Col, { props: { xs: 24, md: { span: 12, offset: 4 } } })
-    expect(wrapper.classes()).toContain('col-12')
-    expect(wrapper.classes()).toContain('offset-4')
+    expect(wrapper.classes()).toContain('va-col-12')
+    expect(wrapper.classes()).toContain('va-col-offset-4')
 
     await resizeTo(500)
-    expect(wrapper.classes()).toContain('col-24')
+    expect(wrapper.classes()).toContain('va-col-24')
   })
 })
 
@@ -94,12 +94,12 @@ describe('视口宽度监听随组件卸载释放', () => {
   it('卸载后 resize 不应再改动已卸载组件的断点结果', async () => {
     setWindowWidth(1000)
     wrapper = mount(Col, { props: { xs: 24, md: 12 } })
-    expect(wrapper.classes()).toContain('col-12')
+    expect(wrapper.classes()).toContain('va-col-12')
 
     wrapper.unmount()
     const detached = wrapper
     await resizeTo(500)
     // 组件已卸载，DOM 未再被驱动：仍停留在卸载时的断点
-    expect(detached.classes()).toContain('col-12')
+    expect(detached.classes()).toContain('va-col-12')
   })
 })

@@ -41,8 +41,8 @@ function onKeydown(e: KeyboardEvent) {
 </script>
 <template>
   <Tag
-    class="checkable-tag-wrap"
-    :class="{ 'checkable-tag-checked': checkedModel }"
+    class="va-checkable-tag-wrap"
+    :class="{ 'va-checkable-tag-checked': checkedModel }"
     role="button"
     :aria-pressed="checkedModel"
     :aria-disabled="disabled ? 'true' : undefined"
@@ -54,23 +54,23 @@ function onKeydown(e: KeyboardEvent) {
     <slot></slot>
   </Tag>
 </template>
-<style lang="less" scoped>
-/* 复用 Tag 的基础尺寸与排版，只覆盖选中/悬停态；带上 .tag-wrap 是为了压过 Tag 自身的同权重样式 */
-.tag-wrap.checkable-tag-wrap {
+<style lang="less">
+/* 复用 Tag 的基础尺寸与排版，只覆盖选中/悬停态；带上 .va-tag-wrap 是为了压过 Tag 自身的同权重样式 */
+.va-tag-wrap.va-checkable-tag-wrap {
   cursor: pointer;
   background-color: transparent;
   border-color: transparent;
-  &.tag-disabled {
+  &.va-tag-disabled {
     cursor: not-allowed;
   }
-  &.checkable-tag-checked {
+  &.va-checkable-tag-checked {
     color: var(--va-text-color-solid);
     background-color: var(--va-cp-tag-primary-color, var(--va-primary-color));
     border-color: transparent;
   }
   /* 禁用态保留选中/未选中的底色，只去掉交互反馈 */
-  &:not(.tag-disabled) {
-    &:not(.checkable-tag-checked):hover {
+  &:not(.va-tag-disabled) {
+    &:not(.va-checkable-tag-checked):hover {
       color: var(--va-cp-tag-primary-color, var(--va-primary-color));
       background-color: var(--va-fill-color-2);
     }
@@ -78,11 +78,11 @@ function onKeydown(e: KeyboardEvent) {
       color: var(--va-text-color-solid);
       background-color: var(--va-cp-tag-primary-color-active, var(--va-primary-color-active));
     }
-    &.checkable-tag-checked:hover {
+    &.va-checkable-tag-checked:hover {
       background-color: var(--va-cp-tag-primary-color-hover, var(--va-primary-color-hover));
     }
     /* 选中态按下：与上方 hover 规则同权重，靠源码顺序覆盖，避免按下时仍停留在 hover 的浅一档 */
-    &.checkable-tag-checked:active {
+    &.va-checkable-tag-checked:active {
       background-color: var(--va-cp-tag-primary-color-active, var(--va-primary-color-active));
     }
   }

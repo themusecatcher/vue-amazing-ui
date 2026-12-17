@@ -14,7 +14,7 @@ description: '通过 ConfigProvider 的 7 个颜色种子定制主题，默认�
 
 <br/>
 
-默认主题色为 <Tag :bordered="false" color="#1677ff">#1677ff</Tag>，无需任何配置。
+默认主题色为 <va-tag :bordered="false" color="#1677ff">#1677ff</va-tag>，无需任何配置。
 
 > 本页主要说明主题概念、派生模型、四层配置面、变量 / 令牌清单、排查与迁移；可交互示例与 `API` 参考见[全局化配置 ConfigProvider](/guide/components/config-provider.html)。
 
@@ -110,10 +110,10 @@ const theme: ConfigProviderTheme = {
 }
 </script>
 <template>
-  <ConfigProvider :theme="theme">
-    <Button type="primary">Button 使用组件主色</Button>
-    <Slider :value="40" />
-  </ConfigProvider>
+  <va-config-provider :theme="theme">
+    <va-button type="primary">Button 使用组件主色</va-button>
+    <va-slider :value="40" />
+  </va-config-provider>
 </template>
 ```
 
@@ -145,9 +145,9 @@ const theme = computed<ConfigProviderTheme>(() => ({
 </script>
 <template>
   <!-- 应用级主题：显式 abstract=true，变量写到 <html>，浮层与页面链接一并跟随 -->
-  <ConfigProvider :abstract="true" :theme="theme">
+  <va-config-provider :abstract="true" :theme="theme">
     <RouterView />
-  </ConfigProvider>
+  </va-config-provider>
 </template>
 ```
 
@@ -165,9 +165,9 @@ const mode = ref<ThemeMode>('light')
 const theme = ref<ConfigProviderTheme>({ mode: mode.value })
 </script>
 <template>
-  <ConfigProvider :abstract="true" :theme="theme">
+  <va-config-provider :abstract="true" :theme="theme">
     <RouterView />
-  </ConfigProvider>
+  </va-config-provider>
 </template>
 ```
 
@@ -192,12 +192,12 @@ _主题沿 `DOM` 级联：在某个区域外层再包一个 `ConfigProvider`，�
 
 ```vue
 <template>
-  <ConfigProvider :theme="{ seed: { primary: '#1677ff' } }">
-    <Button type="primary">外层主色</Button>
-    <ConfigProvider :abstract="false" :theme="{ seed: { primary: '#18a058' } }">
-      <Button type="primary">子树主色</Button>
-    </ConfigProvider>
-  </ConfigProvider>
+  <va-config-provider :theme="{ seed: { primary: '#1677ff' } }">
+    <va-button type="primary">外层主色</va-button>
+    <va-config-provider :abstract="false" :theme="{ seed: { primary: '#18a058' } }">
+      <va-button type="primary">子树主色</va-button>
+    </va-config-provider>
+  </va-config-provider>
 </template>
 ```
 
@@ -270,7 +270,7 @@ _组件样式只读 `CSS` 变量；需要在 `JS` / `canvas` / `SVG` 里拿到�
 import { derive } from 'vue-amazing-ui'
 import type { ThemeVars } from 'vue-amazing-ui'
 
-// 与 <ConfigProvider :theme="{ seed, mode }"> 写出的 42 个变量逐值一致
+// 与 <va-config-provider :theme="{ seed, mode }"> 写出的 42 个变量逐值一致
 const vars: ThemeVars = derive({ primary: '#18a058' }, 'dark')
 vars['--va-primary-color'] // => '#178b4e'
 ```
@@ -313,11 +313,11 @@ SVG 的 presentation attribute（`fill` / `stroke` / `stop-color`）不解析 CS
 _旧版 `theme.common.primaryColor` / `theme.Button.primaryColor` 已改为 `seed` / `components`；`abstract` 默认值与被移除的工具函数 / 私有变量见下方逐条_
 
 ```diff
-- <ConfigProvider :theme="{ common: { primaryColor: '#ff6900' } }">
-+ <ConfigProvider :theme="{ seed: { primary: '#ff6900' } }">
+- <va-config-provider :theme="{ common: { primaryColor: '#ff6900' } }">
++ <va-config-provider :theme="{ seed: { primary: '#ff6900' } }">
 
-- <ConfigProvider :theme="{ Button: { primaryColor: '#18a058' } }">
-+ <ConfigProvider :theme="{ components: { Button: { primaryColor: '#18a058' } } }">
+- <va-config-provider :theme="{ Button: { primaryColor: '#18a058' } }">
++ <va-config-provider :theme="{ components: { Button: { primaryColor: '#18a058' } } }">
 ```
 
 - 组件级主色（`theme.Button.primaryColor`）改为 `theme.components.Button.primaryColor`，只覆盖通用主色；更细的部件颜色用[组件级令牌](#组件级令牌与整组覆盖)或在子树外层包一个 `ConfigProvider` 换肤；

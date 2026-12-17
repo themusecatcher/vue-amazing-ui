@@ -179,35 +179,35 @@ function onPanelChange(
     </ul>
     <h2 class="mt30 mb10">基本使用</h2>
     <p class="mb10">日期区固定渲染六周（42 格），末行补齐相邻月份日期，面板 / 卡片形态一致</p>
-    <Calendar v-model:value="date" @change="onChange" @panelChange="onPanelChange" />
+    <va-calendar v-model:value="date" @change="onChange" @panelChange="onPanelChange" />
     <h2 class="mt30 mb10">卡片模式</h2>
     <p class="mb10">卡片模式以 <code>300px</code> 为宽度基准，容器更窄时自适应收缩</p>
-    <Calendar v-model:value="cardDate" display="card" @change="onChange" @panelChange="onPanelChange" />
+    <va-calendar v-model:value="cardDate" display="card" @change="onChange" @panelChange="onPanelChange" />
     <h2 class="mt30 mb10">初始模式</h2>
     <p class="mb10"><code>mode</code> 指定面板模式（月 / 年）：外部变更会同步到面板，面板内切换模式不会回写该属性</p>
-    <Flex vertical>
-      <Space align="center">
+    <va-flex vertical>
+      <va-space align="center">
         display:
-        <RadioGroup :options="displayOptions" v-model:value="modeDisplay" button button-style="solid" />
-      </Space>
-      <Calendar v-model:value="modeDate" mode="year" :display="modeDisplay" />
-    </Flex>
+        <va-radio-group :options="displayOptions" v-model:value="modeDisplay" button button-style="solid" />
+      </va-space>
+      <va-calendar v-model:value="modeDate" mode="year" :display="modeDisplay" />
+    </va-flex>
     <h2 class="mt30 mb10">自定义头部内容</h2>
     <p class="mb10">头部内容行由 <code>header</code> 属性或 <code>#header</code> 插槽替换</p>
-    <Space>
-      <Calendar v-model:value="headerDate" header="Custom header" display="card" @panelChange="onPanelChange" />
-      <Calendar v-model:value="headerSlotDate" display="card" @panelChange="onPanelChange">
+    <va-space>
+      <va-calendar v-model:value="headerDate" header="Custom header" display="card" @panelChange="onPanelChange" />
+      <va-calendar v-model:value="headerSlotDate" display="card" @panelChange="onPanelChange">
         <template #header> <CalendarOutlined /> 日历 </template>
-      </Calendar>
-    </Space>
+      </va-calendar>
+    </va-space>
     <h2 class="mt30 mb10">头部整体替换</h2>
     <p class="mb10"><code>#headerFull</code> 插槽接管整行头部：使用后默认的年 / 月选择器与模式切换不再渲染</p>
-    <Calendar v-model:value="headerFullDate" display="card" @panelChange="onPanelChange">
+    <va-calendar v-model:value="headerFullDate" display="card" @panelChange="onPanelChange">
       <template #headerFull="{ year, month, mode, value, onChange, onTypeChange }">
         <div class="header-full">
           <div class="header-full-title">自定义头部：{{ year }} 年 {{ month }} 月 {{ getHeaderFullDay(value) }} 日</div>
           <div class="header-full-actions">
-            <RadioGroup
+            <va-radio-group
               :options="headerFullModeOptions"
               :value="mode"
               button
@@ -215,14 +215,14 @@ function onPanelChange(
               button-style="solid"
               @change="(value) => onHeaderFullTypeChange(value, onTypeChange)"
             />
-            <Select
+            <va-select
               size="small"
               :options="getHeaderFullYearOptions(year)"
               :value="year"
               :max-display="8"
               @change="(value) => onHeaderFullYearChange(value, month, onChange)"
             />
-            <Select
+            <va-select
               size="small"
               :options="headerFullMonthOptions"
               :value="month"
@@ -232,38 +232,38 @@ function onPanelChange(
           </div>
         </div>
       </template>
-    </Calendar>
+    </va-calendar>
     <h2 class="mt30 mb10">自定义一周的开始</h2>
     <p class="mb10">取值 <code>0-6</code>，<code>0</code> 为周一</p>
-    <Flex vertical>
-      <Space align="center">
+    <va-flex vertical>
+      <va-space align="center">
         startDayOfWeek:
-        <RadioGroup :options="weekOptions" v-model:value="startDayOfWeek" button button-style="solid" />
-      </Space>
-      <Calendar v-model:value="startDayOfWeekDate" :start-day-of-week="startDayOfWeek" />
-    </Flex>
+        <va-radio-group :options="weekOptions" v-model:value="startDayOfWeek" button button-style="solid" />
+      </va-space>
+      <va-calendar v-model:value="startDayOfWeekDate" :start-day-of-week="startDayOfWeek" />
+    </va-flex>
     <h2 class="mt30 mb10">自定义展示格式</h2>
     <p class="mb10"
       >使用 <code>dateFormat</code> / <code>weekFormat</code> / <code>monthFormat</code> 自定义日期 / 星期 /
       月的展示格式</p
     >
-    <Flex vertical>
-      <Space>
-        <Calendar
+    <va-flex vertical>
+      <va-space>
+        <va-calendar
           header="Date format"
           display="card"
           v-model:value="dateFormatValue"
           :date-format="cardDateFormat"
           @panelChange="onPanelChange"
         />
-        <Calendar
+        <va-calendar
           header="Week format"
           display="card"
           v-model:value="weekFormatValue"
           :week-format="cardWeekFormat"
           @panelChange="onPanelChange"
         />
-        <Calendar
+        <va-calendar
           header="Month format"
           mode="year"
           display="card"
@@ -271,40 +271,40 @@ function onPanelChange(
           :month-format="cardMonthFormat"
           @panelChange="onPanelChange"
         />
-      </Space>
-      <Calendar
+      </va-space>
+      <va-calendar
         v-model:value="panelFormatValue"
         :date-format="panelDateFormat"
         :week-format="panelWeekFormat"
         :month-format="panelMonthFormat"
         @panelChange="onPanelChange"
       />
-    </Flex>
+    </va-flex>
     <h2 class="mt30 mb10">自定义日期格式</h2>
     <p class="mb10">指定 <code>valueFormat</code> 后，<code>v-model</code> 的值为按该格式表达的字符串</p>
-    <Flex vertical>
-      <Alert type="info" :message="`You selected date: ${dateStr}`" />
-      <Calendar v-model:value="dateStr" value-format="yyyy-MM-dd" @panelChange="onPanelChange" />
-    </Flex>
+    <va-flex vertical>
+      <va-alert type="info" :message="`You selected date: ${dateStr}`" />
+      <va-calendar v-model:value="dateStr" value-format="yyyy-MM-dd" @panelChange="onPanelChange" />
+    </va-flex>
     <h2 class="mt30 mb10">通知事项日历</h2>
     <p class="mb10">使用 <code>#dateValue</code> 替换日号、<code>#dateContent</code> 在日号下追加内容</p>
-    <Calendar v-model:value="noticeDate" @panelChange="onPanelChange">
+    <va-calendar v-model:value="noticeDate" @panelChange="onPanelChange">
       <template #dateValue="{ dateObject, timestamp }">
         <span v-if="[8, 12, 16].includes(dateObject.date)">{{ dateObject.date }}日</span>
       </template>
       <template #dateContent="{ dateObject, timestamp }">
         <template v-if="[8, 12, 16].includes(dateObject.date)">
           <div class="notice-item">
-            <Badge status="warning" />
-            <Ellipsis class="notice-text" :tooltip-max-width="240">This is warning event.</Ellipsis>
+            <va-badge status="warning" />
+            <va-ellipsis class="notice-text" :tooltip-max-width="240">This is warning event.</va-ellipsis>
           </div>
           <div class="notice-item">
-            <Badge status="success" />
-            <Ellipsis class="notice-text" :tooltip-max-width="240">This is usual event.</Ellipsis>
+            <va-badge status="success" />
+            <va-ellipsis class="notice-text" :tooltip-max-width="240">This is usual event.</va-ellipsis>
           </div>
           <div class="notice-item">
-            <Badge color="volcano" />
-            <Ellipsis class="notice-text" :tooltip-max-width="240">This is volcano event</Ellipsis>
+            <va-badge color="volcano" />
+            <va-ellipsis class="notice-text" :tooltip-max-width="240">This is volcano event</va-ellipsis>
           </div>
         </template>
       </template>
@@ -317,23 +317,23 @@ function onPanelChange(
       <template #monthContent="{ monthObject, timestamp }">
         <template v-if="[1, 7].includes(monthObject.month)">
           <div class="notice-item">
-            <Badge status="warning" />
-            <Ellipsis class="notice-text" :tooltip-max-width="240">This is warning event.</Ellipsis>
+            <va-badge status="warning" />
+            <va-ellipsis class="notice-text" :tooltip-max-width="240">This is warning event.</va-ellipsis>
           </div>
           <div class="notice-item">
-            <Badge status="success" />
-            <Ellipsis class="notice-text" :tooltip-max-width="240">This is usual event.</Ellipsis>
+            <va-badge status="success" />
+            <va-ellipsis class="notice-text" :tooltip-max-width="240">This is usual event.</va-ellipsis>
           </div>
           <div class="notice-item">
-            <Badge color="volcano" />
-            <Ellipsis class="notice-text" :tooltip-max-width="240">This is volcano event</Ellipsis>
+            <va-badge color="volcano" />
+            <va-ellipsis class="notice-text" :tooltip-max-width="240">This is volcano event</va-ellipsis>
           </div>
         </template>
       </template>
-    </Calendar>
+    </va-calendar>
     <h2 class="mt30 mb10">自定义插槽</h2>
     <p class="mb10">使用 <code>#week</code> 插槽替换星期标题</p>
-    <Calendar v-model:value="slotDate" @panelChange="onPanelChange">
+    <va-calendar v-model:value="slotDate" @panelChange="onPanelChange">
       <template #week="{ defaultWeek, week, timestamp }">
         {{ format(timestamp, 'EEE') }}
       </template>
@@ -341,13 +341,13 @@ function onPanelChange(
       <template #monthValue="{ monthObject, timestamp }">
         {{ format(timestamp, 'MMMM') }}
       </template>
-    </Calendar>
+    </va-calendar>
     <h2 class="mt30 mb10">整格替换</h2>
     <p class="mb10">
       使用 <code>#dateFull</code> / <code>#monthFull</code> 替换整个单元格；整格由业务自绘，选中 /
       今天等状态需在插槽内自行表达
     </p>
-    <Calendar v-model:value="fullCellDate" @panelChange="onPanelChange">
+    <va-calendar v-model:value="fullCellDate" @panelChange="onPanelChange">
       <template #dateFull="{ dateObject, timestamp, isCurrentDate }">
         <div
           class="full-cell"
@@ -359,9 +359,9 @@ function onPanelChange(
           {{ dateObject.date }}
         </div>
       </template>
-    </Calendar>
+    </va-calendar>
     <br />
-    <Calendar v-model:value="fullMonthDate" mode="year" @panelChange="onPanelChange">
+    <va-calendar v-model:value="fullMonthDate" mode="year" @panelChange="onPanelChange">
       <template #monthFull="{ monthObject, timestamp, isCurrent }">
         <div
           class="full-cell"
@@ -373,69 +373,74 @@ function onPanelChange(
           {{ monthObject.month + 1 }}月
         </div>
       </template>
-    </Calendar>
+    </va-calendar>
     <h2 class="mt30 mb10">选择功能</h2>
     <p class="mb10"
       ><code>select</code> 事件第二参为 <code>{ source }</code>，区分为年 / 月 / 日 / 头部自定义四种来源</p
     >
-    <Flex vertical>
-      <Alert type="info" :message="`You selected date: ${format(selectDate, 'yyyy-MM-dd')}`" />
-      <Calendar v-model:value="selectDate" @select="onSelect" @panelChange="onPanelChange" />
-    </Flex>
+    <va-flex vertical>
+      <va-alert type="info" :message="`You selected date: ${format(selectDate, 'yyyy-MM-dd')}`" />
+      <va-calendar v-model:value="selectDate" @select="onSelect" @panelChange="onPanelChange" />
+    </va-flex>
     <h2 class="mt30 mb10">禁用日期</h2>
     <p class="mb10"
       ><code>disabledDate</code> 入参为时间戳，返回 <code>true</code> 表示该日期不可选；年 /
       月选择器与月格只替换年月、保留原「日」，该日不可选（命中 <code>disabledDate</code> 或落在
       <code>validRange</code> 外）时收敛到同月最近的可用日
     </p>
-    <Flex vertical>
-      <Space align="center">
+    <va-flex vertical>
+      <va-space align="center">
         display:
-        <RadioGroup :options="displayOptions" v-model:value="disabledDisplay" button button-style="solid" />
-      </Space>
-      <Space class="mt10">
-        <Flex vertical>
-          <Alert type="info" message="禁用指定日期 (以今天为准的前三天至后三天，含当天)" />
-          <Calendar
+        <va-radio-group :options="displayOptions" v-model:value="disabledDisplay" button button-style="solid" />
+      </va-space>
+      <va-space class="mt10">
+        <va-flex vertical>
+          <va-alert type="info" message="禁用指定日期 (以今天为准的前三天至后三天，含当天)" />
+          <va-calendar
             v-model:value="disableDate"
             :disabled-date="disabledDate"
             :display="disabledDisplay"
             @select="onSelect"
             @panelChange="onPanelChange"
           />
-        </Flex>
-        <Flex vertical>
-          <Alert type="info" message="禁用所有周末 (星期六 & 星期日)" />
-          <Calendar
+        </va-flex>
+        <va-flex vertical>
+          <va-alert type="info" message="禁用所有周末 (星期六 & 星期日)" />
+          <va-calendar
             v-model:value="disableWeekendDate"
             :disabled-date="disabledWeekend"
             :display="disabledDisplay"
             @select="onSelect"
             @panelChange="onPanelChange"
           />
-        </Flex>
-      </Space>
-    </Flex>
+        </va-flex>
+      </va-space>
+    </va-flex>
     <h2 class="mt30 mb10">可选日期区间</h2>
     <p class="mb10"
       ><code>validRange</code> 限定可选区间，区间外的日期不可选，年 / 月选择器的可选项一并收窄；字符串入参按
       <code>valueFormat</code> 解析
     </p>
-    <Flex vertical>
-      <Alert type="info" message="仅允许选择 2026-10-10 ~ 2026-10-20，区间外的日期不可选" />
-      <Calendar
+    <va-flex vertical>
+      <va-alert type="info" message="仅允许选择 2026-10-10 ~ 2026-10-20，区间外的日期不可选" />
+      <va-calendar
         v-model:value="rangeDate"
         :valid-range="validRangeValue"
         @select="onSelect"
         @panelChange="onPanelChange"
       />
-    </Flex>
+    </va-flex>
     <h2 class="mt30 mb10">整层禁用</h2>
     <p class="mb10"
       >整月都被 <code>disabledDate</code> 禁用时，月份面板（<code>mode="year"</code>）的月份格与年 /
       月选择器的对应项一并禁用</p
     >
-    <Calendar v-model:value="wholeMonthDate" mode="year" :disabled-date="disabledMarch" @panelChange="onPanelChange" />
+    <va-calendar
+      v-model:value="wholeMonthDate"
+      mode="year"
+      :disabled-date="disabledMarch"
+      @panelChange="onPanelChange"
+    />
     <h2 class="mt30 mb10">键盘导航</h2>
     <p class="mb10"
       >面板可聚焦，键盘直接移动选中日期；日期面板按日粒度移动，月份面板（<code>mode="year"</code>）按月粒度移动；目标不可选时该次移动不生效</p
@@ -444,7 +449,7 @@ function onPanelChange(
       <li>日期面板：← / → 一天、↑ / ↓ 一周、PageUp / PageDown 一月、Ctrl（macOS 为 Cmd）+ ← / → 一年</li>
       <li>月份面板：← / → 一月、↑ / ↓ 一行（三个月）、Ctrl（macOS 为 Cmd）+ ← / → 一年（翻页键不响应）</li>
     </ul>
-    <Calendar v-model:value="keyboardDate" @panelChange="onPanelChange" />
+    <va-calendar v-model:value="keyboardDate" @panelChange="onPanelChange" />
   </div>
 </template>
 <style lang="less" scoped>

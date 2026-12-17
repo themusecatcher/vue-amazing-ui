@@ -8,7 +8,7 @@ import Scrollbar from 'components/scrollbar'
  *
  * `defineExpose` 除滚动方法外另暴露 `scrollElement`（内部滚动容器元素），
  * 供「需要指定滚动监听目标」的组合场景使用（如 BackTop 的 `listenTo` 直接传该元素），
- * 调用方无需再自行 `querySelector('.scrollbar-container')` 依赖内部结构。
+ * 调用方无需再自行 `querySelector('.va-scrollbar-container')` 依赖内部结构。
  */
 
 let wrapper: ReturnType<typeof mount> | null = null
@@ -28,11 +28,11 @@ afterEach(() => {
 })
 
 describe('Scrollbar 暴露的实例能力', () => {
-  it('scrollElement 指向内部的 .scrollbar-container', () => {
+  it('scrollElement 指向内部的 .va-scrollbar-container', () => {
     wrapper = mount(Scrollbar, { attachTo: document.body })
 
     const vm = wrapper.vm as unknown as { scrollElement: HTMLElement | null }
-    const container = wrapper.find('.scrollbar-container').element
+    const container = wrapper.find('.va-scrollbar-container').element
 
     expect(vm.scrollElement).toBeInstanceOf(HTMLElement)
     expect(vm.scrollElement).toBe(container)
@@ -60,7 +60,7 @@ describe('Scrollbar 暴露的实例能力', () => {
 
   it('getScrollData 读取的是实时滚动位置，不依赖内部测量时机', () => {
     wrapper = mount(Scrollbar, { attachTo: document.body })
-    const container = wrapper.find('.scrollbar-container').element as HTMLElement
+    const container = wrapper.find('.va-scrollbar-container').element as HTMLElement
     const vm = wrapper.vm as unknown as { getScrollData: () => { scrollTop: number; scrollLeft: number } }
 
     container.scrollTop = 88
@@ -83,7 +83,7 @@ describe('Scrollbar 暴露的实例能力', () => {
       `
     })
     const host = mount(Host, { attachTo: document.body, props: { showScrollbar: true } })
-    const container = host.find('.scrollbar-container').element as HTMLElement
+    const container = host.find('.va-scrollbar-container').element as HTMLElement
 
     container.scrollTop = 150
     container.dispatchEvent(new Event('scroll'))
@@ -110,9 +110,9 @@ describe('Scrollbar 暴露的实例能力', () => {
 describe('Scrollbar 的 thumb 几何', () => {
   it('内容只略高于容器时 thumb 不超过轨道长度', async () => {
     wrapper = mount(Scrollbar, { attachTo: document.body })
-    const container = wrapper.find('.scrollbar-container').element as HTMLElement
-    const content = wrapper.find('.scrollbar-content').element as HTMLElement
-    const rail = wrapper.find('.rail-vertical').element as HTMLElement
+    const container = wrapper.find('.va-scrollbar-container').element as HTMLElement
+    const content = wrapper.find('.va-scrollbar-content').element as HTMLElement
+    const rail = wrapper.find('.va-scrollbar-rail-vertical').element as HTMLElement
     defineGeometry(container, {
       offsetHeight: 120,
       clientHeight: 120,
@@ -128,7 +128,7 @@ describe('Scrollbar 的 thumb 几何', () => {
     await wrapper.trigger('mouseenter')
     await nextTick()
 
-    const track = wrapper.find('.rail-vertical .scrollbar-track').element as HTMLElement
+    const track = wrapper.find('.va-scrollbar-rail-vertical .va-scrollbar-track').element as HTMLElement
     expect(parseFloat(track.style.height)).toBeLessThanOrEqual(116)
   })
 })
@@ -144,7 +144,7 @@ describe('Scrollbar 滚动事件', () => {
   /** 挂载并取出内部滚动容器 */
   function mountScrollbar(): HTMLElement {
     wrapper = mount(Scrollbar, { attachTo: document.body, props: { xScrollable: true } })
-    return wrapper.find('.scrollbar-container').element as HTMLElement
+    return wrapper.find('.va-scrollbar-container').element as HTMLElement
   }
   /** 程序化滚动后派发 scroll，模拟浏览器在滚动位置变化后触发的事件 */
   async function scrollBy(container: HTMLElement, position: { left?: number; top?: number }): Promise<void> {
@@ -213,8 +213,8 @@ describe('Scrollbar 的自动隐藏延迟', () => {
   it('运行期修改 delay 后按新延迟隐藏', async () => {
     vi.useFakeTimers()
     wrapper = mount(Scrollbar, { attachTo: document.body, props: { autoHide: true, delay: 0 } })
-    const container = wrapper.find('.scrollbar-container').element as HTMLElement
-    const content = wrapper.find('.scrollbar-content').element as HTMLElement
+    const container = wrapper.find('.va-scrollbar-container').element as HTMLElement
+    const content = wrapper.find('.va-scrollbar-content').element as HTMLElement
     defineGeometry(container, {
       offsetHeight: 120,
       clientHeight: 120,
@@ -234,16 +234,16 @@ describe('Scrollbar 的自动隐藏延迟', () => {
     container.scrollTop = 80
     container.dispatchEvent(new Event('scroll'))
     await nextTick()
-    const track = (): string[] => wrapper!.find('.rail-vertical .scrollbar-track').classes()
-    expect(track()).toContain('track-visible')
+    const track = (): string[] => wrapper!.find('.va-scrollbar-rail-vertical .va-scrollbar-track').classes()
+    expect(track()).toContain('va-scrollbar-track-visible')
 
     vi.advanceTimersByTime(300)
     await nextTick()
-    expect(track()).toContain('track-visible')
+    expect(track()).toContain('va-scrollbar-track-visible')
 
     vi.advanceTimersByTime(900)
     await nextTick()
-    expect(track()).not.toContain('track-visible')
+    expect(track()).not.toContain('va-scrollbar-track-visible')
   })
 })
 
@@ -256,34 +256,34 @@ describe('Scrollbar 的自动隐藏延迟', () => {
  */
 describe('Scrollbar 轨道的显隐时机', () => {
   function verticalTrackClasses(): string[] {
-    return wrapper!.find('.rail-vertical .scrollbar-track').classes()
+    return wrapper!.find('.va-scrollbar-rail-vertical .va-scrollbar-track').classes()
   }
 
   it('指针不在滚动区域内时，程序化滚动不点亮轨道', async () => {
     wrapper = mount(Scrollbar, { attachTo: document.body })
-    const container = wrapper.find('.scrollbar-container').element as HTMLElement
+    const container = wrapper.find('.va-scrollbar-container').element as HTMLElement
 
     container.scrollTop = 60
     container.dispatchEvent(new Event('scroll'))
     await nextTick()
 
-    expect(verticalTrackClasses()).not.toContain('track-visible')
+    expect(verticalTrackClasses()).not.toContain('va-scrollbar-track-visible')
   })
 
   it('指针在滚动区域内时滚动点亮轨道，移出后收起', async () => {
     wrapper = mount(Scrollbar, { attachTo: document.body })
-    const container = wrapper.find('.scrollbar-container').element as HTMLElement
+    const container = wrapper.find('.va-scrollbar-container').element as HTMLElement
 
     await wrapper.trigger('mouseenter')
     container.scrollTop = 60
     container.dispatchEvent(new Event('scroll'))
     await nextTick()
-    expect(verticalTrackClasses()).toContain('track-visible')
+    expect(verticalTrackClasses()).toContain('va-scrollbar-track-visible')
 
     // 移出滚动区域后按防抖延迟收起
     await wrapper.trigger('mouseleave')
     await new Promise((resolve) => setTimeout(resolve, 150))
     await nextTick()
-    expect(verticalTrackClasses()).not.toContain('track-visible')
+    expect(verticalTrackClasses()).not.toContain('va-scrollbar-track-visible')
   })
 })
