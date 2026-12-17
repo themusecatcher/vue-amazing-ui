@@ -601,6 +601,10 @@ export default defineConfig({
               link: '/utils/functions/debounce'
             },
             {
+              text: 'transition 过渡',
+              link: '/utils/functions/transition'
+            },
+            {
               text: 'add 加法',
               link: '/utils/functions/add'
             },

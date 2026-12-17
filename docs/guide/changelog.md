@@ -14,6 +14,12 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 - **直接联系**：通过页面右下角邮箱地址与我直接沟通
 :::
 
+## 4.1.0 <span class="changelog-date">2026-12-17</span>
+
+- 新增缓动预设 `EASING_PRESETS` 及 `CubicBezierPoints` / `EasingFunction` 类型导出，移除 VueUse 运行时依赖
+- 通用组合式函数改用 `effectScope` 自动清理，修复 `useScroll` 等工具在非组件作用域下的监听残留或静默失效
+- 组件库及文档代码优化
+
 ## 4.0.0 <span class="changelog-date">2026-12-16</span>
 
 - 组件注册名统一为 `Va` 前缀（`VaButton` / `<va-button>`），不再注册 `Button`，全局注册与模板写法需同步改名

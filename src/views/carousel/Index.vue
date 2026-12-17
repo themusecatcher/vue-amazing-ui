@@ -3,9 +3,8 @@
 // 是既定例外：改动任何一侧都不要顺手同步另一侧（见 development/demo-doc-guide.md「表单与演示的纵向布局」）
 import { ref, reactive, computed, watch } from 'vue'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons-vue'
-import { TransitionPresets } from '@vueuse/core'
-import type { EasingFunction } from '@vueuse/core'
-import type { Carousel, CarouselEasingPreset, CarouselImage, CarouselProps } from 'vue-amazing-ui'
+import { EASING_PRESETS } from 'vue-amazing-ui'
+import type { Carousel, CarouselEasingPreset, CarouselImage, CarouselProps, EasingFunction } from 'vue-amazing-ui'
 const images = ref<CarouselImage[]>([
   {
     name: 'image-1',
@@ -143,8 +142,8 @@ const slideEasingTypeOptions = [
   { label: '贝塞尔数组', value: 'bezier' },
   { label: '缓动函数', value: 'function' }
 ]
-// 预设名派生自 @vueuse/core 的 TransitionPresets，随上游自动同步
-const slideEasingPresetOptions = Object.keys(TransitionPresets).map((preset) => ({ label: preset, value: preset }))
+// 预设名来自组件库导出的 EASING_PRESETS
+const slideEasingPresetOptions = Object.keys(EASING_PRESETS).map((preset) => ({ label: preset, value: preset }))
 const slideEasingPreset = ref<CarouselEasingPreset>('easeOutBack')
 // 三次贝塞尔控制点：x1 / x2 需落在 [0, 1] 内，y1 / y2 可超出该区间以产生回弹过冲（如 back-out）
 const slideEasingBezier = reactive({ x1: 0.34, y1: 1.56, x2: 0.64, y2: 1 })
@@ -299,8 +298,8 @@ watch(
     </va-space>
     <h2 class="mt30 mb10">自定义滑动动画</h2>
     <p class="mb10">
-      <code>slideFunction</code> 支持缓动预设名、三次贝塞尔控制点数组与缓动函数，预设名与 <code>@vueuse/core</code> 的
-      <a href="https://vueuse.org/core/useTransition/#usage" target="_blank"><code>TransitionPresets</code></a> 一致
+      <code>slideFunction</code> 支持缓动预设名、三次贝塞尔控制点数组与缓动函数，预设名与组件库导出的
+      <code>EASING_PRESETS</code> 一致
     </p>
     <va-space vertical>
       <va-space>

@@ -25,7 +25,7 @@
 
 ## Features
 
-- Currently, it includes `73` basic UI components and `16` utility functions, with continuous exploration and updates ongoing...
+- Currently, it includes `73` basic UI components and `17` utility functions, with continuous exploration and updates ongoing...
 - Theme Customizable, all you need is to provide a theme color, then all the stuffs will be done by me.
 - Supports light and dark themes; switch them manually, or let them follow the system theme automatically.
 - By the way, they are all tree-shakable.

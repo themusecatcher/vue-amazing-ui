@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import type { CSSProperties, VNode } from 'vue'
-import { useEventListener, useResizeObserver, useMediaQuery, useSlotsExist } from 'components/utils'
+import { useEventListener, useResizeObserver, useMediaQuery, useSlotsExist, transition } from 'components/utils'
 import type { LiteralUnion } from 'components/utils/type'
-import { transition, TransitionPresets } from '@vueuse/core'
-import type { CubicBezierPoints, EasingFunction } from '@vueuse/core'
+import type {
+  CubicBezierPoints,
+  EasingDefinition,
+  EasingFunction,
+  EasingPreset as BaseEasingPreset
+} from 'components/utils'
 import Spin, { type SpinProps } from 'components/spin'
-/**
- * 缓动预设名，派生自 @vueuse/core 的 TransitionPresets，随上游自动同步
- * 预设 / 缓动函数 / 贝塞尔控制点 / transition 文档：https://vueuse.org/core/useTransition/
- */
-export type EasingPreset = keyof typeof TransitionPresets
+/** 缓动预设名，派生自组件库导出的 EASING_PRESETS */
+export type EasingPreset = BaseEasingPreset
 export interface Image {
   name?: string // 图片名称
   src: string // 图片地址
@@ -47,7 +48,7 @@ export interface Props {
   fadeFunction?: string | [number, number, number, number] // 渐变动画函数，仅当 effect 为 'fade' 时生效，可传四个三次贝塞尔控制点（自动转为 cubic-bezier 写法，其中 x1 / x2 需落在 [0, 1] 内）或 CSS transition-timing-function 写法：https://developer.mozilla.org/zh-CN/docs/Web/CSS/transition-timing-function
   slideDuration?: number // 滑动动画持续时长，单位 ms，仅当 effect 为 'slide' 时生效
   // 经 `LiteralUnion` 补 `String` 分支（见 components/utils/type.ts），否则发布包会把预设名误判为非法值
-  slideFunction?: LiteralUnion<EasingPreset> | CubicBezierPoints | EasingFunction // 滑动动画函数，仅当 effect 为 'slide' 时生效，可传缓动预设名、三次贝塞尔控制点数组或缓动函数，参考 transition 写法：https://vueuse.org/core/useTransition/#usage
+  slideFunction?: LiteralUnion<EasingPreset> | CubicBezierPoints | EasingFunction // 滑动动画函数，仅当 effect 为 'slide' 时生效，可传缓动预设名、三次贝塞尔控制点数组或缓动函数
 }
 export interface CarouselSlots {
   prevArrow?: (props: {
@@ -113,7 +114,7 @@ const offset = ref(0) // 滑动偏移值
 const slideTimer = ref<ReturnType<typeof setTimeout> | null>(null) // 轮播切换定时器
 const stopCarousel = ref(false) // 鼠标悬浮时，停止切换标志
 const switchPrevent = ref(false) // 在滑动切换过程中，禁用其他所有切换操作
-let animationId = 0 // 滑动动画令牌，自增即中止在飞的滑动动画
+let activeSlideController: AbortController | null = null // 当前在飞滑动动画控制器，abort 即立即中止
 const fadeTimer = ref<ReturnType<typeof setTimeout> | null>(null) // 渐变动画结束后的定时器，用于解锁切换并重启自动轮播
 const targetPosition = ref<number>() // 目标移动位置
 const carouselRef = ref<HTMLElement | null>(null) // carousel DOM 引用
@@ -204,13 +205,6 @@ const fadeFunctionValue = computed(() => {
 // 滑动动画时长：系统偏好减弱动效时置 0（瞬时切换），而非禁用轮播
 const slideDurationValue = computed(() => {
   return prefersReducedMotion.value ? 0 : props.slideDuration
-})
-// 滑动动画函数：字符串形式的缓动预设名需自行查表，vueuse 仅解析缓动函数与贝塞尔控制点
-// https://vueuse.org/core/useTransition/#usage
-const slideEasing = computed(() => {
-  const easing = props.slideFunction
-  // 非预设名查表得到 undefined，vueuse 视为「未指定缓动」（退化为线性），不会抛错
-  return typeof easing === 'string' ? TransitionPresets[easing as EasingPreset] : easing
 })
 // 过冲缓冲：过冲类缓动（如 back-out）会让位移越过首 / 末页，而轨道两端之外没有内容（会露出空白），
 // 故 slide + loop 时在轨道两端补副本承接：首部 1 张末图、尾部 2 张首图
@@ -542,12 +536,14 @@ function onRightArrow(): void {
   commitSwitch(nextIndex, target, false)
 }
 /**
- * 滑动到目标位置：由 @vueuse/core 的 transition 直接驱动 offset，
+ * 滑动到目标位置：由公开的 transition 直接驱动 offset，
  * 动画结束会精确写入目标值，因此回弹类缓动（含过冲）也能正确落位。
  * changed 为 false 表示本次只是归位、并未发生页面切换（拖拽回弹 / 边界卡住），此时不抛 afterChange
  */
 function slideTo(target: number, changed = true): void {
-  const id = ++animationId
+  // 新的滑动会立即中止上一段过渡（取消待执行帧并 resolve，不写终值）
+  activeSlideController?.abort()
+  activeSlideController = null
   const from = offset.value
   targetPosition.value = target
   const duration = slideDurationValue.value
@@ -558,19 +554,25 @@ function slideTo(target: number, changed = true): void {
     settleSwitch(changed)
     return
   }
+  const controller = new AbortController()
+  activeSlideController = controller
   transition(offset, from, target, {
     duration, // 过渡动画时长，每次调用现读，保证 prop 响应式
-    easing: slideEasing.value, // 过渡动画函数，同上
-    abort: () => id !== animationId
+    // 预设名 / 贝塞尔 / 函数统一交给 transition 解析；非法预设名退化为线性
+    easing: props.slideFunction as EasingDefinition,
+    signal: controller.signal
   }).then(() => {
-    if (id !== animationId) return
+    // 已被新滑动 / 拖拽 / 卸载中止（signal 会立即 resolve，需由 controller 身份判当前性）
+    if (controller !== activeSlideController) return
+    activeSlideController = null
     targetPosition.value = undefined
     settleSwitch(changed)
   })
 }
 /** 中止在飞的滑动动画（不写入终值） */
 function abortSlide(): void {
-  animationId++
+  activeSlideController?.abort()
+  activeSlideController = null
   targetPosition.value = undefined
 }
 /**

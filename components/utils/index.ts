@@ -10,6 +10,7 @@ export * from './format'
 export * from './math'
 export * from './function'
 export * from './dom'
+export * from './transition'
 // Hooks（通用 hooks + 组件业务 hooks）
 export * from './hooks'
 // v-model 双模字段统一实现（全库唯一的受控判定：传值即受控）

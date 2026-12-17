@@ -4,7 +4,7 @@ import { toKebabPascalName } from './style-deps'
 /**
  * 字面量联合 + 任意字符串
  *
- * 用途：既保留 IDE 里预设名（如 `TransitionPresets` 的键）的补全与校验，又让编译器能把
+ * 用途：既保留 IDE 里预设名（如 `EASING_PRESETS` 的键）的补全与校验，又让编译器能把
  * `String` 写进 props 的运行时类型。`T` 若是 `keyof typeof xxx` 这类派生类型，编译器无法推断，
  * 该分支会被丢弃 —— 生产编译又没有 `skipCheck` 兜底，发布包中会把字符串判为非法值并误报
  * `Invalid prop: type check failed`；补上 `(string & {})` 后 `String` 分支才会出现在运行时类型里。
