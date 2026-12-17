@@ -145,12 +145,6 @@ const triggerSlotProps = computed<ColorPickerTriggerSlotProps>(() => ({
 }))
 // 面板皮肤：由组件自持的面板容器承担，使用者的 panelStyle / panelClass 追加在其上
 const mergedPanelClass = computed(() => ['va-color-picker-panel-container', props.panelClass].filter(Boolean).join(' '))
-// 主题变量随组件壳下发，面板经 Teleport 后不在壳内，需同样注入到面板上
-const themeVars = computed(() => ({
-  '--color-picker-primary-color-hover': 'var(--va-cp-color-picker-primary-color-hover, var(--va-primary-color-hover))',
-  '--color-picker-primary-color-focus': 'var(--va-cp-color-picker-primary-color, var(--va-primary-color))',
-  '--color-picker-primary-shadow-color': 'var(--va-cp-color-picker-primary-bg-color, var(--va-primary-bg-color))'
-}))
 const panelTransitionProps: TransitionProps = { name: 'va-color-picker-zoom' }
 const layerHandleStyle = computed(() => {
   const style: CSSProperties = {
@@ -263,14 +257,13 @@ const colorPickerHeight = computed(() => {
   return `${heightMap[props.size]}px`
 })
 // 外壳样式：内置触发器按 width / height 撑满触发区；自定义触发器由 .va-color-picker-custom-trigger 随内容
-// 自适应（内联 width: 100% 会撑成整行）。主题变量随外壳下发，面板另行注入（见 themeVars）
-const wrapperStyle = computed(() => {
-  if (showTrigger.value) return themeVars.value
+// 自适应（内联 width: 100% 会撑成整行）。
+const wrapperStyle = computed<CSSProperties | undefined>(() => {
+  if (showTrigger.value) return undefined
   return {
-    ...themeVars.value,
     width: colorPickerWidth.value,
     height: colorPickerHeight.value
-  } as CSSProperties
+  }
 })
 const colorPickerBlockSize = computed(() => {
   const gapMap = {
@@ -280,11 +273,10 @@ const colorPickerBlockSize = computed(() => {
   }
   return `calc((${colorPickerHeight.value} - ${gapMap[props.size]}px) / 3)`
 })
-// 展示区（内置触发器）样式：棋盘格尺寸与主题变量随尺寸一起下发
+// 展示区（内置触发器）样式：棋盘格尺寸随外壳尺寸一起下发
 const displayStyle = computed(
   () =>
     ({
-      ...themeVars.value,
       '--color-picker-block-size': colorPickerBlockSize.value
     }) as CSSProperties
 )
@@ -964,7 +956,7 @@ function onClear() {
       :placement="placement"
       :offset="offset"
       :panel-class="mergedPanelClass"
-      :panel-style="{ ...panelStyle, ...themeVars }"
+      :panel-style="panelStyle"
       :z-index="zIndex"
       :default-z-index="FLOATING_LAYER_Z_INDEX.select"
       :destroy-on-hide="destroyOnHide"
@@ -1369,8 +1361,7 @@ function onClear() {
   &[aria-expanded='true'] {
     .va-color-picker-wrap {
       border-color: var(--va-cp-color-picker-primary-color, var(--va-primary-color));
-      box-shadow: 0 0 0 2px
-        var(--color-picker-primary-shadow-color, var(--va-cp-color-picker-primary-bg-color, var(--va-primary-bg-color)));
+      box-shadow: 0 0 0 2px var(--va-cp-color-picker-primary-bg-color, var(--va-primary-bg-color));
     }
   }
   .va-color-picker-wrap {

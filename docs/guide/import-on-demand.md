@@ -105,6 +105,6 @@ export default defineConfig({
 </template>
 ```
 
-> 自动按需引入的 resolver 默认只识别 `Va` 前缀的组件名（`<va-button>`）；未带前缀的 `Button` 标签不会被解析，Vue 会报 `Failed to resolve component: Button`。
+> 自动按需引入的 `resolver` 默认只识别 `Va` 前缀的组件名（`<va-button>`）；未带前缀的 `Button` 标签不会被解析，`Vue` 会报 `Failed to resolve component: Button`。
 >
-> 可通过 `prefix` 选项自定义自动按需引入的标签前缀（按 PascalCase 传入，如 `prefix: 'My'` 后可写 `<MyButton>` / `<my-button>`，插件仍会按短导出名 `Button` 生成局部导入）；空串等假值回退默认 `'Va'`。该选项只影响自动按需引入：全局注册仍只注册 `VaXxx`，导出名不变，`GlobalComponents` 静态类型声明不包含自定义前缀标签，CSS 前缀仍固定为 `va-`。
+> 可通过 `prefix` 选项自定义自动按需引入的标签前缀（按 **PascalCase** 传入，如 `prefix: 'My'` 后可写 `<MyButton>` / `<my-button>`，插件仍会按短导出名 `Button` 生成局部导入）；空串等假值回退默认 `'Va'`。该选项只影响自动按需引入：全局注册仍只注册 `VaXxx`，导出名不变，`GlobalComponents` 静态类型声明不包含自定义前缀标签，`CSS` 前缀仍固定为 `va-`。

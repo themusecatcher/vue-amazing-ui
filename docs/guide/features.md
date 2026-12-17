@@ -86,15 +86,54 @@ _种子 → 派生 → `CSS` 变量 → 组件消费，`JS` 只算一次，换�
 
 ## 样式基座
 
-_每个组件的样式入口（如 `import 'vue-amazing-ui/es/button/style'`）已内含全局样式基座，无需单独引入（推荐使用[自动按需引入](/guide/import-on-demand.html#自动按需引入-强烈推荐)），作用范围仅限以下几条：_
+_每个组件的样式入口（如 `import 'vue-amazing-ui/es/button/style'`）已内含全局样式基座，无需单独引入（推荐使用[自动按需引入](/guide/import-on-demand.html#自动按需引入-强烈推荐)）：_
 
-- 不重置页面元素的 `margin` / `padding`；页面基线（盒模型、字体、normalize 等）请在宿主侧引入 `normalize.css` / `modern-normalize` / Tailwind Preflight 或自写样式。
-- `box-sizing: border-box` 只作用于带 `va-` 类名的库元素及其伪元素。
-- 原生表单控件（`input` / `textarea` / `select` / `button`）的 `font-family: inherit` 只在库元素内部生效，不影响宿主页面上的裸原生控件。
-- `body` 只声明 `-webkit-tap-highlight-color: transparent`。
-- 链接基座只在显式主题作用域内生效：`ConfigProvider` 非 `abstract` 模式的包裹元素带 `.va-scope`，`abstract: true` 且配置了 `seed` / `mode` 时把 `[data-va-mode]` 写到 `<html>`；裸用组件不会改写宿主页面的链接样式。链接颜色取语义变量 `--va-link-*`（默认值来自静态变量表，`ConfigProvider` 按种子派生后覆盖）；链接基座规则以 `:where()` 包裹，特异性为 `0`，使用方任意同名规则均可覆盖。
+```less
+// 主题变量表（--va-*）由构建期生成并内联，此处省略
+:where([class^='va-'], [class*=' va-']) {
+  box-sizing: border-box;
 
-基座源码见 `components/style/global.less`，V4 前后的变化见[升级到 V4](/guide/namespace-migration.html#更新全局样式基线与动画名)。主题请通过 [全局化配置 ConfigProvider](/guide/components/config-provider.html) 的 `theme.seed` 定制，插入光标等页面级样式由使用方在自己的页面样式中定义。
+  &::before,
+  &::after {
+    box-sizing: border-box;
+  }
+}
+
+// 原生表单控件字体兜底：只在库元素内部生效
+:where([class^='va-'], [class*=' va-']) :where(input, textarea, select, button) {
+  font-family: inherit;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+// 链接基座：只在显式主题作用域内生效，:where() 使特异性为 0
+:where(.va-scope, [data-va-mode]) :where(a) {
+  color: var(--va-link-color);
+  text-decoration: none;
+  background-color: transparent;
+  cursor: pointer;
+  transition: color 0.3s;
+
+  &:hover {
+    color: var(--va-link-color-hover);
+  }
+
+  &:active {
+    color: var(--va-link-color-active);
+  }
+
+  &[disabled] {
+    color: var(--va-text-color-disabled);
+    cursor: not-allowed;
+  }
+}
+```
+
+基座规则的范围都收敛在 `:where()` 内：盒模型与表单控件字体只命中带 `va-` 类名的库元素，链接基座只在显式主题作用域内生效，不会改写宿主页面其它元素；串联特异性为 `0`，使用方任意同名规则均可覆盖。`ConfigProvider` 非 `abstract` 模式的包裹元素带 `.va-scope`，`abstract: true` 且配置了 `seed` / `mode` 时把 `[data-va-mode]` 写到 `<html>`；链接颜色取语义变量 `--va-link-*`（默认值来自静态变量表，按种子派生后覆盖）。
+
+V4 前后的变化见[升级到 V4](/guide/namespace-migration.html#更新全局样式基线与动画名)。主题请通过 [全局化配置 ConfigProvider](/guide/components/config-provider.html) 的 `theme.seed` 定制，插入光标等页面级样式由使用方在自己的页面样式中定义。
 
 <script setup lang="ts">
 import { TeamOutlined } from '@ant-design/icons-vue'

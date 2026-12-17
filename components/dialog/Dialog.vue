@@ -1012,7 +1012,7 @@ emits('ready', { open: openDialog, destroyAll })
       ref="dialogWrapRef"
       class="va-dialog-wrap"
       :class="wrapClassOf()"
-      :style="[wrapStyleOf(), { zIndex: baseZIndex + 10 }, teleportThemeVars]"
+      :style="[teleportThemeVars, wrapStyleOf(), { zIndex: baseZIndex + 10 }]"
       :data-va-mode="teleportThemeMode"
     >
       <template v-for="item in dialogList" :key="item.key">

@@ -927,8 +927,7 @@ const mergedPanelClass = computed(() => ['va-select-panel-container', props.popu
 // 面板挂载在 Teleport 目标下（可能是 body），拿不到组件根上的 CSS 变量，故面板用到的变量在此重复声明
 const selectPanelStyle = computed<CSSProperties>(() => ({
   ...props.dropdownMenuStyle,
-  '--select-option-bg-color-active': 'var(--va-cp-select-primary-bg-color, var(--va-primary-bg-color))',
-  '--select-primary-color': 'var(--va-cp-select-primary-color, var(--va-primary-color))'
+  '--select-option-bg-color-active': 'var(--va-cp-select-primary-bg-color, var(--va-primary-bg-color))'
 }))
 // 过渡配置：面板根的进入 / 离开类与关键帧属皮肤层，故由本组件传入（宿主只负责在离开期加 va-popup-leaving）
 const panelTransitionProps: TransitionProps = {

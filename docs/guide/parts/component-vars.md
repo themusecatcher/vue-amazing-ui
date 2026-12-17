@@ -289,14 +289,15 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 ### 已知限制
 
-- **Teleport 浮层只转发全局令牌**：有生效 `seed` 时 `42` 个 `--va-*` 会随浮层根节点下发
+- **Teleport 浮层只转发 Provider 写出的令牌**：有生效 `seed` 时 `42` 个 `--va-*` 会随浮层根节点下发
   （只配置 `theme.components` 时只转发组件令牌，避免覆盖宿主用纯 `CSS` 写在 `:root` 上的主题），
-  但你在祖先上手写的 **组件令牌**不会被带过去。受影响场景：
-  - `Menu` 的弹出型子菜单（`mode="horizontal"`、`inlineCollapsed` 收起态）里的
-    `--va-menu-item-selected-*`；
-  - `Notification` / `Modal` / `Select` 等浮层内的 `Scrollbar` 的 `--va-scrollbar-*`。
+  但你在祖先上手写的 **全局变量（`--va-*` 单变量覆盖）与组件令牌**属于 `CSS` 继承，不会随 `Teleport` 带到 `body` 下的浮层根节点。受影响场景：
+  - `Modal` / `Drawer` 的公开令牌（`--va-modal-*`、`--va-drawer-*`）；
+  - `Menu` 的弹出型子菜单（`mode="horizontal"`、`inlineCollapsed` 收起态）里的 `--va-menu-popup-background`、`--va-menu-item-selected-*` 等；
+  - `Popconfirm` 内按钮的 `--va-button-*`，以及放入浮层的其它组件令牌（如 `--va-scrollbar-*` / `--va-table-*`）；
+  - 写在 Provider 作用域祖先上的 `--va-*` 单变量覆盖。
 
-  需要时请在 `<html>` 或浮层的承载层上设置。`Menu` 的 `inline` 模式、`Scrollbar` 的非浮层用法不受影响。
+  需要时请改用 `ConfigProvider.theme`（`seed` / `mode` / `components`），或把覆盖写在 `<html>` / `body` / 浮层承载层（如 Modal 的 `wrapStyle` / `wrapClass` 或对应组件的 class / style API）上。`Menu` 的 `inline` 模式、`Scrollbar` 的非浮层用法不受影响。
 - **`--va-menu-background` 只改根列表背景**：弹出面板底色由 `--va-menu-popup-background` 控制、内联子菜单底色由 `--va-menu-inline-submenu-background` 控制，需分别覆盖。
 - **`disabled` 态不受组件令牌影响**：禁用态统一走中性令牌，这是刻意设计。
 - **`Button` 的 `danger` 默认为单档**：常态 / 悬停 / 按下三态默认同色（历史视觉档位缺失）；

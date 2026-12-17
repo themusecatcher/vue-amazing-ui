@@ -227,12 +227,6 @@ const matchTriggerWidth = computed<'width' | 'minWidth' | number>(() => {
 })
 // 面板类名：宿主基础皮肤类 + 使用者的 popupClassName（与 ColorPicker 同一范式：皮肤类作前缀保名）
 const mergedPanelClass = computed(() => ['va-auto-complete-panel', props.popupClassName].filter(Boolean).join(' '))
-// 面板内联样式：使用者自定义样式 + 面板内主题变量（定位 / 缩放原点 / 层级全部由宿主接管）
-// 合并顺序：自定义样式可覆盖定位，但主题变量始终由组件接管
-const autoCompletePanelStyle = computed<CSSProperties>(() => ({
-  ...props.dropdownMenuStyle,
-  '--auto-complete-option-bg-color-active': 'var(--va-cp-auto-complete-primary-bg-color, var(--va-primary-bg-color))'
-}))
 // 过渡配置：面板根的进入 / 离开类与关键帧属皮肤层，故由本组件传入（宿主只负责在离开期加 va-popup-leaving）
 const panelTransitionProps: TransitionProps = {
   name: 'va-auto-complete-slide',
@@ -604,7 +598,7 @@ defineExpose({
       :default-z-index="FLOATING_LAYER_Z_INDEX.select"
       :z-index="zIndex"
       :panel-class="mergedPanelClass"
-      :panel-style="autoCompletePanelStyle"
+      :panel-style="dropdownMenuStyle"
       :transition-props="panelTransitionProps"
       @mousedown.prevent
     >

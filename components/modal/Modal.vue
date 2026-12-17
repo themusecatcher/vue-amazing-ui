@@ -853,19 +853,7 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
       ref="modalWrapRef"
       class="va-modal-wrap"
       :class="getComputedValue(topOpenItem, 'wrapClass')"
-      :style="[
-        getComputedValue(topOpenItem, 'wrapStyle'),
-        {
-          zIndex: baseZIndex + 10,
-          '--modal-primary-color': 'var(--va-cp-modal-primary-color, var(--va-primary-color))',
-          '--modal-success-color': 'var(--va-success-color)',
-          '--modal-error-color': 'var(--va-error-color)',
-          '--modal-warning-color': 'var(--va-warning-color)',
-          '--modal-confirm-color': 'var(--va-warning-color)',
-          '--modal-erase-color': 'var(--va-warning-color)'
-        },
-        teleportThemeVars
-      ]"
+      :style="[teleportThemeVars, getComputedValue(topOpenItem, 'wrapStyle'), { zIndex: baseZIndex + 10 }]"
       :data-va-mode="teleportThemeMode"
     >
       <template v-for="item in modalList" :key="item.key">
@@ -1246,11 +1234,9 @@ emits('ready', { info, success, error, warning, confirm, erase, create, destroyA
         .va-modal-icon-warning {
           color: var(--va-warning-color);
         }
-        .va-modal-icon-confirm {
-          color: var(--modal-confirm-color);
-        }
+        .va-modal-icon-confirm,
         .va-modal-icon-erase {
-          color: var(--modal-erase-color);
+          color: var(--va-warning-color);
         }
         .va-modal-content-scroll {
           flex-basis: 100%;
