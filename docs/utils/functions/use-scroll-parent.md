@@ -9,11 +9,20 @@ _查询并监听最近可滚动父元素，响应视口 `resize` 的组合式函
 ::: details Show Source Code
 
 ```ts
-import { ref, computed, watch, onBeforeUnmount, onMounted } from 'vue'
+import { ref, watch, onScopeDispose, getCurrentScope } from 'vue'
 import type { Ref } from 'vue'
 import { useOptionsSupported, useEventListener, getScrollParent } from 'vue-amazing-ui'
+import { log } from './log'
 // 注：以下两个符号为组件库内部共用的滚动目标解析工具（未对外导出），此处按 useScroll 源码内联，使片段可独立运行
 type ScrollTarget = HTMLElement | Window | Document
+// 内部作用域守卫（未对外导出）：无 active scope 时开发期告警并跳过副作用注册
+function ensureActiveScope(name: string): boolean {
+  if (getCurrentScope()) {
+    return true
+  }
+  log('warn', name, '需在组件 setup 或 effectScope() 内调用，已跳过副作用注册')
+  return false
+}
 /**
  * 解析 scroll 事件的实际监听目标
  *
@@ -65,6 +74,16 @@ export function useScrollParent(
   // SSR（Node）环境无 document，取 0；浏览器端初始值与原来一致
   const viewportWidth = ref(typeof document !== 'undefined' ? document.documentElement.clientWidth : 0)
   const viewportHeight = ref(typeof document !== 'undefined' ? document.documentElement.clientHeight : 0)
+  // 无 active scope 时返回初始状态与空操作，避免注册无人清理的 resize 监听与 watch
+  if (!ensureActiveScope('useScrollParent')) {
+    return {
+      scrollTarget,
+      viewportWidth,
+      viewportHeight,
+      observeScroll: () => {},
+      cleanup: () => {}
+    }
+  }
   const { isSupported: passiveSupported } = useOptionsSupported('passive')
   const usePassive = options.passive !== false && passiveSupported.value
 
@@ -96,8 +115,22 @@ export function useScrollParent(
   if (typeof window !== 'undefined') {
     useEventListener(window, 'resize', getViewportSize)
   }
-  onMounted(observeScroll)
-  onBeforeUnmount(cleanup)
+  // contentRef 从空变为元素或元素被替换时重建监听，元素置空时清理
+  watch(
+    contentRef,
+    (element) => {
+      if (!element) {
+        // 仅在确实建立过监听时清理，避免初始 ref 为 null 时误触发 options.onCleanup
+        if (scrollEventTarget || scrollTarget.value) {
+          cleanup()
+        }
+        return
+      }
+      observeScroll()
+    },
+    { immediate: true, flush: 'post' }
+  )
+  onScopeDispose(cleanup)
 
   return { scrollTarget, viewportWidth, viewportHeight, observeScroll, cleanup }
 }
@@ -235,5 +268,5 @@ const scrollTargetName = computed(() => {
 
 - 组件库内部**曾**用它为弹出类组件提供滚动跟随；浮层内核重构后，内部滚动跟随改由内核自带的滚动链监听承担（可覆盖嵌套双层滚动容器），本函数现主要面向外部复用
 - 无滚动祖先（整页滚动）时内部会把 `scroll` 监听绑定到 `window`：视口滚动的事件目标是 `window` / `document`，`documentElement` 收不到 `scroll`
-- 需在组件 `setup` 中调用；内部会在挂载时自动监听、卸载时自动清理，也可手动调用 `observeScroll` / `cleanup`
+- 需在组件 `setup` 或 `effectScope` 中调用；`contentRef` 元素就位 / 变化时自动监听，置空或作用域销毁（组件卸载 / `effectScope().stop()`）时清理；也可手动调用 `observeScroll` / `cleanup`；无 active scope 时开发期告警并返回空操作方法
 - `viewportWidth` / `viewportHeight` 基于 `documentElement` 的 `clientWidth` / `clientHeight`，仅随视口 `resize` 更新

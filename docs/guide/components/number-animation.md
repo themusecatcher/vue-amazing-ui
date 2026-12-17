@@ -6,10 +6,13 @@ _数值播放动画_
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { TransitionPresets } from '@vueuse/core'
-import type { CubicBezierPoints } from '@vueuse/core'
-import { NumberAnimation } from 'vue-amazing-ui'
-import type { NumberAnimationEasingPreset, RadioGroupOption, SelectOption } from 'vue-amazing-ui'
+import { NumberAnimation, EASING_PRESETS } from 'vue-amazing-ui'
+import type {
+  CubicBezierPoints,
+  NumberAnimationEasingPreset,
+  RadioGroupOption,
+  SelectOption
+} from 'vue-amazing-ui'
 // 各示例独立的组件实例，用于单独触发播放
 type NumberAnimationInstance = InstanceType<typeof NumberAnimation> | null
 const basicRef = ref<NumberAnimationInstance>(null)
@@ -37,8 +40,8 @@ const easingCategoryOptions: RadioGroupOption[] = [
   { label: '缓动函数', value: 'function' }
 ]
 const easingType = ref<NumberAnimationEasingPreset>('easeInOutCubic')
-// 预置名称派生自 @vueuse/core，随上游自动同步
-const easingOptions: SelectOption[] = Object.keys(TransitionPresets).map((preset) => ({ label: preset, value: preset }))
+// 预置名称来自组件库导出的 EASING_PRESETS
+const easingOptions: SelectOption[] = Object.keys(EASING_PRESETS).map((preset) => ({ label: preset, value: preset }))
 const selectedEasing = computed(() => {
   if (easingCategory.value === 'bezier') {
     return bezierEasing
@@ -436,10 +439,13 @@ const value = ref(100000000)
 ```vue
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { TransitionPresets } from '@vueuse/core'
-import type { CubicBezierPoints } from '@vueuse/core'
-import { NumberAnimation } from 'vue-amazing-ui'
-import type { NumberAnimationEasingPreset, RadioGroupOption, SelectOption } from 'vue-amazing-ui'
+import { NumberAnimation, EASING_PRESETS } from 'vue-amazing-ui'
+import type {
+  CubicBezierPoints,
+  NumberAnimationEasingPreset,
+  RadioGroupOption,
+  SelectOption
+} from 'vue-amazing-ui'
 const easingRef = ref<InstanceType<typeof NumberAnimation> | null>(null)
 const bezierEasing: CubicBezierPoints = [0.4, 0, 0.2, 1]
 const customEasing = (t: number) => t * t
@@ -451,7 +457,7 @@ const easingCategoryOptions: RadioGroupOption[] = [
   { label: '缓动函数', value: 'function' }
 ]
 const easingType = ref<NumberAnimationEasingPreset>('easeInOutCubic')
-const easingOptions: SelectOption[] = Object.keys(TransitionPresets).map((preset) => ({ label: preset, value: preset }))
+const easingOptions: SelectOption[] = Object.keys(EASING_PRESETS).map((preset) => ({ label: preset, value: preset }))
 const selectedEasing = computed(() => {
   if (easingCategory.value === 'bezier') {
     return bezierEasing
@@ -512,9 +518,9 @@ const easingKey = computed(() => `${easingCategory.value}-${easingType.value}`)
 | separator | 千分位分隔符 | string | ',' |
 | decimal | 小数点字符 | string | '.' |
 | valueStyle | 数值文本样式 | [CSSProperties](https://cn.vuejs.org/api/utility-types.html#cssproperties) | {} |
-| easing | 动画缓动曲线，除预置名称外还可传三次贝塞尔控制点数组或缓动函数 | [NumberAnimationEasingPreset](#numberanimationeasingpreset-type) &#124; [CubicBezierPoints](https://vueuse.org/core/useTransition/) &#124; [EasingFunction](https://vueuse.org/core/useTransition/) | 'easeInOutCubic' |
+| easing | 动画缓动曲线，除预置名称外还可传三次贝塞尔控制点数组或缓动函数 | [NumberAnimationEasingPreset](#numberanimationeasingpreset-type) &#124; `CubicBezierPoints` &#124; `EasingFunction` | 'easeInOutCubic' |
 
-`easing` 的取值与动画驱动方法 `transition` 均来自 `@vueuse/core` 的 [`useTransition`](https://vueuse.org/core/useTransition/) 模块，其中 `CubicBezierPoints` 为三次贝塞尔控制点数组，`EasingFunction` 为 `(t: number) => number` 缓动函数：
+`easing` 的动画驱动由公开导出的 [transition](/utils/functions/transition.html) 工具函数完成，缓动预设来自公开导出的 `EASING_PRESETS`；其中 `CubicBezierPoints` 为三次贝塞尔控制点数组，`EasingFunction` 为 `(t: number) => number` 缓动函数，二者均由 `vue-amazing-ui` 导出：
 
 ```vue
 <va-number-animation :easing="[0.4, 0, 0.2, 1]" :to="1000" />
@@ -525,7 +531,7 @@ const easingKey = computed(() => `${easingCategory.value}-${easingType.value}`)
 
 <br/>
 
-预置名称源自 `@vueuse/core` 的 `TransitionPresets`
+预置名称源自组件库导出的 `EASING_PRESETS`
 
 | 名称 | 值 |
 | :-- | :-- |

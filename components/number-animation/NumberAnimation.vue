@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onScopeDispose, watch } from 'vue'
 import type { CSSProperties } from 'vue'
-import { formatNumber } from 'components/utils'
+import { formatNumber, transition } from 'components/utils'
 import type { LiteralUnion } from 'components/utils/type'
-import { transition, TransitionPresets } from '@vueuse/core'
-import type { CubicBezierPoints, EasingFunction } from '@vueuse/core'
-/**
- * 缓动预设名，派生自 @vueuse/core 的 TransitionPresets，随上游自动同步
- * 预设 / 缓动函数 / 贝塞尔控制点 / transition 文档：https://vueuse.org/core/useTransition/
- */
-export type EasingPreset = keyof typeof TransitionPresets
+import type {
+  CubicBezierPoints,
+  EasingDefinition,
+  EasingFunction,
+  EasingPreset as BaseEasingPreset
+} from 'components/utils'
+/** 缓动预设名，派生自组件库导出的 EASING_PRESETS */
+export type EasingPreset = BaseEasingPreset
 export interface Props {
   from?: number // 数值动画起始数值，未播放时展示值同步跟随该值
   to?: number // 数值目标值，autoplay 为 true 时变更即重播，否则在下次播放时生效
@@ -40,9 +41,11 @@ const props = withDefaults(defineProps<Props>(), {
 const emits = defineEmits(['started', 'finished'])
 const displayedValue = ref(props.from)
 let animating = false
-let currentId = 0
+let activeController: AbortController | null = null
 function animate(from: number = props.from, to: number = props.to) {
-  const id = ++currentId
+  // 重播 / 参数变化时立即取消上一段过渡（取消待执行帧并 resolve，不写终值）
+  activeController?.abort()
+  activeController = null
   displayedValue.value = from
   if (from === to) {
     animating = false
@@ -50,19 +53,20 @@ function animate(from: number = props.from, to: number = props.to) {
   }
   animating = true
   emits('started')
+  const controller = new AbortController()
+  activeController = controller
   const { duration, easing } = props
-  // 字符串形式的预置名需自行查表，vueuse 仅解析缓动函数与贝塞尔控制点
-  // https://vueuse.org/core/useTransition/#usage
-  // 非预设名查表得到 undefined，vueuse 视为「未指定缓动」（退化为线性），不会抛错
-  const resolvedEasing = typeof easing === 'string' ? TransitionPresets[easing as EasingPreset] : easing
   transition(displayedValue, from, to, {
     duration,
-    easing: resolvedEasing,
-    abort: () => id !== currentId
+    // 预设名 / 贝塞尔 / 函数统一交给 transition 解析；非法预设名退化为线性
+    easing: easing as EasingDefinition,
+    signal: controller.signal
   }).then(() => {
-    if (id !== currentId) {
+    // 已被新一次播放 / 卸载中止（signal 会立即 resolve，需由 controller 身份判当前性）
+    if (controller !== activeController) {
       return
     }
+    activeController = null
     displayedValue.value = to
     animating = false
     emits('finished')
@@ -103,7 +107,8 @@ onMounted(() => {
   }
 })
 onScopeDispose(() => {
-  currentId++
+  activeController?.abort()
+  activeController = null
 })
 const showValue = computed(() => {
   const { precision, separator, decimal, prefix, suffix } = props

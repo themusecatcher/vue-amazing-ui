@@ -2,22 +2,42 @@ import {
   ref,
   getCurrentInstance,
   onMounted,
-  onUnmounted,
   onBeforeUpdate,
   computed,
   reactive,
   useSlots,
   Text,
-  Comment
+  Comment,
+  onScopeDispose,
+  getCurrentScope
 } from 'vue'
 import type { InjectionKey, Ref, ComputedRef, Reactive, VNode } from 'vue'
+import { log } from './log'
 
 /**
  * 通用组合式函数集合（与具体组件解耦，可独立复用）
  *
  * 覆盖挂载态查询、浏览器能力探测、事件监听托管、FPS / 媒体查询 / 视口宽度、插槽存在性判定、
- * 注入链解析、主题注入与波纹动画状态；带副作用者均在挂载时注册、卸载时清理。
+ * 注入链解析、主题注入与波纹动画状态；带外部资源的副作用在调用时注册、随 effect scope 停止
+ * （组件卸载 / effectScope().stop()）清理。
  */
+
+/**
+ * 作用域守卫：需要随 effect scope 自动清理的副作用只能建立在 active scope 内
+ *
+ * 组件 setup 与 effectScope().run() / Pinia setup store 均存在 active scope；
+ * 无 scope 时跳过副作用注册并告警，避免注册后无人清理造成泄漏。
+ *
+ * @param name - 工具名（用于告警前缀）
+ * @returns 当前是否存在 active scope
+ */
+export function ensureActiveScope(name: string): boolean {
+  if (getCurrentScope()) {
+    return true
+  }
+  log('warn', name, '需在组件 setup 或 effectScope() 内调用，已跳过副作用注册')
+  return false
+}
 
 /**
  * 组合式函数：判断组件是否已挂载
@@ -38,26 +58,22 @@ export function useMounted(): Ref<boolean> {
   return isMounted
 }
 /**
- * 组合式函数：探测某项能力是否可用（挂载后才求值）
+ * 组合式函数：探测某项能力是否可用
  *
- * 在挂载后才执行 `callback`，避免 SSR（Node）期访问浏览器 API 抛错；依赖 `useMounted` 触发重算，
- * 故 callback 内引用浏览器对象时仍需自行判断存在性。
+ * 直接对 `callback` 结果求值并转为布尔值，不再等待挂载；调用方仍需自行判断浏览器对象存在性
+ * （SSR / Node 下无 `window` / `document`，callback 应返回 `false` 而非裸访问抛错）。
  *
  * @param callback - 探测函数，返回是否可用
  * @returns 探测结果的计算属性
  */
 export function useSupported(callback: () => unknown): ComputedRef<boolean> {
-  const isMounted = useMounted()
-  return computed(() => {
-    // to trigger the ref
-    isMounted.value
-    return Boolean(callback())
-  })
+  return computed(() => Boolean(callback()))
 }
 /**
- * 组合式函数：随组件生命周期自动挂载 / 卸载事件监听
+ * 组合式函数：随 effect scope 自动管理事件监听
  *
- * 挂载时 `addEventListener`、卸载时 `removeEventListener`，避免监听残留导致内存泄漏。
+ * 调用时 `addEventListener`，作用域销毁（组件卸载 / `effectScope().stop()`）时 `removeEventListener`，
+ * 避免监听残留导致内存泄漏；无 active scope 时告警并跳过注册。
  * 注意：入参须为监听目标对象本身，不支持 CSS 选择器字符串。
  *
  * @param target - 事件目标（DOM 元素 / Window / Document 等）
@@ -65,24 +81,30 @@ export function useSupported(callback: () => unknown): ComputedRef<boolean> {
  * @param callback - 事件回调
  */
 export function useEventListener(target: HTMLElement | Window | Document, event: string, callback: Function): void {
-  onMounted(() => target.addEventListener(event, callback as EventListenerOrEventListenerObject))
-  onUnmounted(() => target.removeEventListener(event, callback as EventListenerOrEventListenerObject))
+  if (!target || !ensureActiveScope('useEventListener')) {
+    return
+  }
+  const listener = callback as EventListenerOrEventListenerObject
+  target.addEventListener(event, listener)
+  onScopeDispose(() => target.removeEventListener(event, listener))
 }
 /**
  * 组合式函数：实时统计浏览器 FPS
  *
- * 每累计 10 帧计算一次平均帧率；帧循环在挂载后启动（SSR 无 requestAnimationFrame）、
- * 卸载时取消，避免循环永久自我续期。
+ * 每累计 10 帧计算一次平均帧率；客户端调用时即启动帧循环（须在组件 setup 或 `effectScope` 内调用），
+ * 随作用域销毁取消，避免循环永久自我续期；SSR / 无 `requestAnimationFrame` 环境不启动，`fps` 恒为 0。
  *
  * @returns 当前 FPS（初始 0）
  */
 export function useFps(): { fps: Ref<number> } {
   const fps = ref<number>(0)
   const frameCount = ref<number>(0)
-  let lastTime = performance.now()
-  let rafId: number | null = null // 当前帧请求 ID，用于卸载时取消帧回调
+  let lastTime = 0
+  let rafId: number | null = null // 当前帧请求 ID，用于作用域销毁时取消帧回调
+  let stopped = false // 已停止标志：作用域销毁后阻止续帧
   const every = 10 // 每 10 帧统计一次，避免逐帧计算带来的抖动
   const calculateFrameRate = (currentTime: number) => {
+    if (stopped) return
     frameCount.value++
     if (frameCount.value >= every) {
       // 每 every 帧进行一次 FPS 计算
@@ -93,12 +115,18 @@ export function useFps(): { fps: Ref<number> } {
     }
     rafId = requestAnimationFrame(calculateFrameRate)
   }
-  // SSR（Node）环境无 requestAnimationFrame，帧循环放到挂载后启动，浏览器端行为不变
-  onMounted(() => {
-    rafId = requestAnimationFrame(calculateFrameRate)
-  })
-  // 卸载时取消帧回调，否则该循环会永久自我续期，并持续持有 fps / frameCount 等状态
-  onUnmounted(() => {
+  // SSR / 无 rAF 环境合法降级：不启动帧循环，fps 恒为 0
+  if (typeof window === 'undefined' || typeof requestAnimationFrame !== 'function') {
+    return { fps }
+  }
+  if (!ensureActiveScope('useFps')) {
+    return { fps }
+  }
+  lastTime = performance.now()
+  rafId = requestAnimationFrame(calculateFrameRate)
+  // 作用域销毁时取消帧回调，否则该循环会永久自我续期，并持续持有 fps / frameCount 等状态
+  onScopeDispose(() => {
+    stopped = true
     if (rafId !== null) {
       cancelAnimationFrame(rafId)
       rafId = null
@@ -110,6 +138,9 @@ export function useFps(): { fps: Ref<number> } {
 /**
  * 组合式函数：响应式媒体查询
  *
+ * 客户端调用时即订阅 `change` 事件并随作用域销毁取消订阅；SSR 下 `match` 初始为 `false` 且不订阅；
+ * 无 active scope 时开发期告警且不订阅。
+ *
  * @param mediaQuery - 媒体查询字符串（如 `'(max-width: 768px)'`），为空或非法时抛错
  * @returns `match` 表示当前是否命中该查询条件
  */
@@ -118,18 +149,22 @@ export function useMediaQuery(mediaQuery: string): { match: Ref<boolean> } {
   if (!mediaQuery || typeof mediaQuery !== 'string' || mediaQuery.trim() === '') {
     throw new Error('Invalid mediaQuery parameter. It must be a non-empty string.')
   }
-  // SSR（Node）环境无 window，matchMediaList 为 null，match 取 false；浏览器端初始值与原来一致
+  // SSR（Node）环境无 window，mediaQueryList 为 null，match 取 false；浏览器端初始值与原来一致
   const mediaQueryList = typeof window !== 'undefined' ? window.matchMedia(mediaQuery) : null
   const match = ref(mediaQueryList?.matches ?? false)
+  if (!mediaQueryList) {
+    return { match }
+  }
+  if (!ensureActiveScope('useMediaQuery')) {
+    return { match }
+  }
   /** 处理媒体查询状态改变的事件 */
   const updateChange = (e: MediaQueryListEvent) => {
     match.value = e.matches // 一个布尔值，如果当前 document 与媒体查询列表相匹配，则返回 true，否则返回 false
   }
-  onMounted(() => {
-    mediaQueryList?.addEventListener('change', updateChange)
-  })
-  onUnmounted(() => {
-    mediaQueryList?.removeEventListener('change', updateChange)
+  mediaQueryList.addEventListener('change', updateChange)
+  onScopeDispose(() => {
+    mediaQueryList.removeEventListener('change', updateChange)
   })
   return { match }
 }
@@ -137,7 +172,7 @@ export function useMediaQuery(mediaQuery: string): { match: Ref<boolean> } {
  * 组合式函数：响应式获取视口宽度（`window.innerWidth`）
  *
  * 供按断点切换配置的组件（如 Avatar / Row / Col）使用；SSR（Node）下初始值为 0，
- * resize 监听在挂载后注册、卸载时移除。
+ * resize 监听在调用时注册、随作用域销毁移除。
  *
  * @returns 视口宽度
  */

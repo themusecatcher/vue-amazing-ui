@@ -7,8 +7,17 @@ _实时监测滚动位置、方向与边界状态的组合式函数_
 ::: details Show Source Code
 
 ```ts
-import { ref, computed, watch, toValue, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, toValue, onScopeDispose, getCurrentScope } from 'vue'
 import type { MaybeRefOrGetter, Ref } from 'vue'
+import { log } from './log'
+// 内部作用域守卫（未对外导出）：无 active scope 时开发期告警并跳过副作用注册
+function ensureActiveScope(name: string): boolean {
+  if (getCurrentScope()) {
+    return true
+  }
+  log('warn', name, '需在组件 setup 或 effectScope() 内调用，已跳过副作用注册')
+  return false
+}
 type ScrollTarget = HTMLElement | Window | Document
 
 /** 类型守卫：是否为 window（视口级滚动目标） */
@@ -213,6 +222,24 @@ export function useScroll(
     listening = false
     unbind()
   }
+  // 无 active scope 时返回初始状态与空操作，避免创建无人清理的监听
+  if (!ensureActiveScope('useScroll')) {
+    return {
+      x,
+      y,
+      maxX,
+      maxY,
+      isScrolling,
+      direction,
+      atLeft,
+      atRight,
+      atTop,
+      atBottom,
+      refresh: () => {},
+      start: () => {},
+      stop: () => {}
+    }
+  }
   // 目标变化（含挂载后 ref 就位）时重建监听；stop 期间不绑定
   watch(
     scrollTarget,
@@ -222,8 +249,8 @@ export function useScroll(
     },
     { immediate: true, flush: 'post' }
   )
-  // 卸载前解绑监听并取消静默期定时器
-  onBeforeUnmount(() => {
+  // 作用域销毁时解绑监听并取消静默期定时器
+  onScopeDispose(() => {
     listening = false
     unbind()
   })
@@ -393,3 +420,5 @@ function onStop(e: Event) {
 - `maxX` / `maxY` 在每次滚动与调用 `refresh` 时刷新；内容尺寸变化但未产生滚动时，请手动调用 `refresh` 对齐边界标志
 - 边界标志含 `1px` 容差；内容不足以滚动时，两侧标志同为 `true`（该方向已无可滚动余量）
 - 原生 `scrollend` 与静默期定时器双保险，`onStop` 只触发一次（不支持原生 `scrollend` 的浏览器由定时器接管）
+- 组件 `setup` 与 `effectScope` 均可用：副作用随作用域销毁（组件卸载 / `effectScope().stop()`）解绑监听并取消静默期定时器；无 active scope 时开发期告警并返回初始状态与空操作控制方法
+- 传入 `target` 为空时保持不监听，就位后自动绑定

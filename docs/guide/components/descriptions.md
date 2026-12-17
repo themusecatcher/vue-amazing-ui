@@ -9,8 +9,7 @@ _成组展示多个只读字段_
 - 常见于详情页的信息展示
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
-import { useWindowSize } from '@vueuse/core'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 const size = ref('default')
 const options = [
   {
@@ -70,11 +69,19 @@ const columnModeOptions = [
   { label: '统一列数', value: 'number' },
   { label: '响应式断点', value: 'responsive' }
 ]
-const { width } = useWindowSize()
+const width = ref(typeof window === 'undefined' ? 0 : window.innerWidth)
+const updateWidth = () => {
+  width.value = window.innerWidth
+}
 // 未挂载前不渲染依赖视口的反馈，避免服务端与客户端首屏输出不一致
 const isMounted = ref(false)
 onMounted(() => {
   isMounted.value = true
+  updateWidth()
+  window.addEventListener('resize', updateWidth)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateWidth)
 })
 // 当前视口命中的断点：判定口径与组件一致（从大到小取第一个命中项）
 const currentBreakpoint = computed<BreakpointKey | undefined>(() => {
@@ -957,8 +964,7 @@ _使用 `header` 插槽自定义整个头部区域，替代 `title` 与 `extra`_
 
 ```vue
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
-import { useWindowSize } from '@vueuse/core'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 const options = [
   {
     label: 'default',
@@ -1011,11 +1017,19 @@ const columnModeOptions = [
   { label: '统一列数', value: 'number' },
   { label: '响应式断点', value: 'responsive' }
 ]
-const { width } = useWindowSize()
+const width = ref(typeof window === 'undefined' ? 0 : window.innerWidth)
+const updateWidth = () => {
+  width.value = window.innerWidth
+}
 // 未挂载前不渲染依赖视口的反馈，避免服务端与客户端首屏输出不一致
 const isMounted = ref(false)
 onMounted(() => {
   isMounted.value = true
+  updateWidth()
+  window.addEventListener('resize', updateWidth)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateWidth)
 })
 // 当前视口命中的断点：判定口径与组件一致（从大到小取第一个命中项）
 const currentBreakpoint = computed(() => {

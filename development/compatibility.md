@@ -50,7 +50,7 @@ _本文件是「支持矩阵」与「高版本 CSS / JS 特性使用政策」的
 - `:has()`：仅 `timeline/timeline-item/TimelineItem.vue`（单点收口，见下表「待触发项」）；文档站 `docs/.vitepress/theme/global.less` 另有 1 处（更新日志标题排版），不随库发布，失效仅退化为默认块级标题
 - `:focus-visible`：26 处（焦点环，属 UA 可兜底项，不改造）
 - `inset` 简写：29 处（含 `utils/position.ts` 注释 1 处）
-- `ResizeObserver`：51 处（经 `@vueuse/core`，不支持时静默无效）
+- `ResizeObserver`：52 处（经 `components/utils/observers.ts` 的 `useResizeObserver` 自实现，`Notification.vue` 另有 1 处直接使用，不支持时静默无效）
 - `color-mix()` / `container-type` / `aspect-ratio` / `subgrid` / `clamp()` / `@layer`：0 处
 
 ## `:has()` 使用政策

@@ -8,12 +8,13 @@ description: 组件库内置工具函数的安装与快速上手
 
 ## 介绍
 
-`vue-amazing-ui` 内置 `16` 个可独立使用的工具函数，覆盖日期数字格式化、节流防抖、文件下载、`DOM` 观察与滚动定位等场景。全部按需具名导出、`tree shaking` 友好，功能丰富，简单易用！
+`vue-amazing-ui` 内置 `17` 个可独立使用的工具函数，覆盖日期数字格式化、节流防抖、过渡动画、文件下载、`DOM` 观察与滚动定位等场景。全部按需具名导出、`tree shaking` 友好，功能丰富，简单易用！
 
 ### 分类索引
 
 - **格式化与精度**：`dateFormat` · `formatNumber` · `add`
 - **定时与交互**：`throttle` · `debounce`
+- **动画过渡**：`transition`
 - **文件下载**：`downloadFile`
 - **`DOM` 与能力**：`useEventListener` · `useMutationObserver` · `useResizeObserver` · `useMediaQuery` · `useFps` · `useSlotsExist` · `useOptionsSupported`
 - **滚动与定位**：`useScroll` · `useScrollParent` · `getScrollParent`
@@ -30,6 +31,7 @@ import {
   throttle,
   debounce,
   add,
+  transition,
   downloadFile,
   useEventListener,
   useMutationObserver,
@@ -47,7 +49,7 @@ import {
 
 ## 说明
 
-> 下表为对外公开的 `16` 个工具函数；组件库内部工具未从主入口导出、不承诺稳定性，故不在此列出。
+> 下表为对外公开的 `17` 个工具函数；组件库内部工具未从主入口导出、不承诺稳定性，故不在此列出。
 
 | Name | Description | Type |
 | :-- | :-- | :-- |
@@ -55,6 +57,7 @@ import {
 | formatNumber | 数字格式化函数 | (value: number &#124; string, precision: number = 2, separator: string = ',', decimal: string = '.', prefix?: string, suffix?: string) => string |
 | throttle | 节流函数 | (fn: Function, delay: number = 300) => Function |
 | debounce | 防抖函数 | (fn: Function, delay: number = 300) => Function |
+| transition | 按缓动曲线将响应式值从起始值逐帧过渡到目标值的工具函数，支持泛型自定义插值、预设名缓动与 AbortSignal 中止 | \<T>(source: Ref\<T>, from: MaybeRefOrGetter\<T>, to: MaybeRefOrGetter\<T>, options?: TransitionOptions\<T>) => Promise\<void> |
 | add | 消除 `js` 加减精度问题的加法函数 | (num1: number, num2: number) => number |
 | downloadFile | 下载文件并自定义文件名，内置同源 `anchor` 与跨域 `iframe` 双下载策略，未传 `fileName` 时，从文件地址中自动提取文件名称 | (url: string, fileName?: string, options?: { target?: '_self' &#124; '_blank'; strategy?: 'auto' &#124; 'anchor' &#124; 'iframe' }) => Promise&lt;void&gt; |
 | useEventListener | 使用 `Vue` 的生命周期钩子添加和移除事件监听器 | (target: HTMLElement &#124; Window &#124; Document, event: string, callback: Function) => void |

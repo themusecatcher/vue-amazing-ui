@@ -511,6 +511,67 @@ describe('useFloating · 同步层（全链滚动监听）', () => {
 
     expect(harness.api.panelStyle.value.left).toBe('100px')
   })
+
+  it('锚点祖先尺寸变化（布局过渡）时自动重算，无需 resize / scroll 事件', async () => {
+    // 回归：视口 resize 当刻布局可能尚未落定（如祖先宽度带 CSS transition，锚点随后继续移动）；
+    // 仅靠 resize 事件重算一次会停在旧位置，需观察锚点及其祖先尺寸并持续跟随
+    const originalResizeObserver = globalThis.ResizeObserver
+    const observed: Element[] = []
+    const observers: Array<{ trigger: () => void; disconnect: ReturnType<typeof vi.fn> }> = []
+    class MockResizeObserver {
+      private callback: ResizeObserverCallback
+      disconnect = vi.fn()
+      constructor(callback: ResizeObserverCallback) {
+        this.callback = callback
+        observers.push({
+          trigger: () => this.callback([], this as unknown as ResizeObserver),
+          disconnect: this.disconnect
+        })
+      }
+      observe(target: Element): void {
+        observed.push(target)
+      }
+      unobserve(): void {}
+    }
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: MockResizeObserver
+    })
+    try {
+      const harness = mountFloating('bottomLeft')
+      wrapper = harness.wrapper
+      await nextTick()
+      stubRects(harness, domRect(400, 300, 100, 40))
+      harness.api.update()
+      expect(harness.api.panelStyle.value.left).toBe('400px')
+
+      const anchorEl = harness.anchorRef.value as HTMLElement
+      expect(observed).toContain(anchorEl)
+      expect(observed).toContain(anchorEl.parentElement as HTMLElement)
+
+      // 模拟布局过渡：锚点移动到新位置，祖先尺寸变化触发观察器回调（不派发窗口 resize / scroll）
+      stubRects(harness, domRect(250, 300, 100, 40))
+      observers.forEach((observer) => observer.trigger())
+      await new Promise((resolve) => setTimeout(resolve, 10))
+
+      expect(harness.api.panelStyle.value.left).toBe('250px')
+
+      harness.wrapper.unmount()
+      wrapper = null
+      expect(observers.every((observer) => observer.disconnect.mock.calls.length > 0)).toBe(true)
+    } finally {
+      if (originalResizeObserver === undefined) {
+        Reflect.deleteProperty(globalThis, 'ResizeObserver')
+      } else {
+        Object.defineProperty(globalThis, 'ResizeObserver', {
+          configurable: true,
+          writable: true,
+          value: originalResizeObserver
+        })
+      }
+    }
+  })
 })
 
 describe('useFloating · 锚点三选一', () => {

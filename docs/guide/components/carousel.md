@@ -16,10 +16,8 @@ _一组轮播的区域_
 <script setup lang="ts">
 import { ref, reactive, computed, watch } from 'vue'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons-vue'
-import { TransitionPresets } from '@vueuse/core'
-import type { EasingFunction } from '@vueuse/core'
-import { Carousel } from 'vue-amazing-ui'
-import type { CarouselProps, CarouselImage, CarouselEasingPreset } from 'vue-amazing-ui'
+import { Carousel, EASING_PRESETS } from 'vue-amazing-ui'
+import type { CarouselProps, CarouselImage, CarouselEasingPreset, EasingFunction } from 'vue-amazing-ui'
 const images = ref<CarouselImage[]>([
   {
     name: 'image-1',
@@ -139,8 +137,8 @@ const slideEasingTypeOptions = [
   { label: '贝塞尔数组', value: 'bezier' },
   { label: '缓动函数', value: 'function' }
 ]
-// 预设名派生自 @vueuse/core 的 TransitionPresets，随上游自动同步
-const slideEasingPresetOptions = Object.keys(TransitionPresets).map((preset) => ({ label: preset, value: preset }))
+// 预设名来自组件库导出的 EASING_PRESETS
+const slideEasingPresetOptions = Object.keys(EASING_PRESETS).map((preset) => ({ label: preset, value: preset }))
 const slideEasingPreset = ref<CarouselEasingPreset>('easeOutBack')
 // 三次贝塞尔控制点：x1 / x2 需落在 [0, 1] 内，y1 / y2 可超出该区间以产生回弹过冲（如 back-out）
 const slideEasingBezier = reactive({ x1: 0.34, y1: 1.56, x2: 0.64, y2: 1 })
@@ -689,7 +687,7 @@ const dotTrigger = ref<CarouselProps['dotTrigger']>('hover')
 
 ## 自定义滑动动画
 
-_`slideFunction` 支持缓动预设名、三次贝塞尔控制点数组与缓动函数，预设名与 `@vueuse/core` 的 [`TransitionPresets`](https://vueuse.org/core/useTransition/#usage) 一致_
+_`slideFunction` 支持缓动预设名、三次贝塞尔控制点数组与缓动函数，预设名与组件库导出的 `EASING_PRESETS` 一致_
 
 <br/>
 
@@ -725,9 +723,8 @@ _`slideFunction` 支持缓动预设名、三次贝塞尔控制点数组与缓动
 ```vue
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
-import { TransitionPresets } from '@vueuse/core'
-import type { EasingFunction } from '@vueuse/core'
-import type { CarouselImage, CarouselEasingPreset, CarouselProps } from 'vue-amazing-ui'
+import { EASING_PRESETS } from 'vue-amazing-ui'
+import type { CarouselImage, CarouselEasingPreset, CarouselProps, EasingFunction } from 'vue-amazing-ui'
 const images = ref<CarouselImage[]>([
   {
     name: 'image-1',
@@ -760,8 +757,8 @@ const slideEasingTypeOptions = [
   { label: '贝塞尔数组', value: 'bezier' },
   { label: '缓动函数', value: 'function' }
 ]
-// 预设名派生自 @vueuse/core 的 TransitionPresets，随上游自动同步
-const slideEasingPresetOptions = Object.keys(TransitionPresets).map((preset) => ({ label: preset, value: preset }))
+// 预设名来自组件库导出的 EASING_PRESETS
+const slideEasingPresetOptions = Object.keys(EASING_PRESETS).map((preset) => ({ label: preset, value: preset }))
 const slideEasingPreset = ref<CarouselEasingPreset>('easeOutBack')
 // 三次贝塞尔控制点：x1 / x2 需落在 [0, 1] 内，y1 / y2 可超出该区间以产生回弹过冲（如 back-out）
 const slideEasingBezier = reactive({ x1: 0.34, y1: 1.56, x2: 0.64, y2: 1 })
@@ -2127,13 +2124,13 @@ watch(
 | fadeDuration | 渐变动画持续时长，单位 `ms`，仅当 `effect` 为 `'fade'` 时生效 | number | 500 |
 | fadeFunction | 渐变动画函数，仅当 `effect` 为 `'fade'` 时生效，可传四个三次贝塞尔控制点（自动转为 `CSS` `cubic-bezier()` 写法，其中 `x1` / `x2` 需落在 `[0, 1]` 内）或 `CSS` [transition-timing-function](https://developer.mozilla.org/zh-CN/docs/Web/CSS/transition-timing-function) 写法 | string &#124; [number, number, number, number] | [0.4, 0, 0.2, 1] |
 | slideDuration | 滑动动画持续时长，单位 `ms`，仅当 `effect` 为 `'slide'` 时生效 | number | 800 |
-| slideFunction | 滑动动画函数，仅当 `effect` 为 `'slide'` 时生效，可传缓动预设名、三次贝塞尔控制点数组或缓动函数 | [CarouselEasingPreset](#carouseleasingpreset-type) &#124; [CubicBezierPoints](https://vueuse.org/core/useTransition/) &#124; [EasingFunction](https://vueuse.org/core/useTransition/) | [0.65, 0, 0.35, 1] |
+| slideFunction | 滑动动画函数，仅当 `effect` 为 `'slide'` 时生效，可传缓动预设名、三次贝塞尔控制点数组或缓动函数 | [CarouselEasingPreset](#carouseleasingpreset-type) &#124; `CubicBezierPoints` &#124; `EasingFunction` | [0.65, 0, 0.35, 1] |
 
 ### CarouselEasingPreset Type
 
 <br/>
 
-缓动预设名源自 `@vueuse/core` 的 `TransitionPresets`，用于 `slideFunction`
+缓动预设名源自组件库导出的 `EASING_PRESETS`，用于 `slideFunction`；`CubicBezierPoints`（`[x1, y1, x2, y2]`）与 `EasingFunction`（`(t: number) => number`）类型同样由 `vue-amazing-ui` 导出
 
 | 名称 | 值 |
 | :-- | :-- |

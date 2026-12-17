@@ -14,9 +14,6 @@ importers:
       '@ctrl/tinycolor':
         specifier: ^4.3.2
         version: 4.3.2
-      '@vueuse/core':
-        specifier: ^14.4.0
-        version: 14.4.0(vue@3.5.47(typescript@5.9.3))
       csstype:
         specifier: ^3.2.4
         version: 3.2.4

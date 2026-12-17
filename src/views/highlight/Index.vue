@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 const text = ref(
-  'Vue Amazing UI 是一个基于 Vue 3 + TypeScript + Vite 开发的组件库，含 73 个组件与 16 个工具函数，主题可调、明暗双主题，全量使用 TypeScript 和 SFC，支持 tree shaking 与 SSR'
+  'Vue Amazing UI 是一个基于 Vue 3 + TypeScript + Vite 开发的组件库，含 73 个组件与 17 个工具函数，主题可调、明暗双主题，全量使用 TypeScript 和 SFC，支持 tree shaking 与 SSR'
 )
 const patterns = ref(['Vue Amazing UI', 'Vue 3', 'TypeScript', 'Vite', 'SFC', 'tree shaking', 'SSR'])
 </script>

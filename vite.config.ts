@@ -46,7 +46,6 @@ const externalDependencies = [
   'date-fns',
   'swiper/modules',
   'swiper/vue',
-  '@vueuse/core',
   'seemly',
   '@ant-design/colors',
   '@ctrl/tinycolor'
@@ -57,7 +56,6 @@ const externalGlobals: Record<string, string> = {
   'date-fns': 'dateFns',
   'swiper/modules': 'SwiperModules',
   'swiper/vue': 'SwiperVue',
-  '@vueuse/core': 'Core',
   seemly: 'seemly',
   '@ant-design/colors': 'Colors',
   '@ctrl/tinycolor': 'TinyColor'

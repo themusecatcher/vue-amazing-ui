@@ -3,7 +3,7 @@ layout: home
 
 title: Vue Amazing UI
 titleTemplate: Amazing UI Components Library
-description: Vue 3 + TypeScript + Vite 开发的 Amazing UI 组件库，含 73 个组件与 16 个工具函数，主题可调、明暗双主题，全量使用 TypeScript 和 SFC，支持 tree shaking 与 SSR
+description: Vue 3 + TypeScript + Vite 开发的 Amazing UI 组件库，含 73 个组件与 17 个工具函数，主题可调、明暗双主题，全量使用 TypeScript 和 SFC，支持 tree shaking 与 SSR
 
 hero:
   name: Vue Amazing UI
@@ -25,7 +25,7 @@ features:
     details: '基于 Vue@3.5.47 · TypeScript@5.9.3 · Vite@7.3.7 等最新技术栈'
   - icon: 🚀
     title: 开箱即用
-    details: 目前共包含 73 个基础 UI 组件以及 16 个工具函数，持续探索更新中
+    details: 目前共包含 73 个基础 UI 组件以及 17 个工具函数，持续探索更新中
   - icon: 😉
     title: 有点意思
     details: '主题可调，明暗双主题，全量使用 TypeScript 和 SFC，支持 tree shaking'

@@ -37,6 +37,10 @@ const toolFunctions = [
     description: '防抖函数'
   },
   {
+    name: 'transition',
+    description: '按缓动曲线将响应式值从起始值逐帧过渡到目标值的工具函数'
+  },
+  {
     name: 'add',
     description: '消除 js 加减精度问题的加法函数'
   },
@@ -96,6 +100,7 @@ import {
   throttle,
   debounce,
   add,
+  transition,
   downloadFile,
   useEventListener,
   useMutationObserver,

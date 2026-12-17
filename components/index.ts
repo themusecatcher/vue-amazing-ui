@@ -18,9 +18,23 @@ export {
   useSlotsExist,
   useOptionsSupported,
   getScrollParent,
-  useScrollParent
+  useScrollParent,
+  transition,
+  EASING_PRESETS
 } from './utils'
-export type { DownloadOptions, DownloadStrategy, ScrollParentOptions, UseScrollOptions, UseScrollReturn } from './utils'
+export type {
+  DownloadOptions,
+  DownloadStrategy,
+  ScrollParentOptions,
+  UseScrollOptions,
+  UseScrollReturn,
+  CubicBezierPoints,
+  EasingFunction,
+  EasingPreset,
+  EasingDefinition,
+  InterpolationFunction,
+  TransitionOptions
+} from './utils'
 export { VueAmazingUIResolver } from './utils/resolver'
 export type { VueAmazingUIResolverOptions } from './utils/resolver'
 // 主题派生（纯函数，可用于 canvas / SVG / 第三方 JS 取色）
