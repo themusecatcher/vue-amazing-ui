@@ -421,4 +421,3 @@ function onStop(e: Event) {
 - 边界标志含 `1px` 容差；内容不足以滚动时，两侧标志同为 `true`（该方向已无可滚动余量）
 - 原生 `scrollend` 与静默期定时器双保险，`onStop` 只触发一次（不支持原生 `scrollend` 的浏览器由定时器接管）
 - 组件 `setup` 与 `effectScope` 均可用：副作用随作用域销毁（组件卸载 / `effectScope().stop()`）解绑监听并取消静默期定时器；无 active scope 时开发期告警并返回初始状态与空操作控制方法
-- 传入 `target` 为空时保持不监听，就位后自动绑定

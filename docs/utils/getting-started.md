@@ -57,7 +57,7 @@ import {
 | formatNumber | 数字格式化函数 | (value: number &#124; string, precision: number = 2, separator: string = ',', decimal: string = '.', prefix?: string, suffix?: string) => string |
 | throttle | 节流函数 | (fn: Function, delay: number = 300) => Function |
 | debounce | 防抖函数 | (fn: Function, delay: number = 300) => Function |
-| transition | 按缓动曲线将响应式值从起始值逐帧过渡到目标值的工具函数，支持泛型自定义插值、预设名缓动与 AbortSignal 中止 | \<T>(source: Ref\<T>, from: MaybeRefOrGetter\<T>, to: MaybeRefOrGetter\<T>, options?: TransitionOptions\<T>) => Promise\<void> |
+| transition | 按缓动曲线将响应式值从起始值逐帧过渡到目标值的工具函数，支持泛型自定义插值、预设名缓动与 `AbortSignal` 中止 | \<T>(source: Ref\<T>, from: MaybeRefOrGetter\<T>, to: MaybeRefOrGetter\<T>, options?: TransitionOptions\<T>) => Promise\<void> |
 | add | 消除 `js` 加减精度问题的加法函数 | (num1: number, num2: number) => number |
 | downloadFile | 下载文件并自定义文件名，内置同源 `anchor` 与跨域 `iframe` 双下载策略，未传 `fileName` 时，从文件地址中自动提取文件名称 | (url: string, fileName?: string, options?: { target?: '_self' &#124; '_blank'; strategy?: 'auto' &#124; 'anchor' &#124; 'iframe' }) => Promise&lt;void&gt; |
 | useEventListener | 在调用时添加事件监听器，随组件卸载或 `effectScope` 停止自动移除 | (target: HTMLElement &#124; Window &#124; Document, event: string, callback: Function) => void |

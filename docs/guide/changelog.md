@@ -16,10 +16,10 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 
 ## 4.1.0 <span class="changelog-date">2026-12-18</span>
 
-- 新增 [过渡 transition](/utils/functions/transition.html) 工具与 `EASING_PRESETS` 缓动预设，导出 `TransitionOptions`、`EasingDefinition`、`EasingPreset`、`EasingFunction`、`CubicBezierPoints`、`InterpolationFunction` 类型，移除第三方运行时依赖
-- 通用组合式函数（事件监听、观察器、滚动与媒体查询等）须在组件 `setup` 或 `effectScope` 内调用，否则告警并降级为空操作，副作用随作用域销毁自动清理；
+- 新增 [过渡 transition](/utils/functions/transition.html) 工具与 `EASING_PRESETS` 缓动预设，导出 `TransitionOptions`、`EasingDefinition`、`EasingPreset`、`EasingFunction`、`CubicBezierPoints`、`InterpolationFunction` 类型，移除第三方依赖
+- 事件监听、观察器、滚动与媒体查询等组合式函数改为在调用时注册副作用并随 `effectScope` 销毁清理；须在组件 `setup` 或 `effectScope` 内调用，否则开发期告警并跳过注册
 - 修复 [滚动感知 useScrollParent](/utils/functions/use-scroll-parent.html) 在 `contentRef` 更换或置空后仍监听旧元素的问题
-- 修复弹层在锚点祖先布局尺寸变化（如容器宽度过渡、响应式重排）后位置不跟随的问题
+- 修复浮层在容器宽度过渡、响应式重排等布局变化后位置不跟随的问题
 - 更新使用者文档、贡献者文档、演示与 `README`
 - 组件库及文档代码优化
 

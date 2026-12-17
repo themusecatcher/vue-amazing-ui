@@ -11,7 +11,7 @@ _根据 `CSS media query` 的不同结果动态地更新：是桌面端还是移
  * 组合式函数：响应式媒体查询
  *
  * 客户端调用时即订阅 `change` 事件并随作用域销毁取消订阅；SSR 下 `match` 初始为 `false` 且不订阅；
- * 无 active scope 时开发期告警且不订阅。
+ * 客户端无 active scope 时开发期告警且不订阅。
  *
  * @param mediaQuery - 媒体查询字符串（如 `'(max-width: 768px)'`），为空或非法时抛错
  * @returns `match` 表示当前是否命中该查询条件
@@ -92,7 +92,7 @@ const { match: isMobile } = useMediaQuery('(max-width: 768px)')
 
 - 传入空字符串或非字符串时抛出异常，需保证媒体查询字符串合法
 - `SSR`（`Node`）环境下 `match` 初始值恒为 `false`，且不订阅；客户端调用时即订阅 `change` 事件，随作用域销毁（组件卸载 / `effectScope().stop()`）取消订阅
-- 无 active scope 时开发期告警并跳过订阅
+- 客户端无 active scope 时开发期告警并跳过订阅
 - `mediaQuery` 参数在调用期求值一次：由 `props` / `ref` 驱动的变化**不会重新订阅**，需要重新挂载组件（或在外层切换 `key`）才会生效
 
 ## 参考文档

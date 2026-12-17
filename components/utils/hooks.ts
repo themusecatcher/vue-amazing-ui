@@ -60,7 +60,7 @@ export function useMounted(): Ref<boolean> {
 /**
  * 组合式函数：探测某项能力是否可用
  *
- * 直接对 `callback` 结果求值并转为布尔值，不再等待挂载；调用方仍需自行判断浏览器对象存在性
+ * 直接对 `callback` 结果求值并转为布尔值，不等待挂载；调用方仍需自行判断浏览器对象存在性
  * （SSR / Node 下无 `window` / `document`，callback 应返回 `false` 而非裸访问抛错）。
  *
  * @param callback - 探测函数，返回是否可用
@@ -139,7 +139,7 @@ export function useFps(): { fps: Ref<number> } {
  * 组合式函数：响应式媒体查询
  *
  * 客户端调用时即订阅 `change` 事件并随作用域销毁取消订阅；SSR 下 `match` 初始为 `false` 且不订阅；
- * 无 active scope 时开发期告警且不订阅。
+ * 客户端无 active scope 时开发期告警且不订阅。
  *
  * @param mediaQuery - 媒体查询字符串（如 `'(max-width: 768px)'`），为空或非法时抛错
  * @returns `match` 表示当前是否命中该查询条件

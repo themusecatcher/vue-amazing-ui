@@ -88,9 +88,9 @@ export interface TransitionOptions<T> {
   duration?: MaybeRefOrGetter<number>
   /** 缓动定义（预设名 / 贝塞尔控制点 / 缓动函数），支持 Ref（调用期求值一次）；未指定或非法预设名退化为线性 */
   easing?: MaybeRef<EasingDefinition>
-  /** 自定义插值函数；默认支持数字与数字数组（数组元素可为 Ref / getter） */
+  /** 自定义插值函数；默认支持数字与等长数字数组（数组元素可为 Ref / getter） */
   interpolation?: InterpolationFunction<T>
-  /** 拉取式中止判定：每帧检查，返回真值时立即中止且不写终值 */
+  /** 拉取式中止判定：调用时与每帧检查，返回真值时立即中止且不写终值 */
   abort?: () => unknown
   /** 标准中止信号（AbortController.signal）：触发时取消待执行帧并立即 resolve，不写终值 */
   signal?: AbortSignal
@@ -162,7 +162,7 @@ function lerp(from: number, to: number, alpha: number): number {
 }
 
 /**
- * 默认插值：数字按线性插值，数字数组逐项线性插值
+ * 默认插值：数字按线性插值，等长数字数组逐项线性插值
  *
  * 数组元素允许为 Ref / getter（逐项 `toValue` 解包）；其他类型需传入自定义 `interpolation`。
  *
@@ -201,8 +201,8 @@ function resolveDefaultValue<T>(value: T): T {
 /**
  * 将响应式值从起始值过渡到目标值
  *
- * 调用时同步写入起始值并触发初始进度回调，此后逐帧写入；到达时长后精确写入目标值再 resolve。
- * 每帧先检查 `abort` / `signal`，触发时立即中止且不再写后续帧与目标值（`signal` 会同时取消待执行帧）。
+ * 调用时同步写入起始值并触发初始进度回调，随后检查 `abort` / `signal`；此后每帧写入前再检查，
+ * 触发中止时立即 resolve 且不再写后续帧与目标值（`signal` 会同时取消待执行帧）。
  * 时长 <= 0 / 非有限值或 SSR / 无 requestAnimationFrame 环境直接落位，避免除零产生 NaN 或 Promise 挂起。
  *
  * @param source - 待驱动的响应式值

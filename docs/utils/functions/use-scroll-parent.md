@@ -254,7 +254,7 @@ const scrollTargetName = computed(() => {
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
 | passive | 仅控制监听器的 `passive` 标记，`scroll` 不可取消、不影响滚动性能 | boolean | 跟随浏览器支持情况 |
-| onCleanup | 附加清理，组件自身需在 `cleanup` 时执行的逻辑 | () => void | undefined |
+| onCleanup | 附加清理，组件自身需在 `cleanup` 时执行的逻辑（如取消待执行的位置更新帧） | () => void | undefined |
 
 ## Return
 

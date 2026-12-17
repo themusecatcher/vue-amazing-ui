@@ -5,7 +5,7 @@
  * 不承诺 API 稳定性 —— 对外公开的工具以 `components/index.ts` 的白名单导出为准。
  */
 
-// 纯函数工具：日期/数字格式化、精度计算、节流防抖、DOM 操作
+// 纯函数工具：日期/数字格式化、精度计算、节流防抖、过渡动画、DOM 操作
 export * from './format'
 export * from './math'
 export * from './function'

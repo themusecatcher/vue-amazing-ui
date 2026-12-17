@@ -107,7 +107,7 @@ components/
 
 ### utils/ 工具目录
 
-`components/utils/` 共 19 个文件，按职责分组：
+`components/utils/` 共 20 个文件，按职责分组：
 
 | 文件 | 职责 |
 | :-- | :-- |
@@ -116,6 +116,7 @@ components/
 | `math.ts` | 精度计算 |
 | `function.ts` | 节流防抖、唯一 key 生成 |
 | `dom.ts` | DOM 操作、文件下载、滚动锁 |
+| `transition.ts` | 过渡动画工具（缓动预设 `EASING_PRESETS`、逐帧过渡 `transition`） |
 | `hooks.ts` | 通用 Hooks（挂载状态 / 能力检测 / 事件监听 / 插槽检测等） |
 | `observers.ts` | DOM 观察与滚动监听 Hooks |
 | `position.ts` | 弹出定位 composable |
@@ -131,7 +132,7 @@ components/
 | `style-deps.ts` | 样式依赖表（单一数据源：`componentsMap` / `styleSources` / `componentDependencies` / `stylelessComponents`，以及推导出的 `ComponentName` / `isComponentName`；脚本侧经 `tsx` 读取同一份事实） |
 | `vendor-styles.ts` | 第三方样式依赖清单（单一数据源） |
 
-> `index.ts` 是 barrel，只汇总 `format` / `math` / `function` / `dom` / `hooks` / `controlled-model` / `observers` / `position` / `z-index` / `floating-mount` / `inherit-font` / `sider-collapsed` / `log` / `render` 十四组；`type` / `resolver` / `style-deps` / `vendor-styles` 不属于 barrel 成员，需从具体文件引入（如 `import { withInstall } from 'components/utils/type'`）。工具函数的功能与使用说明见官方文档站 `docs/utils/functions/`。
+> `index.ts` 是 barrel，只汇总 `format` / `math` / `function` / `dom` / `transition` / `hooks` / `controlled-model` / `observers` / `position` / `z-index` / `floating-mount` / `inherit-font` / `sider-collapsed` / `log` / `render` 十五组；`type` / `resolver` / `style-deps` / `vendor-styles` 不属于 barrel 成员，需从具体文件引入（如 `import { withInstall } from 'components/utils/type'`）。工具函数的功能与使用说明见官方文档站 `docs/utils/functions/`。
 
 ### style/global.less
 

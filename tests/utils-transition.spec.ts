@@ -84,7 +84,7 @@ describe('transition', () => {
     }).then(() => {
       resolved = true
     })
-    // 首帧同步写入起始值并调度下一帧
+    // 调用时同步写入起始值并调度下一帧
     expect(source.value).toBe(0)
     expect(frames).toHaveLength(1)
 

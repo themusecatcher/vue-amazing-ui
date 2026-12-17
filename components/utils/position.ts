@@ -879,7 +879,7 @@ function collectScrollTargets(el: HTMLElement): (HTMLElement | Window)[] {
   return targets
 }
 
-/** 滚动 / 尺寸同步的触发源 */
+/** 同步触发源：`scroll` 滚动链、`resize` 视口 resize 与锚点祖先布局尺寸变化、`font` 字体就绪 */
 export type FloatingSyncTrigger = 'scroll' | 'resize' | 'font'
 
 /** 遮挡边界口径：视口 / 最近可滚动祖先（仅当浮层真被其裁剪时，见 getFloatingBoundaryRect） */

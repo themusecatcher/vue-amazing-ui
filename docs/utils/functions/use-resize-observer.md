@@ -103,7 +103,7 @@ export function useResizeObserver(
 /**
  * 组合式函数：探测某项能力是否可用
  *
- * 直接对 `callback` 结果求值并转为布尔值，不再等待挂载；调用方仍需自行判断浏览器对象存在性
+ * 直接对 `callback` 结果求值并转为布尔值，不等待挂载；调用方仍需自行判断浏览器对象存在性
  * （SSR / Node 下无 `window` / `document`，callback 应返回 `false` 而非裸访问抛错）。
  *
  * @param callback - 探测函数，返回是否可用
@@ -340,6 +340,6 @@ useResizeObserver(el, (entries: ResizeObserverEntry[], observer: ResizeObserver)
 
 ## 注意事项
 
-- 组件卸载或 `effectScope.stop()` 时自动断开观察，避免内存泄漏；目标变化时自动重建观察
+- 组件卸载或 `effectScope().stop()` 时自动断开观察，避免内存泄漏；目标变化时自动重建观察
 - 无 active scope（既非组件 `setup` 也无 `effectScope`）时开发期告警，并返回空操作的 `start` / `stop`
 - `SSR`（`Node`）下自动跳过，不实例化观察器

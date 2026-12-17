@@ -104,9 +104,9 @@ export interface TransitionOptions<T> {
   duration?: MaybeRefOrGetter<number>
   /** 缓动定义（预设名 / 贝塞尔控制点 / 缓动函数），支持 Ref（调用期求值一次）；未指定或非法预设名退化为线性 */
   easing?: MaybeRef<EasingDefinition>
-  /** 自定义插值函数；默认支持数字与数字数组（数组元素可为 Ref / getter） */
+  /** 自定义插值函数；默认支持数字与等长数字数组（数组元素可为 Ref / getter） */
   interpolation?: InterpolationFunction<T>
-  /** 拉取式中止判定：每帧检查，返回真值时立即中止且不写终值 */
+  /** 拉取式中止判定：调用时与每帧检查，返回真值时立即中止且不写终值 */
   abort?: () => unknown
   /** 标准中止信号（AbortController.signal）：触发时取消待执行帧并立即 resolve，不写终值 */
   signal?: AbortSignal
@@ -178,7 +178,7 @@ function lerp(from: number, to: number, alpha: number): number {
 }
 
 /**
- * 默认插值：数字按线性插值，数字数组逐项线性插值
+ * 默认插值：数字按线性插值，等长数字数组逐项线性插值
  *
  * 数组元素允许为 Ref / getter（逐项 `toValue` 解包）；其他类型需传入自定义 `interpolation`。
  *
@@ -217,8 +217,8 @@ function resolveDefaultValue<T>(value: T): T {
 /**
  * 将响应式值从起始值过渡到目标值
  *
- * 调用时同步写入起始值并触发初始进度回调，此后逐帧写入；到达时长后精确写入目标值再 resolve。
- * 每帧先检查 `abort` / `signal`，触发时立即中止且不再写后续帧与目标值（`signal` 会同时取消待执行帧）。
+ * 调用时同步写入起始值并触发初始进度回调，随后检查 `abort` / `signal`；此后每帧写入前再检查，
+ * 触发中止时立即 resolve 且不再写后续帧与目标值（`signal` 会同时取消待执行帧）。
  * 时长 <= 0 / 非有限值或 SSR / 无 requestAnimationFrame 环境直接落位，避免除零产生 NaN 或 Promise 挂起。
  *
  * @param source - 待驱动的响应式值
@@ -1208,8 +1208,8 @@ function resetParams() {
 | :-- | :-- | :-- | :-- |
 | duration | 过渡时长，单位 `ms`，支持 `MaybeRefOrGetter`，调用期求值一次；`<= 0` 或非有限值直接落位 | MaybeRefOrGetter&lt;number&gt; | 1000 |
 | easing | 缓动定义：预设名（`EASING_PRESETS` 的键）、三次贝塞尔控制点数组或缓动函数；支持 `Ref`（不能传 `getter`，避免与缓动函数混淆）；未指定或非法预设名退化为线性 | MaybeRef&lt;EasingDefinition&gt; | undefined |
-| interpolation | 自定义插值函数；默认支持数字与数字数组（数组元素可为 `Ref` / `getter`） | InterpolationFunction&lt;T&gt; | undefined |
-| abort | 拉取式中止判定，每帧检查，返回真值时立即中止且不写终值 | () => unknown | undefined |
+| interpolation | 自定义插值函数；默认支持数字与等长数字数组（数组元素可为 `Ref` / `getter`） | InterpolationFunction&lt;T&gt; | undefined |
+| abort | 拉取式中止判定，调用时与每帧检查，返回真值时立即中止且不写终值 | () => unknown | undefined |
 | signal | 标准中止信号，触发时取消待执行帧并立即 `resolve`，不写终值 | AbortSignal | undefined |
 | window | 覆盖默认全局窗口（测试 / 多窗口），未传时使用全局 `window`；传 `null` 表示无 `requestAnimationFrame` 环境 | Window &#124; null | undefined |
 | onProgress | 每次写入值时回调，`progress` 为 `0~1` 的线性时间进度 | (value: T, progress: number) => void | undefined |
@@ -1222,11 +1222,11 @@ function resetParams() {
 
 ## 注意事项
 
-- 首帧同步写入 `from`，结束到达时长后精确写入 `to`（过冲缓动也不会停在越界值）；`onProgress` 初始为 `(from, 0)`，结束为 `(to, 1)`
+- 调用时同步写入 `from`，结束到达时长后精确写入 `to`（过冲缓动也不会停在越界值）；`onProgress` 初始为 `(from, 0)`，结束为 `(to, 1)`
 - `easing` 可直接传 `EASING_PRESETS` 中的预设名字符串，也可传三次贝塞尔控制点或缓动函数；非法预设名与未指定时均退化为线性
 - `easing` 不接受 `getter`（函数形态与缓动函数冲突），需要响应式请用 `Ref`
-- `abort` 为拉取式判定，在下一帧检查到返回真值时 `resolve` 且不写终值；`signal` 触发时会立即取消待执行帧并 `resolve`
+- `abort` 为拉取式判定，调用时与每帧检查到返回真值时 `resolve` 且不写终值；`signal` 触发时会立即取消待执行帧并 `resolve`
 - `duration <= 0` / 非有限值、`SSR` / 无 `requestAnimationFrame` 环境直接精确落位到目标值，`Promise` 不会挂起
-- 默认插值仅支持数字与数字数组，其他类型必须传入 `interpolation`，否则抛出 `TypeError`；使用自定义 `interpolation` 时终值写入传入的 `to`（不额外解包数组内 `Ref`）
+- 默认插值仅支持数字与等长数字数组：其他类型会抛出 `TypeError`，数组长度不一致会插值出 `NaN`，此类场景须传入 `interpolation`；使用自定义 `interpolation` 时终值写入传入的 `to`（不额外解包数组内 `Ref`）
 - 本函数不依赖组件 `setup` / `effectScope`，可在任意上下文独立调用；组件卸载时若需中止在飞过渡，请传入 `AbortSignal` 或 `abort` 判定
-- `transition`、`EASING_PRESETS` 与类型 `TransitionOptions` / `EasingDefinition` / `InterpolationFunction` / `EasingPreset` 均从 `vue-amazing-ui` 主入口具名导出
+- `transition`、`EASING_PRESETS` 与类型 `TransitionOptions` / `EasingDefinition` / `EasingPreset` / `EasingFunction` / `CubicBezierPoints` / `InterpolationFunction` 均从 `vue-amazing-ui` 主入口具名导出
