@@ -316,77 +316,739 @@ export function transition<T>(
 <script setup lang="ts">
 import { ref } from 'vue'
 import { EASING_PRESETS, transition } from 'vue-amazing-ui'
-import type { EasingPreset } from 'vue-amazing-ui'
-const progress = ref(0)
-const easing = ref<EasingPreset>('easeInOutCubic')
+import type { EasingPreset, SelectOption } from 'vue-amazing-ui'
+
+const progressValue = ref(0)
+const linearProgress = ref(0)
+const ease = ref<EasingPreset>('easeInOutCubic')
+const duration = ref(1000)
+const easingOptions: SelectOption[] = (Object.keys(EASING_PRESETS) as EasingPreset[]).map((preset) => ({
+  label: preset,
+  value: preset
+}))
+const basicStatus = ref<'idle' | 'running' | 'done'>('idle')
+const basicStatusText = {
+  idle: '待开始',
+  running: '过渡中',
+  done: '已完成'
+}
 let transitionId = 0
-function run() {
+function formatProgress(percent: number) {
+  return `${percent.toFixed(1)}%`
+}
+function clampPercent(value: number) {
+  return Math.min(100, Math.max(0, value))
+}
+async function run() {
   const id = ++transitionId
-  progress.value = 0
-  void transition(progress, 0, 100, {
-    duration: 1000,
-    easing: easing.value,
+  progressValue.value = 0
+  linearProgress.value = 0
+  basicStatus.value = 'running'
+  await transition(progressValue, 0, 100, {
+    duration,
+    easing: ease,
+    onProgress: (_value, progress) => {
+      linearProgress.value = progress
+    },
     abort: () => id !== transitionId
   })
+  if (id === transitionId) {
+    basicStatus.value = 'done'
+  }
+}
+function reset() {
+  transitionId++
+  progressValue.value = 0
+  linearProgress.value = 0
+  basicStatus.value = 'idle'
+}
+
+const bounceEase = ref<EasingPreset>('easeInOutBack')
+const bounceOptions: SelectOption[] = (['easeInBack', 'easeOutBack', 'easeInOutBack'] as EasingPreset[]).map(
+  (preset) => ({
+    label: preset,
+    value: preset
+  })
+)
+const bounceValue = ref(0)
+let bounceId = 0
+function bouncePercent(value: number) {
+  return ((Math.min(115, Math.max(-15, value)) + 15) / 130) * 100
+}
+function runBounce() {
+  const id = ++bounceId
+  void transition(bounceValue, 0, 100, {
+    duration: 1000,
+    easing: bounceEase,
+    abort: () => id !== bounceId
+  })
+}
+function resetBounce() {
+  bounceId++
+  bounceValue.value = 0
+}
+
+const chainValue = ref(0)
+const chainStatus = ref<'idle' | 'running' | 'done' | 'aborted'>('idle')
+const chainStatusText = {
+  idle: '待开始',
+  running: '过渡中',
+  done: '往返完成',
+  aborted: '已中止'
+}
+let chainId = 0
+let chainController: AbortController | null = null
+async function runChain() {
+  const id = ++chainId
+  chainController?.abort()
+  const controller = new AbortController()
+  chainController = controller
+  chainStatus.value = 'running'
+  await transition(chainValue, 0, 100, { duration: 1500, easing: 'easeInOutCubic', signal: controller.signal })
+  if (id !== chainId) return
+  if (controller.signal.aborted) {
+    chainStatus.value = 'aborted'
+    return
+  }
+  await transition(chainValue, 100, 0, { duration: 1500, easing: 'easeInOutCubic', signal: controller.signal })
+  if (id !== chainId) return
+  chainStatus.value = controller.signal.aborted ? 'aborted' : 'done'
+  if (chainController === controller) chainController = null
+}
+function abortChain() {
+  chainController?.abort()
+  chainController = null
+}
+
+interface Point {
+  x: number
+  y: number
+}
+const pointValue = ref<Point>({ x: 0, y: 0 })
+let pointId = 0
+function pointLeft(x: number) {
+  return x * 0.9 + 5
+}
+function pointTop(y: number) {
+  return 95 - y * 0.9
+}
+function runPoint() {
+  const id = ++pointId
+  void transition(pointValue, { x: 0, y: 0 }, { x: 100, y: 100 }, {
+    duration: 1000,
+    easing: 'easeInOutCubic',
+    interpolation: (from, to, t) => ({
+      x: from.x + (to.x - from.x) * t,
+      y: from.y + (to.y - from.y) * t
+    }),
+    abort: () => id !== pointId
+  })
+}
+function resetPoint() {
+  pointId++
+  pointValue.value = { x: 0, y: 0 }
+}
+
+const paramFrom = ref(0)
+const paramTo = ref(100)
+const paramDuration = ref(1000)
+const paramValue = ref(0)
+const paramProgress = ref(0)
+const paramCallbacks = ref(0)
+let paramId = 0
+async function runParams() {
+  const id = ++paramId
+  paramValue.value = paramFrom.value
+  paramProgress.value = 0
+  paramCallbacks.value = 0
+  await transition(paramValue, paramFrom, paramTo, {
+    duration: paramDuration,
+    easing: 'easeInOutCubic',
+    onProgress: (_value, progress) => {
+      paramProgress.value = progress
+      paramCallbacks.value += 1
+    },
+    abort: () => id !== paramId
+  })
+}
+function resetParams() {
+  paramId++
+  paramValue.value = paramFrom.value
+  paramProgress.value = 0
+  paramCallbacks.value = 0
 }
 </script>
 
 ## 基本使用
 
-_点击按钮将数值从 0 过渡到 100，可切换缓动曲线；再次点击会中止上一次过渡_
+_点击按钮将数值从 `0` 过渡到 `100`，可切换缓动曲线与过渡时长；进度条直接绑定逐帧写入的值、不额外叠加 `CSS` 过渡，能如实呈现缓动曲线；再次点击会中止上一次过渡_
 
-<div class="transition-demo">
-  <select v-model="easing">
-    <option v-for="preset in Object.keys(EASING_PRESETS)" :key="preset" :value="preset">{{ preset }}</option>
-  </select>
-  <button @click="run">开始过渡</button>
-  <progress :value="progress" max="100"></progress>
-  <span>{{ progress.toFixed(1) }}</span>
-</div>
+<br/>
+
+<va-card class="transition-demo" title="缓动过渡" :width="460">
+  <template #extra>
+    <va-tag color="processing">{{ ease }}</va-tag>
+  </template>
+  <va-flex vertical gap="large">
+    <va-space align="center" wrap>
+      <va-select v-model:value="ease" :options="easingOptions" :width="200" />
+      <va-button type="primary" @click="run">开始过渡</va-button>
+      <va-button @click="reset">重置</va-button>
+    </va-space>
+    <va-flex vertical gap="small">
+      <span class="transition-demo-label">过渡时长：{{ duration }} ms</span>
+      <va-slider v-model:value="duration" :min="200" :max="3000" :step="100" :width="340" />
+    </va-flex>
+    <va-flex vertical gap="small">
+      <div class="demo-progress-track">
+        <div class="demo-progress-fill" :style="{ width: `${clampPercent(progressValue)}%` }"></div>
+      </div>
+      <div class="demo-row">
+        <span class="transition-demo-label">缓动值：{{ progressValue.toFixed(1) }}</span>
+        <span class="transition-demo-label">线性进度：{{ formatProgress(linearProgress * 100) }}</span>
+        <va-tag>{{ basicStatusText[basicStatus] }}</va-tag>
+      </div>
+    </va-flex>
+  </va-flex>
+</va-card>
+
+::: details Show Code
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { EASING_PRESETS, transition } from 'vue-amazing-ui'
+import type { EasingPreset, SelectOption } from 'vue-amazing-ui'
+const progressValue = ref(0)
+const linearProgress = ref(0)
+const ease = ref<EasingPreset>('easeInOutCubic')
+const duration = ref(1000)
+const easingOptions: SelectOption[] = (Object.keys(EASING_PRESETS) as EasingPreset[]).map((preset) => ({
+  label: preset,
+  value: preset
+}))
+const basicStatus = ref<'idle' | 'running' | 'done'>('idle')
+const basicStatusText = {
+  idle: '待开始',
+  running: '过渡中',
+  done: '已完成'
+}
+let transitionId = 0
+function formatProgress(percent: number) {
+  return `${percent.toFixed(1)}%`
+}
+function clampPercent(value: number) {
+  return Math.min(100, Math.max(0, value))
+}
+async function run() {
+  const id = ++transitionId
+  progressValue.value = 0
+  linearProgress.value = 0
+  basicStatus.value = 'running'
+  await transition(progressValue, 0, 100, {
+    duration,
+    easing: ease,
+    onProgress: (_value, progress) => {
+      linearProgress.value = progress
+    },
+    abort: () => id !== transitionId
+  })
+  if (id === transitionId) {
+    basicStatus.value = 'done'
+  }
+}
+function reset() {
+  transitionId++
+  progressValue.value = 0
+  linearProgress.value = 0
+  basicStatus.value = 'idle'
+}
+</script>
+
+<template>
+  <va-card class="transition-demo" title="缓动过渡" :width="460">
+    <template #extra>
+      <va-tag color="processing">{{ ease }}</va-tag>
+    </template>
+    <va-flex vertical gap="large">
+      <va-space align="center" wrap>
+        <va-select v-model:value="ease" :options="easingOptions" :width="200" />
+        <va-button type="primary" @click="run">开始过渡</va-button>
+        <va-button @click="reset">重置</va-button>
+      </va-space>
+      <va-flex vertical gap="small">
+        <span class="transition-demo-label">过渡时长：{{ duration }} ms</span>
+        <va-slider v-model:value="duration" :min="200" :max="3000" :step="100" :width="340" />
+      </va-flex>
+      <va-flex vertical gap="small">
+        <div class="demo-progress-track">
+          <div class="demo-progress-fill" :style="{ width: `${clampPercent(progressValue)}%` }"></div>
+        </div>
+        <div class="demo-row">
+          <span class="transition-demo-label">缓动值：{{ progressValue.toFixed(1) }}</span>
+          <span class="transition-demo-label">线性进度：{{ formatProgress(linearProgress * 100) }}</span>
+          <va-tag>{{ basicStatusText[basicStatus] }}</va-tag>
+        </div>
+      </va-flex>
+    </va-flex>
+  </va-card>
+</template>
+```
+
+:::
+
+## 过冲回弹
+
+_轨道范围 `-15 ~ 115`，`easeInBack` 会先回撤到负值、`easeOutBack` 会冲过 `100` 再回落、`easeInOutBack` 两者兼具；终帧仍精确停在 `100`_
+
+<br/>
+
+<va-card class="transition-demo" title="过冲回弹" :width="460">
+  <template #extra>
+    <va-tag color="processing">{{ bounceEase }}</va-tag>
+  </template>
+  <va-flex vertical gap="large">
+    <va-space align="center" wrap>
+      <va-select v-model:value="bounceEase" :options="bounceOptions" :width="200" />
+      <va-button type="primary" @click="runBounce">开始回弹</va-button>
+      <va-button @click="resetBounce">重置</va-button>
+    </va-space>
+    <va-flex vertical gap="small">
+      <div class="bounce-track">
+        <span class="bounce-tick" :style="{ left: `${bouncePercent(0)}%` }"></span>
+        <span class="bounce-tick" :style="{ left: `${bouncePercent(100)}%` }"></span>
+        <span class="bounce-dot" :style="{ left: `${bouncePercent(bounceValue)}%` }"></span>
+      </div>
+      <div class="demo-row">
+        <span class="transition-demo-label">当前值：{{ bounceValue.toFixed(1) }}</span>
+        <span class="transition-demo-label">轨道 -15 ~ 115</span>
+      </div>
+    </va-flex>
+  </va-flex>
+</va-card>
+
+::: details Show Code
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
 import { transition } from 'vue-amazing-ui'
-const value = ref(0)
-async function run() {
-  await transition(value, 0, 100, {
-    duration: 1000,
-    easing: 'easeInOutCubic'
+import type { EasingPreset, SelectOption } from 'vue-amazing-ui'
+const bounceEase = ref<EasingPreset>('easeInOutBack')
+const bounceOptions: SelectOption[] = (['easeInBack', 'easeOutBack', 'easeInOutBack'] as EasingPreset[]).map(
+  (preset) => ({
+    label: preset,
+    value: preset
   })
-  console.log('过渡完成', value.value)
+)
+const bounceValue = ref(0)
+let bounceId = 0
+function bouncePercent(value: number) {
+  return ((Math.min(115, Math.max(-15, value)) + 15) / 130) * 100
+}
+function runBounce() {
+  const id = ++bounceId
+  void transition(bounceValue, 0, 100, {
+    duration: 1000,
+    easing: bounceEase,
+    abort: () => id !== bounceId
+  })
+}
+function resetBounce() {
+  bounceId++
+  bounceValue.value = 0
 }
 </script>
+
 <template>
-  <button @click="run">开始过渡</button>
-  <progress :value="value" max="100"></progress>
-  <span>{{ value.toFixed(1) }}</span>
+  <va-card class="transition-demo" title="过冲回弹" :width="460">
+    <template #extra>
+      <va-tag color="processing">{{ bounceEase }}</va-tag>
+    </template>
+    <va-flex vertical gap="large">
+      <va-space align="center" wrap>
+        <va-select v-model:value="bounceEase" :options="bounceOptions" :width="200" />
+        <va-button type="primary" @click="runBounce">开始回弹</va-button>
+        <va-button @click="resetBounce">重置</va-button>
+      </va-space>
+      <va-flex vertical gap="small">
+        <div class="bounce-track">
+          <span class="bounce-tick" :style="{ left: `${bouncePercent(0)}%` }"></span>
+          <span class="bounce-tick" :style="{ left: `${bouncePercent(100)}%` }"></span>
+          <span class="bounce-dot" :style="{ left: `${bouncePercent(bounceValue)}%` }"></span>
+        </div>
+        <div class="demo-row">
+          <span class="transition-demo-label">当前值：{{ bounceValue.toFixed(1) }}</span>
+          <span class="transition-demo-label">轨道 -15 ~ 115</span>
+        </div>
+      </va-flex>
+    </va-flex>
+  </va-card>
 </template>
 ```
 
+:::
+
+## 链式过渡与中止
+
+_`await` 串联两段过渡实现往返（单程 1500 ms）；`AbortSignal` 触发后立即取消待执行帧并 `resolve`，且不会写入终值_
+
+<br/>
+
+<va-card class="transition-demo" title="链式过渡与中止" :width="460">
+  <template #extra>
+    <va-tag>{{ chainStatusText[chainStatus] }}</va-tag>
+  </template>
+  <va-flex vertical gap="large">
+    <va-space align="center" wrap>
+      <va-button type="primary" @click="runChain">开始往返</va-button>
+      <va-button @click="abortChain">中止</va-button>
+    </va-space>
+    <va-flex vertical gap="small">
+      <div class="demo-progress-track">
+        <div class="demo-progress-fill" :style="{ width: `${clampPercent(chainValue)}%` }"></div>
+      </div>
+      <div class="demo-row">
+        <span class="transition-demo-label">当前值：{{ chainValue.toFixed(1) }}</span>
+        <span class="transition-demo-label">0 → 100 → 0</span>
+      </div>
+    </va-flex>
+  </va-flex>
+</va-card>
+
+::: details Show Code
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { transition } from 'vue-amazing-ui'
+const chainValue = ref(0)
+const chainStatus = ref<'idle' | 'running' | 'done' | 'aborted'>('idle')
+const chainStatusText = {
+  idle: '待开始',
+  running: '过渡中',
+  done: '往返完成',
+  aborted: '已中止'
+}
+let chainId = 0
+let chainController: AbortController | null = null
+function clampPercent(value: number) {
+  return Math.min(100, Math.max(0, value))
+}
+async function runChain() {
+  const id = ++chainId
+  chainController?.abort()
+  const controller = new AbortController()
+  chainController = controller
+  chainStatus.value = 'running'
+  await transition(chainValue, 0, 100, { duration: 1500, easing: 'easeInOutCubic', signal: controller.signal })
+  if (id !== chainId) return
+  if (controller.signal.aborted) {
+    chainStatus.value = 'aborted'
+    return
+  }
+  await transition(chainValue, 100, 0, { duration: 1500, easing: 'easeInOutCubic', signal: controller.signal })
+  if (id !== chainId) return
+  chainStatus.value = controller.signal.aborted ? 'aborted' : 'done'
+  if (chainController === controller) chainController = null
+}
+function abortChain() {
+  chainController?.abort()
+  chainController = null
+}
+</script>
+
+<template>
+  <va-card class="transition-demo" title="链式过渡与中止" :width="460">
+    <template #extra>
+      <va-tag>{{ chainStatusText[chainStatus] }}</va-tag>
+    </template>
+    <va-flex vertical gap="large">
+      <va-space align="center" wrap>
+        <va-button type="primary" @click="runChain">开始往返</va-button>
+        <va-button @click="abortChain">中止</va-button>
+      </va-space>
+      <va-flex vertical gap="small">
+        <div class="demo-progress-track">
+          <div class="demo-progress-fill" :style="{ width: `${clampPercent(chainValue)}%` }"></div>
+        </div>
+        <div class="demo-row">
+          <span class="transition-demo-label">当前值：{{ chainValue.toFixed(1) }}</span>
+          <span class="transition-demo-label">0 → 100 → 0</span>
+        </div>
+      </va-flex>
+    </va-flex>
+  </va-card>
+</template>
+```
+
+:::
+
+## 自定义插值
+
+_默认插值支持数字与数字数组（数组元素可为 `Ref` / getter）；对象等其它类型需传入 `interpolation`，这里驱动一个 `{ x, y }` 点移动到右上角_
+
+<br/>
+
+<va-card class="transition-demo" title="自定义插值" :width="460">
+  <va-flex vertical gap="large">
+    <va-space align="center" wrap>
+      <va-button type="primary" @click="runPoint">开始移动</va-button>
+      <va-button @click="resetPoint">重置</va-button>
+    </va-space>
+    <div class="point-stage">
+      <span
+        class="point-dot"
+        :style="{ left: `${pointLeft(pointValue.x)}%`, top: `${pointTop(pointValue.y)}%` }"
+      ></span>
+    </div>
+    <div class="demo-row">
+      <span class="transition-demo-label">x：{{ pointValue.x.toFixed(1) }}</span>
+      <span class="transition-demo-label">y：{{ pointValue.y.toFixed(1) }}</span>
+    </div>
+  </va-flex>
+</va-card>
+
+::: details Show Code
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { transition } from 'vue-amazing-ui'
+interface Point {
+  x: number
+  y: number
+}
+const pointValue = ref<Point>({ x: 0, y: 0 })
+let pointId = 0
+function pointLeft(x: number) {
+  return x * 0.9 + 5
+}
+function pointTop(y: number) {
+  return 95 - y * 0.9
+}
+function runPoint() {
+  const id = ++pointId
+  void transition(pointValue, { x: 0, y: 0 }, { x: 100, y: 100 }, {
+    duration: 1000,
+    easing: 'easeInOutCubic',
+    interpolation: (from, to, t) => ({
+      x: from.x + (to.x - from.x) * t,
+      y: from.y + (to.y - from.y) * t
+    }),
+    abort: () => id !== pointId
+  })
+}
+function resetPoint() {
+  pointId++
+  pointValue.value = { x: 0, y: 0 }
+}
+</script>
+
+<template>
+  <va-card class="transition-demo" title="自定义插值" :width="460">
+    <va-flex vertical gap="large">
+      <va-space align="center" wrap>
+        <va-button type="primary" @click="runPoint">开始移动</va-button>
+        <va-button @click="resetPoint">重置</va-button>
+      </va-space>
+      <div class="point-stage">
+        <span
+          class="point-dot"
+          :style="{ left: `${pointLeft(pointValue.x)}%`, top: `${pointTop(pointValue.y)}%` }"
+        ></span>
+      </div>
+      <div class="demo-row">
+        <span class="transition-demo-label">x：{{ pointValue.x.toFixed(1) }}</span>
+        <span class="transition-demo-label">y：{{ pointValue.y.toFixed(1) }}</span>
+      </div>
+    </va-flex>
+  </va-card>
+</template>
+```
+
+:::
+
+## 进度回调与响应式参数
+
+_`from` / `to` / `duration` 直接传入 `Ref`，在调用时解包一次；`onProgress` 每帧回调 `(value, progress)`，其中 `progress` 是没有缓动的线性时间进度_
+
+<br/>
+
+<va-card class="transition-demo" title="进度回调与响应式参数" :width="460">
+  <template #extra>
+    <va-tag>{{ paramCallbacks }} 次回调</va-tag>
+  </template>
+  <va-flex vertical gap="large">
+    <va-space align="center" wrap>
+      <va-button type="primary" @click="runParams">开始过渡</va-button>
+      <va-button @click="resetParams">重置</va-button>
+    </va-space>
+    <va-flex vertical gap="small">
+      <span class="transition-demo-label">起点 from：{{ paramFrom }}</span>
+      <va-slider v-model:value="paramFrom" :min="0" :max="100" :step="10" :width="340" />
+    </va-flex>
+    <va-flex vertical gap="small">
+      <span class="transition-demo-label">终点 to：{{ paramTo }}</span>
+      <va-slider v-model:value="paramTo" :min="0" :max="100" :step="10" :width="340" />
+    </va-flex>
+    <va-flex vertical gap="small">
+      <span class="transition-demo-label">时长 duration：{{ paramDuration }} ms</span>
+      <va-slider v-model:value="paramDuration" :min="200" :max="3000" :step="100" :width="340" />
+    </va-flex>
+    <va-flex vertical gap="small">
+      <div class="demo-progress-track">
+        <div class="demo-progress-fill" :style="{ width: `${clampPercent(paramValue)}%` }"></div>
+      </div>
+      <div class="demo-row">
+        <span class="transition-demo-label">当前值：{{ paramValue.toFixed(1) }}</span>
+        <span class="transition-demo-label">线性进度：{{ formatProgress(paramProgress * 100) }}</span>
+      </div>
+    </va-flex>
+  </va-flex>
+</va-card>
+
+::: details Show Code
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { transition } from 'vue-amazing-ui'
+const paramFrom = ref(0)
+const paramTo = ref(100)
+const paramDuration = ref(1000)
+const paramValue = ref(0)
+const paramProgress = ref(0)
+const paramCallbacks = ref(0)
+let paramId = 0
+function formatProgress(percent: number) {
+  return `${percent.toFixed(1)}%`
+}
+function clampPercent(value: number) {
+  return Math.min(100, Math.max(0, value))
+}
+async function runParams() {
+  const id = ++paramId
+  paramValue.value = paramFrom.value
+  paramProgress.value = 0
+  paramCallbacks.value = 0
+  await transition(paramValue, paramFrom, paramTo, {
+    duration: paramDuration,
+    easing: 'easeInOutCubic',
+    onProgress: (_value, progress) => {
+      paramProgress.value = progress
+      paramCallbacks.value += 1
+    },
+    abort: () => id !== paramId
+  })
+}
+function resetParams() {
+  paramId++
+  paramValue.value = paramFrom.value
+  paramProgress.value = 0
+  paramCallbacks.value = 0
+}
+</script>
+
+<template>
+  <va-card class="transition-demo" title="进度回调与响应式参数" :width="460">
+    <template #extra>
+      <va-tag>{{ paramCallbacks }} 次回调</va-tag>
+    </template>
+    <va-flex vertical gap="large">
+      <va-space align="center" wrap>
+        <va-button type="primary" @click="runParams">开始过渡</va-button>
+        <va-button @click="resetParams">重置</va-button>
+      </va-space>
+      <va-flex vertical gap="small">
+        <span class="transition-demo-label">起点 from：{{ paramFrom }}</span>
+        <va-slider v-model:value="paramFrom" :min="0" :max="100" :step="10" :width="340" />
+      </va-flex>
+      <va-flex vertical gap="small">
+        <span class="transition-demo-label">终点 to：{{ paramTo }}</span>
+        <va-slider v-model:value="paramTo" :min="0" :max="100" :step="10" :width="340" />
+      </va-flex>
+      <va-flex vertical gap="small">
+        <span class="transition-demo-label">时长 duration：{{ paramDuration }} ms</span>
+        <va-slider v-model:value="paramDuration" :min="200" :max="3000" :step="100" :width="340" />
+      </va-flex>
+      <va-flex vertical gap="small">
+        <div class="demo-progress-track">
+          <div class="demo-progress-fill" :style="{ width: `${clampPercent(paramValue)}%` }"></div>
+        </div>
+        <div class="demo-row">
+          <span class="transition-demo-label">当前值：{{ paramValue.toFixed(1) }}</span>
+          <span class="transition-demo-label">线性进度：{{ formatProgress(paramProgress * 100) }}</span>
+        </div>
+      </va-flex>
+    </va-flex>
+  </va-card>
+</template>
+```
+
+:::
+
 <style lang="less" scoped>
-.transition-demo {
+.transition-demo-label {
+  font-size: 13px;
+  color: var(--va-text-color-2, rgba(0, 0, 0, 0.65));
+}
+.demo-row {
   display: flex;
+  gap: 8px;
   align-items: center;
-  gap: 12px;
-  select,
-  button {
-    height: 32px;
-    padding: 0 10px;
-    border: 1px solid var(--va-border-color, #d9d9d9);
-    border-radius: 4px;
-    background: var(--va-bg-elevated-color, #fff);
-    color: var(--va-text-color-1, rgba(0, 0, 0, 0.88));
-  }
-  button {
-    color: #fff;
-    border-color: #1677ff;
-    background: #1677ff;
-    cursor: pointer;
-  }
-  progress {
-    width: 200px;
-  }
+  justify-content: space-between;
+}
+.demo-progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 100px;
+  background: var(--va-fill-color-2, rgba(0, 0, 0, 0.06));
+}
+.demo-progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: var(--va-primary-color, #1677ff);
+}
+.bounce-track {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  margin: 8px 0;
+  border-radius: 100px;
+  background: var(--va-fill-color-2, rgba(0, 0, 0, 0.06));
+}
+.bounce-tick {
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 18px;
+  background: var(--va-text-color-3, rgba(0, 0, 0, 0.25));
+}
+.bounce-dot {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--va-primary-color, #1677ff);
+  transform: translate(-50%, -50%);
+}
+.point-stage {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-radius: 8px;
+  background: var(--va-fill-color-2, rgba(0, 0, 0, 0.06));
+}
+.point-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--va-primary-color, #1677ff);
+  transform: translate(-50%, -50%);
 }
 </style>
 
@@ -397,26 +1059,32 @@ async function run() {
 | source | 待驱动的响应式值，过渡结果逐帧写回该 `Ref` | Ref&lt;T&gt; | undefined |
 | from | 起始值，可为 `Ref` 或 getter，调用期求值一次 | MaybeRefOrGetter&lt;T&gt; | undefined |
 | to | 目标值，可为 `Ref` 或 getter，调用期求值一次 | MaybeRefOrGetter&lt;T&gt; | undefined |
-| options.duration | 过渡时长，单位 `ms`，支持 `MaybeRefOrGetter`，调用期求值一次；`<= 0` 或非有限值直接落位 | MaybeRefOrGetter&lt;number&gt; | 1000 |
-| options.easing | 缓动定义：预设名（`EASING_PRESETS` 的键）、三次贝塞尔控制点数组或缓动函数；支持 `Ref`（不能传 getter，避免与缓动函数混淆）；未指定或非法预设名退化为线性 | MaybeRef&lt;EasingDefinition&gt; | undefined |
-| options.interpolation | 自定义插值函数；默认支持数字与数字数组（数组元素可为 `Ref` / getter） | InterpolationFunction&lt;T&gt; | undefined |
-| options.abort | 拉取式中止判定，每帧检查，返回真值时立即中止且不写终值 | () => unknown | undefined |
-| options.signal | 标准中止信号，触发时取消待执行帧并立即 resolve，不写终值 | AbortSignal | undefined |
-| options.window | 覆盖默认全局窗口（测试 / 多窗口）；传 `null` 表示无 `requestAnimationFrame` 环境 | Window &#124; null | 全局 window |
-| options.onProgress | 每次写入值时回调，`progress` 为 0~1 的线性时间进度 | (value: T, progress: number) => void | undefined |
+| options | 过渡配置项 | [TransitionOptions](#transitionoptions) | {} |
+
+### TransitionOptions
+
+| 名称 | 说明 | 类型 | 默认值 |
+| :-- | :-- | :-- | :-- |
+| duration | 过渡时长，单位 `ms`，支持 `MaybeRefOrGetter`，调用期求值一次；`<= 0` 或非有限值直接落位 | MaybeRefOrGetter&lt;number&gt; | 1000 |
+| easing | 缓动定义：预设名（`EASING_PRESETS` 的键）、三次贝塞尔控制点数组或缓动函数；支持 `Ref`（不能传 `getter`，避免与缓动函数混淆）；未指定或非法预设名退化为线性 | MaybeRef&lt;EasingDefinition&gt; | undefined |
+| interpolation | 自定义插值函数；默认支持数字与数字数组（数组元素可为 `Ref` / `getter`） | InterpolationFunction&lt;T&gt; | undefined |
+| abort | 拉取式中止判定，每帧检查，返回真值时立即中止且不写终值 | () => unknown | undefined |
+| signal | 标准中止信号，触发时取消待执行帧并立即 `resolve`，不写终值 | AbortSignal | undefined |
+| window | 覆盖默认全局窗口（测试 / 多窗口）；传 `null` 表示无 `requestAnimationFrame` 环境 | Window &#124; null | 全局 window |
+| onProgress | 每次写入值时回调，`progress` 为 `0~1` 的线性时间进度 | (value: T, progress: number) => void | undefined |
 
 ## Return
 
 | 名称 | 说明 | 类型 |
 | :-- | :-- | :-- |
-| Promise | 过渡结束（自然完成、中止或兜底落位）时 resolve 的 Promise | Promise&lt;void&gt; |
+| Promise | 过渡结束（自然完成、中止或兜底落位）时 `resolve` 的 `Promise` | Promise&lt;void&gt; |
 
 ## 注意事项
 
 - 首帧同步写入 `from`，结束到达时长后精确写入 `to`（过冲缓动也不会停在越界值）；`onProgress` 初始为 `(from, 0)`，结束为 `(to, 1)`
 - `easing` 可直接传 `EASING_PRESETS` 中的预设名字符串，也可传三次贝塞尔控制点或缓动函数；非法预设名与未指定时均退化为线性
-- `easing` 不接受 getter（函数形态与缓动函数冲突），需要响应式请用 `Ref`
-- `abort` 为拉取式判定，在下一帧检查到返回真值时 resolve 且不写终值；`signal` 触发时会立即取消待执行帧并 resolve
-- `duration <= 0` / 非有限值、`SSR` / 无 `requestAnimationFrame` 环境直接精确落位到目标值，Promise 不会挂起
-- 默认插值仅支持数字与数字数组，其他类型必须传入 `interpolation`，否则抛出 `TypeError`；使用自定义 `interpolation` 时终值写入传入的 `to`（不额外解包数组内 Ref）
+- `easing` 不接受 `getter`（函数形态与缓动函数冲突），需要响应式请用 `Ref`
+- `abort` 为拉取式判定，在下一帧检查到返回真值时 `resolve` 且不写终值；`signal` 触发时会立即取消待执行帧并 `resolve`
+- `duration <= 0` / 非有限值、`SSR` / 无 `requestAnimationFrame` 环境直接精确落位到目标值，`Promise` 不会挂起
+- 默认插值仅支持数字与数字数组，其他类型必须传入 `interpolation`，否则抛出 `TypeError`；使用自定义 `interpolation` 时终值写入传入的 `to`（不额外解包数组内 `Ref`）
 - 本函数不依赖组件 `setup` / `effectScope`，可在任意上下文独立调用；组件卸载时若需中止在飞过渡，请传入 `AbortSignal` 或 `abort` 判定
