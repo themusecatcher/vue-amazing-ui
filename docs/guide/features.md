@@ -131,7 +131,7 @@ body {
 }
 ```
 
-基座规则的范围都收敛在 `:where()` 内：盒模型与表单控件字体只命中带 `va-` 类名的库元素，链接基座只在显式主题作用域内生效，不会改写宿主页面其它元素；串联特异性为 `0`，使用方任意同名规则均可覆盖。`ConfigProvider` 非 `abstract` 模式的包裹元素带 `.va-scope`，`abstract: true` 且配置了 `seed` / `mode` 时把 `[data-va-mode]` 写到 `<html>`；链接颜色取语义变量 `--va-link-*`（默认值来自静态变量表，按种子派生后覆盖）。
+除 `body` 的单条点击高亮抑制外，基座规则都限制在库自身范围内：盒模型与表单控件字体用 `:where()` 收敛到带 `va-` 类名的库元素，链接基座同样以 `:where()` 限定在显式主题作用域内，均不会改写宿主页面的其它元素；`:where()` 使特异性为 `0`，使用方任意同名规则均可覆盖。`body` 仅声明 `-webkit-tap-highlight-color: transparent`，不重置 `margin` / `padding` 或字体等页面基线。`ConfigProvider` 非 `abstract` 模式的包裹元素带 `.va-scope`，`abstract: true` 且配置了 `seed` / `mode` 时把 `[data-va-mode]` 写到 `<html>`；链接颜色取语义变量 `--va-link-*`（默认值来自静态变量表，按种子派生后覆盖）。
 
 V4 前后的变化见[升级到 V4](/guide/namespace-migration.html#更新全局样式基线与动画名)。主题请通过 [全局化配置 ConfigProvider](/guide/components/config-provider.html) 的 `theme.seed` 定制，插入光标等页面级样式由使用方在自己的页面样式中定义。
 

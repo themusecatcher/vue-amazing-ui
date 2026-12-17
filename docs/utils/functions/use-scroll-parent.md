@@ -13,7 +13,7 @@ import { ref, watch, onScopeDispose, getCurrentScope } from 'vue'
 import type { Ref } from 'vue'
 import { useOptionsSupported, useEventListener, getScrollParent } from 'vue-amazing-ui'
 import { log } from './log'
-// 注：以下两个符号为组件库内部共用的滚动目标解析工具（未对外导出），此处按 useScroll 源码内联，使片段可独立运行
+// 注：以下两个符号为组件库内部共用的滚动目标解析工具（未对外导出），此处按 useScroll 源码内联；log 同为内部工具，用于开发期告警
 type ScrollTarget = HTMLElement | Window | Document
 // 内部作用域守卫（未对外导出）：无 active scope 时开发期告警并跳过副作用注册
 function ensureActiveScope(name: string): boolean {

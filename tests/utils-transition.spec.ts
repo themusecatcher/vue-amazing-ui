@@ -393,6 +393,53 @@ describe('transition', () => {
     await pointPromise
   })
 
+  it('默认插值类型不匹配或数组长度不一致时以 TypeError reject', async () => {
+    mockRaf()
+    const objectSource = ref<unknown>(0)
+    await expect(transition(objectSource, { x: 0 }, { x: 1 }, { duration: 100, easing: 'linear' })).rejects.toThrow(
+      TypeError
+    )
+    const mismatchSource = ref<number[]>([])
+    await expect(transition(mismatchSource, [0, 1], [100], { duration: 100, easing: 'linear' })).rejects.toThrow(
+      TypeError
+    )
+    const nonNumberSource = ref<unknown[]>([])
+    await expect(
+      transition(nonNumberSource, [0, '1'], [100, 200], { duration: 100, easing: 'linear' })
+    ).rejects.toThrow(TypeError)
+    expect(frames).toHaveLength(0)
+  })
+
+  it('逐帧插值或进度回调抛错时取消待执行帧并 reject', async () => {
+    mockRaf()
+    const interpolationSource = ref(0)
+    const interpolationPromise = transition(interpolationSource, 0, 100, {
+      duration: 100,
+      easing: 'linear',
+      interpolation: () => {
+        throw new Error('interpolate boom')
+      }
+    })
+    now = 1050
+    flushFrame()
+    await expect(interpolationPromise).rejects.toThrow('interpolate boom')
+    expect(frames).toHaveLength(0)
+
+    now = 1000
+    const progressSource = ref(0)
+    const progressPromise = transition(progressSource, 0, 100, {
+      duration: 100,
+      easing: 'linear',
+      onProgress: (value) => {
+        if (value > 0) throw new Error('progress boom')
+      }
+    })
+    now = 1050
+    flushFrame()
+    await expect(progressPromise).rejects.toThrow('progress boom')
+    expect(frames).toHaveLength(0)
+  })
+
   it('AbortSignal 触发时取消待执行帧并立即 resolve，不写终值', async () => {
     mockRaf()
     const cancelSpy = vi.spyOn(window, 'cancelAnimationFrame')

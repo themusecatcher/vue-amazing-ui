@@ -57,8 +57,8 @@ import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 ```
 
-- 全局注册：在 `main.ts` 中 `import { Button as VaButton } from 'vue-amazing-ui'` 后 `app.use(VaButton)`，注册名即模板标签名（`<va-button>`），组件导出名仍是 `Button`，别名仅用于对齐 `Va` 前缀；
-- 局部注册：在 `SFC` 中导入的绑定名即模板标签名，如 `import { Button } from 'vue-amazing-ui'` 后直接写 `<Button>`；起别名 `Button as VaButton` 后则写 `<va-button>`，无需依赖全局注册名；
+- 全局注册：在 `main.ts` 中 `import { Button as VaButton } from 'vue-amazing-ui'` 后 `app.use(VaButton)`，注册出的全局名为 `VaButton`（`app.use(Button)` 同样注册为 `VaButton`），模板可写 `<VaButton>` 或 kebab-case `<va-button>`；组件导出名仍是 `Button`，导入别名只影响本地绑定名；
+- 局部注册：在 `SFC` 中导入的绑定名即模板标签名，如 `import { Button } from 'vue-amazing-ui'` 后直接写 `<Button>`；起别名 `Button as VaButton` 后则写 `<VaButton>` 或 `<va-button>`，无需依赖全局注册名；
 - **更推荐的**是[自动按需引入](./import-on-demand.md#自动按需引入-强烈推荐)：`unplugin-vue-components` 自动解析模板中用到的组件并连同样式导入，无需手写 `import`；默认识别 `Va` 前缀标签（`<va-button>`），还可通过 `resolver` 的 `prefix` 选项自定义。
 
 ## 使用类型

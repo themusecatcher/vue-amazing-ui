@@ -21,7 +21,7 @@ import type { MaybeRef, MaybeRefOrGetter, Ref } from 'vue'
  * 过渡工具
  *
  * 25 个缓动预设及三次贝塞尔求值、逐帧过渡实现参考 VueUse（MIT License）的 TransitionPresets / transition，
- * 保持与原实现在预设数值、过冲回弹、精确落位与事件时序上的行为一致。
+ * 保持与原实现在预设数值、过冲回弹、精确落位与收尾时序上的行为一致。
  *
  * 作为公开底层原语，在既有能力上补齐：泛型插值（数字 / 数组 / 自定义 interpolation）、
  * 支持 Ref / getter 的 from / to / duration 与支持 Ref 的 easing 参数、预设名 easing 直接传入、
@@ -178,9 +178,35 @@ function lerp(from: number, to: number, alpha: number): number {
 }
 
 /**
+ * 校验默认插值的入参是否受支持
+ *
+ * 仅接受数字与等长数字数组；其他类型、数组长度不一致或数组元素非数字时抛出 `TypeError`，
+ * 让错误在调用期统一以 Promise reject 暴露，而不是在帧回调中静默产生 NaN 或挂起。
+ *
+ * @param from - 已解包的起始值
+ * @param to - 已解包的目标值
+ */
+function validateDefaultValues<T>(from: T, to: T): void {
+  if (typeof from === 'number' && typeof to === 'number') return
+  if (Array.isArray(from) && Array.isArray(to)) {
+    if (from.length !== to.length) {
+      throw new TypeError(`Array length mismatch in transition: ${from.length} and ${to.length}.`)
+    }
+    const hasNonNumber = from.some((item, index) => typeof item !== 'number' || typeof to[index] !== 'number')
+    if (hasNonNumber) {
+      throw new TypeError(
+        'Default interpolation only supports numbers and arrays of numbers, specify an interpolation function.'
+      )
+    }
+    return
+  }
+  throw new TypeError('Unknown transition type, specify an interpolation function.')
+}
+
+/**
  * 默认插值：数字按线性插值，等长数字数组逐项线性插值
  *
- * 数组元素允许为 Ref / getter（逐项 `toValue` 解包）；其他类型需传入自定义 `interpolation`。
+ * 数组元素允许为 Ref / getter（已在调用期逐项解包）；其他类型需传入自定义 `interpolation`。
  *
  * @param from - 起始值
  * @param to - 目标值
@@ -192,11 +218,9 @@ function defaultInterpolation<T>(from: T, to: T, t: number): T {
     return lerp(from, to, t) as T
   }
   if (Array.isArray(from) && Array.isArray(to)) {
-    const fromList = from as unknown[]
-    const toList = to as unknown[]
-    return fromList.map((item, index) =>
-      lerp(toValue(item as MaybeRefOrGetter<number>), toValue(toList[index] as MaybeRefOrGetter<number>), t)
-    ) as T
+    const fromList = from as number[]
+    const toList = to as number[]
+    return fromList.map((item, index) => lerp(item, toList[index], t)) as T
   }
   throw new TypeError('Unknown transition type, specify an interpolation function.')
 }
@@ -219,13 +243,15 @@ function resolveDefaultValue<T>(value: T): T {
  *
  * 调用时同步写入起始值并触发初始进度回调，随后检查 `abort` / `signal`；此后每帧写入前再检查，
  * 触发中止时立即 resolve 且不再写后续帧与目标值（`signal` 会同时取消待执行帧）。
+ * 默认插值仅支持数字与等长数字数组，不匹配时以 `TypeError` reject；逐帧插值、缓动或进度回调抛错时
+ * 同样取消待执行帧并以原错误 reject。
  * 时长 <= 0 / 非有限值或 SSR / 无 requestAnimationFrame 环境直接落位，避免除零产生 NaN 或 Promise 挂起。
  *
  * @param source - 待驱动的响应式值
  * @param from - 起始值（可为 Ref / getter，调用期求值一次）
  * @param to - 目标值（可为 Ref / getter，调用期求值一次）
  * @param options - 过渡配置：时长、缓动、插值、中止、窗口与进度回调
- * @returns 过渡结束（含中止与兜底落位）时 resolve 的 Promise
+ * @returns 过渡结束（含中止与兜底落位）时 resolve、插值或回调抛错时 reject 的 Promise
  */
 export function transition<T>(
   source: Ref<T>,
@@ -246,7 +272,7 @@ export function transition<T>(
   // 未显式传 window 时使用全局窗口；传 null 表示无 rAF 环境（SSR / 测试兜底）
   const win =
     customWindow === undefined ? (typeof window !== 'undefined' ? window : undefined) : (customWindow ?? undefined)
-  return new Promise<void>((resolve) => {
+  return new Promise<void>((resolve, reject) => {
     let settled = false
     let rafId: number | null = null
     const cancelFrame = (): void => {
@@ -261,18 +287,43 @@ export function transition<T>(
       signal?.removeEventListener('abort', handleAbort)
       resolve()
     }
+    const fail = (error: unknown): void => {
+      cancelFrame()
+      if (settled) return
+      settled = true
+      signal?.removeEventListener('abort', handleAbort)
+      reject(error)
+    }
     function handleAbort(): void {
       cancelFrame()
       settle()
     }
     const isAborted = (): boolean => Boolean(signal?.aborted || abort?.())
     const finish = (): void => {
-      source.value = targetValue
-      onProgress?.(targetValue, 1)
+      try {
+        source.value = targetValue
+        onProgress?.(targetValue, 1)
+      } catch (error) {
+        fail(error)
+        return
+      }
       settle()
     }
-    source.value = startValue
-    onProgress?.(startValue, 0)
+    if (useDefaultInterpolation) {
+      try {
+        validateDefaultValues(startValue, targetValue)
+      } catch (error) {
+        reject(error)
+        return
+      }
+    }
+    try {
+      source.value = startValue
+      onProgress?.(startValue, 0)
+    } catch (error) {
+      fail(error)
+      return
+    }
     if (isAborted()) {
       settle()
       return
@@ -298,16 +349,21 @@ export function transition<T>(
         handleAbort()
         return
       }
-      const now = Date.now()
-      if (now >= endAt) {
-        finish()
+      try {
+        const now = Date.now()
+        if (now >= endAt) {
+          finish()
+          return
+        }
+        const rawProgress = (now - startedAt) / duration
+        const progress = rawProgress < 0 ? 0 : rawProgress > 1 ? 1 : rawProgress
+        const value = interpolate(startValue, targetValue, ease(progress))
+        source.value = value
+        onProgress?.(value, progress)
+      } catch (error) {
+        fail(error)
         return
       }
-      const rawProgress = (now - startedAt) / duration
-      const progress = rawProgress < 0 ? 0 : rawProgress > 1 ? 1 : rawProgress
-      const value = interpolate(startValue, targetValue, ease(progress))
-      source.value = value
-      onProgress?.(value, progress)
       // 回调中可能同步触发 abort / 重入，已结束后不再调度下一帧
       if (settled) return
       rafId = win.requestAnimationFrame(tick)
@@ -876,7 +932,7 @@ function abortChain() {
 
 ## 自定义插值
 
-_默认插值支持数字与数字数组（数组元素可为 `Ref` / getter）；对象等其它类型需传入 `interpolation`，这里驱动一个 `{ x, y }` 点移动到右上角_
+_默认插值支持数字与等长数字数组（数组元素可为 `Ref` / getter）；对象等其它类型需传入 `interpolation`，这里驱动一个 `{ x, y }` 点移动到右上角_
 
 <br/>
 
@@ -1218,7 +1274,7 @@ function resetParams() {
 
 | 类型 | 说明 |
 | :-- | :-- |
-| Promise&lt;void&gt; | 过渡结束（自然完成、中止或兜底落位）时 `resolve` 的 `Promise` |
+| Promise&lt;void&gt; | 过渡自然结束（到达时长、中止或兜底落位）时 `resolve`；默认插值入参不匹配、插值 / 缓动 / 进度回调抛错时以对应错误 `reject` |
 
 ## 注意事项
 
@@ -1227,6 +1283,7 @@ function resetParams() {
 - `easing` 不接受 `getter`（函数形态与缓动函数冲突），需要响应式请用 `Ref`
 - `abort` 为拉取式判定，调用时与每帧检查到返回真值时 `resolve` 且不写终值；`signal` 触发时会立即取消待执行帧并 `resolve`
 - `duration <= 0` / 非有限值、`SSR` / 无 `requestAnimationFrame` 环境直接精确落位到目标值，`Promise` 不会挂起
-- 默认插值仅支持数字与等长数字数组：其他类型会抛出 `TypeError`，数组长度不一致会插值出 `NaN`，此类场景须传入 `interpolation`；使用自定义 `interpolation` 时终值写入传入的 `to`（不额外解包数组内 `Ref`）
+- 默认插值仅支持数字与等长数字数组（数组元素可为 `Ref` / `getter`）：其他类型、数组长度不一致或数组元素非数字时 Promise 以 `TypeError` reject，此类场景须传入 `interpolation`；使用自定义 `interpolation` 时终值写入解包后的 `to`（不额外解包数组内 `Ref`）
+- 逐帧插值、缓动函数或 `onProgress` 抛错时取消待执行帧并以原错误 reject，Promise 不会一直挂起
 - 本函数不依赖组件 `setup` / `effectScope`，可在任意上下文独立调用；组件卸载时若需中止在飞过渡，请传入 `AbortSignal` 或 `abort` 判定
 - `transition`、`EASING_PRESETS` 与类型 `TransitionOptions` / `EasingDefinition` / `EasingPreset` / `EasingFunction` / `CubicBezierPoints` / `InterpolationFunction` 均从 `vue-amazing-ui` 主入口具名导出

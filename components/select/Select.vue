@@ -923,7 +923,7 @@ useResizeObserver(selectContentRef, () => {
 // 面板类名：宿主基础皮肤类 + 使用者的 popupClassName（皮肤类作前缀保名，与 ColorPicker 同一范式）
 const mergedPanelClass = computed(() => ['va-select-panel-container', props.popupClassName].filter(Boolean).join(' '))
 // 面板内联样式：使用者自定义样式 + 面板内主题变量（定位 / 缩放原点 / 层级全部由宿主接管）
-// 顺序与 AutoComplete 一致：dropdownMenuStyle 可覆盖定位，但主题变量始终由组件接管
+// 顺序为展开在前、主题变量在后：dropdownMenuStyle 可覆盖定位，但主题变量始终由组件接管
 // 面板挂载在 Teleport 目标下（可能是 body），拿不到组件根上的 CSS 变量，故面板用到的变量在此重复声明
 const selectPanelStyle = computed<CSSProperties>(() => ({
   ...props.dropdownMenuStyle,
