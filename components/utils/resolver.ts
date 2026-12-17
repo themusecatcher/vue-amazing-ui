@@ -1,6 +1,28 @@
-import { componentsMap, resolveComponentName, styleSources, stylelessComponents } from './style-deps'
+import { componentsMap, isComponentName, styleSources, stylelessComponents } from './style-deps'
 import type { ComponentName } from './style-deps'
-import { COMPONENT_PREFIX } from './type'
+import { COMPONENT_PREFIX, toKebabPascalName } from './type'
+
+/**
+ * 连续大写缩写组件名的 kebab-Pascal 别名表
+ *
+ * Vue 解析 `<va-qr-code>` 时会转成 `VaQrCode`（而不是 `VaQRCode`），
+ * 因此需要把别名映射回真实组件名 `QRCode`。
+ */
+const componentNameAliases: Record<string, ComponentName> = {}
+;(Object.keys(componentsMap) as ComponentName[]).forEach((name) => {
+  const alias = toKebabPascalName(name)
+  if (alias !== name) {
+    componentNameAliases[alias] = name
+  }
+})
+
+/** 按导出名或 kebab-Pascal 别名解析组件名 */
+function resolveComponentName(name: string): ComponentName | undefined {
+  if (isComponentName(name)) {
+    return name
+  }
+  return componentNameAliases[name]
+}
 
 /**
  * unplugin-vue-components 的按需引入 resolver

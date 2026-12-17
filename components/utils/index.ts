@@ -29,7 +29,5 @@ export * from './inherit-font'
 export * from './sider-collapsed'
 // 告警 / 日志统一出口（`[vue-amazing-ui] {组件名}: {说明}`；error 全环境，warn / debug 仅开发期）
 export * from './log'
-// 命名空间前缀（类名 `va-` 前缀的唯一来源）
-export * from './namespace'
 // 渲染辅助
 export * from './render'
