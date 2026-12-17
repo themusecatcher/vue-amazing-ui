@@ -7,6 +7,8 @@ export {
   formatNumber,
   throttle,
   debounce,
+  transition,
+  EASING_PRESETS,
   add,
   downloadFile,
   useEventListener,
@@ -18,9 +20,7 @@ export {
   useSlotsExist,
   useOptionsSupported,
   getScrollParent,
-  useScrollParent,
-  transition,
-  EASING_PRESETS
+  useScrollParent
 } from './utils'
 export type {
   DownloadOptions,

@@ -499,7 +499,7 @@ export function useScroll(
 export interface ScrollParentOptions {
   /** 仅控制监听器是否带 passive 标记；scroll 不可取消，此项不影响滚动性能 */
   passive?: boolean
-  /** 附加清理：组件自身需要在 cleanup 时执行的逻辑（如 Tooltip 取消位置更新帧） */
+  /** 附加清理：组件自身需要在 cleanup 时执行的逻辑（如取消待执行的位置更新帧） */
   onCleanup?: () => void
 }
 

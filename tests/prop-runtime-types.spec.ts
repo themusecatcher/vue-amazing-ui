@@ -150,7 +150,7 @@ export interface Props {
   it('keyof typeof 派生类型缺 String 时报错', () => {
     const rootDir = createFixture({
       source: `<script setup lang="ts">
-export type EasingPreset = keyof typeof TransitionPresets
+export type EasingPreset = keyof typeof EASING_PRESETS
 export interface Props {
   easing?: EasingPreset | ((progress: number) => number) // 动画缓动曲线
 }

@@ -263,6 +263,47 @@ describe('transition', () => {
     flushFrame()
     expect(linearSource.value).toBe(100)
     await linearPromise
+
+    // 原型链上的属性名不能被当成缓动预设
+    for (const invalid of ['toString', 'constructor', '__proto__']) {
+      frames.length = 0
+      now = 1000
+      const prototypeSource = ref(0)
+      const prototypePromise = transition(prototypeSource, 0, 100, {
+        duration: 100,
+        easing: invalid as EasingPreset
+      })
+      now = 1050
+      flushFrame()
+      expect(prototypeSource.value).toBeCloseTo(50)
+      now = 1100
+      flushFrame()
+      expect(prototypeSource.value).toBe(100)
+      await prototypePromise
+    }
+  })
+
+  it('onProgress 中同步触发 abort 时不再调度下一帧', async () => {
+    mockRaf()
+    const controller = new AbortController()
+    const source = ref(0)
+    let calls = 0
+    const promise = transition(source, 0, 100, {
+      duration: 100,
+      easing: 'linear',
+      signal: controller.signal,
+      onProgress: () => {
+        calls += 1
+        if (calls === 2) controller.abort()
+      }
+    })
+    expect(calls).toBe(1)
+    expect(frames).toHaveLength(1)
+    now = 1050
+    flushFrame()
+    expect(frames).toHaveLength(0)
+    expect(source.value).toBeCloseTo(50)
+    await promise
   })
 
   it('from / to / duration / easing 支持 Ref 与 getter，默认 duration 为 1000', async () => {
@@ -277,14 +318,17 @@ describe('transition', () => {
       easing: easingRef,
       onProgress: (value, p) => progress.push([value, p])
     })
-    expect(progress[0]).toEqual([10, 0])
+    // 调用期仅触发一次初始进度回调（不重复写入首帧）
+    expect(progress).toEqual([[10, 0]])
     now = 1050
     flushFrame()
     expect(source.value).toBeCloseTo(110)
+    expect(progress).toHaveLength(2)
     expect(progress[progress.length - 1]).toEqual([source.value, 0.5])
     now = 1100
     flushFrame()
     expect(source.value).toBe(210)
+    expect(progress).toHaveLength(3)
     expect(progress[progress.length - 1]).toEqual([210, 1])
     await promise
 

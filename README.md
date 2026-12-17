@@ -175,6 +175,7 @@ import {
   formatNumber,
   throttle,
   debounce,
+  transition,
   add,
   downloadFile,
   useEventListener,
@@ -291,9 +292,10 @@ Thanks to the following supporters (in no particular order):
 | formatNumber | Number formatting function | (value: number &#124; string, precision: number = 2, separator: string = ',', decimal: string = '.', prefix?: string, suffix?: string) => string |
 | throttle | Throttle function | (fn: Function, delay: number = 300) => Function |
 | debounce | Debounce function | (fn: Function, delay: number = 300) => Function |
+| transition | Function that transitions a reactive value from a start value to a target value frame by frame along an easing curve, supporting generic custom interpolation, preset-name easing and `AbortSignal` cancellation | \<T>(source: Ref\<T>, from: MaybeRefOrGetter\<T>, to: MaybeRefOrGetter\<T>, options?: TransitionOptions\<T>) => Promise\<void> |
 | add | Addition function that eliminates precision issues in JavaScript arithmetic | (num1: number, num2: number) => number |
 | downloadFile | Function to download a file with a custom filename, with built-in dual download strategies for same-origin `anchor` and cross-origin `iframe`; if no filename is provided, it extracts the filename from the URL | (url: string, fileName?: string, options?: { target?: '_self' &#124; '_blank'; strategy?: 'auto' &#124; 'anchor' &#124; 'iframe' }) => Promise&lt;void&gt; |
-| useEventListener | Function to add and remove event listeners using Vue lifecycle hooks | (target: HTMLElement &#124; Window &#124; Document, event: string, callback: Function) => void |
+| useEventListener | Function to add event listeners when called and remove them automatically on component unmount or `effectScope` stop | (target: HTMLElement &#124; Window &#124; Document, event: string, callback: Function) => void |
 | useMutationObserver | Function to observe changes in DOM elements using `MutationObserver` | (target: Ref &#124; Ref[] &#124; HTMLElement &#124; HTMLElement[], callback: MutationCallback, options: object = {}) => { start: \() => void, stop: \() => void } |
 | useScroll | Function to monitor the scroll position, direction and edges of a target in real time | (target?: MaybeRefOrGetter\<HTMLElement &#124; Window &#124; Document &#124; null>, options?: UseScrollOptions) => { x: Ref\<number>, y: Ref\<number>, maxX: Ref\<number>, maxY: Ref\<number>, isScrolling: Ref\<boolean>, direction: Ref\<'left' &#124; 'right' &#124; 'top' &#124; 'bottom' &#124; null>, atLeft: Ref\<boolean>, atRight: Ref\<boolean>, atTop: Ref\<boolean>, atBottom: Ref\<boolean>, refresh: \() => void, start: \() => void, stop: \() => void } |
 | useFps | Function to monitor the browser's refresh rate (FPS) in real time | () => { fps: Ref\<number> } |

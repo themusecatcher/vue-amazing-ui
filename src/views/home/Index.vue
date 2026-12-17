@@ -51,7 +51,7 @@ const toolFunctions = [
   },
   {
     name: 'useEventListener',
-    description: '使用 Vue 的生命周期钩子添加和移除事件监听器'
+    description: '在调用时添加事件监听器，随组件卸载或 effectScope 停止自动移除'
   },
   {
     name: 'useMutationObserver',
@@ -99,8 +99,8 @@ import {
   formatNumber,
   throttle,
   debounce,
-  add,
   transition,
+  add,
   downloadFile,
   useEventListener,
   useMutationObserver,

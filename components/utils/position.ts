@@ -979,8 +979,8 @@ export interface UseFloatingReturn {
  * 只做「算 + 输出 + 同步」：不创建 DOM、不假设内容结构、不含皮肤、不接管 Teleport。
  * - 算：flip / 次轴 align 自适应 / offset / transformOrigin；
  * - 输出：浮层内联样式与实际方向；仅当传入 `matchTriggerWidth` 时会写浮层尺寸样式；
- * - 同步：锚点所在**全链**滚动祖先 + 视口 resize + 字体就绪自动重算，另有 `sync()` 供锚点持续
- *   移动（拖动）场景主动强制重对齐。
+ * - 同步：锚点所在**全链**滚动祖先 + 视口 resize + 字体就绪 + 锚点祖先布局尺寸变化自动重算，
+ *   另有 `sync()` 供锚点持续移动（拖动）场景主动强制重对齐。
  *
  * 锚点三选一，按 `point` → `virtualAnchor` → `anchor` 的优先级取第一个可用者。
  *
@@ -1017,7 +1017,7 @@ export function useFloating(panelRef: Ref<HTMLElement | null>, options: UseFloat
   let scrollTargets: (HTMLElement | Window)[] = []
   let layoutObserver: ResizeObserver | null = null // 锚点祖先尺寸观察器：捕获布局过渡 / 重排引起的锚点位移
   let boundaryScrollParent: HTMLElement | null = null // 遮挡边界参照的滚动祖先（随锚点刷新，避免每帧走 getComputedStyle）
-  let disposed = false // 组件已卸载：忽略在途的帧回调与字体就绪回调
+  let disposed = false // 作用域已销毁（组件卸载 / effectScope 停止）：忽略在途的帧回调与字体就绪回调
   let fontsReadyAttached = false // 字体就绪回调每实例至多挂一次，避免反复 show 累积 promise 回调
   let hiddenRetries = 0 // 浮层「尚未渲染」已重试的帧数，见 applyPosition
   // 是否具备可用的锚点来源（决定要不要建立同步监听；仅 point / virtualAnchor 时也成立）
@@ -1152,7 +1152,7 @@ export function useFloating(panelRef: Ref<HTMLElement | null>, options: UseFloat
     }
     // 布局变化跟随：resize 事件只覆盖视口尺寸变化当刻，若锚点随后因布局过渡（如祖先 CSS width 过渡）
     // 或响应式重排继续位移，单次 resize 重算会停在旧位置。观察锚点及其祖先链尺寸，布局每变一帧即重算
-    if (anchorEl && typeof ResizeObserver !== 'undefined') {
+    if (syncTrigger.includes('resize') && anchorEl && typeof ResizeObserver !== 'undefined') {
       layoutObserver = new ResizeObserver(scheduleSync)
       let cursor: Element | null = anchorEl
       while (cursor) {

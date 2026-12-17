@@ -42,7 +42,7 @@ function resolveScrollEventTarget(target: ScrollTarget | null): ScrollTarget | n
 export interface ScrollParentOptions {
   /** 仅控制监听器是否带 passive 标记；scroll 不可取消，此项不影响滚动性能 */
   passive?: boolean
-  /** 附加清理：组件自身需要在 cleanup 时执行的逻辑（如 Tooltip 取消位置更新帧） */
+  /** 附加清理：组件自身需要在 cleanup 时执行的逻辑（如取消待执行的位置更新帧） */
   onCleanup?: () => void
 }
 
@@ -52,6 +52,8 @@ export interface ScrollParentOptions {
  * 与定位算法解耦，任何需要滚动感知的组件均可复用：滚动父元素查找（`getScrollParent`）、
  * 滚动监听（`observeScroll`）、清理（`cleanup`）在此收敛。整页滚动（无滚动祖先，`scrollTarget`
  * 为 documentElement）时自动改听 window 的 scroll —— 该场景下事件派发在 window 上，documentElement 收不到。
+ * 副作用随 effect scope 清理：`contentRef` 元素就位 / 变化时自动重建监听，置空或作用域销毁时清理；
+ * 无 active scope 时开发期告警并返回初始状态与空操作方法。
  *
  * @param contentRef - 触发内容元素，用于向上查找可滚动父元素
  * @param onScroll - 滚动 / resize 触发的回调（组件侧传入 updatePosition）

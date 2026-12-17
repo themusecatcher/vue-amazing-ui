@@ -8,8 +8,8 @@ import type { MaybeRef, MaybeRefOrGetter, Ref } from 'vue'
  * 保持与原实现在预设数值、过冲回弹、精确落位与事件时序上的行为一致。
  *
  * 作为公开底层原语，在既有能力上补齐：泛型插值（数字 / 数组 / 自定义 interpolation）、
- * 响应式 from / to / duration / easing 参数、预设名 easing 直接传入、AbortSignal 中止、
- * 进度回调与可配置 rAF 窗口；不依赖组件 setup / effectScope，可在任意上下文独立调用。
+ * 支持 Ref / getter 的 from / to / duration 与支持 Ref 的 easing 参数、预设名 easing 直接传入、
+ * AbortSignal 中止、进度回调与可配置 rAF 窗口；不依赖组件 setup / effectScope，可在任意上下文独立调用。
  */
 
 /** 三次贝塞尔控制点 [x1, y1, x2, y2]，y1 / y2 可超出 [0, 1] 以产生过冲回弹 */
@@ -84,9 +84,9 @@ export type InterpolationFunction<T> = (from: T, to: T, t: number) => T
 
 /** `transition` 的配置项 */
 export interface TransitionOptions<T> {
-  /** 过渡时长（ms），支持响应式，默认 1000；<= 0 或非有限值时直接落位 */
+  /** 过渡时长（ms），支持 MaybeRefOrGetter（调用期求值一次），默认 1000；<= 0 或非有限值时直接落位 */
   duration?: MaybeRefOrGetter<number>
-  /** 缓动定义（预设名 / 贝塞尔控制点 / 缓动函数），支持 Ref；未指定或非法预设名退化为线性 */
+  /** 缓动定义（预设名 / 贝塞尔控制点 / 缓动函数），支持 Ref（调用期求值一次）；未指定或非法预设名退化为线性 */
   easing?: MaybeRef<EasingDefinition>
   /** 自定义插值函数；默认支持数字与数字数组（数组元素可为 Ref / getter） */
   interpolation?: InterpolationFunction<T>
@@ -144,7 +144,10 @@ function normalizeEasing(easing?: MaybeRef<EasingDefinition>): EasingFunction {
   const raw = unref(easing)
   if (typeof raw === 'function') return raw
   if (typeof raw === 'string') {
-    const preset = EASING_PRESETS[raw as EasingPreset] as EasingDefinition | undefined
+    // 只认预设表自身键：避免 'toString' / 'constructor' 等原型属性被误当成缓动函数
+    const preset = Object.prototype.hasOwnProperty.call(EASING_PRESETS, raw)
+      ? (EASING_PRESETS[raw as EasingPreset] as EasingDefinition)
+      : undefined
     if (typeof preset === 'function') return preset
     if (Array.isArray(preset)) return createEasingFunction(preset as CubicBezierPoints)
     return identityEasing
@@ -198,7 +201,7 @@ function resolveDefaultValue<T>(value: T): T {
 /**
  * 将响应式值从起始值过渡到目标值
  *
- * 首帧同步写入起始值并按当前进度刷新，此后逐帧写入；到达时长后精确写入目标值再 resolve。
+ * 调用时同步写入起始值并触发初始进度回调，此后逐帧写入；到达时长后精确写入目标值再 resolve。
  * 每帧先检查 `abort` / `signal`，触发时立即中止且不再写后续帧与目标值（`signal` 会同时取消待执行帧）。
  * 时长 <= 0 / 非有限值或 SSR / 无 requestAnimationFrame 环境直接落位，避免除零产生 NaN 或 Promise 挂起。
  *
@@ -273,6 +276,7 @@ export function transition<T>(
     const startedAt = Date.now()
     const endAt = startedAt + duration
     const tick = (): void => {
+      rafId = null
       if (settled) return
       if (isAborted()) {
         handleAbort()
@@ -288,8 +292,10 @@ export function transition<T>(
       const value = interpolate(startValue, targetValue, ease(progress))
       source.value = value
       onProgress?.(value, progress)
+      // 回调中可能同步触发 abort / 重入，已结束后不再调度下一帧
+      if (settled) return
       rafId = win.requestAnimationFrame(tick)
     }
-    tick()
+    rafId = win.requestAnimationFrame(tick)
   })
 }

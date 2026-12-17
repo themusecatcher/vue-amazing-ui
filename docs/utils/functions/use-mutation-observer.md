@@ -18,7 +18,7 @@ _使用 `MutationObserver` 观察 `DOM` 元素的变化的组合式函数_
  * @param options - MutationObserver 观察选项，如 `{ subtree, childList, attributes, attributeFilter }`，默认 `{}`
  * @returns `start` / `stop` 用于手动开始与停止观察
  */
-import { ref, toValue, computed, watch, onScopeDispose, onMounted, getCurrentInstance, getCurrentScope } from 'vue'
+import { ref, toValue, computed, watch, onScopeDispose, getCurrentScope } from 'vue'
 import type { Ref, ComputedRef } from 'vue'
 import { log } from './log'
 // 内部作用域守卫（未对外导出）：无 active scope 时开发期告警并跳过副作用注册
@@ -111,24 +111,6 @@ export function useMutationObserver(
  */
 export function useSupported(callback: () => unknown): ComputedRef<boolean> {
   return computed(() => Boolean(callback()))
-}
-/**
- * 组合式函数：判断组件是否已挂载
- *
- * 用于需要区分「挂载前 / 挂载后」的场景（如依赖真实 DOM 的测量、异步分支）。
- *
- * @returns 挂载完成标志（初始 false，`onMounted` 后为 true）
- */
-export function useMounted(): Ref<boolean> {
-  const isMounted = ref(false)
-  // 获取当前组件的实例
-  const instance = getCurrentInstance()
-  if (instance) {
-    onMounted(() => {
-      isMounted.value = true
-    }, instance)
-  }
-  return isMounted
 }
 ```
 

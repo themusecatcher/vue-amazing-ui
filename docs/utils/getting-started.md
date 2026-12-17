@@ -30,8 +30,8 @@ import {
   formatNumber,
   throttle,
   debounce,
-  add,
   transition,
+  add,
   downloadFile,
   useEventListener,
   useMutationObserver,
@@ -60,7 +60,7 @@ import {
 | transition | 按缓动曲线将响应式值从起始值逐帧过渡到目标值的工具函数，支持泛型自定义插值、预设名缓动与 AbortSignal 中止 | \<T>(source: Ref\<T>, from: MaybeRefOrGetter\<T>, to: MaybeRefOrGetter\<T>, options?: TransitionOptions\<T>) => Promise\<void> |
 | add | 消除 `js` 加减精度问题的加法函数 | (num1: number, num2: number) => number |
 | downloadFile | 下载文件并自定义文件名，内置同源 `anchor` 与跨域 `iframe` 双下载策略，未传 `fileName` 时，从文件地址中自动提取文件名称 | (url: string, fileName?: string, options?: { target?: '_self' &#124; '_blank'; strategy?: 'auto' &#124; 'anchor' &#124; 'iframe' }) => Promise&lt;void&gt; |
-| useEventListener | 使用 `Vue` 的生命周期钩子添加和移除事件监听器 | (target: HTMLElement &#124; Window &#124; Document, event: string, callback: Function) => void |
+| useEventListener | 在调用时添加事件监听器，随组件卸载或 `effectScope` 停止自动移除 | (target: HTMLElement &#124; Window &#124; Document, event: string, callback: Function) => void |
 | useMutationObserver | 使用 `MutationObserver` 观察 `DOM` 元素的变化 | (target: Ref &#124; Ref[] &#124; HTMLElement &#124; HTMLElement[], callback: MutationCallback, options: object = {}) => { start: \() => void, stop: \() => void } |
 | useScroll | 实时监测滚动位置、方向与边界状态 | (target?: MaybeRefOrGetter\<HTMLElement &#124; Window &#124; Document &#124; null>, options?: UseScrollOptions) => { x: Ref\<number>, y: Ref\<number>, maxX: Ref\<number>, maxY: Ref\<number>, isScrolling: Ref\<boolean>, direction: Ref\<'left' &#124; 'right' &#124; 'top' &#124; 'bottom' &#124; null>, atLeft: Ref\<boolean>, atRight: Ref\<boolean>, atTop: Ref\<boolean>, atBottom: Ref\<boolean>, refresh: \() => void, start: \() => void, stop: \() => void } |
 | useFps | 实时监测浏览器刷新率FPS | () => { fps: Ref\<number> } |

@@ -26,7 +26,7 @@ _本文件是「支持矩阵」与「高版本 CSS / JS 特性使用政策」的
 | `inset` 简写 | 29 处（含 1 处注释） | Safari 14.1 / Chrome 87 | 遮罩 / 浮层不覆盖 —— **功能级塌陷** | ❌ |
 | `:where()` | 8 处 | Safari 14 / Chrome 88 | 该条规则整体失效（含特异性归零手段） | ⚠️ |
 | `line-clamp` | 4 处 | 均成对带 `-webkit-line-clamp` | 无影响 | ✅ |
-| `ResizeObserver` | 51 处 | Safari 13.1 | 尺寸测量静默失效（无 polyfill） | ❌ 无兜底 |
+| `ResizeObserver` | 56 处 | Safari 13.1 | 尺寸测量静默失效（无 polyfill） | ❌ 无兜底 |
 | JS 现代 API（`.at` / `Object.hasOwn` / `structuredClone` / `toSorted` / `groupBy` / `withResolvers` / `randomUUID`） | 0 | — | — | 已达标 |
 | 产物 JS 语法 | `es/*.js` 含 `?.` / `??` | Safari 13.1 | — | 由 Vite `build.target`（默认 `baseline-widely-available`，Safari 16）兜底 |
 
@@ -50,7 +50,7 @@ _本文件是「支持矩阵」与「高版本 CSS / JS 特性使用政策」的
 - `:has()`：仅 `timeline/timeline-item/TimelineItem.vue`（单点收口，见下表「待触发项」）；文档站 `docs/.vitepress/theme/global.less` 另有 1 处（更新日志标题排版），不随库发布，失效仅退化为默认块级标题
 - `:focus-visible`：26 处（焦点环，属 UA 可兜底项，不改造）
 - `inset` 简写：29 处（含 `utils/position.ts` 注释 1 处）
-- `ResizeObserver`：52 处（经 `components/utils/observers.ts` 的 `useResizeObserver` 自实现，`Notification.vue` 另有 1 处直接使用，不支持时静默无效）
+- `ResizeObserver`：56 处（经 `components/utils/observers.ts` 的 `useResizeObserver` 自实现，`Notification.vue` 与 `utils/position.ts` 各有 1 处直接使用，不支持时静默无效）
 - `color-mix()` / `container-type` / `aspect-ratio` / `subgrid` / `clamp()` / `@layer`：0 处
 
 ## `:has()` 使用政策
@@ -68,7 +68,7 @@ _本文件是「支持矩阵」与「高版本 CSS / JS 特性使用政策」的
 | --- | --- | --- |
 | `Timeline` 改为容器类判定（删除 8 条 `:has()`） | 矩阵下调到 Safari < 15.4 / 新增 RTL / 新增「按项混排布局」 | `Timeline.vue` 增加 `hasLabelItem`（扫 slot vnodes，Fragment 需递归）并让 `label` 与 `mode` 类互斥；`TimelineItem.vue` 重组 10 条 `alternate` + 6 条 `:nth-child` + 8 条 `:has()` 规则；同步两个 layout 单测与文档 |
 | `inset` 简写展开 | 矩阵下调到 Safari < 14.1 | 29 处改为 `top/right/bottom/left`（或引入构建期 postcss 逻辑属性映射插件 `legacyLogicalProperties`） |
-| `ResizeObserver` 兜底 | 矩阵下调到 Safari < 13.1 | 51 处调用点统一加特性检测或引入 polyfill |
+| `ResizeObserver` 兜底 | 矩阵下调到 Safari < 13.1 | 56 处调用点统一加特性检测或引入 polyfill |
 | `browserslist` 与 `build.target` 基线对齐 | 出现实际前缀缺失时 | 前者按 Safari 26 解析、后者为 Safari 16；当前实测 `-webkit-user-select` / `-webkit-appearance` 均在，无实际缺陷 |
 
 ## 与其他库的对照（2026-11-09 调研）
