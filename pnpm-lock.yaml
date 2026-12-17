@@ -145,8 +145,8 @@ importers:
         specifier: ^3.5.47
         version: 3.5.47(typescript@5.9.3)
       vue-amazing-ui:
-        specifier: 3.9.8
-        version: 3.9.8(vue@3.5.47(typescript@5.9.3))
+        specifier: 4.0.0
+        version: 4.0.0(vue@3.5.47(typescript@5.9.3))
       vue-router:
         specifier: ^4.6.4
         version: 4.6.4(vue@3.5.47(typescript@5.9.3))
@@ -3634,8 +3634,8 @@ packages:
   vscode-uri@3.1.0:
     resolution: {integrity: sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ==}
 
-  vue-amazing-ui@3.9.8:
-    resolution: {integrity: sha512-yN5P/khT5195D/p9AYr9CIVAmrVrx6fZGk5nyvnGWjdJ1Vk4bCZ7KywqwzFiiPCgYfv75FG7GyXYSkI+QJ8tyw==}
+  vue-amazing-ui@4.0.0:
+    resolution: {integrity: sha512-nPlszIvloendeE2cwQmVo/F4W/RB4zyFO7gr7kgVEzcs5kF0+3lQyXB3pQf5s+kznInBs9pssX1w5p6oUDcRGQ==}
     engines: {node: ^22.12.0 || >=24.0.0, pnpm: '>=11'}
     peerDependencies:
       vue: ^3.4.0
@@ -7285,7 +7285,7 @@ snapshots:
 
   vscode-uri@3.1.0: {}
 
-  vue-amazing-ui@3.9.8(vue@3.5.47(typescript@5.9.3)):
+  vue-amazing-ui@4.0.0(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@ant-design/colors': 8.0.1
       '@ctrl/tinycolor': 4.3.2
