@@ -133,7 +133,7 @@ function componentByDirFallback(dir: string): ComponentName | undefined {
  * 递归收集产物 chunk（`es/` 下全部 `.js`）
  *
  * 刻意不按 SFC 产物文件名（如 `*.vue2.js`）筛选：`preserveModules` 下同名 chunk 的编号后缀取决于
- * Rollup 创建模块的顺序（受 SFC 是否 scoped 等影响），同一份源码在不同组件上会落到 `X.vue.js` /
+ * Rollup 创建模块的顺序（受 SFC 编译产物等影响），同一份源码在不同组件上会落到 `X.vue.js` /
  * `X.vue2.js` / `X2.vue.js` 这类不同名字上 —— 按名筛选会让整个组件在图中消失（Menu 即此例）。
  *
  * 必须排除 `style/`：该目录由 generate-style-entries 按手写依赖表生成，其 import 与表同源，

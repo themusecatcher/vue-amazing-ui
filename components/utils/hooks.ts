@@ -348,7 +348,7 @@ export function injectFromChain<T>(key: InjectionKey<T>): T | undefined {
 /**
  * 组合式函数：水波纹动画状态（Material 风格的点击 / 选中涟漪）
  *
- * `wave` 驱动 `.wave-active` 类；`waveKey` 作为波纹节点的 `key`，每次 `startWave` 递增一次。
+ * `wave` 驱动 `va-<组件短名>-wave-active` 类；`waveKey` 作为波纹节点的 `key`，每次 `startWave` 递增一次。
  * **不能只切类名**：摘类与挂类落在同一帧，浏览器不会重启动画，连点会静默失效（靠 `key` 重建节点）。
  * 波纹由选中态驱动（无需连点重播）的组件可不绑定 `waveKey`。
  *

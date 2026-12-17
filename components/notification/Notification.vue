@@ -114,7 +114,7 @@ const emits = defineEmits<{
 }>()
 // 每条通知独立持有自动关闭定时器，按 key 存取，避免多条通知互相干扰
 const closeTimers = new Map<string, ReturnType<typeof setTimeout>>()
-// 离场动画时长，需与 <style> 中 .xxx-leave-active 的 transition 时长保持一致
+// 离场动画时长，需与 <style> 中 .va-notification-*-leave-active 的 transition 时长保持一致
 const LEAVE_DURATION = 200
 // 空分组回收定时器，组件卸载时统一清理
 const recycleTimers = new Set<ReturnType<typeof setTimeout>>()

@@ -117,7 +117,7 @@ const showDesc = computed(() => {
   return slotsExist.description || props.description
 })
 // 面板的可访问名称：确认框标题既可来自 title prop 也可来自 #title 插槽，故 id 必须由组件自己生成，
-// 由 aria-labelledby（落在带 role 的 .tooltip-card 上）指向标题元素
+// 由 aria-labelledby（落在带 role 的 .va-tooltip-card 上）指向标题元素
 const titleId = `va-popconfirm-title-${getCurrentInstance()?.uid ?? 0}`
 const okButtonRef = ref<InstanceType<typeof Button> | null>(null)
 // 焦点是否由本组件送入面板：为真才在关闭时归还，避免把用户点到别处的焦点抢回来

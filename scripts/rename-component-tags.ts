@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 组件标签改名脚本（N2 使用；N1 交付并纳入 `--check` 验收）
+ * 组件标签改名脚本（4.0.0 命名空间迁移工具，支持 `--check` 残留扫描）
  *
  * 用法：
  *   npx tsx scripts/rename-component-tags.ts --dir=src --dir=docs
@@ -16,7 +16,7 @@
  * 4. 跳过 `<component :is="...">`（动态标签无法静态改名；按组件名匹配天然不会命中 `component`）。
  * 5. 扫描默认 `src/**\/*.{vue,md,ts}` + `docs/**\/*.{vue,md,ts}`，排除 `.temp` / `cache` / `dist` / `node_modules`；
  *    `docs/guide/changelog.md` 为历史更新日志（按当时版本如实记录旧标签），不改写也不参与 `--check`。
- * 6. `--check` 只输出「仍存在旧标签」的 `文件:行:片段`，退出码 1（供 CI 与 N2 验收）。
+ * 6. `--check` 只输出「仍存在旧标签」的 `文件:行:片段`，退出码 1（供发布前残留扫描）。
  * 7. 组件名单、kebab 映射与正则均在启动时从 `components/components.ts` 派生，不手写第二份清单。
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
@@ -257,12 +257,12 @@ function toPosixRelative(fullPath: string): string {
 
 function main(): void {
   if (!existsSync(componentsEntry)) {
-    console.error('[rename-component-tags] 缺少 components/components.ts')
+    console.error('❌ 组件标签扫描无法执行：缺少 components/components.ts')
     process.exitCode = 1
     return
   }
   if (tagNames.length === 0) {
-    console.error('[rename-component-tags] 未从 components.ts 解析到组件名')
+    console.error('❌ 组件标签扫描无法执行：未从 components.ts 解析到组件名')
     process.exitCode = 1
     return
   }
@@ -273,12 +273,12 @@ function main(): void {
     const absDir = resolve(rootDir, dir)
     const relDir = relative(rootDir, absDir)
     if (relDir.startsWith('..') || relDir === '') {
-      console.error(`[rename-component-tags] 目录必须在仓库内：${dir}`)
+      console.error(`❌ 组件标签扫描无法执行：目录必须在仓库内：${dir}`)
       process.exitCode = 1
       return
     }
     if (!existsSync(absDir) || !statSync(absDir).isDirectory()) {
-      console.error(`[rename-component-tags] 目录不存在：${dir}`)
+      console.error(`❌ 组件标签扫描无法执行：目录不存在：${dir}`)
       process.exitCode = 1
       return
     }
@@ -298,6 +298,7 @@ function main(): void {
     let residualCount = 0
     let residualLineCount = 0
     const hitFiles = new Set<string>()
+    const residualLines: string[] = []
     for (const file of files) {
       const lines = readFileSync(file, 'utf-8').split(/\r?\n/)
       let fileHit = false
@@ -311,7 +312,7 @@ function main(): void {
         fileHit = true
         const trimmed = line.trim()
         const snippet = trimmed.length > 160 ? `${trimmed.slice(0, 160)}…` : trimmed
-        console.log(`${toPosixRelative(file)}:${index + 1}: ${snippet}`)
+        residualLines.push(`${toPosixRelative(file)}:${index + 1}: ${snippet}`)
       })
       if (fileHit) {
         hitFiles.add(file)
@@ -319,12 +320,13 @@ function main(): void {
     }
     if (residualCount > 0) {
       console.error(
-        `[rename-component-tags] --check 发现 ${residualCount} 处旧标签（${residualLineCount} 行 / ${hitFiles.size} 个文件）`
+        `❌ 组件标签残留扫描未通过（${residualCount} 处旧标签 / ${residualLineCount} 行 / ${hitFiles.size} 个文件）：`
       )
+      residualLines.forEach((line) => console.error(`   ✗ ${line}`))
       process.exitCode = 1
       return
     }
-    console.log(`[rename-component-tags] --check 未发现旧标签（扫描 ${files.length} 个文件）`)
+    console.log(`✅ 组件标签残留扫描通过：未发现旧标签（扫描 ${files.length} 个文件）`)
     return
   }
 
@@ -341,7 +343,7 @@ function main(): void {
     totalReplacements += result.count
   }
   console.log(
-    `[rename-component-tags] 已改写 ${changedFiles} 个文件 / ${totalReplacements} 处标签（扫描 ${files.length} 个文件）`
+    `✅ 组件标签改名完成：改写 ${changedFiles} 个文件 / ${totalReplacements} 处标签（扫描 ${files.length} 个文件）`
   )
 }
 

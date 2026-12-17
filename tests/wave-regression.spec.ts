@@ -12,7 +12,7 @@ import Switch from 'components/switch'
  *
  * 本轮把四个组件各自实现的 `wave / startWave / endWave` 统一收敛到 `useWave()`，
  * 组件模板上的 `@animationend` 回调同步由 `onWaveEnd` 改名为 `endWave`。
- * 这些类名（`.xxx-wave` / `.wave-active`）与事件绑定是动画可见性的唯一开关，
+ * 这些类名（`.va-<组件短名>-wave` / `.va-<组件短名>-wave-active`）与事件绑定是动画可见性的唯一开关，
  * 一旦抽取过程中改名或漏接，动画会静默失效而没有任何类型错误，故逐一锁定。
  *
  * 说明：连点时以 `key` 重建波纹节点、以及扩散 / 淡出两段动画的复位时机，

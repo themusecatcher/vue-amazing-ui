@@ -47,7 +47,7 @@ export interface TooltipProps {
   to?: string | MountElement | false // 弹出框挂载的容器节点，可选：元素标签名 (例如 'body') 或者元素本身，false 会待在原地
   zIndex?: number // 浮层层级，优先级最高（未传时使用默认层级或 ConfigProvider 的 baseZIndex 分配）
   transitionDuration?: number // 文字提示动画的过渡持续时间，单位 ms
-  tooltipRole?: string // 面板 role，落在 `.tooltip-card`（与 tooltipStyle 同节点）；默认 'tooltip'，对话框类皮肤（Popconfirm）改为 'alertdialog'
+  tooltipRole?: string // 面板 role，落在 `.va-tooltip-card`（与 tooltipStyle 同节点）；默认 'tooltip'，对话框类皮肤（Popconfirm）改为 'alertdialog'
   tooltipLabelledby?: string // 面板可访问名称的来源元素 id：role 为 dialog / alertdialog 时必需，普通提示无需设置
   describedBy?: boolean // 是否把面板 id 关联到触发器的 aria-describedby，默认 true；对话框类面板应关闭，否则整块内容会被当作触发器的描述朗读
 }
