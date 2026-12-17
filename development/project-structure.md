@@ -107,7 +107,7 @@ components/
 
 ### utils/ 工具目录
 
-`components/utils/` 共 18 个文件，按职责分组：
+`components/utils/` 共 20 个文件，按职责分组：
 
 | 文件 | 职责 |
 | :-- | :-- |
@@ -125,18 +125,20 @@ components/
 | `sider-collapsed.ts` | 侧边栏收起态契约（跨组件：`LayoutSider` 下发、`Menu` 消费的注入键） |
 | `render.ts` | 内容渲染辅助（统一归一为 VNode） |
 | `log.ts` | 告警 / 日志统一出口（`log` / `isDevEnv`：级别即环境策略 —— `error` 全环境、`warn` / `debug` 仅开发期，见 [component-design.md](component-design.md) 的「告警与日志 log」） |
-| `type.ts` | `withInstall` 高阶函数 |
+| `controlled-model.ts` | v-model 双模字段统一实现（全库唯一的受控判定：传值即受控） |
+| `namespace.ts` | 命名空间前缀常量与类名拼接辅助（CSS 类名 `va-` 前缀的唯一来源，见 [component-design.md](component-design.md) 的「命名空间约定」） |
+| `type.ts` | `COMPONENT_PREFIX`（全局注册名 `Va` 前缀）与 `withInstall` 高阶函数 |
 | `resolver.ts` | `unplugin-vue-components` 按需引入 resolver（返回组件的样式入口路径，见 [import-export.md](import-export.md)） |
 | `style-deps.ts` | 样式依赖表（单一数据源：`componentsMap` / `styleSources` / `componentDependencies` / `stylelessComponents`，以及推导出的 `ComponentName` / `isComponentName`；脚本侧经 `tsx` 读取同一份事实） |
 | `vendor-styles.ts` | 第三方样式依赖清单（单一数据源） |
 
-> `index.ts` 是 barrel，只汇总 `format` / `math` / `function` / `dom` / `hooks` / `observers` / `position` / `z-index` / `floating-mount` / `inherit-font` / `sider-collapsed` / `log` / `render` 十三组；`type` / `resolver` / `style-deps` / `vendor-styles` 不属于 barrel 成员，需从具体文件引入（如 `import { withInstall } from 'components/utils/type'`）。工具函数的功能与使用说明见官方文档站 `docs/utils/functions/`。
+> `index.ts` 是 barrel，只汇总 `format` / `math` / `function` / `dom` / `hooks` / `controlled-model` / `observers` / `position` / `z-index` / `floating-mount` / `inherit-font` / `sider-collapsed` / `log` / `namespace` / `render` 十五组；`type` / `resolver` / `style-deps` / `vendor-styles` 不属于 barrel 成员，需从具体文件引入（如 `import { withInstall } from 'components/utils/type'`）。工具函数的功能与使用说明见官方文档站 `docs/utils/functions/`。
 
 ### style/global.less
 
-组件样式基座，只放「组件自身依赖」的声明：主题变量表（以 `@import (inline) './generated/theme.css'` 内联，该文件由 `build/gen-theme.ts` 在构建期生成，已 gitignore）、盒模型重置（`*` 的 `box-sizing` / `margin` / `padding`）、移动端点击高亮抑制（`body` 的 `-webkit-tap-highlight-color`，属性可继承、向下发）、原生表单控件字体兜底（`input` / `textarea` / `select` / `button` 的 `font-family: inherit`，见 [component-design.md](component-design.md) 的字体口径）、`:where(a)` 低特异性链接基座。组件按需引入时都会携带此样式。
+组件样式基座，只放「组件自身依赖」的声明：主题变量表（以 `@import (inline) './generated/theme.css'` 内联，该文件由 `build/gen-theme.ts` 在构建期生成，已 gitignore）、自作用域盒模型（`:where([class^='va-'], [class*=' va-'])` 及其伪元素与后代库元素，不再使用 `*` 做全局重置）、移动端点击高亮抑制（`body` 的 `-webkit-tap-highlight-color`，属性可继承、向下发）、库元素内原生表单控件字体兜底（`input` / `textarea` / `select` / `button` 的 `font-family: inherit`，见 [component-design.md](component-design.md) 的字体口径）、仅在主题作用域内生效的 `:where(a)` 低特异性链接基座。组件按需引入时都会携带此样式。
 
-`:where()` 包裹而特异性为 `0`，使用方任意链接样式都能覆盖 —— 它保证组件内（含插槽内容）的链接「引入即协调」。其中三个颜色读 `--va-link-*` 变量（默认值来自内联的变量表；`ConfigProvider` 按种子派生后写作用域：默认（`abstract=false`）写自身包裹元素、只作用于子树，`abstract=true` 的最外层实例写 `<html>`），因此链接颜色随主题色联动。页面级样式（插入光标 `caret-color`）不在此定义，由使用方页面样式负责；组件自带链接若需与基座不同的配色，由各组件在自己的类名下声明。
+`:where()` 使特异性为 `0`，使用方任意同名规则都能覆盖 —— 链接基座写成 `:where(.va-scope, [data-va-mode]) :where(a)`，只在显式主题作用域内生效：`ConfigProvider` 非 `abstract` 模式的包裹元素带 `.va-scope`，`abstract=true` 的最外层实例把 `[data-va-mode]` 写到 `<html>`，裸用组件不会改写宿主页面链接样式。其中三个颜色读 `--va-link-*` 变量（默认值来自内联的变量表；`ConfigProvider` 按种子派生后写作用域：默认（`abstract=false`）写自身包裹元素、只作用于子树，`abstract=true` 的最外层实例写 `<html>`），因此作用域内链接颜色随主题色联动。库不再清零页面 `margin` / `padding`；页面基线（盒模型、字体、normalize 等）由宿主自备。页面级样式（插入光标 `caret-color`）不在此定义，由使用方页面样式负责；组件自带链接若需与基座不同的配色，由各组件在自己的类名下声明。
 
 ## src/ 演示环境
 
