@@ -247,6 +247,7 @@ const tooltipBindings = computed(() => {
   font-size: 14px;
   color: var(--va-text-color-1);
   line-height: 1.5714285714285714;
+  text-decoration: none;
   display: inline-block;
   width: var(--float-btn-width);
   height: var(--float-btn-height);

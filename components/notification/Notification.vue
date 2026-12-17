@@ -710,6 +710,8 @@ emits('ready', { open, info, success, error, warning, destroy, destroyAll })
       align-items: center;
       justify-content: center;
       color: var(--va-text-color-3);
+      text-decoration: none;
+      cursor: pointer;
       outline: none;
       width: 22px;
       height: 22px;

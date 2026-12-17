@@ -498,6 +498,7 @@ function onKeyboard(e: KeyboardEvent) {
   }
 }
 .va-tag-input {
+  margin: 0;
   width: 86px;
   color: var(--va-text-color-1);
   height: 22px;

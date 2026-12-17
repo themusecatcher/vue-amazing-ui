@@ -146,7 +146,7 @@ function onKeyboard(e: KeyboardEvent) {
     <div
       v-if="!disabled"
       :key="waveKey"
-      class="va-button-wave"
+      class="va-btn-wave"
       :class="{ 'va-btn-wave-active': wave }"
       @animationend="endWave"
     ></div>
@@ -244,7 +244,7 @@ function onKeyboard(e: KeyboardEvent) {
       fill: currentColor;
     }
   }
-  .va-button-wave {
+  .va-btn-wave {
     position: absolute;
     pointer-events: none;
     top: -1px;

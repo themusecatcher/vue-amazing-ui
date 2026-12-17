@@ -848,6 +848,7 @@ function onSwitchRight(): void {
           left: 12px;
           font-size: 14px;
           color: var(--va-text-color-solid);
+          text-decoration: none;
           line-height: 1.57;
           max-width: calc(50% - 60px);
           white-space: nowrap;

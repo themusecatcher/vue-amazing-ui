@@ -361,6 +361,7 @@ defineExpose({ focus, blur })
       flex: auto;
       min-width: 1px;
       height: auto;
+      margin: 0;
       padding: 0;
       font-family: inherit;
       font-size: 14px;

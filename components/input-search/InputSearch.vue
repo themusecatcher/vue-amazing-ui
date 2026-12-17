@@ -358,6 +358,8 @@ defineExpose({ focus, blur })
       }
     }
     .va-input-search {
+      margin: 0;
+      padding: 0;
       font-size: 14px;
       color: inherit;
       line-height: 1.5714285714285714;

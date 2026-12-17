@@ -395,6 +395,8 @@ defineExpose({ focus, blur })
       }
     }
     .va-input-item {
+      margin: 0;
+      padding: 0;
       font-size: 14px;
       color: var(--va-input-text-color, var(--va-text-color-1));
       line-height: 1.5714285714285714;

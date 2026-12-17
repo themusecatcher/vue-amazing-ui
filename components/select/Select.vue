@@ -2305,6 +2305,7 @@ defineExpose({
     }
     .va-select-option-group {
       min-height: 32px;
+      margin: 0;
       padding: 5px 12px;
       color: var(--va-text-color-3);
       font-size: 12px;

@@ -354,6 +354,7 @@ defineExpose({
 /* 链接条目声明；悬浮色需盖过条目自身颜色 */
 .href-item-base() {
   cursor: pointer;
+  text-decoration: none;
   transition: color 0.3s;
   &:hover {
     color: var(--text-scroll-href-hover-color) !important;
