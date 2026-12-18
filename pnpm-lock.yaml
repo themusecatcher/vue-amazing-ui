@@ -142,8 +142,8 @@ importers:
         specifier: ^3.5.47
         version: 3.5.47(typescript@5.9.3)
       vue-amazing-ui:
-        specifier: 4.0.0
-        version: 4.0.0(vue@3.5.47(typescript@5.9.3))
+        specifier: 4.1.0
+        version: 4.1.0(vue@3.5.47(typescript@5.9.3))
       vue-router:
         specifier: ^4.6.4
         version: 4.6.4(vue@3.5.47(typescript@5.9.3))
@@ -3631,8 +3631,8 @@ packages:
   vscode-uri@3.1.0:
     resolution: {integrity: sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ==}
 
-  vue-amazing-ui@4.0.0:
-    resolution: {integrity: sha512-nPlszIvloendeE2cwQmVo/F4W/RB4zyFO7gr7kgVEzcs5kF0+3lQyXB3pQf5s+kznInBs9pssX1w5p6oUDcRGQ==}
+  vue-amazing-ui@4.1.0:
+    resolution: {integrity: sha512-+BjUYneLxnIcm+8V6VC0BxQcXb0Aon7inhvycEt73+FwuWRejcvC/FoZpC1Qa+nZrSDlxK/UvM2pmYI1xu8SXg==}
     engines: {node: ^22.12.0 || >=24.0.0, pnpm: '>=11'}
     peerDependencies:
       vue: ^3.4.0
@@ -5303,6 +5303,7 @@ snapshots:
       '@vueuse/metadata': 14.4.0
       '@vueuse/shared': 14.4.0(vue@3.5.47(typescript@5.9.3))
       vue: 3.5.47(typescript@5.9.3)
+    optional: true
 
   '@vueuse/integrations@12.8.2(async-validator@4.2.5)(focus-trap@7.6.5)(qrcode@1.5.4)(typescript@5.9.3)':
     dependencies:
@@ -5318,7 +5319,8 @@ snapshots:
 
   '@vueuse/metadata@12.8.2': {}
 
-  '@vueuse/metadata@14.4.0': {}
+  '@vueuse/metadata@14.4.0':
+    optional: true
 
   '@vueuse/shared@12.8.2(typescript@5.9.3)':
     dependencies:
@@ -5329,6 +5331,7 @@ snapshots:
   '@vueuse/shared@14.4.0(vue@3.5.47(typescript@5.9.3))':
     dependencies:
       vue: 3.5.47(typescript@5.9.3)
+    optional: true
 
   abbrev@5.0.0: {}
 
@@ -7282,11 +7285,10 @@ snapshots:
 
   vscode-uri@3.1.0: {}
 
-  vue-amazing-ui@4.0.0(vue@3.5.47(typescript@5.9.3)):
+  vue-amazing-ui@4.1.0(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@ant-design/colors': 8.0.1
       '@ctrl/tinycolor': 4.3.2
-      '@vueuse/core': 14.4.0(vue@3.5.47(typescript@5.9.3))
       csstype: 3.2.4
       date-fns: 4.4.0
       seemly: 0.3.10

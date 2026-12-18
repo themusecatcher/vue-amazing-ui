@@ -143,7 +143,7 @@
     "vitepress": "^1.6.4",
     "vitest": "4.1.12",
     "vue": "^3.5.47",
-    "vue-amazing-ui": "4.0.0",
+    "vue-amazing-ui": "4.1.0",
     "vue-router": "^4.6.4",
     "vue-tsc": "3.4.2"
   },
