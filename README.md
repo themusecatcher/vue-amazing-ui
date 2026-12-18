@@ -23,11 +23,11 @@
 
 - Currently, it includes `73` basic UI components and `17` utility functions, with continuous exploration and updates ongoing...
 - Theme Customizable, all you need is to provide a theme color, then all the stuffs will be done by me.
-- Supports light and dark themes; switch them manually, or let them follow the system theme automatically.
+- Supports light and dark themes; switch them manually, or let them follow the system theme automatically. All components are adapted.
 - By the way, they are all tree-shakable.
 - All the stuff in Vue Amazing UI is written in TypeScript. It can work with your typescript project seamlessly.
 - All components are single file components (`SFC`), so the source code can be used directly.
-- SSR-ready.
+- SSR-ready
 - Ready to use out of the box, no fuss.
 
 ## Installation
@@ -76,7 +76,7 @@ app.use(VaButton).use(VaTag)
 app.mount('#app')
 ```
 
-> `app.use(VaButton)` registers the global name `VaButton` (templates write `<va-button>`) and `app.use(VaTag)` registers `VaTag`; the export names remain `Button` / `Tag`, and the old names `Button` / `Tag` are no longer registered.
+> `app.use(Button)` and `app.use(VaButton)` both register the global name `VaButton`; templates can use **PascalCase** `<VaButton>` or **kebab-case** `<va-button>`. The export names remain `Button` / `Tag`; the import alias only affects the local binding name.
 
 **Local Registration**
 
@@ -95,13 +95,13 @@ import 'vue-amazing-ui/es/tag/style'
 </template>
 ```
 
-> Local registration resolves by export name: you can alias the import binding (e.g. `Button as VaButton` then `<va-button>`), and importing `Button` without an alias still allows `<Button>` in the template — the library only removes the global registration names and old resolver keys.
+> The binding name is the template tag name: importing `Button` directly allows `<Button>`; aliasing `Button as VaButton` allows **PascalCase** `<VaButton>` or **kebab-case** `<va-button>`.
 >
-> The style entry also supports the more explicit file form `import 'vue-amazing-ui/es/button/style/index.js'`.
+> Each component ships one style entry containing the global style baseline, its own styles and its dependency components' styles — no manual listing needed. The style entry also supports the more explicit file form `import 'vue-amazing-ui/es/button/style/index.js'`.
 
 **Automatic On-Demand Import (Strongly Recommended)**
 
-Use the [`unplugin-vue-components`](https://github.com/unplugin/unplugin-vue-components) plugin to automatically import components on demand. The plugin will automatically parse the components used in the template and import the components and styles.
+Use the [`unplugin-vue-components`](https://github.com/unplugin/unplugin-vue-components) plugin to automatically load components on demand: the plugin parses the components used in templates and imports both components and styles.
 
 ```sh
 pnpm add unplugin-vue-components -D
@@ -138,7 +138,7 @@ export default defineConfig({
 })
 ```
 
-Then, you can directly use all components from `vue-amazing-ui` in your code.
+Then, you can directly use all components from `vue-amazing-ui` in templates without manual `import` — the plugin automatically resolves and imports the components and their styles:
 
 ```vue
 <template>
@@ -147,9 +147,9 @@ Then, you can directly use all components from `vue-amazing-ui` in your code.
 </template>
 ```
 
-> The `resolver` only recognizes `Va`-prefixed component tags by default (`<va-button>`); an unprefixed `<Button>` tag is not resolved and Vue reports `Failed to resolve component: Button`.
->
-> Use the `prefix` option to customize the tag prefix for automatic on-demand import (PascalCase, e.g. `prefix: 'My'` allows `<MyButton>` / `<my-button>` while still importing the short export name `Button`); an empty string or other falsy value falls back to `'Va'`. This option only affects automatic on-demand import: global registration still only registers `VaXxx`, export names are unchanged, `GlobalComponents` type declarations do not include custom-prefixed tags, and the CSS prefix remains `va-`.
+- The `resolver` only recognizes `Va`-prefixed component tags by default (`<VaButton>` / `<va-button>`); an unprefixed `<Button>` tag is not resolved and Vue reports `Failed to resolve component: Button`.
+- `prefix` customizes the tag prefix for automatic on-demand import (PascalCase, e.g. `prefix: 'My'` allows `<MyButton>` / `<my-button>` while still importing the short export name `Button`); an empty string or other falsy value falls back to `'Va'`.
+- `prefix` only affects automatic on-demand import: global registration still only registers `VaXxx`, export names are unchanged, `GlobalComponents` type declarations do not include custom-prefixed tags, and the CSS prefix remains `va-`.
 
 ## Use Types
 
@@ -196,8 +196,16 @@ import {
 
 _Modern browsers only (`Chrome` / `Edge` / `Safari` / `Firefox`). `Opera Mini`, `KaiOS` and `IE` are not supported — the first two cannot run `Vue 3`._
 
+| Browser | Minimum version |
+| :-- | :-- |
+| `Chrome` / `Edge` | `≥ 105` |
+| `Safari` / `iOS Safari` | `≥ 15.4` |
+| `Firefox` | `≥ 121` |
+| `Firefox ESR` | `≥ 128` |
+| `Opera Mini` / `KaiOS 2.x` / `IE` | Not supported |
+
 - Requires `Vue >= 3.4`.
-- Exact minimum versions are listed in [Browser Support](https://themusecatcher.github.io/vue-amazing-ui/guide/getting-started.html).
+- See [Browser Support](https://themusecatcher.github.io/vue-amazing-ui/guide/getting-started.html) for full details.
 - A few visual enhancements rely on newer `CSS` features and degrade to an equivalent base layout on older engines, with functionality and accessibility unaffected.
 
 ## Project

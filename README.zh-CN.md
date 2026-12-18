@@ -23,7 +23,7 @@
 
 - 目前共包含 `73` 个基础 `UI` 组件以及 `17` 个工具函数，并且持续探索更新中...
 - 主题可调，你只需提供一个主题色，剩下的都交给我
-- 支持明暗双主题，可手动切换，也可跟随系统主题自动切换
+- 支持明暗双主题，可手动切换，也可跟随系统主题自动切换，全部组件均已适配
 - 顺便一提，它们全都可以 `tree shaking`
 - `Vue Amazing UI` 全量使用 `TypeScript` 编写，和你的 `TypeScript` 项目无缝衔接
 - 全部组件均为单文件组件 `SFC`，可直接使用源码
@@ -76,7 +76,7 @@ app.use(VaButton).use(VaTag)
 app.mount('#app')
 ```
 
-> `app.use(VaButton)` 注册的全局名为 `VaButton`（模板写 `<va-button>`），`app.use(VaTag)` 注册 `VaTag`；组件导出名仍是 `Button` / `Tag`，不再注册旧名 `Button` / `Tag`。
+> `app.use(Button)` 或 `app.use(VaButton)` 注册出的全局名统一为 `VaButton`，模板可写 **PascalCase** `<VaButton>` 或 **kebab-case** `<va-button>`；组件导出名仍是 `Button` / `Tag`，导入别名只影响本地绑定名。
 
 **局部注册组件**
 
@@ -95,13 +95,13 @@ import 'vue-amazing-ui/es/tag/style'
 </template>
 ```
 
-> 局部注册按导出名解析：导入绑定名可自行指定（如 `Button as VaButton` 后模板写 `<va-button>`），不改别名直接以导出名 `Button` 作为模板标签同样有效；库仅移除全局注册名与 `resolver` 旧入口。
+> 绑定名即模板标签名：直接导入 `Button` 写 `<Button>`；起别名 `Button as VaButton` 后写 **PascalCase**`<VaButton>` 或 **kebab-case** `<va-button>`。
 >
-> 样式入口也支持（更显式的）文件写法 `import 'vue-amazing-ui/es/button/style/index.js'`。
+> 每个组件一个样式入口，已内含全局样式基座 + 组件自身样式 + 其依赖组件样式，无需手动列举；样式入口也支持（更显式的）文件写法 `import 'vue-amazing-ui/es/button/style/index.js'`。
 
 **自动按需引入（强烈推荐）**
 
-使用 [`unplugin-vue-components`](https://github.com/unplugin/unplugin-vue-components) 插件来按需自动加载组件，插件会自动解析模板中的使用到的组件，并导入组件和样式
+使用 [`unplugin-vue-components`](https://github.com/unplugin/unplugin-vue-components) 插件按需自动加载组件：插件会自动解析模板中用到的组件，并导入组件与样式。
 
 ```sh
 pnpm add unplugin-vue-components -D
@@ -138,7 +138,7 @@ export default defineConfig({
 })
 ```
 
-然后，你可以在代码中直接使用 `vue-amazing-ui` 的所有组件
+然后，你可以在模板中直接使用 `vue-amazing-ui` 的所有组件，无需手动 `import` 引入，插件会自动解析并导入对应组件与样式：
 
 ```vue
 <template>
@@ -147,9 +147,9 @@ export default defineConfig({
 </template>
 ```
 
-> 自动按需引入的 `resolver` 默认只识别 `Va` 前缀的组件名（`<va-button>`）；未带前缀的 `Button` 标签不会被解析，Vue 会报 `Failed to resolve component: Button`。
->
-> 可通过 `prefix` 选项自定义自动按需引入的标签前缀（按 PascalCase 传入，如 `prefix: 'My'` 后可写 `<MyButton>` / `<my-button>`，插件仍会按短导出名 `Button` 生成局部导入）；空串等假值回退默认 `'Va'`。该选项只影响自动按需引入：全局注册仍只注册 `VaXxx`，导出名不变，`GlobalComponents` 静态类型声明不包含自定义前缀标签，CSS 前缀仍固定为 `va-`。
+- 默认只识别 `Va` 前缀的组件名（`<VaButton>` / `<va-button>`）；未带前缀的 `<Button>` 不会被解析，`Vue` 会报 `Failed to resolve component: Button`。
+- `prefix` 可自定义自动按需引入的标签前缀（按 **PascalCase** 传入，如 `'My'` 后可写 `<MyButton>` / `<my-button>`，插件仍按短导出名 `Button` 生成局部导入）；空串等假值回退 `'Va'`。
+- `prefix` 仅作用于自动按需引入：全局注册仍只注册 `VaXxx`，导出名不变，`GlobalComponents` 类型声明不包含自定义前缀标签，`CSS` 前缀仍固定为 `va-`。
 
 ## 使用类型
 
@@ -196,8 +196,16 @@ import {
 
 _仅支持现代浏览器（`Chrome` / `Edge` / `Safari` / `Firefox`）。不支持 `Opera Mini` / `KaiOS` / `IE` —— 前两者无法运行 `Vue 3`。_
 
+| 浏览器 | 支持版本 |
+| :-- | :-- |
+| `Chrome` / `Edge` | `≥ 105` |
+| `Safari` / `iOS Safari` | `≥ 15.4` |
+| `Firefox` | `≥ 121` |
+| `Firefox ESR` | `≥ 128` |
+| `Opera Mini` / `KaiOS 2.x` / `IE` | 不支持 |
+
 - 组件库要求 `Vue ≥ 3.4`
-- 具体最低版本见文档的[「浏览器支持」](https://themusecatcher.github.io/vue-amazing-ui/guide/getting-started.html)
+- 完整说明见文档的[「浏览器支持」](https://themusecatcher.github.io/vue-amazing-ui/guide/getting-started.html)
 - 少数视觉增强依赖较新的 `CSS` 特性，更低的引擎上会退化为等价的基础布局，功能与可访问性不受影响
 
 ## 项目
@@ -298,7 +306,7 @@ pnpm docs:dev
 | useEventListener | 在调用时添加事件监听器，随组件卸载或 `effectScope` 停止自动移除 | (target: HTMLElement &#124; Window &#124; Document, event: string, callback: Function) => void |
 | useMutationObserver | 使用 `MutationObserver` 观察 `DOM` 元素的变化 | (target: Ref &#124; Ref[] &#124; HTMLElement &#124; HTMLElement[], callback: MutationCallback, options: object = {}) => { start: \() => void, stop: \() => void } |
 | useScroll | 实时监测滚动位置、方向与边界状态 | (target?: MaybeRefOrGetter\<HTMLElement &#124; Window &#124; Document &#124; null>, options?: UseScrollOptions) => { x: Ref\<number>, y: Ref\<number>, maxX: Ref\<number>, maxY: Ref\<number>, isScrolling: Ref\<boolean>, direction: Ref\<'left' &#124; 'right' &#124; 'top' &#124; 'bottom' &#124; null>, atLeft: Ref\<boolean>, atRight: Ref\<boolean>, atTop: Ref\<boolean>, atBottom: Ref\<boolean>, refresh: \() => void, start: \() => void, stop: \() => void } |
-| useFps | 实时监测浏览器刷新率FPS | () => { fps: Ref\<number> } |
+| useFps | 实时监测浏览器刷新率 `FPS` 的组合式函数 | () => { fps: Ref\<number> } |
 | useMediaQuery | 使用媒体查询来判断当前环境是否符合指定的媒体查询条件 | (mediaQuery: string) => { match: Ref\<boolean> } |
 | useResizeObserver | 使用 `ResizeObserver` 观察 `DOM` 元素尺寸变化 | (target: Ref &#124; Ref[] &#124; HTMLElement &#124; HTMLElement[], callback: ResizeObserverCallback, options: object = {}) => { start: \() => void, stop: \() => void } |
 | useSlotsExist | 监听给定名称或名称数组的插槽是否存在，支持监听单个插槽或一组插槽的存在 | <T extends string &#124; string[] = 'default'>(slotsName: T) => T extends string ? ComputedRef\<boolean> : Reactive\<Record\<string, boolean>> |
