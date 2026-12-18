@@ -90,4 +90,22 @@ describe('Modal 属性透传', () => {
     expect(wrap?.getAttribute('style')).toContain('color: red')
     wrapper.unmount()
   })
+
+  it('显式 wrapClass / wrapStyle 应用到最外层容器 .va-modal-wrap', async () => {
+    const wrapper = mount(Modal, {
+      props: {
+        open: true,
+        title: '标题',
+        wrapClass: 'my-wrap',
+        wrapStyle: { padding: '8px', '--va-modal-bg-color': '#f6ffed' }
+      },
+      attachTo: document.body
+    })
+    await wrapper.vm.$nextTick()
+    const wrap = document.body.querySelector<HTMLElement>('.va-modal-wrap')
+    expect(wrap?.classList.contains('my-wrap')).toBe(true)
+    expect(wrap?.style.padding).toBe('8px')
+    expect(wrap?.style.getPropertyValue('--va-modal-bg-color')).toBe('#f6ffed')
+    wrapper.unmount()
+  })
 })

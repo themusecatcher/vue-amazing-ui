@@ -215,7 +215,7 @@ function formatRenderSeconds(seconds: number | null): string {
 }
 /** 未渲染时置灰，已渲染时高亮，直观区分懒渲染与预渲染 */
 function renderValueStyle(seconds: number | null): CSSProperties {
-  return { fontSize: '20px', color: seconds === null ? 'rgba(0, 0, 0, 0.45)' : '#1677ff' }
+  return { fontSize: '20px', color: seconds === null ? 'var(--va-text-color-3)' : '#1677ff' }
 }
 const lazyRender = computed(() => ({
   text: formatRenderSeconds(renderSeconds.lazy),
@@ -366,6 +366,34 @@ function onContainerStyle(): void {
     content: 'containerStyle 优先级更高，将 width: 520 与默认顶距分别覆盖为 560px 宽、180px 顶距。',
     width: 520,
     containerStyle: { width: '560px', top: '180px' },
+    onOk: () => message.success('点击了「确定」')
+  })
+}
+function onWrapClass(): void {
+  dialog.open({
+    title: '自定义外层容器类名（wrapClass）',
+    content: 'wrapClass 挂到最外层容器 .va-dialog-wrap，类内声明的主题变量由卡片与按钮继承生效。',
+    wrapClass: 'custom-dialog-wrap',
+    onOk: () => message.success('点击了「确定」')
+  })
+}
+function onWrapStyle(): void {
+  dialog.open({
+    title: '自定义外层容器样式（wrapStyle）',
+    content:
+      'wrapStyle 作用于最外层容器 .va-dialog-wrap：可直接写外层样式，也可声明主题变量供卡片与按钮继承（可覆盖 Provider 转发到浮层的变量）。',
+    wrapStyle: {
+      '--va-primary-color': '#722ed1',
+      '--va-primary-color-hover': '#9254de',
+      '--va-primary-color-active': '#531dab',
+      '--va-bg-elevated-color': '#f9f0ff',
+      '--va-bg-container-color': '#ffffff',
+      '--va-text-color-1': '#1f1f1f',
+      '--va-text-color-2': '#595959',
+      '--va-text-color-3': '#595959',
+      '--va-border-color': '#d3adf7',
+      '--va-fill-color-2': 'rgba(0, 0, 0, 0.06)'
+    },
     onOk: () => message.success('点击了「确定」')
   })
 }
@@ -702,7 +730,7 @@ function onToDialog(): void {
 const changeText = computed(() => lastChange.value ?? '尚未触发 change')
 const changeStyle = computed<CSSProperties>(() => ({
   fontSize: '20px',
-  color: lastChange.value === null ? 'rgba(0, 0, 0, 0.45)' : '#1677ff'
+  color: lastChange.value === null ? 'var(--va-text-color-3)' : '#1677ff'
 }))
 // Statistic 默认 24px 字号在卡片内偏大，统一收窄
 const statisticValueStyle: CSSProperties = { fontSize: '20px' }
@@ -932,9 +960,12 @@ const layerZIndexOpen = ref(false)
     </va-dialog>
     <h2 class="mt30 mb10">自定义样式</h2>
     <p class="mb10">
-      Dialog 由 遮罩 → 定位层 → 卡片层 叠加而成：<code>maskStyle</code> 作用于遮罩； <code>containerClass</code> /
-      <code>containerStyle</code> 作用于定位层（宽 / 顶距 / 层级）； <code>bodyClass</code> /
-      <code>bodyStyle</code> 作用于卡片外观；<code>titleStyle</code> / <code>contentStyle</code> 作用于标题与正文。
+      Dialog 由 外层容器 → 遮罩 → 定位层 → 卡片层 叠加而成：<code>wrapClass</code> /
+      <code>wrapStyle</code> 作用于最外层容器（可声明 CSS 变量供内部主题变量继承）；<code>maskStyle</code> 作用于遮罩；
+      <code>containerClass</code> / <code>containerStyle</code> 作用于定位层（宽 / 顶距 / 层级）；
+      <code>bodyClass</code> / <code>bodyStyle</code> 作用于卡片外观；<code>titleStyle</code> /
+      <code>contentStyle</code>
+      作用于标题与正文。
     </p>
     <va-space>
       <va-button type="primary" @click="onCustomClass">自定义卡片类名</va-button>
@@ -942,6 +973,8 @@ const layerZIndexOpen = ref(false)
       <va-button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</va-button>
       <va-button type="primary" @click="onContainerClass">自定义定位层类名</va-button>
       <va-button type="primary" @click="onContainerStyle">自定义定位层样式</va-button>
+      <va-button type="primary" @click="onWrapClass">自定义外层类名</va-button>
+      <va-button type="primary" @click="onWrapStyle">自定义外层样式</va-button>
     </va-space>
     <h2 class="mt30 mb10">自定义遮罩和聚焦</h2>
     <p class="mb10">
@@ -1121,7 +1154,7 @@ const layerZIndexOpen = ref(false)
 }
 .demo-group-desc {
   margin: 0 0 16px;
-  color: rgba(0, 0, 0, 0.65);
+  color: var(--va-text-color-2);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1131,7 +1164,7 @@ const layerZIndexOpen = ref(false)
 }
 .demo-variant-desc {
   margin: 0 0 12px;
-  color: rgba(0, 0, 0, 0.65);
+  color: var(--va-text-color-2);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1141,7 +1174,7 @@ const layerZIndexOpen = ref(false)
   max-width: 800px;
   height: 320px;
   margin-bottom: 10px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--va-border-color);
   border-radius: 8px;
 }
 </style>
@@ -1149,8 +1182,8 @@ const layerZIndexOpen = ref(false)
 /* 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式 */
 /* bodyClass 演示：类名挂在卡片层 .va-dialog-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层 */
 .custom-dialog-body {
-  background: linear-gradient(135deg, #fff7e6 0%, #ffd591 100%) !important;
-  border: 2px solid #ff6900 !important;
+  background: linear-gradient(135deg, var(--va-warning-bg-color) 0%, var(--va-warning-border-color) 100%) !important;
+  border: 2px solid var(--va-warning-color) !important;
   border-radius: 16px !important;
   box-shadow: 0 6px 24px rgba(255, 105, 0, 0.18) !important;
 }
@@ -1159,5 +1192,18 @@ const layerZIndexOpen = ref(false)
 .custom-dialog-container {
   top: 200px !important;
   width: 560px !important;
+}
+/* wrapClass 演示：类名挂在最外层容器 .va-dialog-wrap 上，类内声明的主题变量由卡片与按钮继承生效 */
+.custom-dialog-wrap {
+  --va-bg-elevated-color: #f6ffed;
+  --va-bg-container-color: #ffffff;
+  --va-text-color-1: #1f1f1f;
+  --va-text-color-2: #595959;
+  --va-text-color-3: #595959;
+  --va-border-color: #b7eb8f;
+  --va-fill-color-2: rgba(0, 0, 0, 0.06);
+  --va-primary-color: #237804;
+  --va-primary-color-hover: #389e0d;
+  --va-primary-color-active: #135200;
 }
 </style>

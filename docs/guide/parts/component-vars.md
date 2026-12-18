@@ -12,6 +12,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 ### 成组覆盖
 
+<br/>
+
 同一个视觉元素的状态是**成组**的：只改常态会出现「悬停跳回默认色」，只改底色会出现
 「文字不可读」。请整组覆盖，或改用 `ConfigProvider.seed` 让系统派生整套状态。
 
@@ -47,6 +49,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 #### 按钮 Button
 
+<br/>
+
 `color` 属性会在这一个实例上内联写入 `--va-button-primary-color` 等令牌（实例级覆盖，优先级最高），因此传了 `color` 时下面这些令牌对该实例不生效。下拉按钮 `DropdownButton` 的共享分割线也跟随 `--va-button-primary-color-hover` / `--va-button-danger-color-hover`。
 
 其中 `--va-button-primary-color` / `--va-button-primary-color-hover` / `--va-button-primary-color-active` / `--va-button-solid-text-color` 会跟随 `ConfigProvider` 的 `theme.components.Button.primaryColor` 自动派生；其余令牌需要用 `CSS` 直接覆盖。
@@ -74,6 +78,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 | `--va-button-danger-color-active` | 危险按钮底色（按下）；默认跟随常态色 | `var(--va-button-danger-color, var(--va-error-color))` |
 
 #### 滑动输入条 Slider
+
+<br/>
 
 其中 `--va-slider-track-color` / `--va-slider-track-color-hover` / `--va-slider-handle-shadow-color` / `--va-slider-handle-shadow-color-hover-focus` / `--va-slider-dot-color-active` 会跟随 `ConfigProvider` 的 `theme.components.Slider.primaryColor` 自动派生；其余令牌需要用 `CSS` 直接覆盖。
 
@@ -116,6 +122,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 #### 导航菜单 Menu
 
+<br/>
+
 下表的「浅色 / 深色」指 `theme` 属性（独立皮肤），**与 `data-va-mode` 暗色模式无关**：浅色皮肤的容器令牌跟随全局令牌派生（暗色模式下自动取暗色值），深色皮肤的三只表面令牌（根列表 / 浮层面板 / 内联子菜单）取**品牌色暗底** `--va-bg-brand-dark-color` / `--va-bg-brand-dark-deep-color`（主色色相与饱和度、亮度压到 `8%` / `4.5%`，两个模式同值），因此换主题色时深色皮肤同步换色相；是否启用这套皮肤只由 `theme` 属性决定。三只主色桥令牌由 `theme.components.Menu.primaryColor` 派生；`--va-menu-item-selected-*` 的默认值通过它们间接跟随组件主色，直接覆盖选中态令牌仍然优先。组件级 `primaryColor` 同样驱动深色皮肤的三只表面令牌（按该主色重新派生暗底，优先级高于 `seed`）；直接覆盖令牌依然优先级最高。
 
 其中 `--va-menu-primary-color` / `--va-menu-primary-palette` / `--va-menu-primary-text-color` 会跟随 `ConfigProvider` 的 `theme.components.Menu.primaryColor` 自动派生；其余令牌需要用 `CSS` 直接覆盖。
@@ -145,6 +153,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 #### 文字滚动 TextScroll
 
+<br/>
+
 **容器**
 
 | 名称 | 说明 | 默认值 |
@@ -154,6 +164,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 #### 滚动条 Scrollbar
 
+<br/>
+
 **滚动条滑块**
 
 | 名称 | 说明 | 默认值 |
@@ -162,6 +174,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 | `--va-scrollbar-color-hover` | 滚动条滑块底色（悬停） | `var(--va-text-color-3)` |
 
 #### 表格 Table
+
+<br/>
 
 **容器**
 
@@ -189,6 +203,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 #### 卡片 Card
 
+<br/>
+
 **容器**
 
 | 名称 | 说明 | 默认值 |
@@ -203,6 +219,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 #### 警告提示 Alert
 
+<br/>
+
 **容器**
 
 | 名称 | 说明 | 默认值 |
@@ -216,6 +234,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 | `--va-alert-border-color` | 默认态提示框边框（语义态用 --va-{success,warning,error,info}-border-color 控制） | `var(--va-border-color)` |
 
 #### 输入框 Input
+
+<br/>
 
 **容器**
 
@@ -238,6 +258,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 #### 文本域 Textarea
 
+<br/>
+
 **容器**
 
 | 名称 | 说明 | 默认值 |
@@ -259,6 +281,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 #### 模态框 Modal
 
+<br/>
+
 **容器**
 
 | 名称 | 说明 | 默认值 |
@@ -273,6 +297,8 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 | `--va-modal-text-color` | 弹窗正文颜色 | `var(--va-text-color-1)` |
 
 #### 抽屉 Drawer
+
+<br/>
 
 **容器**
 
@@ -291,13 +317,13 @@ _本节由 `tsx scripts/gen-component-vars-doc.ts` 从 `components/theme/compone
 
 - **Teleport 浮层只转发 Provider 写出的令牌**：有生效 `seed` 时 `42` 个 `--va-*` 会随浮层根节点下发
   （只配置 `theme.components` 时只转发组件令牌，避免覆盖宿主用纯 `CSS` 写在 `:root` 上的主题），
-  但你在祖先上手写的 **全局变量（`--va-*` 单变量覆盖）与组件令牌**属于 `CSS` 继承，不会随 `Teleport` 带到 `body` 下的浮层根节点。受影响场景：
+  但你在祖先上手写的 **全局变量（`--va-*` 单变量覆盖）与组件令牌**都依赖 `CSS` 继承，不会随 `Teleport` 带到 `body` 下的浮层根节点。受影响场景：
   - `Modal` / `Drawer` 的公开令牌（`--va-modal-*`、`--va-drawer-*`）；
   - `Menu` 的弹出型子菜单（`mode="horizontal"`、`inlineCollapsed` 收起态）里的 `--va-menu-popup-background`、`--va-menu-item-selected-*` 等；
   - `Popconfirm` 内按钮的 `--va-button-*`，以及放入浮层的其它组件令牌（如 `--va-scrollbar-*` / `--va-table-*`）；
-  - 写在 Provider 作用域祖先上的 `--va-*` 单变量覆盖。
+  - 在 Provider 作用域内的普通 DOM 祖先上通过 `style` / 类覆盖的 `--va-*` 单变量。
 
-  需要时请改用 `ConfigProvider.theme`（`seed` / `mode` / `components`），或把覆盖写在 `<html>` / `body` / 浮层承载层（如 Modal 的 `wrapStyle` / `wrapClass` 或对应组件的 class / style API）上。`Menu` 的 `inline` 模式、`Scrollbar` 的非浮层用法不受影响。
+  需要时请改用 `ConfigProvider.theme`（`seed` / `mode` / `components`），或把覆盖写在 `<html>` / `body` / 浮层承载层上：组件令牌可写在 `wrapClass` / `wrapStyle`（或对应组件的 class / style API）上；覆盖 Provider 已内联下发的变量时请用 `wrapStyle` 或对应组件的 `style`（内联样式优先于普通类规则）。`Menu` 的 `inline` 模式、`Scrollbar` 的非浮层用法不受影响。
 - **`--va-menu-background` 只改根列表背景**：弹出面板底色由 `--va-menu-popup-background` 控制、内联子菜单底色由 `--va-menu-inline-submenu-background` 控制，需分别覆盖。
 - **`disabled` 态不受组件令牌影响**：禁用态统一走中性令牌，这是刻意设计。
 - **`Button` 的 `danger` 默认为单档**：常态 / 悬停 / 按下三态默认同色（历史视觉档位缺失）；

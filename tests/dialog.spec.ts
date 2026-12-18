@@ -374,20 +374,24 @@ describe('Dialog', () => {
     wrapper.unmount()
   })
 
-  it('maskClass / containerClass / wrapClass 应用到对应节点', async () => {
+  it('maskClass / containerClass / wrapClass / wrapStyle 应用到对应节点', async () => {
     const wrapper = mount(Dialog, {
       props: {
         open: true,
         title: '标题',
         maskClass: 'my-mask',
         containerClass: 'my-container',
-        wrapClass: 'my-wrap'
+        wrapClass: 'my-wrap',
+        wrapStyle: { padding: '8px', '--va-dialog-bg-color': '#f6ffed' }
       }
     })
     await wrapper.vm.$nextTick()
     expect(document.body.querySelector('.va-dialog-mask')?.classList.contains('my-mask')).toBe(true)
     expect(document.body.querySelector('.va-dialog-container')?.classList.contains('my-container')).toBe(true)
-    expect(document.body.querySelector('.va-dialog-wrap')?.classList.contains('my-wrap')).toBe(true)
+    const wrap = document.body.querySelector<HTMLElement>('.va-dialog-wrap')
+    expect(wrap?.classList.contains('my-wrap')).toBe(true)
+    expect(wrap?.style.padding).toBe('8px')
+    expect(wrap?.style.getPropertyValue('--va-dialog-bg-color')).toBe('#f6ffed')
     wrapper.unmount()
   })
 

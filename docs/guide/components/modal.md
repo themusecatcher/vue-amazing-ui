@@ -213,7 +213,7 @@ function formatRenderSeconds(seconds: number | null): string {
 }
 // 未渲染时置灰，已渲染时高亮，直观区分懒渲染与预渲染
 function renderValueStyle(seconds: number | null): CSSProperties {
-  return { fontSize: '20px', color: seconds === null ? 'rgba(0, 0, 0, 0.45)' : '#1677ff' }
+  return { fontSize: '20px', color: seconds === null ? 'var(--va-text-color-3)' : '#1677ff' }
 }
 const lazyRender = computed(() => ({
   text: formatRenderSeconds(renderSeconds.lazy),
@@ -435,6 +435,27 @@ function onContainerStyle() {
     content: 'containerStyle 优先级更高，将 width: 420 与默认顶距分别覆盖为 480px 宽、180px 顶距。',
     width: 420,
     containerStyle: { width: '480px', top: '180px' }
+  })
+}
+function onWrapClass() {
+  modal.confirm({
+    title: '自定义外层容器类名（wrapClass）',
+    content: 'wrapClass 挂到最外层容器 .va-modal-wrap，类内声明的主题变量由卡片、标题、正文与按钮继承生效。',
+    wrapClass: 'custom-modal-wrap'
+  })
+}
+function onWrapStyle() {
+  modal.confirm({
+    title: '自定义外层容器样式（wrapStyle）',
+    content: 'wrapStyle 作用于最外层容器 .va-modal-wrap：可直接写外层样式，也可声明主题变量供卡片、标题、正文与按钮继承（可覆盖 Provider 转发到浮层的变量）。',
+    wrapStyle: {
+      '--va-primary-color': '#722ed1',
+      '--va-primary-color-hover': '#9254de',
+      '--va-primary-color-active': '#531dab',
+      '--va-modal-bg-color': '#f9f0ff',
+      '--va-modal-title-color': '#531dab',
+      '--va-modal-text-color': '#1f1f1f'
+    }
   })
 }
 // 自定义按钮
@@ -1199,7 +1220,7 @@ _命令式弹窗默认 `destroyOnClose: true`，关闭即销毁；声明式弹�
 }
 .vp-doc .demo-group-desc {
   margin: 0 0 16px;
-  color: rgba(0, 0, 0, 0.65);
+  color: var(--va-text-color-2);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1209,7 +1230,7 @@ _命令式弹窗默认 `destroyOnClose: true`，关闭即销毁；声明式弹�
 }
 .vp-doc .demo-variant-desc {
   margin: 0 0 12px;
-  color: rgba(0, 0, 0, 0.65);
+  color: var(--va-text-color-2);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1285,7 +1306,7 @@ function formatRenderSeconds(seconds: number | null): string {
 }
 // 未渲染时置灰，已渲染时高亮，直观区分懒渲染与预渲染
 function renderValueStyle(seconds: number | null): CSSProperties {
-  return { fontSize: '20px', color: seconds === null ? 'rgba(0, 0, 0, 0.45)' : '#1677ff' }
+  return { fontSize: '20px', color: seconds === null ? 'var(--va-text-color-3)' : '#1677ff' }
 }
 const lazyRender = computed(() => ({
   text: formatRenderSeconds(renderSeconds.lazy),
@@ -1444,7 +1465,7 @@ function onAfterCloseModal() {
 }
 .demo-group-desc {
   margin: 0 0 16px;
-  color: rgba(0, 0, 0, 0.65);
+  color: var(--va-text-color-2);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1454,7 +1475,7 @@ function onAfterCloseModal() {
 }
 .demo-variant-desc {
   margin: 0 0 12px;
-  color: rgba(0, 0, 0, 0.65);
+  color: var(--va-text-color-2);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1650,6 +1671,8 @@ const renderFnIconOpen = ref(false)
 | 内容 | `.va-modal-content` | 正文区 | `contentClass` / `contentStyle` |
 
 > 组件上的 `class` / `style` 透传到最外层容器 `.va-modal-wrap`（等价于 `wrapClass` / `wrapStyle`）；其余各层请使用上表对应的 `XxxClass` / `XxxStyle`。
+>
+> 外层容器也是 Teleport 浮层的主题变量承接层：可在 `wrapStyle` 或 `wrapClass` 中声明 CSS 变量供内部继承；覆盖 Provider 已内联转发的主题变量时需使用 `wrapStyle`（普通类规则无法压过内联变量）。
 
 <va-space>
   <va-button type="primary" @click="onCustomClass">自定义卡片类名</va-button>
@@ -1657,14 +1680,16 @@ const renderFnIconOpen = ref(false)
   <va-button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</va-button>
   <va-button type="primary" @click="onContainerClass">自定义定位层类名</va-button>
   <va-button type="primary" @click="onContainerStyle">自定义定位层样式</va-button>
+  <va-button type="primary" @click="onWrapClass">自定义外层类名</va-button>
+  <va-button type="primary" @click="onWrapStyle">自定义外层样式</va-button>
 </va-space>
 
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
 // bodyClass 演示：类名挂在卡片层 .va-modal-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层
 .custom-modal-body {
-  background: linear-gradient(135deg, #fff7e6 0%, #ffd591 100%) !important;
-  border: 2px solid #ff6900 !important;
+  background: linear-gradient(135deg, var(--va-warning-bg-color) 0%, var(--va-warning-border-color) 100%) !important;
+  border: 2px solid var(--va-warning-color) !important;
   border-radius: 16px !important;
   box-shadow: 0 6px 24px rgba(255, 105, 0, 0.18) !important;
 }
@@ -1673,6 +1698,15 @@ const renderFnIconOpen = ref(false)
 .custom-modal-container {
   top: 200px !important;
   width: 480px !important;
+}
+// wrapClass 演示：类名挂在最外层容器 .va-modal-wrap 上，类内声明的主题变量由卡片、标题、正文与按钮继承生效
+.custom-modal-wrap {
+  --va-modal-bg-color: #f6ffed;
+  --va-modal-title-color: #135200;
+  --va-modal-text-color: #1f1f1f;
+  --va-primary-color: #237804;
+  --va-primary-color-hover: #389e0d;
+  --va-primary-color-active: #135200;
 }
 </style>
 
@@ -1732,6 +1766,27 @@ function onContainerStyle() {
     containerStyle: { width: '480px', top: '180px' }
   })
 }
+function onWrapClass() {
+  modal.confirm({
+    title: '自定义外层容器类名（wrapClass）',
+    content: 'wrapClass 挂到最外层容器 .va-modal-wrap，类内声明的主题变量由卡片、标题、正文与按钮继承生效。',
+    wrapClass: 'custom-modal-wrap'
+  })
+}
+function onWrapStyle() {
+  modal.confirm({
+    title: '自定义外层容器样式（wrapStyle）',
+    content: 'wrapStyle 作用于最外层容器 .va-modal-wrap：可直接写外层样式，也可声明主题变量供卡片、标题、正文与按钮继承（可覆盖 Provider 转发到浮层的变量）。',
+    wrapStyle: {
+      '--va-primary-color': '#722ed1',
+      '--va-primary-color-hover': '#9254de',
+      '--va-primary-color-active': '#531dab',
+      '--va-modal-bg-color': '#f9f0ff',
+      '--va-modal-title-color': '#531dab',
+      '--va-modal-text-color': '#1f1f1f'
+    }
+  })
+}
 </script>
 <template>
   <va-space>
@@ -1740,14 +1795,16 @@ function onContainerStyle() {
     <va-button type="primary" @click="onTitleContentStyle">自定义标题与内容样式</va-button>
     <va-button type="primary" @click="onContainerClass">自定义定位层类名</va-button>
     <va-button type="primary" @click="onContainerStyle">自定义定位层样式</va-button>
+    <va-button type="primary" @click="onWrapClass">自定义外层类名</va-button>
+    <va-button type="primary" @click="onWrapStyle">自定义外层样式</va-button>
   </va-space>
 </template>
 <style lang="less">
 // 弹窗通过 Teleport 挂载到 body 下，scoped 样式无法命中，需使用全局样式
 // bodyClass 演示：类名挂在卡片层 .va-modal-body-wrap 上，让默认白底卡片变为橙色渐变 + 描边，一眼可辨命中层
 .custom-modal-body {
-  background: linear-gradient(135deg, #fff7e6 0%, #ffd591 100%) !important;
-  border: 2px solid #ff6900 !important;
+  background: linear-gradient(135deg, var(--va-warning-bg-color) 0%, var(--va-warning-border-color) 100%) !important;
+  border: 2px solid var(--va-warning-color) !important;
   border-radius: 16px !important;
   box-shadow: 0 6px 24px rgba(255, 105, 0, 0.18) !important;
 }
@@ -1756,6 +1813,15 @@ function onContainerStyle() {
 .custom-modal-container {
   top: 200px !important;
   width: 480px !important;
+}
+// wrapClass 演示：类名挂在最外层容器 .va-modal-wrap 上，类内声明的主题变量由卡片、标题、正文与按钮继承生效
+.custom-modal-wrap {
+  --va-modal-bg-color: #f6ffed;
+  --va-modal-title-color: #135200;
+  --va-modal-text-color: #1f1f1f;
+  --va-primary-color: #237804;
+  --va-primary-color-hover: #389e0d;
+  --va-primary-color-active: #135200;
 }
 </style>
 ```
@@ -2668,7 +2734,7 @@ const VNodeRenderer = defineComponent({
   max-width: 800px;
   height: 320px;
   margin-bottom: 10px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--va-border-color);
   border-radius: 8px;
 }
 </style>
@@ -2706,7 +2772,7 @@ function onToModal() {
   max-width: 800px;
   height: 320px;
   margin-bottom: 10px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--va-border-color);
   border-radius: 8px;
 }
 </style>

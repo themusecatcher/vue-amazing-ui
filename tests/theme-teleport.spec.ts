@@ -4,6 +4,7 @@ import { mount } from '@vue/test-utils'
 import ConfigProvider from 'components/config-provider/ConfigProvider.vue'
 import Popup from 'components/popup/Popup.vue'
 import Modal from 'components/modal/Modal.vue'
+import Dialog from 'components/dialog/Dialog.vue'
 import { themeTeleportKey } from 'components/config-provider/context'
 import { derive, MODE_ATTRIBUTE } from 'components/theme'
 
@@ -189,5 +190,36 @@ describe('Teleport 浮层的主题转发', () => {
     expect(modalWrap.getAttribute(MODE_ATTRIBUTE)).toBe('dark')
     expect(modalWrap.style.getPropertyValue('--va-primary-color')).toBe(darkRed())
     wrapper.unmount()
+  })
+
+  it('Modal / Dialog 的 wrapStyle 可覆盖转发到外层容器的主题变量', async () => {
+    const modalWrapper = mount(ConfigProvider, {
+      props: { abstract: false, theme: { seed: { primary: RED }, mode: 'dark' } },
+      slots: {
+        default: () =>
+          h(Modal, { open: true, wrapStyle: { '--va-primary-color': GREEN } }, { default: () => 'content' })
+      }
+    })
+    await nextTick()
+    await nextTick()
+    const modalWrap = document.body.querySelector('.va-modal-wrap') as HTMLElement
+    expect(modalWrap).toBeTruthy()
+    expect(modalWrap.style.getPropertyValue('--va-primary-color')).toBe(GREEN)
+    modalWrapper.unmount()
+    document.body.innerHTML = ''
+
+    const dialogWrapper = mount(ConfigProvider, {
+      props: { abstract: false, theme: { seed: { primary: RED }, mode: 'dark' } },
+      slots: {
+        default: () =>
+          h(Dialog, { open: true, wrapStyle: { '--va-primary-color': GREEN } }, { default: () => 'content' })
+      }
+    })
+    await nextTick()
+    await nextTick()
+    const dialogWrap = document.body.querySelector('.va-dialog-wrap') as HTMLElement
+    expect(dialogWrap).toBeTruthy()
+    expect(dialogWrap.style.getPropertyValue('--va-primary-color')).toBe(GREEN)
+    dialogWrapper.unmount()
   })
 })
