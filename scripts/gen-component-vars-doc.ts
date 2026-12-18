@@ -116,7 +116,7 @@ export function render(): string {
       const label = GROUP_LABELS[group] ?? group
       return [`**${label}**`, '', renderTable(rows)].join('\n')
     })
-    const parts = [`#### ${component.title}`]
+    const parts = [`#### ${component.title}`, '<br/>']
     const note = COMPONENT_NOTES[component.dir]
     if (note) {
       parts.push(note)
@@ -148,6 +148,8 @@ export function render(): string {
 :::
 
 ### 成组覆盖
+
+<br/>
 
 同一个视觉元素的状态是**成组**的：只改常态会出现「悬停跳回默认色」，只改底色会出现
 「文字不可读」。请整组覆盖，或改用 \`ConfigProvider.seed\` 让系统派生整套状态。
