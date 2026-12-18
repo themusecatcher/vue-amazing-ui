@@ -16,10 +16,12 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 
 ## 4.1.0 <span class="changelog-date">2026-12-18</span>
 
+- 调整 [事件监听 useEventListener](/utils/functions/use-event-listener.html)、[刷新率 useFps](/utils/functions/use-fps.html)、[媒体查询 useMediaQuery](/utils/functions/use-media-query.html)、[DOM监听 useMutationObserver](/utils/functions/use-mutation-observer.html)、[监听DOM尺寸 useResizeObserver](/utils/functions/use-resize-observer.html)、[滚动监测 useScroll](/utils/functions/use-scroll.html)、[滚动感知 useScrollParent](/utils/functions/use-scroll-parent.html) 改为调用时生效、随组件卸载或 `effectScope` 停止自动清理；须在组件 `setup` 或 `effectScope` 内调用，否则开发期告警且不生效
 - 新增 [过渡 transition](/utils/functions/transition.html) 工具与 `EASING_PRESETS` 缓动预设，导出 `TransitionOptions`、`EasingDefinition`、`EasingPreset`、`EasingFunction`、`CubicBezierPoints`、`InterpolationFunction` 类型，移除第三方依赖
-- 事件监听、观察器、滚动与媒体查询等组合式函数改为在调用时注册副作用并随 `effectScope` 销毁清理；须在组件 `setup` 或 `effectScope` 内调用，否则开发期告警并跳过注册
 - 修复 [滚动感知 useScrollParent](/utils/functions/use-scroll-parent.html) 在 `contentRef` 更换或置空后仍监听旧元素的问题
-- 修复浮层在容器宽度过渡、响应式重排等布局变化后位置不跟随的问题
+- 修复浮层在容器宽度过渡、响应式重排等布局变化后位置不跟随的问题（[文字提示 Tooltip](/guide/components/tooltip.html)、[下拉菜单 Dropdown](/guide/components/dropdown.html)、[选择器 Select](/guide/components/select.html)、[日期选择器 DatePicker](/guide/components/date-picker.html) 等）
+- 修复 [轮播图 Carousel](/guide/components/carousel.html) 与 [数值动画 NumberAnimation](/guide/components/number-animation.html) 在自定义缓动函数出错时动画卡住的问题
+- 修复 [模态框 Modal](/guide/components/modal.html) 与 [对话框 Dialog](/guide/components/dialog.html) 的 `wrapStyle` 无法覆盖 [全局化配置 ConfigProvider](/guide/components/config-provider.html) 转发主题变量的问题：`wrapStyle` 声明的主题变量现优先生效，`wrapClass` 的普通类规则无法压过内联变量，覆盖时请改用 `wrapStyle`
 - 更新使用者文档、贡献者文档、演示与 `README`
 - 组件库及文档代码优化
 

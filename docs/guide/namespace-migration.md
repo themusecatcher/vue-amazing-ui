@@ -52,7 +52,7 @@ $ bun add vue-amazing-ui@4
 
 _全局注册名统一为 `Va` + 组件名（`Button` → `VaButton` / `<va-button>`），导出名与类型名不变；局部导入保留旧标签时不受影响，模板改为新标签时需同步调整导入别名。_
 
-**全局注册**：`app.use(Button)` 注册出的全局名变为 `VaButton`，模板中的全局标签需改为新名（PascalCase / kebab-case 均可）：
+**全局注册**：`app.use(Button)` 注册出的全局名变为 `VaButton`，模板中的全局标签需改为新名（**PascalCase** / **kebab-case** 均可）：
 
 ```vue
 <!-- 旧 -->
@@ -131,9 +131,9 @@ const GlobalButton = resolveComponent('VaButton')
 const vnode = h(Button, { type: 'primary' }, () => '保存')
 ```
 
-**批量替换标签**：在编辑器中全局替换模板里的旧组件标签（如 `<Button>` → `<va-button>` 或 `<VaButton>`），开始、闭合、自闭合标签及 PascalCase / kebab-case 写法均适用；`<component :is="...">` 动态标签与 `<script>` / `h()` 中的组件值引用不参与。
+**批量替换标签**：在编辑器中全局替换模板里的旧组件标签（如 `<Button>` → `<va-button>` 或 `<VaButton>`），开始、闭合、自闭合标签及 **PascalCase** / **kebab-case** 写法均适用；`<component :is="...">` 动态标签与 `<script>` / `h()` 中的组件值引用不参与。
 
-- 与原生 HTML 同名的 9 个 kebab 标签（`button` / `dialog` / `input` / `menu` / `progress` / `select` / `table` / `textarea` / `video`）不是组件标签，替换时跳过。
+- 与原生 `HTML` 同名的 `9` 个 `kebab` 标签（`button` / `dialog` / `input` / `menu` / `progress` / `select` / `table` / `textarea` / `video`）不是组件标签，替换时跳过。
 - `QRCode` 全局同时注册 `VaQRCode` 与别名 `VaQrCode`（`<va-qr-code>` 解析为后者），`<VaQRCode>`、`<VaQrCode>` 与 `<va-qr-code>` 均可使用。
 - 替换后检查构建与运行时控制台，不应再出现 `Failed to resolve component: <旧名>` 警告。
 

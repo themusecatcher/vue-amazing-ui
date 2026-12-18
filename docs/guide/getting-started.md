@@ -45,8 +45,6 @@ app.use(VueAmazingUI)
 app.mount('#app')
 ```
 
-> 全局注册的组件名统一使用 `Va` 前缀（如 `VaButton`），模板支持 **kebab-case**（`<va-button>`）与 **PascalCase**（`<VaButton>`）两种写法；局部注册与自动按需引入的写法见[按需引入](./import-on-demand.md)。
-
 > **按需引入（推荐）**
 
 _只有导入的组件才会被打包；每个组件一个样式入口，已内含组件库全局样式基座 + 组件自身样式 + 其依赖组件样式_
@@ -57,9 +55,15 @@ import 'vue-amazing-ui/es/button/style'
 import 'vue-amazing-ui/es/tag/style'
 ```
 
-- 全局注册：在 `main.ts` 中 `import { Button as VaButton } from 'vue-amazing-ui'` 后 `app.use(VaButton)`，注册出的全局名为 `VaButton`（`app.use(Button)` 同样注册为 `VaButton`），模板可写 `<VaButton>` 或 kebab-case `<va-button>`；组件导出名仍是 `Button`，导入别名只影响本地绑定名；
-- 局部注册：在 `SFC` 中导入的绑定名即模板标签名，如 `import { Button } from 'vue-amazing-ui'` 后直接写 `<Button>`；起别名 `Button as VaButton` 后则写 `<VaButton>` 或 `<va-button>`，无需依赖全局注册名；
-- **更推荐的**是[自动按需引入](./import-on-demand.md#自动按需引入-强烈推荐)：`unplugin-vue-components` 自动解析模板中用到的组件并连同样式导入，无需手写 `import`；默认识别 `Va` 前缀标签（`<va-button>`），还可通过 `resolver` 的 `prefix` 选项自定义。
+模板标签与命名写法：
+
+| 用法 | 导入 / 注册 | 模板标签 |
+| :-- | :-- | :-- |
+| 全局注册 | `app.use(Button)` 或 `app.use(Button as VaButton)` | 全局名固定为 `VaButton`：**PascalCase**（大驼峰）`<VaButton>` 或 **kebab-case** `<va-button>` |
+| 局部注册 | `import { Button }`，绑定名即标签名 | 直接写 `<Button>`；起别名 `Button as VaButton` 后写 `<VaButton>` 或 `<va-button>` |
+| [自动按需引入](./import-on-demand.md#自动按需引入-强烈推荐) <va-tag color="success" size="small">更推荐</va-tag> | `VueAmazingUIResolver()` 自动解析并连同样式导入 | 默认只识别 `Va` 前缀：`<VaButton>` / `<va-button>` |
+
+导入别名只影响本地绑定名，组件导出名始终是 `Button`；`prefix` 等完整配置见[按需引入](./import-on-demand.md)。
 
 ## 使用类型
 
