@@ -132,7 +132,7 @@ The project configures three Git hooks via [husky](https://github.com/typicode/h
 | :-- | :-- | :-- |
 | `pre-commit` | before `git commit` | `lint-staged`: run Prettier formatting on staged files, plus ESLint auto-fix for TS / Vue files |
 | `commit-msg` | after the commit message is entered | `commitlint`: validate the commit message format |
-| `pre-push` | before `git push` | `type-check`: run a full `vue-tsc` type check |
+| `pre-push` | before `git push` | `check`: run the same aggregate checks as CI (ESLint / Prettier / type check / static guards / unit tests) |
 
 ### Common Check Commands
 

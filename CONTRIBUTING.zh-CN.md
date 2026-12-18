@@ -132,7 +132,7 @@ chore: 补齐 type-check 门禁并强化发布流程
 | :-- | :-- | :-- |
 | `pre-commit` | `git commit` 前 | `lint-staged`：对暂存文件执行 Prettier 格式化；其中 TS / Vue 文件额外执行 ESLint 自动修复 |
 | `commit-msg` | 输入提交信息后 | `commitlint`：校验提交信息格式 |
-| `pre-push` | `git push` 前 | `type-check`：执行 `vue-tsc` 全量类型检查 |
+| `pre-push` | `git push` 前 | `check`：执行与 CI `check` job 同口径的聚合检查（ESLint / Prettier / 类型检查 / 静态守护 / 单测） |
 
 ### 常用检查命令
 

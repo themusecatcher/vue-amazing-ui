@@ -1,3 +1,3 @@
-# 在 git push 前触发，运行类型检查，确保推送到远程的代码类型正确
-# type-check 约 9s，放在 push 前而非 commit 前，避免拖慢碎片化提交
-pnpm type-check
+# 在 git push 前触发，运行与 CI check job 同口径的聚合检查（lint / 格式 / 类型 / 静态守护 / 单测）
+# check 本机约 55s，放在 push 前而非 commit 前，避免拖慢碎片化提交；构建产物校验留给 CI 与发版流程
+pnpm check

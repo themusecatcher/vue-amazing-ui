@@ -128,7 +128,7 @@
 
 `publish.sh` 跑的是 `check` → `build` → `verify:artifacts` → `guard`，与 CI 的 `check` / `verify` 同口径（守卫在推送前多跑一次，见上文说明）。
 
-git hook 只覆盖静态检查，不碰本目录脚本：`pre-commit` → `lint-staged`（`*.ts` / `*.js` 均 prettier + eslint）、`commit-msg` → `commitlint`、`pre-push` → `type-check`（源码与 `scripts/` 走 `vue-tsc --build`，`tests/` 走 `tsconfig.test.json`）。
+git hook 与 CI `check` job 同口径（不构建产物）：`pre-commit` → `lint-staged`（`*.ts` / `*.js` 均 prettier + eslint）、`commit-msg` → `commitlint`、`pre-push` → `check`（含 lint / 格式 / 类型 / 静态守护 / 单测）。
 
 ## 新增脚本的约定
 

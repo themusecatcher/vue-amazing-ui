@@ -124,7 +124,7 @@ pnpm guard             # 产物守卫：毫秒级存在性校验（样式入口 
 > CI 已启用：`.github/workflows/verify.yml` 在 PR 与 `main` 上**并行**跑两个 job —— `check`（`pnpm check`）与 `verify`（`pnpm verify` + `pnpm docs:build`，含完整构建）；
 > `docs:build` 必须晚于 `build`：docs 站的组件库来源是 `dist/` 产物（`docs/.vitepress/config.ts` 的 resolveId 钩子把 `'vue-amazing-ui'` 指向 `../../dist/index.js`），并非 npm 上的同名包；它同时兜住 `docs/**/*.md`（VitePress 的 md-as-SFC）的模板 / 标签结构错误 —— 这批 md 不可纳入 Prettier（会破坏构建，详见 `.github/workflows/verify.yml` 文件头说明）。
 > 安装按 lock 文件对齐（`pnpm install --frozen-lockfile`），Node 24，并统一锁定时区为 `Asia/Shanghai`（runner 默认 UTC，本仓库时间敏感用例会漂）。
-> 提交钩子**保持现状**：`pnpm verify` 含完整构建（约 30–60s），不适合放进 `.husky/pre-commit` / `pre-push`。
+> 提交钩子：`pre-push` 运行 `pnpm check`（与 CI `check` job 同口径，含单测，本机约 55s）；`pnpm verify` 含完整构建与产物校验，不适合放进 `.husky/pre-commit` / `pre-push`，留给 CI 与发版流程。
 
 > 启动类命令（`pnpm dev` / `pnpm docs:dev`）见 [CONTRIBUTING.zh-CN.md](../CONTRIBUTING.zh-CN.md) 的环境准备章节。
 
