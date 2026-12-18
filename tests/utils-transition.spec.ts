@@ -407,6 +407,13 @@ describe('transition', () => {
     await expect(
       transition(nonNumberSource, [0, '1'], [100, 200], { duration: 100, easing: 'linear' })
     ).rejects.toThrow(TypeError)
+    // 稀疏数组的空洞同样视为非数字，避免 map 跳过空洞后写入稀疏数组
+    const sparseValues: number[] = [0]
+    sparseValues.length = 2
+    const sparseSource = ref<unknown[]>([])
+    await expect(
+      transition(sparseSource, sparseValues, [100, 200], { duration: 100, easing: 'linear' })
+    ).rejects.toThrow(TypeError)
     expect(frames).toHaveLength(0)
   })
 
@@ -437,6 +444,25 @@ describe('transition', () => {
     now = 1050
     flushFrame()
     await expect(progressPromise).rejects.toThrow('progress boom')
+    expect(frames).toHaveLength(0)
+  })
+
+  it('abort 判定抛错时取消待执行帧并 reject', async () => {
+    mockRaf()
+    const source = ref(0)
+    let shouldThrow = false
+    const promise = transition(source, 0, 100, {
+      duration: 100,
+      easing: 'linear',
+      abort: () => {
+        if (shouldThrow) throw new Error('abort boom')
+      }
+    })
+    now = 1050
+    shouldThrow = true
+    const assertion = expect(promise).rejects.toThrow('abort boom')
+    flushFrame()
+    await assertion
     expect(frames).toHaveLength(0)
   })
 

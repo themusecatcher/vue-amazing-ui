@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onScopeDispose, watch } from 'vue'
 import type { CSSProperties } from 'vue'
-import { formatNumber, transition } from 'components/utils'
+import { formatNumber, log, transition } from 'components/utils'
 import type { LiteralUnion } from 'components/utils/type'
 import type {
   CubicBezierPoints,
@@ -56,21 +56,33 @@ function animate(from: number = props.from, to: number = props.to) {
   const controller = new AbortController()
   activeController = controller
   const { duration, easing } = props
+  const finish = () => {
+    activeController = null
+    displayedValue.value = to
+    animating = false
+    emits('finished')
+  }
   transition(displayedValue, from, to, {
     duration,
     // 预设名 / 贝塞尔 / 函数统一交给 transition 解析；非法预设名退化为线性
     easing: easing as EasingDefinition,
     signal: controller.signal
-  }).then(() => {
-    // 已被新一次播放 / 卸载中止（signal 会立即 resolve，需由 controller 身份判当前性）
-    if (controller !== activeController) {
-      return
+  }).then(
+    () => {
+      // 已被新一次播放 / 卸载中止（signal 会立即 resolve，需由 controller 身份判当前性）
+      if (controller !== activeController) {
+        return
+      }
+      finish()
+    },
+    (error) => {
+      if (controller !== activeController) {
+        return
+      }
+      log('error', 'NumberAnimation', '缓动函数执行出错，已直接落位到目标值', error)
+      finish()
     }
-    activeController = null
-    displayedValue.value = to
-    animating = false
-    emits('finished')
-  })
+  )
 }
 function play() {
   if (animating) {

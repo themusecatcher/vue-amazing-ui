@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import type { CSSProperties, VNode } from 'vue'
-import { useEventListener, useResizeObserver, useMediaQuery, useSlotsExist, transition } from 'components/utils'
+import { log, useEventListener, useResizeObserver, useMediaQuery, useSlotsExist, transition } from 'components/utils'
 import type { LiteralUnion } from 'components/utils/type'
 import type {
   CubicBezierPoints,
@@ -561,13 +561,23 @@ function slideTo(target: number, changed = true): void {
     // 预设名 / 贝塞尔 / 函数统一交给 transition 解析；非法预设名退化为线性
     easing: props.slideFunction as EasingDefinition,
     signal: controller.signal
-  }).then(() => {
-    // 已被新滑动 / 拖拽 / 卸载中止（signal 会立即 resolve，需由 controller 身份判当前性）
-    if (controller !== activeSlideController) return
-    activeSlideController = null
-    targetPosition.value = undefined
-    settleSwitch(changed)
-  })
+  }).then(
+    () => {
+      // 已被新滑动 / 拖拽 / 卸载中止（signal 会立即 resolve，需由 controller 身份判当前性）
+      if (controller !== activeSlideController) return
+      activeSlideController = null
+      targetPosition.value = undefined
+      settleSwitch(changed)
+    },
+    (error) => {
+      if (controller !== activeSlideController) return
+      activeSlideController = null
+      log('error', 'Carousel', '滑动缓动函数执行出错，已直接落位到目标位置', error)
+      offset.value = target
+      targetPosition.value = undefined
+      settleSwitch(changed)
+    }
+  )
 }
 /** 中止在飞的滑动动画（不写入终值） */
 function abortSlide(): void {

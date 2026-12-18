@@ -295,6 +295,22 @@ describe('Carousel 滑动动画', () => {
     varWrapper.unmount()
   })
 
+  it('slideFunction 抛错时记录错误、落位目标并补抛 afterChange', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const wrapper = await mountCarousel({
+      slideFunction: () => {
+        throw new Error('slide easing boom')
+      }
+    })
+    inst(wrapper).next()
+    await waitFor(() => wrapper.emitted('afterChange') !== undefined)
+    expect(slideOffset(slideEl(wrapper))).toBe(-UNIT)
+    expect(wrapper.emitted('afterChange')).toEqual([[2]])
+    expect(consoleError).toHaveBeenCalled()
+    wrapper.unmount()
+    consoleError.mockRestore()
+  })
+
   it('未处于滑动中时，页面隐藏不会改动位移', async () => {
     const wrapper = await mountCarousel()
     inst(wrapper).next()

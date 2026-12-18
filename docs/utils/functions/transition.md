@@ -192,11 +192,12 @@ function validateDefaultValues<T>(from: T, to: T): void {
     if (from.length !== to.length) {
       throw new TypeError(`Array length mismatch in transition: ${from.length} and ${to.length}.`)
     }
-    const hasNonNumber = from.some((item, index) => typeof item !== 'number' || typeof to[index] !== 'number')
-    if (hasNonNumber) {
-      throw new TypeError(
-        'Default interpolation only supports numbers and arrays of numbers, specify an interpolation function.'
-      )
+    for (let index = 0; index < from.length; index += 1) {
+      if (typeof from[index] !== 'number' || typeof to[index] !== 'number') {
+        throw new TypeError(
+          'Default interpolation only supports numbers and arrays of numbers, specify an interpolation function.'
+        )
+      }
     }
     return
   }
@@ -243,8 +244,8 @@ function resolveDefaultValue<T>(value: T): T {
  *
  * 调用时同步写入起始值并触发初始进度回调，随后检查 `abort` / `signal`；此后每帧写入前再检查，
  * 触发中止时立即 resolve 且不再写后续帧与目标值（`signal` 会同时取消待执行帧）。
- * 默认插值仅支持数字与等长数字数组，不匹配时以 `TypeError` reject；逐帧插值、缓动或进度回调抛错时
- * 同样取消待执行帧并以原错误 reject。
+ * 默认插值仅支持数字与等长数字数组，不匹配时以 `TypeError` reject；`abort` 判定、逐帧插值、缓动或
+ * 进度回调抛错时同样取消待执行帧并以原错误 reject。
  * 时长 <= 0 / 非有限值或 SSR / 无 requestAnimationFrame 环境直接落位，避免除零产生 NaN 或 Promise 挂起。
  *
  * @param source - 待驱动的响应式值
@@ -313,7 +314,7 @@ export function transition<T>(
       try {
         validateDefaultValues(startValue, targetValue)
       } catch (error) {
-        reject(error)
+        fail(error)
         return
       }
     }
@@ -324,8 +325,13 @@ export function transition<T>(
       fail(error)
       return
     }
-    if (isAborted()) {
-      settle()
+    try {
+      if (isAborted()) {
+        settle()
+        return
+      }
+    } catch (error) {
+      fail(error)
       return
     }
     // 时长为 0 / 负值 / 非有限值，或 SSR / 无 requestAnimationFrame 环境：直接精确落位
@@ -345,11 +351,11 @@ export function transition<T>(
     const tick = (): void => {
       rafId = null
       if (settled) return
-      if (isAborted()) {
-        handleAbort()
-        return
-      }
       try {
+        if (isAborted()) {
+          handleAbort()
+          return
+        }
         const now = Date.now()
         if (now >= endAt) {
           finish()
@@ -1274,7 +1280,7 @@ function resetParams() {
 
 | 类型 | 说明 |
 | :-- | :-- |
-| Promise&lt;void&gt; | 过渡自然结束（到达时长、中止或兜底落位）时 `resolve`；默认插值入参不匹配、插值 / 缓动 / 进度回调抛错时以对应错误 `reject` |
+| Promise&lt;void&gt; | 过渡自然结束（到达时长、中止或兜底落位）时 `resolve`；默认插值入参不匹配、`abort` / 插值 / 缓动 / 进度回调抛错时以对应错误 `reject` |
 
 ## 注意事项
 
@@ -1283,7 +1289,7 @@ function resetParams() {
 - `easing` 不接受 `getter`（函数形态与缓动函数冲突），需要响应式请用 `Ref`
 - `abort` 为拉取式判定，调用时与每帧检查到返回真值时 `resolve` 且不写终值；`signal` 触发时会立即取消待执行帧并 `resolve`
 - `duration <= 0` / 非有限值、`SSR` / 无 `requestAnimationFrame` 环境直接精确落位到目标值，`Promise` 不会挂起
-- 默认插值仅支持数字与等长数字数组（数组元素可为 `Ref` / `getter`）：其他类型、数组长度不一致或数组元素非数字时 Promise 以 `TypeError` reject，此类场景须传入 `interpolation`；使用自定义 `interpolation` 时终值写入解包后的 `to`（不额外解包数组内 `Ref`）
-- 逐帧插值、缓动函数或 `onProgress` 抛错时取消待执行帧并以原错误 reject，Promise 不会一直挂起
+- 默认插值仅支持数字与等长数字数组（数组元素可为 `Ref` / `getter`）：其他类型、数组长度不一致或数组元素非数字时 Promise 以 `TypeError` reject，此类场景须传入 `interpolation`；使用自定义 `interpolation` 时仅对 `from` / `to` 顶层做一次 `toValue` 解包，数组元素中的 `Ref` / `getter` 不会解包
+- `abort` 判定、逐帧插值、缓动函数或 `onProgress` 抛错时取消待执行帧并以原错误 reject，Promise 不会一直挂起
 - 本函数不依赖组件 `setup` / `effectScope`，可在任意上下文独立调用；组件卸载时若需中止在飞过渡，请传入 `AbortSignal` 或 `abort` 判定
 - `transition`、`EASING_PRESETS` 与类型 `TransitionOptions` / `EasingDefinition` / `EasingPreset` / `EasingFunction` / `CubicBezierPoints` / `InterpolationFunction` 均从 `vue-amazing-ui` 主入口具名导出

@@ -176,11 +176,12 @@ function validateDefaultValues<T>(from: T, to: T): void {
     if (from.length !== to.length) {
       throw new TypeError(`Array length mismatch in transition: ${from.length} and ${to.length}.`)
     }
-    const hasNonNumber = from.some((item, index) => typeof item !== 'number' || typeof to[index] !== 'number')
-    if (hasNonNumber) {
-      throw new TypeError(
-        'Default interpolation only supports numbers and arrays of numbers, specify an interpolation function.'
-      )
+    for (let index = 0; index < from.length; index += 1) {
+      if (typeof from[index] !== 'number' || typeof to[index] !== 'number') {
+        throw new TypeError(
+          'Default interpolation only supports numbers and arrays of numbers, specify an interpolation function.'
+        )
+      }
     }
     return
   }
@@ -227,8 +228,8 @@ function resolveDefaultValue<T>(value: T): T {
  *
  * 调用时同步写入起始值并触发初始进度回调，随后检查 `abort` / `signal`；此后每帧写入前再检查，
  * 触发中止时立即 resolve 且不再写后续帧与目标值（`signal` 会同时取消待执行帧）。
- * 默认插值仅支持数字与等长数字数组，不匹配时以 `TypeError` reject；逐帧插值、缓动或进度回调抛错时
- * 同样取消待执行帧并以原错误 reject。
+ * 默认插值仅支持数字与等长数字数组，不匹配时以 `TypeError` reject；`abort` 判定、逐帧插值、缓动或
+ * 进度回调抛错时同样取消待执行帧并以原错误 reject。
  * 时长 <= 0 / 非有限值或 SSR / 无 requestAnimationFrame 环境直接落位，避免除零产生 NaN 或 Promise 挂起。
  *
  * @param source - 待驱动的响应式值
@@ -297,7 +298,7 @@ export function transition<T>(
       try {
         validateDefaultValues(startValue, targetValue)
       } catch (error) {
-        reject(error)
+        fail(error)
         return
       }
     }
@@ -308,8 +309,13 @@ export function transition<T>(
       fail(error)
       return
     }
-    if (isAborted()) {
-      settle()
+    try {
+      if (isAborted()) {
+        settle()
+        return
+      }
+    } catch (error) {
+      fail(error)
       return
     }
     // 时长为 0 / 负值 / 非有限值，或 SSR / 无 requestAnimationFrame 环境：直接精确落位
@@ -329,11 +335,11 @@ export function transition<T>(
     const tick = (): void => {
       rafId = null
       if (settled) return
-      if (isAborted()) {
-        handleAbort()
-        return
-      }
       try {
+        if (isAborted()) {
+          handleAbort()
+          return
+        }
         const now = Date.now()
         if (now >= endAt) {
           finish()

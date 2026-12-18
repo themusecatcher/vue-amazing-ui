@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import NumberAnimation from 'components/number-animation/NumberAnimation.vue'
@@ -93,6 +93,26 @@ describe('NumberAnimation 播放控制与事件', () => {
     expect(wrapper.emitted('started')).toBeUndefined()
     expect(wrapper.emitted('finished')).toBeUndefined()
     wrapper.unmount()
+  })
+
+  it('缓动函数抛错时记录错误并直接落位目标值、派发 finished', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const wrapper = mount(NumberAnimation, {
+      props: {
+        from: 0,
+        to: 100,
+        duration: 100,
+        easing: () => {
+          throw new Error('easing boom')
+        }
+      }
+    })
+    await waitFor(() => wrapper.emitted('finished') !== undefined)
+    await nextTick()
+    expect(wrapper.text()).toBe('100')
+    expect(consoleError).toHaveBeenCalled()
+    wrapper.unmount()
+    consoleError.mockRestore()
   })
 
   it('播放中变更 from 不打断动画，动画仍落在 to', async () => {

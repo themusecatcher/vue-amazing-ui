@@ -2130,7 +2130,7 @@ watch(
 
 <br/>
 
-缓动预设名源自组件库导出的 `EASING_PRESETS`，用于 `slideFunction`；`CubicBezierPoints`（`[x1, y1, x2, y2]`）与 `EasingFunction`（`(t: number) => number`）类型同样由 `vue-amazing-ui` 导出
+缓动预设名源自组件库导出的 `EASING_PRESETS`，用于 `slideFunction`；预设解析与逐帧过渡由公开导出的 [过渡 transition](/utils/functions/transition.html) 工具函数完成，`CubicBezierPoints`（`[x1, y1, x2, y2]`）与 `EasingFunction`（`(t: number) => number`）类型同样由 `vue-amazing-ui` 导出
 
 | 名称 | 值 |
 | :-- | :-- |
