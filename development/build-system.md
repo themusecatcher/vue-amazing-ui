@@ -42,9 +42,9 @@
 - `externalDependencies`：库模式外部化依赖（vue / date-fns / swiper 等），不打进产物。注意 swiper 只外部化子路径 `swiper/modules` / `swiper/vue`——源码仅从这两个子路径 import（另有 type-only 的 `swiper/types` 与 CSS 的 `swiper/css*`，样式由 `vendor-styles` 单独复制），**主包 swiper 不会进入产物**，由消费方按 `dependencies` 解析子路径。
 - `externalGlobals`：IIFE / UMD 构建的外部依赖全局变量名。
 - `generateCssDtsPlugin`：`dir=dist` 时生成 `dist/css.d.ts`，供 `package.json` 的 `exports['./css'].types` 指向，解决 `import 'vue-amazing-ui/css'` 的 TS 报错。
-- `stylePostBuildPlugin` 在 `closeBundle` 内**顺序**执行三步后处理（`dir=dist` 时整体跳过），共同确立「样式与 JS 分离」下的产物契约：
-  `copyVendorStyles()`（复制第三方样式到 `vendor-styles/`）→ `mergeComponentStyles()`（合并同一 SFC 的编号 CSS，一个组件一个 CSS）→ `generateStyleEntries()`（生成样式入口 `es|lib/<dir>/style/index.{js,cjs}`，**按产物目录聚合**：同目录的多个组件合并为同一个入口，如库内共用的 `picker/`，见 [project-structure.md](project-structure.md)）。
-  **顺序不可调换**：生成器需要读到合并后的终态 CSS 与已复制的 vendor 样式。三步合并为单个插件而非三个插件，是因为 Rollup 的 `closeBundle` 是 parallel hook，多插件之间的执行顺序不保证。
+- `stylePostBuildPlugin` 在 `closeBundle` 内**顺序**执行两步后处理（`dir=dist` 时整体跳过），共同确立「样式与 JS 分离」下的产物契约：
+  `copyVendorStyles()`（复制第三方样式到 `vendor-styles/`）→ `generateStyleEntries()`（生成样式入口 `es|lib/<dir>/style/index.{js,cjs}`，**按产物目录聚合**：同目录的多个组件合并为同一个入口，如库内共用的 `picker/`，见 [project-structure.md](project-structure.md)；同时断言每个组件目录下同名前缀 CSS 恰好 1 份）。
+  **顺序不可调换**：生成器需要读到已复制的 vendor 样式。两步合并为单个插件而非两个插件，是因为 Rollup 的 `closeBundle` 是 parallel hook，多插件之间的执行顺序不保证。
 
 以下两项有「不能凭直觉改」的原因，调整前需先确认：
 
@@ -141,6 +141,6 @@ pnpm guard             # 产物守卫：毫秒级存在性校验（样式入口 
   - 组件行为：`carousel-drag.spec.ts`、`carousel-slide.spec.ts`、`carousel-state.spec.ts`、`cascader.spec.ts`、`descriptions.spec.ts`、`dialog.spec.ts`、`drawer.spec.ts`、`modal.spec.ts`、`modal-icon.spec.ts`、`number-animation.spec.ts`、`popover.spec.ts`、`select-*.spec.ts`（搜索 / 多选 / 子组件 / 分组 / 标签值 / 虚拟滚动 / 键盘 / 浮层）、`option-click-selection.spec.ts`、`field-names.spec.ts`、`blur-suppression.spec.ts`、`tooltip.spec.ts`、`watermark.spec.ts`
   - 工具函数 / Hooks：`floating-position.spec.ts`、`hooks-scope-lifecycle.spec.ts`、`lock-scroll.spec.ts`、`scroll-parent.spec.ts`、`use-scroll.spec.ts`、`use-slots-exist.spec.ts`、`utils-transition.spec.ts`
   - 资源清理：`raf-cleanup.spec.ts`、`timer-cleanup.spec.ts`
-  - 构建产物：`resolver.spec.ts`（样式入口路径）、`generate-style-entries.spec.ts`（入口内容与断言）、`merge-component-styles.spec.ts`（编号 CSS 合并）
+  - 构建产物：`resolver.spec.ts`（样式入口路径）、`generate-style-entries.spec.ts`（入口内容与断言）
 
 > 单个组件的用例较多时，按关注点拆为多个文件（如 `Carousel` 拆为 drag / slide / state 三篇），命名沿用 `<主题>-<关注点>.spec.ts`。

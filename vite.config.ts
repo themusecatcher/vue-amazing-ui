@@ -17,8 +17,6 @@ import { AntDesignVueResolver, NaiveUiResolver } from 'unplugin-vue-components/r
 import minimist from 'minimist'
 // 第三方样式依赖清单（单一数据源，与 resolver.ts 共享）
 import { vendorStyles } from './components/utils/vendor-styles'
-// 构建后处理：合并「同一 SFC 多个 <style> 块」产出的编号 CSS，见该文件头部说明
-import { mergeComponentStyles } from './build/merge-component-styles'
 // 构建后处理：为每个组件生成样式入口 es|lib/<dir>/style/index.{js,cjs}，见该文件头部说明
 import { generateStyleEntries } from './build/generate-style-entries'
 // 构建期生成主题默认变量表（components/style/generated/theme.css），供 global.less 内联
@@ -115,11 +113,10 @@ function copyVendorStyles(): void {
     }
   })
 }
-// 按需产物（es/lib）的样式后处理，三步有先后依赖，故合并进同一个 closeBundle 内顺序调用：
+// 按需产物（es/lib）的样式后处理，两步有先后依赖，故合并进同一个 closeBundle 内顺序调用：
 //   ① copyVendorStyles —— 复制第三方 CSS 到 vendor-styles 固定目录（生成样式入口的存在性断言依赖它）
-//   ② mergeComponentStyles —— 合并同一 SFC 多个 <style> 块产出的编号 CSS（Xxx2.css 等），确立「一个组件一个 CSS」
-//   ③ generateStyleEntries —— 生成每组件样式入口，依赖前两步的终态产物
-// 合并为单插件而非三个插件，是因为 Rollup 的 closeBundle 是 parallel hook，多个插件间的顺序不保证；
+//   ② generateStyleEntries —— 生成每组件样式入口，依赖上一步的终态产物
+// 合并为单插件而非两个插件，是因为 Rollup 的 closeBundle 是 parallel hook，多个插件间的顺序不保证；
 // 显式顺序调用让依赖关系自文档化，且不会因未来某步改成异步而错序。dist 是单文件全量构建，无需处理
 function stylePostBuildPlugin(): Plugin {
   return {
@@ -128,7 +125,6 @@ function stylePostBuildPlugin(): Plugin {
     closeBundle() {
       if (dir === 'dist') return
       copyVendorStyles()
-      mergeComponentStyles({ rootDir })
       generateStyleEntries({ rootDir })
     }
   }

@@ -12,10 +12,10 @@ import { vendorStylesByComponent } from 'components/utils/vendor-styles'
  *
  * 背景：产物 JS 不 import 任何 CSS，组件样式由消费方 resolver 的 sideEffects 决定。生成器把
  * 「组件 → 样式依赖」固化成 `es|lib/<dir>/style/index.{js,cjs}` 入口后，resolver 只需返回单条路径，
- * 且任何「表写错 / CSS 缺失 / 编号残留」都在**库构建期**报错，而不是消费方运行时静默缺样式。
+ * 且任何「表写错 / CSS 缺失 / 多个 <style> 块」都在**库构建期**报错，而不是消费方运行时静默缺样式。
  *
  * fixture 直接按生产表（style-deps.ts + vendor-styles.ts）铺出完整产物文件树，
- * 保证断言对象与真实构建一致；「缺失 / 编号残留」两类负面用例通过删除或追加文件构造。
+ * 保证断言对象与真实构建一致；「缺失 / 多个 <style> 块」两类负面用例通过删除或追加文件构造。
  */
 
 const compMap = componentsMap as Record<string, string>
@@ -202,7 +202,7 @@ describe('generateStyleEntries - 断言与格式', () => {
     expect(() => generate()).toThrowError(/Card 缺少样式文件[\s\S]*es\/skeleton\/Skeleton\.css/)
   })
 
-  it('同名前缀 CSS 出现编号残留时 throw', () => {
+  it('同名前缀 CSS 多于 1 份（同一 SFC 多个 <style> 块）时 throw', () => {
     write('es/tooltip/Tooltip2.css')
 
     expect(() => generate()).toThrowError(/Tooltip 的样式文件数量异常[\s\S]*Tooltip2\.css/)

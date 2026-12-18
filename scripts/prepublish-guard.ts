@@ -8,7 +8,7 @@
  * 因此这里只做**毫秒级的文本级校验**（不跑构建、不跑编译器、不校验产物新鲜度）：
  * 1. `package.json` 声明的产物入口是否真实存在；
  * 2. 「每组件一个样式入口」的产物契约：
- *    - `es/` 与 `lib/` 下不存在编号 CSS（`*<数字>.css` → 构建期合并插件未生效，会静默少样式）；
+ *    - `es/` 与 `lib/` 下不存在编号 CSS（`*<数字>.css` → 同一 SFC 出现多个 `<style>` 块，按需引入会少样式）；
  *    - 每个非无样式组件都有 `es/<dir>/style/index.js`、`lib/<dir>/style/index.cjs` 与两份 `index.d.ts`；
  *    - 每个入口文件中 `import` / `require` 的相对路径都能解析到真实文件；
  *    - `package.json` 的 `sideEffects` 覆盖全部样式产物（CSS 与样式入口 JS/CJS）。
@@ -64,7 +64,7 @@ function collectEntryPaths(pkg: PackageJson): string[] {
   return [...paths]
 }
 
-/** 递归收集编号 CSS（`Xxx2.css` 这类构建期合并前的残留） */
+/** 递归收集编号 CSS（`Xxx2.css`，同一 SFC 多个 `<style>` 块导致） */
 function findNumberedCss(dir: string, result: string[] = []): string[] {
   if (!existsSync(dir)) {
     return result
@@ -112,7 +112,7 @@ componentNames.forEach((componentName) => {
 // ① 编号 CSS 已归零
 outDirs.forEach(({ dir }) => {
   findNumberedCss(resolve(rootDir, dir)).forEach((file) => {
-    failures.push(`存在编号 CSS（构建期样式合并未生效，按需引入会少样式）：${relative(rootDir, file)}`)
+    failures.push(`存在编号 CSS（同一 SFC 只能有一个 <style> 块，按需引入会少样式）：${relative(rootDir, file)}`)
   })
 })
 

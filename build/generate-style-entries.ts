@@ -2,21 +2,19 @@
  * 生成「每组件一个样式入口」`es|lib/<dir>/style/index.{js,cjs}`（构建后处理，由 vite.config.ts 在 closeBundle 调用）
  *
  * 背景：`es` / `lib` 按需产物中，产物 JS 不 import 任何 CSS，组件样式完全由消费方 resolver 的
- * `sideEffects` 路径决定。旧实现把「组件 → 样式依赖」这份知识放在 resolver 运行时（三张表 + 拼多条 CSS
- * 路径），依赖表写错只会在消费方构建时表现为「静默缺样式」。本生成器把这份知识下沉到产物：
+ * `sideEffects` 路径决定。resolver 只返回这一条入口路径，样式依赖知识固化在产物里：
  *
  *   es/tooltip/style/index.js  →  import '../../style/global.css'
  *                                  import '../Tooltip.css'
  *                                  import '../../popup/Popup.css'
  *
- * 入口内部按「层叠顺序」逐条引用 CSS，resolver 只需返回这一条入口路径，不再维护依赖表。
- *
- * 顺序（必须与旧 `getSideEffects()` 的 push 顺序逐项一致，见 STYLE-ENTRY-PLAN 的 §7.4 等价性快照法）：
+ * 入口内部按「层叠顺序」逐条引用 CSS，顺序约定与 `development/import-export.md` 一致：
  *   global → 自身（或 styleSources 指向的来源组件）→ 依赖（componentDependencies 表顺序，去重保留首次出现）→ vendor
  *
  * 两类硬失败（构建期直接 throw，把「静默缺样式」变成「构建失败」）：
  *   1. 目标 CSS 不存在 —— 表里写错组件名、或该 SFC 漏了 <style> 块；
- *   2. 组件目录下同名前缀 CSS 不止 1 份（如残留 `Tooltip2.css`）—— 说明 mergeComponentStyles 未生效。
+ *   2. 组件目录下同名前缀 CSS 不止 1 份（如出现 `Tooltip2.css`）—— 同一 SFC 新增了第二个 `<style>` 块，
+ *      违反「一个组件一个 CSS」的产物契约。
  */
 
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
@@ -66,8 +64,8 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-/** 目录下「与组件同名前缀」的 CSS（`Tooltip.css` / `Tooltip2.css`），用于编号残留断言 */
-function numberedCssNames(componentDir: string, componentName: string): string[] {
+/** 目录下「与组件同名前缀」的 CSS（`Tooltip.css` / `Tooltip2.css`），用于「恰好 1 份」断言 */
+function componentCssFiles(componentDir: string, componentName: string): string[] {
   if (!existsSync(componentDir)) {
     return []
   }
@@ -120,12 +118,12 @@ export function generateStyleEntries(options: GenerateStyleEntriesOptions): stri
             '或该 SFC 是否漏了 <style> 块）'
         )
       }
-      // ② 编号残留断言：同名前缀 CSS 必须恰好 1 份（多份 = 合并插件未生效，会静默少样式）
-      const matched = numberedCssNames(resolve(outDir, dirPath), componentName)
+      // ② 恰好 1 份断言：同名前缀 CSS 必须恰好 1 份（多出 `Xxx2.css` 等 = 同一 SFC 存在多个 <style> 块，按需引入会静默少样式）
+      const matched = componentCssFiles(resolve(outDir, dirPath), componentName)
       if (matched.length !== 1) {
         throw new Error(
           `[generate-style-entry] ${componentName} 的样式文件数量异常（期望恰好 1 个，实际 ${matched.length} 个）：` +
-            `${matched.join('、') || '无'}\n（请确认 build/merge-component-styles.ts 的编号 CSS 合并已执行）`
+            `${matched.join('、') || '无'}\n（同一 SFC 只能有一个 <style> 块，请将多个样式块合并进主 <style>）`
         )
       }
 
