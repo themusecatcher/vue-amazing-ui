@@ -548,12 +548,12 @@ _自定义各个面板的背景色、圆角、边距_
 <br/>
 
 <va-collapse
-  style="background-color: #fff"
+  style="background-color: var(--va-bg-container-color)"
   :items="collapseItems"
   v-model:active-key="customActiveKey"
   :bordered="false"
   :collapse-style="{
-    backgroundColor: '#f7f7f7',
+    backgroundColor: 'var(--va-fill-color-1)',
     borderRadius: '8px',
     marginBottom: '16px',
     border: 0
@@ -593,12 +593,12 @@ watchEffect(() => {
 </script>
 <template>
   <va-collapse
-    style="background-color: #fff"
+    style="background-color: var(--va-bg-container-color)"
     :items="collapseItems"
     v-model:active-key="customActiveKey"
     :bordered="false"
     :collapse-style="{
-      backgroundColor: '#f7f7f7',
+      backgroundColor: 'var(--va-fill-color-1)',
       borderRadius: '8px',
       marginBottom: '16px',
       border: 0

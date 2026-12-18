@@ -339,8 +339,8 @@ function enterLoading2() {
   height: 200px;
   line-height: 200px;
   text-align: center;
-  color: #777;
-  background: #f7f7f7;
+  color: var(--va-text-color-2);
+  background: var(--va-fill-color-1);
   border-radius: 8px;
 }
 .custom-overlay {

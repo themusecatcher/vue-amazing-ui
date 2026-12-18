@@ -102,7 +102,7 @@ import { LikeOutlined } from '@ant-design/icons-vue'
 
 ## 在卡片中使用
 
-<div style="width: 425px; background: #ececec; padding: 30px; border-radius: 8px;">
+<div style="width: 425px; background: var(--va-fill-color-2); padding: 30px; border-radius: 8px;">
   <va-row :gutter="16">
     <va-col :span="12">
       <va-card>
@@ -111,7 +111,7 @@ import { LikeOutlined } from '@ant-design/icons-vue'
           :value="11.28"
           :precision="2"
           suffix="%"
-          :value-style="{ color: '#3f8600' }"
+          :value-style="{ color: 'var(--va-success-color)' }"
           style="margin-right: 50px"
         >
           <template #prefix>
@@ -122,7 +122,7 @@ import { LikeOutlined } from '@ant-design/icons-vue'
     </va-col>
     <va-col :span="12">
       <va-card>
-        <va-statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
+        <va-statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: 'var(--va-error-color)' }">
           <template #prefix>
             <ArrowDownOutlined />
           </template>
@@ -139,7 +139,7 @@ import { LikeOutlined } from '@ant-design/icons-vue'
 import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 </script>
 <template>
-  <div style="width: 425px; background: #ececec; padding: 30px; border-radius: 8px;">
+  <div style="width: 425px; background: var(--va-fill-color-2); padding: 30px; border-radius: 8px;">
     <va-row :gutter="16">
       <va-col :span="12">
         <va-card>
@@ -148,7 +148,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
             :value="11.28"
             :precision="2"
             suffix="%"
-            :value-style="{ color: '#3f8600' }"
+            :value-style="{ color: 'var(--va-success-color)' }"
             style="margin-right: 50px"
           >
             <template #prefix>
@@ -159,7 +159,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
       </va-col>
       <va-col :span="12">
         <va-card>
-          <va-statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
+          <va-statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: 'var(--va-error-color)' }">
             <template #prefix>
               <ArrowDownOutlined />
             </template>
@@ -178,7 +178,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
 <va-statistic
   title="Worth"
   :value="1600000"
-  :value-style="{ color: '#3f8600' }"
+  :value-style="{ color: 'var(--va-success-color)' }"
   prefix="$"
   suffix="/ 天" />
 
@@ -189,7 +189,7 @@ import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons-vue'
   <va-statistic
     title="Worth"
     :value="1600000"
-    :value-style="{ color: '#3f8600' }"
+    :value-style="{ color: 'var(--va-success-color)' }"
     prefix="$"
     suffix="/ 天" />
 </template>

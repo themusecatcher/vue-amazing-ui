@@ -1244,7 +1244,7 @@ const activeColumnTip = computed(() => {
 .descriptions-column-rule,
 .descriptions-column-tip {
   font-size: 12px;
-  color: rgba(0, 0, 0, 0.45);
+  color: var(--va-text-color-3);
 }
 </style>
 ```
@@ -1272,7 +1272,7 @@ const activeColumnTip = computed(() => {
 .descriptions-column-rule,
 .descriptions-column-tip {
   font-size: 12px;
-  color: rgba(0, 0, 0, 0.45);
+  color: var(--va-text-color-3);
 }
 </style>
 

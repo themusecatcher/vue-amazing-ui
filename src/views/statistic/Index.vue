@@ -43,7 +43,7 @@ function playNumsCompare() {
       </va-col>
     </va-row>
     <h2 class="mt30 mb10">在卡片中使用</h2>
-    <div style="width: 100%; background: #ececec; padding: 30px; border-radius: 8px">
+    <div style="width: 100%; background: var(--va-fill-color-2); padding: 30px; border-radius: 8px">
       <va-row :gutter="16">
         <va-col :span="12">
           <va-card>
@@ -52,7 +52,7 @@ function playNumsCompare() {
               :value="11.28"
               :precision="2"
               suffix="%"
-              :value-style="{ color: '#3f8600' }"
+              :value-style="{ color: 'var(--va-success-color)' }"
               style="margin-right: 50px"
             >
               <template #prefix>
@@ -63,7 +63,13 @@ function playNumsCompare() {
         </va-col>
         <va-col :span="12">
           <va-card>
-            <va-statistic title="Idle" :value="9.3" :precision="2" suffix="%" :value-style="{ color: '#cf1322' }">
+            <va-statistic
+              title="Idle"
+              :value="9.3"
+              :precision="2"
+              suffix="%"
+              :value-style="{ color: 'var(--va-error-color)' }"
+            >
               <template #prefix>
                 <ArrowDownOutlined />
               </template>
@@ -73,7 +79,13 @@ function playNumsCompare() {
       </va-row>
     </div>
     <h2 class="mt30 mb10">自定义数值样式</h2>
-    <va-statistic title="Worth" :value="1600000" :value-style="{ color: '#3f8600' }" prefix="$" suffix="/ 天" />
+    <va-statistic
+      title="Worth"
+      :value="1600000"
+      :value-style="{ color: 'var(--va-success-color)' }"
+      prefix="$"
+      suffix="/ 天"
+    />
     <h2 class="mt30 mb10">设置数值精度</h2>
     <va-statistic title="Precision" :value="100000000.1" :precision="2" />
     <h2 class="mt30 mb10">自定义千分位标识符</h2>

@@ -858,7 +858,7 @@ function onTopMessage() {
   max-width: 800px;
   height: 240px; // 高度按需设置，保证可容纳多条消息
   margin-bottom: 10px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--va-border-color);
   border-radius: 8px;
   overflow: hidden; // 超出容器高度的消息被裁切，避免溢出到容器外
 }
@@ -893,7 +893,7 @@ function onToMessage() {
   max-width: 800px;
   height: 240px; // 高度按需设置，保证可容纳多条消息
   margin-bottom: 10px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--va-border-color);
   border-radius: 8px;
   overflow: hidden; // 超出容器高度的消息被裁切，避免溢出到容器外
 }

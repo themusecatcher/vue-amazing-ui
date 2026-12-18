@@ -1349,7 +1349,7 @@ function onHoverNoPauseNotification() {
   max-width: 800px;
   height: 300px;
   margin-bottom: 10px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--va-border-color);
   border-radius: 8px;
   overflow: hidden; // 超出容器高度的通知被裁切，避免溢出到容器外
 }
@@ -1388,7 +1388,7 @@ function onToNotification() {
   max-width: 800px;
   height: 300px;
   margin-bottom: 10px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--va-border-color);
   border-radius: 8px;
   overflow: hidden; // 超出容器高度的通知被裁切，避免溢出到容器外
 }

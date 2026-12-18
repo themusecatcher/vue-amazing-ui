@@ -279,11 +279,11 @@ function onClose() {
       height: '200px',
       overflow: 'hidden',
       position: 'relative',
-      border: '1px solid #ebedf0',
+      border: '1px solid var(--va-border-color)',
       borderRadius: '2px',
       padding: '48px',
       textAlign: 'center',
-      background: '#fafafa'
+      background: 'var(--va-fill-color-4)'
     }"
   >
     Render in this

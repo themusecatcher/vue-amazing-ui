@@ -650,7 +650,7 @@ _设置 `destroyOnHide` 后，面板在离开动画结束时卸载 `DOM`，再�
 <va-space vertical>
   <va-space align="center"> to: <va-segmented v-model:value="toMode" :options="toOptions" /> </va-space>
   <va-space align="center"> destroyOnHide: <va-switch v-model:value="destroyMode" /> </va-space>
-  <div ref="containerRef" style="display: inline-block; padding: 48px 24px; border-radius: 8px; border: 1px dashed #d9d9d9">
+  <div ref="containerRef" style="display: inline-block; padding: 48px 24px; border-radius: 8px; border: 1px dashed var(--va-border-color)">
     <va-color-picker :width="240" default-value="#ff6900" :to="panelTo" :destroy-on-hide="destroyMode" />
   </div>
 </va-space>
@@ -683,7 +683,7 @@ const panelTo = computed(() => {
     <va-space align="center"> destroyOnHide: <va-switch v-model:value="destroyMode" /> </va-space>
     <div
       ref="containerRef"
-      style="display: inline-block; padding: 48px 24px; border-radius: 8px; border: 1px dashed #d9d9d9"
+      style="display: inline-block; padding: 48px 24px; border-radius: 8px; border: 1px dashed var(--va-border-color)"
     >
       <va-color-picker :width="240" default-value="#ff6900" :to="panelTo" :destroy-on-hide="destroyMode" />
     </div>

@@ -336,7 +336,7 @@ function onToMessage() {
   max-width: 800px;
   height: 240px;
   margin-bottom: 10px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--va-border-color);
   border-radius: 8px;
   overflow: hidden;
 }

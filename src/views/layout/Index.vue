@@ -125,7 +125,7 @@ const onBreakpoint = (broken: boolean) => {
       </va-layout-header>
       <va-layout-content style="padding: 0 50px">
         <va-breadcrumb :routes="routes" style="margin: 16px 0" />
-        <div style="padding: 24px; background: #fff; min-height: 280px">Content</div>
+        <div style="padding: 24px; background: var(--va-bg-container-color); min-height: 280px">Content</div>
       </va-layout-content>
       <va-layout-footer style="text-align: center">Vue Amazing UI ©2023 Created by the Muse Catcher</va-layout-footer>
     </va-layout>
@@ -141,7 +141,7 @@ const onBreakpoint = (broken: boolean) => {
         </va-menu>
       </va-layout-header>
       <va-layout>
-        <va-layout-sider width="200" style="background: #fff">
+        <va-layout-sider width="200" style="background: var(--va-bg-container-color)">
           <va-menu
             v-model:selectedKeys="topSide2SiderKeys"
             v-model:openKeys="topSide2OpenKeys"
@@ -188,7 +188,8 @@ const onBreakpoint = (broken: boolean) => {
         </va-layout-sider>
         <va-layout style="padding: 0 24px 24px">
           <va-breadcrumb :routes="routes" style="margin: 16px 0" />
-          <va-layout-content style="background: #fff; padding: 24px; margin: 0; min-height: 280px"
+          <va-layout-content
+            style="background: var(--va-bg-container-color); padding: 24px; margin: 0; min-height: 280px"
             >Content</va-layout-content
           >
         </va-layout>
@@ -207,8 +208,8 @@ const onBreakpoint = (broken: boolean) => {
       </va-layout-header>
       <va-layout-content style="padding: 0 50px">
         <va-breadcrumb :routes="routes" style="margin: 16px 0" />
-        <va-layout style="padding: 24px 0; background: #fff">
-          <va-layout-sider width="200" style="background: #fff">
+        <va-layout style="padding: 24px 0; background: var(--va-bg-container-color)">
+          <va-layout-sider width="200" style="background: var(--va-bg-container-color)">
             <va-menu
               v-model:selectedKeys="topSideSiderKeys"
               v-model:openKeys="topSideOpenKeys"
@@ -291,10 +292,10 @@ const onBreakpoint = (broken: boolean) => {
           </va-menu>
         </va-layout-sider>
         <va-layout>
-          <va-layout-header style="background: #fff; padding: 0" />
+          <va-layout-header style="background: var(--va-bg-container-color); padding: 0" />
           <va-layout-content style="margin: 0 16px">
             <va-breadcrumb :routes="sideRoutes" style="margin: 16px 0" />
-            <div style="padding: 24px; background: #fff; min-height: 360px">Bill is a cat.</div>
+            <div style="padding: 24px; background: var(--va-bg-container-color); min-height: 360px">Bill is a cat.</div>
           </va-layout-content>
           <va-layout-footer style="text-align: center"
             >Vue Amazing UI ©2023 Created by the Muse Catcher</va-layout-footer
@@ -323,11 +324,13 @@ const onBreakpoint = (broken: boolean) => {
         </va-menu>
       </va-layout-sider>
       <va-layout>
-        <va-layout-header style="background: #fff; padding: 0">
+        <va-layout-header style="background: var(--va-bg-container-color); padding: 0">
           <MenuUnfoldOutlined v-if="collapsedCustom" class="trigger" @click="collapsedCustom = !collapsedCustom" />
           <MenuFoldOutlined v-else class="trigger" @click="collapsedCustom = !collapsedCustom" />
         </va-layout-header>
-        <va-layout-content style="margin: 24px 16px; padding: 24px; background: #fff; min-height: 280px">
+        <va-layout-content
+          style="margin: 24px 16px; padding: 24px; background: var(--va-bg-container-color); min-height: 280px"
+        >
           Content
         </va-layout-content>
       </va-layout>
@@ -361,9 +364,9 @@ const onBreakpoint = (broken: boolean) => {
         </va-menu>
       </va-layout-sider>
       <va-layout>
-        <va-layout-header style="background: #fff; padding: 0" />
+        <va-layout-header style="background: var(--va-bg-container-color); padding: 0" />
         <va-layout-content style="margin: 24px 16px 0">
-          <div style="padding: 24px; background: #fff; min-height: 360px">content</div>
+          <div style="padding: 24px; background: var(--va-bg-container-color); min-height: 360px">content</div>
         </va-layout-content>
         <va-layout-footer style="text-align: center">Vue Amazing UI ©2023 Created by the Muse Catcher</va-layout-footer>
       </va-layout>
@@ -410,9 +413,9 @@ const onBreakpoint = (broken: boolean) => {
           </va-menu>
         </va-layout-sider>
         <va-layout>
-          <va-layout-header style="background: #fff; padding: 0" />
+          <va-layout-header style="background: var(--va-bg-container-color); padding: 0" />
           <va-layout-content style="margin: 24px 16px 0; overflow: initial">
-            <div style="padding: 24px; background: #fff; text-align: center">
+            <div style="padding: 24px; background: var(--va-bg-container-color); text-align: center">
               ...<br />Really<br />...<br />...<br />...<br />...<br />...<br />...<br />long<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />...<br />content
             </div>
           </va-layout-content>
@@ -436,7 +439,7 @@ const onBreakpoint = (broken: boolean) => {
         </va-layout-header>
         <va-layout-content style="padding: 0 50px">
           <va-breadcrumb :routes="routes" style="margin: 16px 0" />
-          <div style="padding: 24px; background: #fff; min-height: 380px">Content</div>
+          <div style="padding: 24px; background: var(--va-bg-container-color); min-height: 380px">Content</div>
         </va-layout-content>
         <va-layout-footer style="text-align: center">Vue Amazing UI ©2023 Created by the Muse Catcher</va-layout-footer>
       </va-layout>
@@ -466,9 +469,9 @@ const onBreakpoint = (broken: boolean) => {
         </va-menu>
       </va-layout-sider>
       <va-layout>
-        <va-layout-header style="background: #fff; padding: 0" />
+        <va-layout-header style="background: var(--va-bg-container-color); padding: 0" />
         <va-layout-content style="margin: 24px 16px 0">
-          <div style="padding: 24px; background: #fff; min-height: 360px">content</div>
+          <div style="padding: 24px; background: var(--va-bg-container-color); min-height: 360px">content</div>
         </va-layout-content>
         <va-layout-footer style="text-align: center">Vue Amazing UI ©2023 Created by the Muse Catcher</va-layout-footer>
       </va-layout>
@@ -533,13 +536,13 @@ const onBreakpoint = (broken: boolean) => {
           </va-scrollbar>
         </va-layout-sider>
         <va-layout>
-          <va-layout-header style="background: #fff; padding: 0" />
+          <va-layout-header style="background: var(--va-bg-container-color); padding: 0" />
           <va-layout-content>
             <va-scrollbar style="height: 100%">
-              <div style="padding: 24px; background: #fff">
+              <div style="padding: 24px; background: var(--va-bg-container-color)">
                 <template v-for="i in 12" :key="i">
                   <h3 style="margin: 0 0 8px; font-size: 16px">Section {{ i }}</h3>
-                  <p style="margin: 0 0 24px; color: rgba(0, 0, 0, 0.45)">
+                  <p style="margin: 0 0 24px; color: var(--va-text-color-3)">
                     Sider 与内容区各自独立滚动，滚动条均由 Scrollbar 组件提供
                   </p>
                 </template>

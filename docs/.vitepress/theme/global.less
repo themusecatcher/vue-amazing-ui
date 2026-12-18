@@ -308,6 +308,12 @@ blockquote {
   border-right: 3px solid #6ee7b7;
   border-radius: 6px;
 }
+/* 表格首列通常是短标题：`.vp-doc table` 为 display: block + 自动布局，
+   右列含长行内代码时会把首列压到单字宽度，中文因此逐字竖排折行 */
+.vp-doc table th:first-child,
+.vp-doc table td:first-child {
+  white-space: nowrap;
+}
 a:hover {
   text-decoration: none !important;
 }

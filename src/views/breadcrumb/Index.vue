@@ -30,13 +30,13 @@ const longNameRoutes = ref<BreadcrumbRoute[]>([
   }
 ])
 const customStyle = {
-  '--breadcrumb-color': 'rgba(0, 0, 0, 0.65)',
-  '--breadcrumb-bg-color-hover': 'rgba(0, 0, 0, 0.1)',
+  '--breadcrumb-color': 'var(--va-text-color-2)',
+  '--breadcrumb-bg-color-hover': 'var(--va-fill-color-2)',
   '--breadcrumb-color-hover': '#ff6900',
   '--breadcrumb-color-active': '#ff6900',
   '--breadcrumb-padding': '4px 8px',
   '--breadcrumb-border-radius': '8px',
-  '--breadcrumb-separator-color': 'rgba(0, 0, 0, 0.65)'
+  '--breadcrumb-separator-color': 'var(--va-text-color-2)'
 }
 </script>
 <template>

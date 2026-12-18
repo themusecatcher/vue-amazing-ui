@@ -289,7 +289,7 @@ const basicMenus: DropdownMenuOption[] = [
 </script>
 <template>
   <va-dropdown :menus="basicMenus" trigger="contextmenu">
-    <div style="width: 240px; height: 200px; line-height: 200px; text-align: center; color: #777; background: #f7f7f7; border-radius: 8px">
+    <div style="width: 240px; height: 200px; line-height: 200px; text-align: center; color: var(--va-text-color-2); background: var(--va-fill-color-1); border-radius: 8px">
       Right Click on here
     </div>
   </va-dropdown>
@@ -740,8 +740,8 @@ const basicMenus: DropdownMenuOption[] = [
   height: 200px;
   line-height: 200px;
   text-align: center;
-  color: #777;
-  background: #f7f7f7;
+  color: var(--va-text-color-2);
+  background: var(--va-fill-color-1);
   border-radius: 8px;
 }
 .dropdown-doc-overlay {

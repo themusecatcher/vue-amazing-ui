@@ -63,7 +63,7 @@ const loading = ref(true)
 
 ## 在灰色背景上使用无边框的卡片
 
-<div style="display: inline-block; background: #ececec; padding: 30px; border-radius: 8px;">
+<div style="display: inline-block; background: var(--va-fill-color-2); padding: 30px; border-radius: 8px;">
   <va-card title="Card title" :bordered="false" :width="300">
     <p>Card content</p>
     <p>Card content</p>
@@ -75,7 +75,7 @@ const loading = ref(true)
 
 ```vue
 <template>
-  <div style="display: inline-block; background: #ececec; padding: 30px; border-radius: 8px;">
+  <div style="display: inline-block; background: var(--va-fill-color-2); padding: 30px; border-radius: 8px;">
     <va-card title="Card title" :bordered="false" :width="300">
       <p>Card content</p>
       <p>Card content</p>
@@ -255,7 +255,7 @@ const loading = ref(true)
 ## 内部嵌套卡片
 
 <va-card title="Card title" :width="360">
-  <p style="font-size: 14px; color: rgba(0, 0, 0, 0.85); margin-bottom: 16px; font-weight: 500;">
+  <p style="font-size: 14px; color: var(--va-text-color-1); margin-bottom: 16px; font-weight: 500;">
     Group title
   </p>
   <va-card title="Inner card title">
@@ -277,7 +277,7 @@ const loading = ref(true)
 ```vue
 <template>
   <va-card title="Card title" :width="360">
-    <p style="font-size: 14px; color: rgba(0, 0, 0, 0.85); margin-bottom: 16px; font-weight: 500;">
+    <p style="font-size: 14px; color: var(--va-text-color-1); margin-bottom: 16px; font-weight: 500;">
       Group title
     </p>
     <va-card title="Inner card title">
@@ -300,7 +300,7 @@ const loading = ref(true)
 
 ## 栅格卡片
 
-<div style="background-color: #ececec; padding: 20px; border-radius: 8px;">
+<div style="background-color: var(--va-fill-color-2); padding: 20px; border-radius: 8px;">
   <va-row :gutter="16">
     <va-col :span="8">
       <va-card title="Card title" :bordered="false">
@@ -324,7 +324,7 @@ const loading = ref(true)
 
 ```vue
 <template>
-  <div style="background-color: #ececec; padding: 20px; border-radius: 8px;">
+  <div style="background-color: var(--va-fill-color-2); padding: 20px; border-radius: 8px;">
     <va-row :gutter="16">
       <va-col :span="8">
         <va-card title="Card title" :bordered="false">
