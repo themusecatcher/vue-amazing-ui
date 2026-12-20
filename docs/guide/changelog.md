@@ -16,7 +16,7 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 
 ## 4.2.0 <span class="changelog-date">2026-12-20</span>
 
-- 自动按需引入 `VueAmazingUIResolver` 的 `prefix` 改为小写单词或连字符多词格式（原 `'Va'`/`'My'` 改为 `'va'`/`'my'`，如 `'my-va'`），非法值创建时抛错并新增编译期校验
+- 自动按需引入 `VueAmazingUIResolver` 的 `prefix` 优化规范为小写单词或连字符多词格式（原 `'Va'`/`'My'` 改为 `'va'`/`'my'`，如 `'my-va'`），非法值创建时抛错并新增编译期校验
 - 更新使用者文档与 `README`
 - 组件库及文档代码优化
 
