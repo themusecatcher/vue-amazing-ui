@@ -66,7 +66,7 @@ import { VueAmazingUIResolver } from '__ROOT__/components/utils/resolver'
 const libraryRoot = '__ROOT__'
 
 export default defineConfig({
-  plugins: [vue(), Components({ dts: false, resolvers: [VueAmazingUIResolver({ cjs: false })] })],
+  plugins: [vue(), Components({ dts: false, resolvers: [VueAmazingUIResolver({ cjs: false, prefix: 'va' })] })],
   resolve: {
     // 让 \`vue-amazing-ui\` 与 \`vue-amazing-ui/es/**\` 都指向本仓库的本地构建产物
     alias: [{ find: /^vue-amazing-ui(\\/.*)?$/, replacement: libraryRoot + '$1' }]

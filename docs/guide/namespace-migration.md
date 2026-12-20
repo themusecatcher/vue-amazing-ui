@@ -12,7 +12,7 @@ V4 包含三组破坏性变更：组件注册名、样式类名与 `scoped` 移�
 
 | 变更域 | 主要变化 | 典型症状 |
 | --- | --- | --- |
-| [组件注册名与模板标签](#更新组件注册名与模板标签) | 全局注册名统一加 `Va` 前缀，`resolver` 默认只识别 `Va` 前缀 | 旧全局名模板报 `Failed to resolve component` 并空渲染 |
+| [组件注册名与模板标签](#更新组件注册名与模板标签) | 全局注册名统一加 `Va` 前缀，`resolver` 默认按 `'va'` 派生 `Va` 标签前缀 | 旧全局名模板报 `Failed to resolve component` 并空渲染 |
 | [样式类名与 scoped 移除](#更新样式类名与-scoped-移除) | 类名加 `va-` 前缀、移除 SFC `scoped` | 旧类名或 `:deep()` 自定义样式命中不到 |
 | [全局样式基线与动画名](#更新全局样式基线与动画名) | 解除全局 `margin` / `padding` 重置，动画与过渡名加 `va-` 前缀 | 整站间距、盒模型、链接色与动画引用变化 |
 
@@ -86,7 +86,7 @@ import 'vue-amazing-ui/es/tag/style'
 app.use(Button).use(Tag) // 注册为 VaButton / VaTag，模板写 <va-button> / <va-tag>
 ```
 
-**自动按需引入**：`VueAmazingUIResolver()` 默认只识别 `Va` 前缀；`prefix` 仅作用于自动按需引入，不改变全局注册名、导出名与 `CSS` 前缀：
+**自动按需引入**：`VueAmazingUIResolver()` 默认配置为 `'va'`（按词首大写派生为 `Va` 模板前缀），模板默认只识别 `<VaButton>` / `<va-button>` 等规范标签；`prefix` 仅作用于自动按需引入，不改变全局注册名、导出名与 `CSS` 前缀。配置项 `prefix` 只接受小写单词或连字符连接的小写多词（如 `'va'`、`'my'`、`'my-va'`），组件库按词首大写派生模板前缀（`'my-va'` → `MyVa`，模板写 `<MyVaButton>` / `<my-va-button>`）；配置值直接写成大写 `'Va'` 属于非法值，会在创建 `resolver` 时抛错：
 
 ```ts
 // vite.config.ts
@@ -102,7 +102,7 @@ export default defineConfig({
       resolvers: [
         VueAmazingUIResolver({
           cjs: false, // 是否使用 lib 的 CJS 产物，默认 false
-          prefix: 'Va' // 标签前缀（PascalCase），默认 'Va'
+          prefix: 'va' // 标签前缀（小写单词，多词用 - 连接），默认 'va'
         })
       ]
     })
@@ -111,7 +111,7 @@ export default defineConfig({
 ```
 
 ```vue
-<!-- 默认 prefix: 'Va' 时写 <va-button>；若改为 prefix: 'My'，可写 <MyButton> / <my-button> -->
+<!-- 默认 prefix: 'va' 时写 <va-button>；若改为 prefix: 'my-va'，派生前缀为 MyVa，可写 <MyVaButton> / <my-va-button> -->
 <template>
   <va-button>按钮</va-button>
 </template>

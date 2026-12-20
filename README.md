@@ -130,7 +130,7 @@ export default defineConfig({
         // auto import components from VueAmazingUI
         VueAmazingUIResolver({
           cjs: false, // whether use commonjs build, default false
-          prefix: 'Va' // component tag prefix (PascalCase), default 'Va'; auto on-demand import only
+          prefix: 'va' // component tag prefix (lowercase words joined by '-'), default 'va'; auto on-demand import only
         })
       ]
     })
@@ -147,8 +147,8 @@ Then, you can directly use all components from `vue-amazing-ui` in templates wit
 </template>
 ```
 
-- The `resolver` only recognizes `Va`-prefixed component tags by default (`<VaButton>` / `<va-button>`); an unprefixed `<Button>` tag is not resolved and Vue reports `Failed to resolve component: Button`.
-- `prefix` customizes the tag prefix for automatic on-demand import (PascalCase, e.g. `prefix: 'My'` allows `<MyButton>` / `<my-button>` while still importing the short export name `Button`); an empty string or other falsy value falls back to `'Va'`.
+- The `resolver` defaults to the `'va'` config value (deriving the `Va` tag prefix) and only recognizes canonical tags such as `<VaButton>` / `<va-button>`; an unprefixed `<Button>` tag is not resolved and Vue reports `Failed to resolve component: Button`.
+- `prefix` customizes the tag prefix for automatic on-demand import; it only accepts lowercase words or hyphen-joined lowercase words (e.g. `'va'`, `'my'`, `'my-va'`, `'acme-ui'`; default `'va'`). The library derives a PascalCase prefix from each word (`'my-va'` → `MyVa`), so write canonical Vue tags such as `<MyVaButton>` / `<my-va-button>` (the plugin still imports the short export name `Button`). Uppercase, underscores, spaces, empty strings and other invalid values throw a `TypeError` with the invalid value when the resolver is created.
 - `prefix` only affects automatic on-demand import: global registration still only registers `VaXxx`, export names are unchanged, `GlobalComponents` type declarations do not include custom-prefixed tags, and the CSS prefix remains `va-`.
 
 ## Use Types

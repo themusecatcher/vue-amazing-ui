@@ -1,10 +1,11 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, expectTypeOf } from 'vitest'
 import { VueAmazingUIResolver } from 'components/utils/resolver'
 import type { VueAmazingUIResolverOptions } from 'components/utils/resolver'
 import { componentsMap, styleSources, stylelessComponents } from 'components/utils/style-deps'
 import type { ComponentName } from 'components/utils/style-deps'
+import { toKebabPascalName } from 'components/utils/type'
 
 /**
  * 按需引入 resolver 的回归防护（每组件一个样式入口）
@@ -20,6 +21,11 @@ import type { ComponentName } from 'components/utils/style-deps'
  */
 function sideEffectsOf(name: string, options?: VueAmazingUIResolverOptions): string[] {
   return VueAmazingUIResolver(options).resolve(name)?.sideEffects ?? []
+}
+
+/** 运行时校验用例：绕过编译期字面量约束，模拟 JS 消费方传入任意非法值 */
+function resolveWithRawPrefix(prefix: unknown) {
+  return VueAmazingUIResolver({ prefix } as VueAmazingUIResolverOptions<string>)
 }
 
 /** 递归收集目录下所有 SFC 的绝对路径 */
@@ -138,41 +144,184 @@ describe('resolver - 样式入口路径', () => {
   })
 })
 
-describe('resolver - 可配置标签前缀', () => {
-  it('自定义前缀命中并返回短导出名与样式入口', () => {
-    const resolver = VueAmazingUIResolver({ prefix: 'My' })
+describe('resolver - 可配置标签前缀（小写单词/连字符规范）', () => {
+  it('省略或 undefined 回退默认 va，与显式 va 解析结果一致', () => {
+    const resolvers = [
+      VueAmazingUIResolver(),
+      VueAmazingUIResolver({ prefix: undefined }),
+      VueAmazingUIResolver({ prefix: 'va' })
+    ]
+    resolvers.forEach((resolver) => {
+      expect(resolver.resolve('VaButton')).toEqual({
+        name: 'Button',
+        from: 'vue-amazing-ui',
+        sideEffects: ['vue-amazing-ui/es/button/style/index.js']
+      })
+      expect(resolver.resolve('VaQrCode')).toEqual({
+        name: 'QRCode',
+        from: 'vue-amazing-ui',
+        sideEffects: ['vue-amazing-ui/es/qr-code/style/index.js']
+      })
+      expect(resolver.resolve('VaQRCode')).toEqual({
+        name: 'QRCode',
+        from: 'vue-amazing-ui',
+        sideEffects: ['vue-amazing-ui/es/qr-code/style/index.js']
+      })
+    })
+  })
+
+  it('my 前缀解析 MyButton 与缩写组件 MyQrCode', () => {
+    const resolver = VueAmazingUIResolver({ prefix: 'my' })
     expect(resolver.resolve('MyButton')).toEqual({
       name: 'Button',
       from: 'vue-amazing-ui',
       sideEffects: ['vue-amazing-ui/es/button/style/index.js']
     })
+    expect(resolver.resolve('MyQrCode')).toEqual({
+      name: 'QRCode',
+      from: 'vue-amazing-ui',
+      sideEffects: ['vue-amazing-ui/es/qr-code/style/index.js']
+    })
+    expect(resolver.resolve('MyQRCode')?.name).toBe('QRCode')
   })
 
-  it('自定义前缀下默认 Va 标签不再命中', () => {
-    expect(VueAmazingUIResolver({ prefix: 'My' }).resolve('VaButton')).toBeUndefined()
-  })
-
-  it('自定义前缀下未收录组件与不带前缀的名字均未命中', () => {
-    const resolver = VueAmazingUIResolver({ prefix: 'My' })
-    expect(resolver.resolve('MyNotExist')).toBeUndefined()
-    expect(resolver.resolve('Button')).toBeUndefined()
-  })
-
-  it('prefix 为空串等假值回退默认 Va', () => {
-    ;['', undefined].forEach((prefix) => {
-      const resolver = VueAmazingUIResolver({ prefix })
-      expect(resolver.resolve('VaButton')?.name).toBe('Button')
-      expect(resolver.resolve('MyButton')).toBeUndefined()
+  it('my-va 多词前缀派生 MyVa，解析 MyVaButton / MyVaQrCode / MyVaQRCode', () => {
+    const resolver = VueAmazingUIResolver({ prefix: 'my-va' })
+    expect(resolver.resolve('MyVaButton')).toEqual({
+      name: 'Button',
+      from: 'vue-amazing-ui',
+      sideEffects: ['vue-amazing-ui/es/button/style/index.js']
+    })
+    expect(resolver.resolve('MyVaQrCode')?.name).toBe('QRCode')
+    expect(resolver.resolve('MyVaQRCode')).toEqual({
+      name: 'QRCode',
+      from: 'vue-amazing-ui',
+      sideEffects: ['vue-amazing-ui/es/qr-code/style/index.js']
     })
   })
 
-  it('自定义前缀下 cjs 选项与子组件样式来源仍按基础名查表', () => {
-    const resolver = VueAmazingUIResolver({ prefix: 'My', cjs: true })
+  it('acme-ui 多词前缀派生 AcmeUi', () => {
+    const resolver = VueAmazingUIResolver({ prefix: 'acme-ui' })
+    expect(resolver.resolve('AcmeUiButton')?.name).toBe('Button')
+    expect(resolver.resolve('AcmeuiButton')).toBeUndefined()
+  })
+
+  it('va2 前缀派生 Va2', () => {
+    expect(VueAmazingUIResolver({ prefix: 'va2' }).resolve('Va2Button')?.name).toBe('Button')
+  })
+
+  it('非法 prefix 在创建 resolver 时抛出 TypeError，错误信息包含原值与合法示例', () => {
+    const invalidPrefixes: unknown[] = [
+      '',
+      '   ',
+      'Va',
+      'VA',
+      'MY',
+      'my_va',
+      'my va',
+      'my--va',
+      '-va',
+      'va-',
+      '2va',
+      123,
+      null
+    ]
+    invalidPrefixes.forEach((prefix) => {
+      const raw = typeof prefix === 'string' ? JSON.stringify(prefix) : String(prefix)
+      const expected = `[vue-amazing-ui] Invalid resolver prefix ${raw}: prefix must be lowercase words joined by "-" (e.g. "va" or "my-va").`
+      expect(() => resolveWithRawPrefix(prefix), `prefix=${raw} 应抛出 TypeError`).toThrowError(TypeError)
+      expect(() => resolveWithRawPrefix(prefix), `prefix=${raw} 的错误信息含原值与合法示例`).toThrowError(expected)
+    })
+  })
+
+  it('非规范标签（大写/全大写）在任意合法前缀下均不命中', () => {
+    const prefixes = ['va', 'my', 'my-va', 'acme-ui'] as const
+    prefixes.forEach((prefix) => {
+      const resolver = VueAmazingUIResolver({ prefix })
+      ;['VAButton', 'VABUTTON'].forEach((name) => {
+        expect(resolver.resolve(name), `${prefix} 下 ${name} 不应命中`).toBeUndefined()
+      })
+    })
+  })
+
+  it('前缀精确匹配：非该前缀的组件与未收录组件均不命中', () => {
+    expect(VueAmazingUIResolver({ prefix: 'my' }).resolve('VaButton')).toBeUndefined()
+    expect(VueAmazingUIResolver({ prefix: 'my-va' }).resolve('MyButton')).toBeUndefined()
+    expect(VueAmazingUIResolver({ prefix: 'my' }).resolve('Button')).toBeUndefined()
+    expect(VueAmazingUIResolver({ prefix: 'my' }).resolve('MyNotExist')).toBeUndefined()
+  })
+
+  it('自定义前缀下子组件样式来源仍复用父组件目录', () => {
+    expect(VueAmazingUIResolver({ prefix: 'my' }).resolve('MyDescriptionsItem')).toEqual({
+      name: 'DescriptionsItem',
+      from: 'vue-amazing-ui',
+      sideEffects: ['vue-amazing-ui/es/descriptions/style/index.js']
+    })
+  })
+
+  it('自定义前缀下 cjs 选项指向 lib 的 .cjs 入口', () => {
+    const resolver = VueAmazingUIResolver({ prefix: 'my', cjs: true })
     expect(resolver.resolve('MyRow')?.sideEffects).toEqual(['vue-amazing-ui/lib/grid/row/style/index.cjs'])
-    expect(resolver.resolve('MyDescriptionsItem')?.name).toBe('DescriptionsItem')
     expect(resolver.resolve('MyDescriptionsItem')?.sideEffects).toEqual([
       'vue-amazing-ui/lib/descriptions/style/index.cjs'
     ])
+  })
+
+  it('自定义前缀下无样式组件仍返回空 sideEffects', () => {
+    const resolver = VueAmazingUIResolver({ prefix: 'my' })
+    ;['ConfigProvider', 'Highlight', 'NumberAnimation', 'Watermark'].forEach((name) => {
+      const result = resolver.resolve(`My${name}`)
+      expect(result?.name, `My${name} 应能被解析`).toBe(name)
+      expect(result?.sideEffects, `My${name} 不应引入样式`).toEqual([])
+    })
+  })
+})
+
+describe('resolver - 组件名别名映射一致性', () => {
+  it('kebab-Pascal 别名不与其它组件的精确名或别名冲突，且可被默认 resolver 解析回真实导出名', () => {
+    const names = Object.keys(componentsMap) as ComponentName[]
+    const exactNames = new Set<string>(names)
+    const aliasOwners = new Map<string, ComponentName>()
+    const resolver = VueAmazingUIResolver()
+    names.forEach((name) => {
+      const alias = toKebabPascalName(name)
+      if (alias === name) {
+        return
+      }
+      expect(exactNames.has(alias), `${name} 的别名 ${alias} 与其他组件的精确名冲突`).toBe(false)
+      const existing = aliasOwners.get(alias)
+      expect(existing, `${name} 的别名 ${alias} 与 ${existing} 冲突`).toBeUndefined()
+      aliasOwners.set(alias, name)
+      expect(resolver.resolve(`Va${alias}`)?.name, `Va${alias} 应解析回 ${name}`).toBe(name)
+    })
+  })
+})
+
+describe('resolver - TS 类型层约束', () => {
+  it('合法字面量与 string 变量放行，非法字面量产生编译期错误', () => {
+    const validResolvers = [
+      VueAmazingUIResolver({ prefix: 'va' }),
+      VueAmazingUIResolver({ prefix: 'my-va' }),
+      VueAmazingUIResolver({ prefix: 'acme-ui' })
+    ]
+    validResolvers.forEach((resolver) => {
+      expectTypeOf(resolver.type).toEqualTypeOf<'component'>()
+    })
+
+    const typedOptions: VueAmazingUIResolverOptions<'my-va'> = { prefix: 'my-va' }
+    expect(VueAmazingUIResolver(typedOptions).resolve('MyVaButton')?.name).toBe('Button')
+
+    const dynamicPrefix: string = 'my-va'
+    const dynamicResolver = VueAmazingUIResolver({ prefix: dynamicPrefix })
+    expectTypeOf(dynamicResolver.resolve('MyVaButton')).not.toBeAny()
+    expect(dynamicResolver.resolve('MyVaButton')?.name).toBe('Button')
+
+    // @ts-expect-error 非法字面量大写 'VA' 应在编译期报错
+    expect(() => VueAmazingUIResolver({ prefix: 'VA' })).toThrowError(TypeError)
+    // @ts-expect-error 非法字面量空串 '' 应在编译期报错
+    expect(() => VueAmazingUIResolver({ prefix: '' })).toThrowError(TypeError)
+    // @ts-expect-error 非法字面量下划线 'my_va' 应在编译期报错
+    expect(() => VueAmazingUIResolver({ prefix: 'my_va' })).toThrowError(TypeError)
   })
 })
 

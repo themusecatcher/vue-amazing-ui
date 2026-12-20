@@ -88,7 +88,7 @@ export default defineConfig({
         // auto import components from VueAmazingUI
         VueAmazingUIResolver({
           cjs: false, // whether use commonjs build, default false
-          prefix: 'Va' // 组件标签前缀（PascalCase），默认 'Va'；仅作用于自动按需引入
+          prefix: 'va' // 组件标签前缀（小写单词，多词用 - 连接），默认 'va'；仅作用于自动按需引入
         })
       ]
     })
@@ -105,6 +105,27 @@ export default defineConfig({
 </template>
 ```
 
-- 默认只识别 `Va` 前缀的组件名（`<VaButton>` / `<va-button>`）；未带前缀的 `<Button>` 不会被解析，`Vue` 会报 `Failed to resolve component: Button`。
-- `prefix` 可自定义自动按需引入的标签前缀（按 **PascalCase** 传入，如 `'My'` 后可写 `<MyButton>` / `<my-button>`，插件仍按短导出名 `Button` 生成局部导入）；空串等假值回退 `'Va'`。
+- 默认配置为 `'va'`（派生前缀 `Va`），只识别 `<VaButton>` / `<va-button>` 这类规范组件名；未带前缀的 `<Button>` 不会被解析，`Vue` 会报 `Failed to resolve component: Button`。
+- `prefix` 可自定义自动按需引入的标签前缀，只接受小写单词或连字符连接的小写多词（默认 `'va'`），匹配规则为 `/^[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*$/`：
+
+| `prefix` | 是否合法 | 派生前缀 | 模板写法示例 |
+| :-- | :-- | :-- | :-- |
+| 省略 / `'va'` | 合法（默认） | `Va` | `<VaButton>` / `<va-button>` |
+| `'my'` | 合法 | `My` | `<MyButton>` / `<my-button>` |
+| `'my-va'` | 合法 | `MyVa` | `<MyVaButton>` / `<my-va-button>` |
+| `'acme-ui'` | 合法 | `AcmeUi` | `<AcmeUiButton>` / `<acme-ui-button>` |
+| `'va2'` | 合法 | `Va2` | `<Va2Button>` / `<va2-button>` |
+| `''` / `'   '` / `'Va'` / `'VA'` / `'my_va'` / `'my va'` / `'my--va'` / `'-va'` / `'va-'` / `'2va'` / 非字符串 | 非法 | — | 创建 `resolver` 时抛出 `TypeError` |
+
+- 组件库按词首大写把 `prefix` 派生为内部前缀（`'my-va'` → `MyVa`），模板按 Vue 规范写 `<MyVaButton>` 或 `<my-va-button>`（`<VAButton>` 等非规范标签不会命中）；插件仍按短导出名 `Button` 生成局部导入。
+- 非法值（大写、下划线、空格、空串、首尾或连续连字符、非字符串等）会在创建 `resolver` 时抛出 `TypeError`，错误信息包含非法原值与合法示例，例如 `[vue-amazing-ui] Invalid resolver prefix "VA": prefix must be lowercase words joined by "-" (e.g. "va" or "my-va").`；传入 `string` 变量时由运行时校验兜底。
 - `prefix` 仅作用于自动按需引入：全局注册仍只注册 `VaXxx`，导出名不变，`GlobalComponents` 类型声明不包含自定义前缀标签，`CSS` 前缀仍固定为 `va-`。
+
+多词前缀示例：
+
+```vue
+<template>
+  <my-va-button>button</my-va-button>
+  <MyVaTag>tag</MyVaTag>
+</template>
+```

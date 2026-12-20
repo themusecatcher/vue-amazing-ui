@@ -14,6 +14,12 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 - **直接联系**：通过页面右下角邮箱地址与我直接沟通
 :::
 
+## 4.2.0 <span class="changelog-date">2026-12-20</span>
+
+- 自动按需引入 `VueAmazingUIResolver` 的 `prefix` 统一为小写单词或连字符多词格式（原 `'Va'` / `'My'` 改为 `'va'` / `'my'`，如 `'my-va'`），非法值创建 `resolver` 时抛错并新增编译期字面量校验
+- 更新使用者文档与 `README`
+- 组件库及文档代码优化
+
 ## 4.1.0 <span class="changelog-date">2026-12-18</span>
 
 - 调整 [事件监听 useEventListener](/utils/functions/use-event-listener.html)、[刷新率 useFps](/utils/functions/use-fps.html)、[媒体查询 useMediaQuery](/utils/functions/use-media-query.html)、[DOM监听 useMutationObserver](/utils/functions/use-mutation-observer.html)、[监听DOM尺寸 useResizeObserver](/utils/functions/use-resize-observer.html)、[滚动监测 useScroll](/utils/functions/use-scroll.html)、[滚动感知 useScrollParent](/utils/functions/use-scroll-parent.html) 改为调用时生效、随组件卸载或 `effectScope` 停止自动清理；须在组件 `setup` 或 `effectScope` 内调用，否则开发期告警且不生效
