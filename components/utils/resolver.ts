@@ -4,7 +4,7 @@ import { toKebabPascalName } from './type'
 
 /** 默认前缀配置（小写单词形式），派生后为 `Va` */
 const DEFAULT_RESOLVER_PREFIX = 'va'
-/** 前缀合法格式：小写字母/数字单词，或以连字符连接的小写单词（如 `'va'`、`'my-va'`、`'acme-ui'`、`'va2'`） */
+/** 前缀合法格式：以小写字母开头、可含数字的小写单词，或以连字符连接的多个此类单词（如 `'va'`、`'my-va'`、`'acme-ui'`、`'va2'`） */
 const RESOLVER_PREFIX_RE = /^[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*$/
 /** 前缀格式错误时的统一说明（运行时错误与编译期类型错误共用） */
 const PREFIX_FORMAT_HINT = 'prefix must be lowercase words joined by "-" (e.g. "va" or "my-va").'
@@ -110,9 +110,10 @@ export interface VueAmazingUIResolverOptions<T extends string = string> {
   /**
    * 组件标签前缀（仅作用于自动按需引入）。
    *
-   * 只接受小写单词或连字符连接的小写多词，如 `'va'`、`'my'`、`'my-va'`、`'acme-ui'`；省略或 `undefined` 时默认 `'va'`。
+   * 只接受小写单词（字母开头，可含数字）或连字符连接的小写多词，如 `'va'`、`'my'`、`'my-va'`、`'acme-ui'`、`'va2'`；省略或 `undefined` 时默认 `'va'`。
    * 组件库会按词首大写派生内部 PascalCase 前缀（`'my-va'` → `MyVa`），模板按 Vue 规范写
-   * `<MyVaButton>` / `<my-va-button>`；大写、下划线、空格、空串等非法格式会在创建 resolver 时抛错。
+   * `<MyVaButton>` / `<my-va-button>`；大写、下划线、空格、空串等非法格式会在创建 resolver 时抛错，
+   * TypeScript 下直接传入非法字符串字面量还会在编译期报错。
    * 仅作用于自动按需引入，不改变全局注册名（仍 `VaXxx`）、导出名与 `CSS` 前缀（仍 `va-`）。
    *
    * @example
@@ -149,7 +150,7 @@ function getSideEffects(componentName: ComponentName, options?: { cjs?: boolean 
 /**
  * 创建按需引入 resolver
  *
- * 默认只接受 `Va` 前缀的组件名；可通过 `options.prefix` 改成其它小写单词/连字符前缀（仅自动按需引入生效），
+ * 默认 `prefix: 'va'`（派生 `Va` 前缀），仅接受 `Va` 前缀的组件名；可通过 `options.prefix` 改成其它小写单词/连字符前缀（仅自动按需引入生效），
  * 注意配置只接受小写格式（如 `'my-va'`），大写 `'My'`、`'MyVa'` 等写法会被视为非法值并在创建 resolver 时
  * 抛出 `TypeError`；模板仍按 Vue 规范写 `<MyVaButton>` / `<my-va-button>`。
  * 命中库内组件时返回短导出名（`Button` 等）与样式入口；未命中返回 undefined，交由其它 resolver 处理

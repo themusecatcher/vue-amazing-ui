@@ -61,7 +61,7 @@ import 'vue-amazing-ui/es/tag/style'
 | :-- | :-- | :-- |
 | 全局注册 | `app.use(Button)` 或 `app.use(Button as VaButton)` | 全局名固定为 `VaButton`：**PascalCase**（大驼峰）`<VaButton>` 或 **kebab-case** `<va-button>` |
 | 局部注册 | `import { Button }`，绑定名即标签名 | 直接写 `<Button>`；起别名 `Button as VaButton` 后写 `<VaButton>` 或 `<va-button>` |
-| [自动按需引入](./import-on-demand.md#自动按需引入-强烈推荐) <va-tag color="success" size="small">更推荐</va-tag> | `VueAmazingUIResolver()` 自动解析并连同样式导入 | 默认只识别 `Va` 前缀：`<VaButton>` / `<va-button>` |
+| [自动按需引入](./import-on-demand.md#自动按需引入-强烈推荐) <va-tag color="success" size="small">更推荐</va-tag> | `VueAmazingUIResolver()` 自动解析并连同样式导入 | 默认 `prefix: 'va'`（派生 `Va` 前缀）：`<VaButton>` / `<va-button>` |
 
 导入别名只影响本地绑定名，组件导出名始终是 `Button`；`prefix` 等完整配置见[按需引入](./import-on-demand.md)。
 

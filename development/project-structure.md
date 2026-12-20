@@ -128,7 +128,7 @@ components/
 | `log.ts` | 告警 / 日志统一出口（`log` / `isDevEnv`：级别即环境策略 —— `error` 全环境、`warn` / `debug` 仅开发期，见 [component-design.md](component-design.md) 的「告警与日志 log」） |
 | `controlled-model.ts` | v-model 双模字段统一实现（全库唯一的受控判定：传值即受控） |
 | `type.ts` | `COMPONENT_PREFIX`（全局注册名 `Va` 前缀）、`toKebabPascalName` 别名转换与 `withInstall` 高阶函数 |
-| `resolver.ts` | `unplugin-vue-components` 按需引入 resolver（返回组件的样式入口路径，见 [import-export.md](import-export.md)） |
+| `resolver.ts` | `unplugin-vue-components` 按需引入 resolver（按可配置 `prefix` 匹配组件，返回短导出名与样式入口路径，见 [import-export.md](import-export.md)） |
 | `style-deps.ts` | 样式依赖表（单一数据源：`componentsMap` / `styleSources` / `componentDependencies` / `stylelessComponents`，以及推导出的 `ComponentName` / `isComponentName`；脚本侧经 `tsx` 读取同一份事实） |
 | `vendor-styles.ts` | 第三方样式依赖清单（单一数据源） |
 

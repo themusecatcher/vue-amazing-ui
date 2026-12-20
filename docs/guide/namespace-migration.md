@@ -86,7 +86,14 @@ import 'vue-amazing-ui/es/tag/style'
 app.use(Button).use(Tag) // 注册为 VaButton / VaTag，模板写 <va-button> / <va-tag>
 ```
 
-**自动按需引入**：`VueAmazingUIResolver()` 默认配置为 `'va'`（按词首大写派生为 `Va` 模板前缀），模板默认只识别 `<VaButton>` / `<va-button>` 等规范标签；`prefix` 仅作用于自动按需引入，不改变全局注册名、导出名与 `CSS` 前缀。配置项 `prefix` 只接受小写单词或连字符连接的小写多词（如 `'va'`、`'my'`、`'my-va'`），组件库按词首大写派生模板前缀（`'my-va'` → `MyVa`，模板写 `<MyVaButton>` / `<my-va-button>`）；配置值直接写成大写 `'Va'` 属于非法值，会在创建 `resolver` 时抛错：
+**自动按需引入**：`VueAmazingUIResolver()` 默认配置为 `'va'`（按词首大写派生为 `Va` 模板前缀），模板默认只识别 `<VaButton>` / `<va-button>` 等规范标签。
+
+- **合法格式**：`prefix` 只接受小写单词（字母开头，可含数字）或连字符连接的小写多词，如 `'va'`、`'my'`、`'my-va'`。
+- **词首派生**：模板前缀按词首大写派生，`'my-va'` → `MyVa`，模板写 `<MyVaButton>` / `<my-va-button>`。
+- **非法值**：原 `PascalCase` 写法（如 `'Va'`、`'My'`）会在创建 `resolver` 时抛出 `TypeError`。
+- **作用范围**：`prefix` 仅作用于自动按需引入，不改变全局注册名、导出名与 `CSS` 前缀。
+
+配置示例：
 
 ```ts
 // vite.config.ts
@@ -172,6 +179,7 @@ pnpm test
 ## 升级检查清单
 
 - [ ] **组件标签**：旧标签已替换，控制台无 `Failed to resolve component` 警告。
+- [ ] **自动按需引入**：默认配置无需改动；自定义 `prefix` 已按 `4.2.0` 规范改为小写格式（原 `'Va'` / `'My'` 改为 `'va'` / `'my'`，如 `'my-va'`）。
 - [ ] **局部导入**：保留旧标签的局部导入无需修改；模板改为新标签的文件已同步调整导入别名或保留局部写法。
 - [ ] **样式与脚本**：自定义 `CSS` / 脚本中的旧类名、`:deep()` 与依赖 `data-v-*` 的写法已清理（宿主仍使用 `scoped` 时，穿透子组件内部保留 `:deep()`）。
 - [ ] **全局样式**：页面间距与裸用组件的盒模型、链接样式已核对；需要页面基线时已在宿主侧补充重置样式。

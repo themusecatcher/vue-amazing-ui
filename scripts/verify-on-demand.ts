@@ -46,6 +46,7 @@ const CANARIES = [
   { pattern: /\.va-datepicker-panel-container/, label: 'DatePicker 自身样式（含内联的 picker 内核面板样式）' },
   { pattern: /\.va-timepicker-panel-container/, label: 'TimePicker 自身样式（含内联的 picker 内核面板样式）' },
   { pattern: /\.swiper/, label: '第三方样式 swiper（vendor-styles）' },
+  { pattern: /\.va-btn-wrap/, label: '自定义多词前缀 my-va 的 Button 样式（<my-va-button> → MyVaButton）' },
   { pattern: /\.va-tag-wrap/, label: "手动裸目录引入的 Tag 样式（单段目录：import 'vue-amazing-ui/es/tag/style'）" },
   {
     pattern: /\.va-grid-row-wrap/,
@@ -66,7 +67,16 @@ import { VueAmazingUIResolver } from '__ROOT__/components/utils/resolver'
 const libraryRoot = '__ROOT__'
 
 export default defineConfig({
-  plugins: [vue(), Components({ dts: false, resolvers: [VueAmazingUIResolver({ cjs: false, prefix: 'va' })] })],
+  plugins: [
+    vue(),
+    Components({
+      dts: false,
+      resolvers: [
+        VueAmazingUIResolver({ cjs: false, prefix: 'va' }),
+        VueAmazingUIResolver({ cjs: false, prefix: 'my-va' })
+      ]
+    })
+  ],
   resolve: {
     // 让 \`vue-amazing-ui\` 与 \`vue-amazing-ui/es/**\` 都指向本仓库的本地构建产物
     alias: [{ find: /^vue-amazing-ui(\\/.*)?$/, replacement: libraryRoot + '$1' }]
@@ -90,6 +100,7 @@ const CONSUMER_APP = `<template>
     <va-swiper />
     <va-date-picker />
     <va-time-picker />
+    <my-va-button>custom prefix</my-va-button>
   </div>
 </template>
 `

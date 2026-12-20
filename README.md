@@ -147,9 +147,10 @@ Then, you can directly use all components from `vue-amazing-ui` in templates wit
 </template>
 ```
 
-- The `resolver` defaults to the `'va'` config value (deriving the `Va` tag prefix) and only recognizes canonical tags such as `<VaButton>` / `<va-button>`; an unprefixed `<Button>` tag is not resolved and Vue reports `Failed to resolve component: Button`.
-- `prefix` customizes the tag prefix for automatic on-demand import; it only accepts lowercase words or hyphen-joined lowercase words (e.g. `'va'`, `'my'`, `'my-va'`, `'acme-ui'`; default `'va'`). The library derives a PascalCase prefix from each word (`'my-va'` → `MyVa`), so write canonical Vue tags such as `<MyVaButton>` / `<my-va-button>` (the plugin still imports the short export name `Button`). Uppercase, underscores, spaces, empty strings and other invalid values throw a `TypeError` with the invalid value when the resolver is created.
-- `prefix` only affects automatic on-demand import: global registration still only registers `VaXxx`, export names are unchanged, `GlobalComponents` type declarations do not include custom-prefixed tags, and the CSS prefix remains `va-`.
+- **Default**: `prefix` defaults to `'va'` (deriving the `Va` tag prefix), so only canonical tags such as `<VaButton>` / `<va-button>` are recognized; an unprefixed `<Button>` tag is not resolved.
+- **Custom prefix**: accepts lowercase words (starting with a letter, digits allowed after) or hyphen-joined lowercase words, e.g. `'va'`, `'my'`, `'my-va'`, `'acme-ui'`, `'va2'`; the library derives a PascalCase prefix from each word (`prefix: 'my-va'` maps to `<MyVaButton>` / `<my-va-button>`), while the plugin still imports the short export name `Button`.
+- **Invalid values**: uppercase, underscores, spaces, empty strings, leading/trailing or repeated hyphens, leading digits, non-string values and other invalid input throw a `TypeError` with the invalid value and valid examples when the resolver is created; in TypeScript, invalid string literals are also rejected at compile time.
+- **Scope**: only affects automatic on-demand import — global registration still only registers `VaXxx`, export names are unchanged, `GlobalComponents` type declarations do not include custom-prefixed tags, and the CSS prefix remains `va-`.
 
 ## Use Types
 

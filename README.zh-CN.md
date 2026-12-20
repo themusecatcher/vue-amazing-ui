@@ -147,9 +147,10 @@ export default defineConfig({
 </template>
 ```
 
-- 默认配置为 `'va'`（派生前缀 `Va`），只识别 `<VaButton>` / `<va-button>` 这类规范组件名；未带前缀的 `<Button>` 不会被解析，`Vue` 会报 `Failed to resolve component: Button`。
-- `prefix` 可自定义自动按需引入的标签前缀，只接受小写单词或连字符连接的小写多词（如 `'va'`、`'my'`、`'my-va'`、`'acme-ui'`；默认 `'va'`）。组件库会按词首大写派生内部前缀（`'my-va'` → `MyVa`），模板按 Vue 规范写 `<MyVaButton>` / `<my-va-button>`（插件仍按短导出名 `Button` 生成局部导入）；大写、下划线、空格、空串等非法值会在创建 `resolver` 时抛出 `TypeError`，错误信息包含非法原值。
-- `prefix` 仅作用于自动按需引入：全局注册仍只注册 `VaXxx`，导出名不变，`GlobalComponents` 类型声明不包含自定义前缀标签，`CSS` 前缀仍固定为 `va-`。
+- **默认配置**：`prefix` 默认 `'va'`（派生 `Va` 前缀），只识别 `<VaButton>` / `<va-button>` 等规范标签；未带前缀的 `<Button>` 不会被解析。
+- **自定义前缀**：只接受小写单词（字母开头，可含数字）或连字符连接的小写多词，如 `'va'`、`'my'`、`'my-va'`、`'acme-ui'`、`'va2'`；按词首大写派生模板前缀（`prefix: 'my-va'` 对应 `<MyVaButton>` / `<my-va-button>`），插件仍按短导出名 `Button` 生成局部导入。
+- **非法值**：大写、下划线、空格、空串、首尾或连续连字符、数字开头、非字符串等会在创建 `resolver` 时抛出 `TypeError`，错误信息包含非法原值与合法示例；TypeScript 下直接传入非法字符串字面量还会在编译期报错。
+- **作用范围**：仅作用于自动按需引入，不改变全局注册名、导出名与 `CSS` 前缀（`GlobalComponents` 类型声明不包含自定义前缀标签）。
 
 ## 使用类型
 

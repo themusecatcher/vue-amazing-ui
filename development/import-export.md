@@ -144,7 +144,7 @@ export const withInstall = <T extends Component>(comp: T) => {
 
 ## resolver 按需引入（样式入口模型）
 
-`components/utils/resolver.ts` 提供 `VueAmazingUIResolver`，供 `unplugin-vue-components` 按需引入。它只回答一个问题：**「该组件的样式入口在哪」**，返回**单条**路径 `vue-amazing-ui/<es|lib>/<dir>/style/index.{js,cjs}`。
+`components/utils/resolver.ts` 提供 `VueAmazingUIResolver`，供 `unplugin-vue-components` 按需引入。它按可配置标签前缀（`prefix`，默认 `'va'` 派生 `Va`，仅接受小写单词/连字符多词，非法值在创建时抛 `TypeError`）匹配组件名，返回短导出名与**单条**样式入口路径 `vue-amazing-ui/<es|lib>/<dir>/style/index.{js,cjs}`。
 
 「组件 → 样式依赖」这份知识不在运行时拼接多条 CSS 路径，而是**下沉到构建产物**：每个组件目录下都会生成一个样式入口，入口内部按固定顺序引用所需 CSS：
 
