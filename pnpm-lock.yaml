@@ -142,8 +142,8 @@ importers:
         specifier: ^3.5.47
         version: 3.5.47(typescript@5.9.3)
       vue-amazing-ui:
-        specifier: 4.1.0
-        version: 4.1.0(vue@3.5.47(typescript@5.9.3))
+        specifier: 4.2.0
+        version: 4.2.0(vue@3.5.47(typescript@5.9.3))
       vue-router:
         specifier: ^4.6.4
         version: 4.6.4(vue@3.5.47(typescript@5.9.3))
@@ -3686,8 +3686,8 @@ packages:
   vscode-uri@3.1.0:
     resolution: {integrity: sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ==}
 
-  vue-amazing-ui@4.1.0:
-    resolution: {integrity: sha512-+BjUYneLxnIcm+8V6VC0BxQcXb0Aon7inhvycEt73+FwuWRejcvC/FoZpC1Qa+nZrSDlxK/UvM2pmYI1xu8SXg==}
+  vue-amazing-ui@4.2.0:
+    resolution: {integrity: sha512-Swk+q6I8bx9/4Ass6VP3pCBxf8lqaz1/LOsAcM0Clk5cDfBZzintR0C9fEtjfTPBDTKem6stUDNl2VVuw62TeQ==}
     engines: {node: ^22.12.0 || >=24.0.0, pnpm: '>=11'}
     peerDependencies:
       vue: ^3.4.0
@@ -4622,7 +4622,7 @@ snapshots:
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
       '@jridgewell/trace-mapping': 0.3.31
 
   '@jridgewell/remapping@2.3.5':
@@ -4645,7 +4645,7 @@ snapshots:
   '@jridgewell/trace-mapping@0.3.31':
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   '@juggle/resize-observer@3.4.0': {}
 
@@ -5015,7 +5015,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       minimatch: 10.2.6
       semver: 7.8.5
-      tinyglobby: 0.2.15
+      tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -7389,7 +7389,7 @@ snapshots:
 
   vscode-uri@3.1.0: {}
 
-  vue-amazing-ui@4.1.0(vue@3.5.47(typescript@5.9.3)):
+  vue-amazing-ui@4.2.0(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@ant-design/colors': 8.0.1
       '@ctrl/tinycolor': 4.3.2
