@@ -11,8 +11,6 @@ import dts from 'vite-plugin-dts'
 import Components from 'unplugin-vue-components/vite'
 // ant-desing naive-ui 按需引入
 import { AntDesignVueResolver, NaiveUiResolver } from 'unplugin-vue-components/resolvers'
-// vue-amazing-ui 按需引入
-// import { VueAmazingUIResolver } from 'vue-amazing-ui'
 // 功能全面且轻量级的命令行参数解析工具
 import minimist from 'minimist'
 // 第三方样式依赖清单（单一数据源，与 resolver.ts 共享）
@@ -279,10 +277,6 @@ export default defineConfig({
           importStyle: false // css in js
         }),
         NaiveUiResolver()
-        // auto import components from VueAmazingUI
-        // VueAmazingUIResolver({
-        //   cjs: false // whether use commonjs build, default false
-        // })
       ]
     })
     // AutoImport({ // 自动引入所需 apis
