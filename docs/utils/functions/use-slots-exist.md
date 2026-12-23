@@ -140,6 +140,8 @@ _通过开关控制 `header` 插槽是否渲染内容，实时查看检测结果
   默认内容
 </SlotChecker>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { h, ref } from 'vue'
@@ -171,6 +173,8 @@ const SlotChecker = {
 </template>
 ```
 
+:::
+
 ## 与 $slots 的区别
 
 `$slots.xxx` 只能判断「父级是否传了插槽」，判断不了「传了但渲染为空」；`useSlotsExist` 会实际调用一次插槽，检查返回的 `vnode` 是否为空。下面两个开关分别控制「是否提供插槽」与「插槽内是否渲染内容」，可对照两列判定：
@@ -195,6 +199,8 @@ const SlotChecker = {
     <span v-if="renderContent">header 内容</span>
   </template>
 </SlotCompare>
+
+::: details Show Code
 
 ```vue
 <script setup lang="ts">
@@ -233,6 +239,8 @@ const SlotCompare = {
 </template>
 ```
 
+:::
+
 只有「提供但渲染为空」这一行能体现差异：`$slots.header` 为「是」，`useSlotsExist('header')` 为「否」。
 
 <br/>
@@ -268,6 +276,8 @@ const SlotCompare = {
 
 若必须在「内容为空时不渲染外层容器」，且插槽是作用域插槽，请在渲染函数里调用一次 `renderSlot` 复用同一批 `vnode`：`renderSlot` 内部已按官方口径过滤注释节点与空片段，返回片段的 `children` 为空即「没有有效内容」。
 
+::: details Show Code
+
 ```ts
 import { defineComponent, h, renderSlot } from 'vue'
 
@@ -282,6 +292,8 @@ export default defineComponent({
   }
 })
 ```
+
+:::
 
 - **逐项判定**：作用域插槽的内容取决于作用域参数，`{ label: 'A' }` 有内容不代表 `{ label: '' }` 也有。需要按行判断时，把上面的写法放进「产出每一行」的位置（每行各渲染一次），而不是在 `setup` 里算出一个布尔值 —— 单一布尔值无法表达「某些行有内容、某些行没有」。
 - **口径差异**：`renderSlot` 只过滤注释节点与空片段，纯空白文本、空字符串文本仍算「有内容」；若需与 `useSlotsExist` 完全一致（空白文本视为空），需自行遍历 `children` 判断。

@@ -74,6 +74,8 @@ _自定义保留 `precision` 位小数，并使用 `separator` 分隔符进行�
   <va-alert v-for="item in samples" :key="item.label" type="info" :message="`${item.label}：${item.value}`" />
 </va-space>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { formatNumber } from 'vue-amazing-ui'
@@ -91,6 +93,8 @@ const samples = [
   </va-space>
 </template>
 ```
+
+:::
 
 ## Params
 

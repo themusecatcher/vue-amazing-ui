@@ -108,6 +108,8 @@ _格式化时间戳_
 
 <va-alert :message="date" type="info" />
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
@@ -128,9 +130,13 @@ onBeforeUnmount(() => {
 </script>
 ```
 
+:::
+
 ## 格式化字符串
 
 <va-alert message="10/10/2025" type="info" />
+
+::: details Show Code
 
 ```vue
 <script setup lang="ts">
@@ -139,9 +145,13 @@ dateFormat('2025-10-10', 'MM/DD/YYYY') // 10/10/2025
 </script>
 ```
 
+:::
+
 ## 展示毫秒值
 
 <va-alert :message="realTime" type="info" />
+
+::: details Show Code
 
 ```vue
 <script setup lang="ts">
@@ -162,6 +172,8 @@ onBeforeUnmount(() => {
 })
 </script>
 ```
+
+:::
 
 ## Params
 
