@@ -78,9 +78,9 @@ export function useSupported(callback: () => unknown): ComputedRef<boolean> {
  *
  * @param target - 事件目标（DOM 元素 / Window / Document 等）
  * @param event - 事件名
- * @param listener - 事件监听器（同 `addEventListener` 的 `listener`）
- * @param options - `addEventListener` 的第三个参数（`AddEventListenerOptions | boolean`），如 `{ passive: true }` / `{ capture: true }`；注册与注销共用同一份，默认 `undefined`
- * @remarks `Window` / `Document` / `HTMLElement` 目标按事件映射表推导事件对象类型，其余按自定义事件泛型兜底
+ * @param listener - 事件监听函数（同 `addEventListener` 的 `listener` 回调形态）
+ * @param options - `addEventListener` 的第三个参数（`AddEventListenerOptions | boolean`），如 `{ passive: true }` / `{ capture: true }`；注册与注销共用同一份参数，默认 `undefined`
+ * @remarks 目标为 `Window` / `Document` / `HTMLElement` 且事件名命中映射表时推导事件对象类型；映射表外的自定义事件可按回调参数类型显式标注
  */
 export function useEventListener<K extends keyof WindowEventMap>(
   target: Window,

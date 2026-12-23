@@ -14,9 +14,18 @@ description: Vue Amazing UI 组件库的版本更新记录，含新增组件、�
 - **直接联系**：通过页面右下角邮箱地址与我直接沟通
 :::
 
+## 4.2.1 <span class="changelog-date">2026-12-23</span>
+
+- [事件监听 useEventListener](/utils/functions/use-event-listener.html) 新增 `options` 参数（`capture` / `passive` / `once` / `signal` 或布尔简写），`Window` / `Document` / `HTMLElement` 目标按事件名推导事件对象类型
+- 优化 [DOM监听 useMutationObserver](/utils/functions/use-mutation-observer.html) 与 [监听DOM尺寸 useResizeObserver](/utils/functions/use-resize-observer.html) 的 `options` 类型为 `MutationObserverInit` / `ResizeObserverOptions`
+- 优化 [节流 throttle](/utils/functions/throttle.html) 与 [防抖 debounce](/utils/functions/debounce.html) 的泛型类型签名，保留原函数入参签名并明确返回类型
+- 修复 [是否支持事件监听器选项 useOptionsSupported](/utils/functions/use-options-supported.html) 重复调用残留空监听的问题
+- 更新工具函数文档和 `README`
+- 组件库及文档代码优化
+
 ## 4.2.0 <span class="changelog-date">2026-12-20</span>
 
-- 自动按需引入 `VueAmazingUIResolver` 的 `prefix` 优化规范为小写单词或连字符多词格式（原 `'Va'`/`'My'` 改为 `'va'`/`'my'`，如 `'my-va'`），非法值创建时抛错并新增编译期校验
+- 自动按需引入 `VueAmazingUIResolver` 的 `prefix` 规范为小写单词或连字符多词格式（原 `'Va'`/`'My'` 改为 `'va'`/`'my'`，如 `'my-va'`），非法值创建时抛错并新增编译期校验
 - 更新使用者文档与 `README`
 - 组件库及文档代码优化
 

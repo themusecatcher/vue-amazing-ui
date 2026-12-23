@@ -59,10 +59,10 @@ function callback() {
   console.log('do something')
 }
 onMounted(() => {
-  document.addEventListener('click', callback, captureSupported ? { capture: true } : true) // 事件在捕获阶段执行
+  document.addEventListener('click', callback, captureSupported.value ? { capture: true } : true) // 事件在捕获阶段执行
 })
 onUnmounted(() => {
-  document.removeEventListener('click', callback, captureSupported ? { capture: true } : true)
+  document.removeEventListener('click', callback, captureSupported.value ? { capture: true } : true)
 })
 </script>
 
@@ -97,10 +97,10 @@ function callback() {
   console.log('do something')
 }
 onMounted(() => {
-  document.addEventListener('click', callback, captureSupported ? { capture: true } : true) // 事件在捕获阶段执行
+  document.addEventListener('click', callback, captureSupported.value ? { capture: true } : true) // 事件在捕获阶段执行
 })
 onUnmounted(() => {
-  document.removeEventListener('click', callback, captureSupported ? { capture: true } : true)
+  document.removeEventListener('click', callback, captureSupported.value ? { capture: true } : true)
 })
 </script>
 ```

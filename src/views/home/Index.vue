@@ -51,7 +51,7 @@ const toolFunctions = [
   },
   {
     name: 'useEventListener',
-    description: '在调用时添加事件监听器，随组件卸载或 effectScope 停止自动移除'
+    description: '在调用时添加事件监听器，支持事件监听选项与事件类型推导，随组件卸载或 effectScope 停止自动移除'
   },
   {
     name: 'useMutationObserver',

@@ -16,9 +16,9 @@ _添加和清除 `DOM` 事件监听器的组合式函数_
  *
  * @param target - 事件目标（DOM 元素 / Window / Document 等）
  * @param event - 事件名
- * @param listener - 事件监听器（同 `addEventListener` 的 `listener`）
- * @param options - `addEventListener` 的第三个参数（`AddEventListenerOptions | boolean`），如 `{ passive: true }` / `{ capture: true }`；注册与注销共用同一份，默认 `undefined`
- * @remarks `Window` / `Document` / `HTMLElement` 目标按事件映射表推导事件对象类型，其余按自定义事件泛型兜底
+ * @param listener - 事件监听函数（同 `addEventListener` 的 `listener` 回调形态）
+ * @param options - `addEventListener` 的第三个参数（`AddEventListenerOptions | boolean`），如 `{ passive: true }` / `{ capture: true }`；注册与注销共用同一份参数，默认 `undefined`
+ * @remarks 目标为 `Window` / `Document` / `HTMLElement` 且事件名命中映射表时推导事件对象类型；映射表外的自定义事件可按回调参数类型显式标注
  */
 import { onScopeDispose, getCurrentScope } from 'vue'
 import { log } from './log'
@@ -330,12 +330,13 @@ function abortSignalListener() {
 
 ### passive 与布尔简写
 
-_`passive` 用于滚动 / 触摸等高频事件的性能优化，不改变事件结果；`options` 直接传布尔值时等价于 `{ capture: true }`_
+_`passive: true` 声明监听器不会调用 `preventDefault()`，用于滚动 / 触摸等高频事件的性能优化；`options` 直接传布尔值时等价于 `{ capture: true }`_
 
 ::: details Show Code
 
 ```ts
 import { useEventListener } from 'vue-amazing-ui'
+// 以下调用需位于组件 setup 或 effectScope 内
 // 滚动监听使用 passive，避免阻塞页面滚动
 useEventListener(window, 'scroll', () => {}, { passive: true })
 // 旧式 useCapture 布尔简写，等价于 { capture: true }
@@ -346,12 +347,13 @@ useEventListener(window, 'click', () => {}, true)
 
 ## 类型推导
 
-事件对象类型会根据 `target` 与 `event` 自动推导，无需手动标注：
+目标为 `Window` / `Document` / `HTMLElement` 且事件名命中映射表时，事件对象类型会根据 `target` 与 `event` 自动推导，无需手动标注：
 
 ::: details Show Code
 
 ```ts
 import { useEventListener } from 'vue-amazing-ui'
+// 以下调用需位于组件 setup 或 effectScope 内
 // ev 推导为 Event
 useEventListener(window, 'scroll', (ev) => {})
 // ev 推导为 PointerEvent
@@ -366,10 +368,10 @@ useEventListener(window, 'custom-event', (ev: CustomEvent<{ time: string }>) => 
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| target | 要添加监听事件的目标元素 | HTMLElement &#124; Window &#124; Document | undefined |
+| target | 监听目标（`DOM` 元素 / `Window` / `Document`） | HTMLElement &#124; Window &#124; Document | undefined |
 | event | 监听事件类型（大小写敏感） | string | undefined |
 | listener | 监听事件触发时的监听器，同 `addEventListener` 的 `listener`；`Window` / `Document` / `HTMLElement` 目标按 `event` 自动推导事件对象类型 | (this: Window, ev: WindowEventMap[K]) => void &#124; (this: Document, ev: DocumentEventMap[K]) => void &#124; (this: HTMLElement, ev: HTMLElementEventMap[K]) => void &#124; (ev: E) => void | undefined |
-| options | 事件监听的配置项 | [AddEventListenerOptions](#addEventListeneroptions) &#124; boolean | undefined |
+| options | 事件监听的配置项 | [AddEventListenerOptions](#addeventlisteneroptions) &#124; boolean | undefined |
 
 ### AddEventListenerOptions
 
@@ -384,13 +386,13 @@ useEventListener(window, 'custom-event', (ev: CustomEvent<{ time: string }>) => 
 
 ## Return
 
-无返回值（`void`）：调用时注册监听，组件卸载或 `effectScope` 停止时移除，不做其他事。
+无返回值（`void`）：调用时注册监听，组件卸载或 `effectScope` 停止时自动移除。
 
 ## 注意事项
 
 - **只在调用时绑定一次**：`target` / `event` / `listener` / `options` 均在调用期求值，之后替换（例如把父级传入的新函数透传给 `listener`）**不会重新注册**，监听器仍调用首次传入的那个函数。需要跟随变化时，应重新挂载组件（或重建 `effectScope`），或在回调内部读取 `ref` / `props` 取最新值。
 - **`options` 与官方 `addEventListener` 一致**：支持 `capture` / `passive` / `once` / `signal` 或 `useCapture` 布尔简写，注册与注销共用同一份参数，无需自行成对调用 `addEventListener` / `removeEventListener`。
-- **`options.once` 与 `options.signal`**：浏览器在首次触发或 `signal` 中止后会自动移除监听，作用域销毁时再调用 `removeEventListener` 属于无害空操作。
+- **`options.once` 与 `options.signal`**：浏览器在首次触发或 `signal` 中止后会自动移除监听，作用域销毁时再调用 `removeEventListener` 不会报错或产生副作用。
 - **事件对象类型推导**：`Window` / `Document` / `HTMLElement` 目标会按事件映射表推导 `listener` 的事件参数类型（如 `click` → `PointerEvent`、`keydown` → `KeyboardEvent`）；自定义事件可显式标注事件对象类型，如 `(ev: CustomEvent<Detail>) => void`。
 - **组件 `setup` 与 `effectScope` 均可用**：副作用在调用时立即注册，随作用域销毁（组件卸载 / `effectScope().stop()`）自动移除；无 active scope 时开发期告警并跳过注册。
 - **SSR（`Node`）环境无 `window` / `document`**：需自行判断存在性后再调用（演示代码中的 `typeof window !== 'undefined'` 即为此目的）。
