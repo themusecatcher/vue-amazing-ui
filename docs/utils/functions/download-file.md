@@ -260,6 +260,8 @@ _自动分流：同源走 `anchor`，跨域走 `iframe`；未传文件名时从 
 
 <va-button type="primary" @click="handleDownload">下载同源示例文件</va-button>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { downloadFile } from 'vue-amazing-ui'
@@ -273,9 +275,13 @@ function handleDownload() {
 </template>
 ```
 
+:::
+
 ## 强制 `iframe` 策略
 
 _跨域地址（如对象存储 `CDN`）可强制 `iframe` 策略，文件名依赖服务端支持_
+
+::: details Show Code
 
 ```vue
 <script setup lang="ts">
@@ -284,6 +290,8 @@ import { downloadFile } from 'vue-amazing-ui'
 downloadFile('https://example.com/file.pdf', '附件.pdf', { strategy: 'iframe' })
 </script>
 ```
+
+:::
 
 ## 注意事项
 

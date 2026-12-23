@@ -66,6 +66,8 @@ _请缩放浏览器查看效果_
 
 <h3>{{ isMobile ? '移动端' : '桌面端' }}</h3>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { useMediaQuery } from 'vue-amazing-ui'
@@ -75,6 +77,8 @@ const { match: isMobile } = useMediaQuery('(max-width: 768px)')
   <h3>{{ isMobile ? '移动端' : '桌面端' }}</h3>
 </template>
 ```
+
+:::
 
 ## Params
 

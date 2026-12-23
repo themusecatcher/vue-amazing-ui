@@ -20,11 +20,14 @@ _对于短时间内连续触发的事件，防抖只在停止触发 `delay` `ms`
  *
  * @param fn - 需要防抖的函数
  * @param delay - 防抖等待时长（ms），默认 300
- * @returns 防抖后的包装函数；任何情况下都不返回值（原函数的返回值不向外传递）
+ * @returns 防抖后的包装函数（保留入参签名）；任何情况下都不返回值（原函数的返回值不向外传递）
  */
-export function debounce(fn: Function, delay: number = 300): Function {
-  let timer: any = null // 闭包持有定时器引用，便于重置
-  return function (...args: any[]) {
+export function debounce<T extends (...args: any[]) => any>(
+  fn: T,
+  delay: number = 300
+): (...args: Parameters<T>) => void {
+  let timer: ReturnType<typeof setTimeout> | null = null // 闭包持有定时器引用，便于重置
+  return function (...args: Parameters<T>) {
     if (timer) {
       // 已有待执行任务则重置计时
       clearTimeout(timer)
@@ -57,6 +60,8 @@ function showPosition() {
 
 <h3>滚动条位置：{{ scrollTop }}</h3>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -72,15 +77,17 @@ function showPosition() {
 </script>
 ```
 
+:::
+
 ## Params
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| fn | 要执行的函数 | Function | undefined |
+| fn | 要执行的函数 | T extends (...args: any[]) => any | undefined |
 | delay | 防抖的时间期限，单位 `ms` | number | 300 |
 
 ## Return
 
 | 类型 | 说明 |
 | :-- | :-- |
-| Function | 防抖后的新函数；任何情况下都不返回值（原函数的返回值不向外传递） |
+| (...args: Parameters&lt;T&gt;) => void | 防抖后的新函数（保留 `fn` 的参数签名）；任何情况下都不返回值（原函数的返回值不向外传递） |

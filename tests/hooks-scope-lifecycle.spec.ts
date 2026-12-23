@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, expectTypeOf, vi, afterEach } from 'vitest'
 import { effectScope, nextTick, ref } from 'vue'
 import type { Ref } from 'vue'
 import {
@@ -143,6 +143,73 @@ describe('useEventListener 作用域生命周期', () => {
     expect(removeSpy.mock.calls.filter((call) => call[0] === 'click')).toHaveLength(1)
     window.dispatchEvent(new Event('click'))
     expect(callback).toHaveBeenCalledTimes(1)
+  })
+
+  it('透传 options 给 addEventListener，scope.stop() 时以同一份 options 移除', () => {
+    const callback = vi.fn()
+    const options: AddEventListenerOptions = { capture: true, passive: true }
+    const addSpy = vi.spyOn(window, 'addEventListener')
+    const removeSpy = vi.spyOn(window, 'removeEventListener')
+    const scope = effectScope()
+
+    scope.run(() => {
+      useEventListener(window, 'click', callback, options)
+    })
+
+    expect(addSpy.mock.calls.find((call) => call[0] === 'click')?.[2]).toBe(options)
+    scope.stop()
+    expect(removeSpy.mock.calls.find((call) => call[0] === 'click')?.[2]).toBe(options)
+  })
+
+  it('支持 options.once：首次触发后自动移除，scope.stop() 无害', () => {
+    const callback = vi.fn()
+    const scope = effectScope()
+
+    scope.run(() => {
+      useEventListener(window, 'click', callback, { once: true })
+    })
+
+    window.dispatchEvent(new Event('click'))
+    window.dispatchEvent(new Event('click'))
+    expect(callback).toHaveBeenCalledTimes(1)
+    expect(() => scope.stop()).not.toThrow()
+  })
+
+  it('支持 useCapture 布尔简写', () => {
+    const callback = vi.fn()
+    const addSpy = vi.spyOn(window, 'addEventListener')
+    const removeSpy = vi.spyOn(window, 'removeEventListener')
+    const scope = effectScope()
+
+    scope.run(() => {
+      useEventListener(window, 'click', callback, true)
+    })
+
+    expect(addSpy.mock.calls.find((call) => call[0] === 'click')?.[2]).toBe(true)
+    scope.stop()
+    expect(removeSpy.mock.calls.find((call) => call[0] === 'click')?.[2]).toBe(true)
+  })
+
+  it('按目标与事件名推导事件对象类型，自定义事件按回调参数推导', () => {
+    const el = document.createElement('div')
+    const scope = effectScope()
+
+    scope.run(() => {
+      useEventListener(window, 'scroll', (ev) => {
+        expectTypeOf(ev).toEqualTypeOf<Event>()
+      })
+      useEventListener(document, 'visibilitychange', (ev) => {
+        expectTypeOf(ev).toEqualTypeOf<Event>()
+      })
+      useEventListener(el, 'click', (ev) => {
+        expectTypeOf(ev).toEqualTypeOf<PointerEvent>()
+      })
+      useEventListener(el, 'custom-event', (ev: CustomEvent<{ id: number }>) => {
+        expectTypeOf(ev).toEqualTypeOf<CustomEvent<{ id: number }>>()
+      })
+    })
+
+    scope.stop()
   })
 })
 

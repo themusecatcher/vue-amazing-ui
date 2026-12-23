@@ -194,6 +194,8 @@ _实现弹出面板在可滚动容器内跟随滚动_
 }
 </style>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue'
@@ -240,6 +242,8 @@ const scrollTargetName = computed(() => {
 }
 </style>
 ```
+
+:::
 
 ## Params
 

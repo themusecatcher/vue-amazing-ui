@@ -10,6 +10,7 @@ import { useOptionsSupported } from 'components/utils'
  */
 describe('useOptionsSupported SSR 安全', () => {
   afterEach(() => {
+    vi.restoreAllMocks()
     vi.unstubAllGlobals()
   })
 
@@ -24,5 +25,18 @@ describe('useOptionsSupported SSR 安全', () => {
   it('有 window 时探测链路仍然生效', () => {
     // happy-dom 会读取 capture / signal 选项，可用于确认「守卫没有把探测短路掉」
     expect(useOptionsSupported('capture').isSupported.value).toBe(true)
+  })
+
+  it('探测用临时监听以同一个 listener 移除，不残留空监听', () => {
+    const addSpy = vi.spyOn(window, 'addEventListener')
+    const removeSpy = vi.spyOn(window, 'removeEventListener')
+
+    useOptionsSupported('capture')
+
+    const addCall = addSpy.mock.calls.find((call) => call[0] === 'test')
+    const removeCall = removeSpy.mock.calls.find((call) => call[0] === 'test')
+    expect(addCall?.[1]).toBeTypeOf('function')
+    expect(removeCall?.[1]).toBe(addCall?.[1])
+    expect(removeCall?.[2]).toBe(addCall?.[2])
   })
 })

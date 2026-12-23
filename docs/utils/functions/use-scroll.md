@@ -322,6 +322,8 @@ function onStop(e: Event) {
 }
 </style>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -383,6 +385,8 @@ function onStop(e: Event) {
 }
 </style>
 ```
+
+:::
 
 ## Params
 

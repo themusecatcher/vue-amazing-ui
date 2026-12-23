@@ -91,6 +91,8 @@ _查找元素最近的可滚动父元素_
 }
 </style>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
@@ -130,6 +132,8 @@ onMounted(() => {
 }
 </style>
 ```
+
+:::
 
 ## Params
 

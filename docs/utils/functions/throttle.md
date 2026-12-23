@@ -20,11 +20,14 @@ _对于短时间内大量触发同一事件的情况，节流保证在每 `delay
  *
  * @param fn - 需要节流的函数
  * @param delay - 节流间隔（ms），默认 300
- * @returns 节流后的包装函数；窗口内被丢弃的调用返回 false，正常执行时不返回值（原函数的返回值不向外传递）
+ * @returns 节流后的包装函数（保留入参签名）；窗口内被丢弃的调用返回 false，正常执行时不返回值（原函数的返回值不向外传递）
  */
-export function throttle(fn: Function, delay: number = 300): Function {
+export function throttle<T extends (...args: any[]) => any>(
+  fn: T,
+  delay: number = 300
+): (...args: Parameters<T>) => boolean | void {
   let valid = true // 当前是否处于可执行窗口
-  return function (...args: any[]) {
+  return function (...args: Parameters<T>) {
     if (!valid) return false // 处于节流窗口内，直接忽略本次调用
     fn(...args) // 执行原函数
     valid = false // 关闭窗口，delay 后重新开启
@@ -54,6 +57,8 @@ function showPosition() {
 
 <h3>滚动条位置：{{ scrollTop }}</h3>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -69,15 +74,17 @@ function showPosition() {
 </script>
 ```
 
+:::
+
 ## Params
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| fn | 要被节流的函数 | Function | undefined |
+| fn | 要被节流的函数 | T extends (...args: any[]) => any | undefined |
 | delay | 节流的时间间隔，单位 `ms` | number | 300 |
 
 ## Return
 
 | 类型 | 说明 |
 | :-- | :-- |
-| Function | 节流后的新函数；窗口内被丢弃的调用返回 `false`，正常执行时不返回值 |
+| (...args: Parameters&lt;T&gt;) => boolean &#124; void | 节流后的新函数（保留 `fn` 的参数签名）；窗口内被丢弃的调用返回 `false`，正常执行时不返回值 |

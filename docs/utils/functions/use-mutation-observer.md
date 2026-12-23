@@ -49,7 +49,7 @@ function resolveTargetElements(target: Ref | Ref[] | HTMLElement | HTMLElement[]
 export function useMutationObserver(
   target: Ref | Ref[] | HTMLElement | HTMLElement[],
   callback: MutationCallback,
-  options: object = {}
+  options: MutationObserverInit = {}
 ): { start: () => void; stop: () => void } {
   if (!ensureActiveScope('useMutationObserver')) {
     return { start: () => {}, stop: () => {} }
@@ -174,6 +174,8 @@ _监听容器内节点的增删，并实时统计变更次数_
 }
 </style>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -228,13 +230,15 @@ function removeItem() {
 </style>
 ```
 
+:::
+
 ## Params
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
 | target | 要观察的 `DOM` 元素或元素数组，可以是 `ref` 引用，也可以是 `DOM` 元素本身 | Ref &#124; Ref[] &#124; HTMLElement &#124; HTMLElement[] | undefined |
 | callback | 当观察到变化时调用的回调函数 | MutationCallback | undefined |
-| options | 观察选项，默认为空对象，[参考文档](https://developer.mozilla.org/zh-CN/docs/Web/API/MutationObserver/observe#options) | object | {} |
+| options | 观察选项，默认为空对象，[参考文档](https://developer.mozilla.org/zh-CN/docs/Web/API/MutationObserver/observe#options) | MutationObserverInit | {} |
 
 ## Return
 

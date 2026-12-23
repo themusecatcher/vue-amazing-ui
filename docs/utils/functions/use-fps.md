@@ -78,6 +78,8 @@ const { fps } = useFps()
 
 <h3>帧率：{{ fps }}</h3>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { useFps } from 'vue-amazing-ui'
@@ -87,6 +89,8 @@ const { fps } = useFps()
   <h3>帧率：{{ fps }}</h3>
 </template>
 ```
+
+:::
 
 ## Params
 

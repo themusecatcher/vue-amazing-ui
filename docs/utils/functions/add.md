@@ -59,6 +59,8 @@ _消除 `js` 浮点数计算精度问题_
   <va-alert type="success" :message="`使用 add 计算 add(0.1, 0.2) = ${addResult}`" />
 </va-space>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { add } from 'vue-amazing-ui'
@@ -72,6 +74,8 @@ const addResult = add(0.1, 0.2)
   </va-space>
 </template>
 ```
+
+:::
 
 ## Params
 
