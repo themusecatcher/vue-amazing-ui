@@ -49,7 +49,7 @@ function resolveTargetElements(target: Ref | Ref[] | HTMLElement | HTMLElement[]
 export function useResizeObserver(
   target: Ref | Ref[] | HTMLElement | HTMLElement[],
   callback: ResizeObserverCallback,
-  options: object = {}
+  options: ResizeObserverOptions = {}
 ): { start: () => void; stop: () => void } {
   if (!ensureActiveScope('useResizeObserver')) {
     return { start: () => {}, stop: () => {} }
@@ -221,6 +221,8 @@ _请缩放下面的盒子来观察变化_
 }
 </style>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
@@ -323,13 +325,15 @@ useResizeObserver(el, (entries: ResizeObserverEntry[], observer: ResizeObserver)
 </style>
 ```
 
+:::
+
 ## Params
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
 | target | 要观察的目标，可以是 `Ref` 对象、`Ref` 数组、`HTMLElement` 或 `HTMLElement` 数组 | Ref &#124; Ref[] &#124; HTMLElement &#124; HTMLElement[] | undefined |
 | callback | 当元素尺寸变化时调用的回调函数 | ResizeObserverCallback | undefined |
-| options | `ResizeObserver` 选项，用于定制观察行为，[参考文档](https://developer.mozilla.org/zh-CN/docs/Web/API/ResizeObserver/observe#options) | object | {} |
+| options | `ResizeObserver` 选项，用于定制观察行为，[参考文档](https://developer.mozilla.org/zh-CN/docs/Web/API/ResizeObserver/observe#options) | ResizeObserverOptions | {} |
 
 ## Return
 

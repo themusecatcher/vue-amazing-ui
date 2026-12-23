@@ -5,11 +5,14 @@
  *
  * @param fn - 需要节流的函数
  * @param delay - 节流间隔（ms），默认 300
- * @returns 节流后的包装函数；窗口内被丢弃的调用返回 false，正常执行时不返回值（原函数的返回值不向外传递）
+ * @returns 节流后的包装函数（保留入参签名）；窗口内被丢弃的调用返回 false，正常执行时不返回值（原函数的返回值不向外传递）
  */
-export function throttle(fn: Function, delay: number = 300): Function {
+export function throttle<T extends (...args: any[]) => any>(
+  fn: T,
+  delay: number = 300
+): (...args: Parameters<T>) => boolean | void {
   let valid = true // 当前是否处于可执行窗口
-  return function (...args: any[]) {
+  return function (...args: Parameters<T>) {
     if (!valid) return false // 处于节流窗口内，直接忽略本次调用
     fn(...args) // 执行原函数
     valid = false // 关闭窗口，delay 后重新开启
@@ -25,11 +28,14 @@ export function throttle(fn: Function, delay: number = 300): Function {
  *
  * @param fn - 需要防抖的函数
  * @param delay - 防抖等待时长（ms），默认 300
- * @returns 防抖后的包装函数；任何情况下都不返回值（原函数的返回值不向外传递）
+ * @returns 防抖后的包装函数（保留入参签名）；任何情况下都不返回值（原函数的返回值不向外传递）
  */
-export function debounce(fn: Function, delay: number = 300): Function {
-  let timer: any = null // 闭包持有定时器引用，便于重置
-  return function (...args: any[]) {
+export function debounce<T extends (...args: any[]) => any>(
+  fn: T,
+  delay: number = 300
+): (...args: Parameters<T>) => void {
+  let timer: ReturnType<typeof setTimeout> | null = null // 闭包持有定时器引用，便于重置
+  return function (...args: Parameters<T>) {
     if (timer) {
       // 已有待执行任务则重置计时
       clearTimeout(timer)

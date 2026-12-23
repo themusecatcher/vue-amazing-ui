@@ -1,6 +1,8 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, expectTypeOf, vi, afterEach } from 'vitest'
 import { h, isVNode } from 'vue'
 import {
+  throttle,
+  debounce,
   createKeyGenerator,
   getImageName,
   getFloatingBoundaryRect,
@@ -313,5 +315,19 @@ describe('trapTabFocus - Tab 焦点锁定', () => {
     const container = document.createElement('div')
     document.body.appendChild(container)
     expect(() => trapTabFocus(tabEvent(), container, null)).not.toThrow()
+  })
+})
+
+describe('throttle / debounce - 包装函数保留原函数参数签名', () => {
+  it('throttle 保留参数类型并返回 boolean | void', () => {
+    const wrapped = throttle((value: number, label: string) => `${value}-${label}`, 100)
+    expectTypeOf(wrapped).parameters.toEqualTypeOf<[number, string]>()
+    expectTypeOf(wrapped).returns.toEqualTypeOf<boolean | void>()
+  })
+
+  it('debounce 保留参数类型并返回 void', () => {
+    const wrapped = debounce((value: number, label: string) => `${value}-${label}`, 100)
+    expectTypeOf(wrapped).parameters.toEqualTypeOf<[number, string]>()
+    expectTypeOf(wrapped).returns.toEqualTypeOf<void>()
   })
 })

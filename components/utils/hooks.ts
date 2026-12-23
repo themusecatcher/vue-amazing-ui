@@ -78,15 +78,46 @@ export function useSupported(callback: () => unknown): ComputedRef<boolean> {
  *
  * @param target - 事件目标（DOM 元素 / Window / Document 等）
  * @param event - 事件名
- * @param callback - 事件回调
+ * @param listener - 事件监听器（同 `addEventListener` 的 `listener`）
+ * @param options - `addEventListener` 的第三个参数（`AddEventListenerOptions | boolean`），如 `{ passive: true }` / `{ capture: true }`；注册与注销共用同一份，默认 `undefined`
+ * @remarks `Window` / `Document` / `HTMLElement` 目标按事件映射表推导事件对象类型，其余按自定义事件泛型兜底
  */
-export function useEventListener(target: HTMLElement | Window | Document, event: string, callback: Function): void {
+export function useEventListener<K extends keyof WindowEventMap>(
+  target: Window,
+  event: K,
+  listener: (this: Window, ev: WindowEventMap[K]) => void,
+  options?: AddEventListenerOptions | boolean
+): void
+export function useEventListener<K extends keyof DocumentEventMap>(
+  target: Document,
+  event: K,
+  listener: (this: Document, ev: DocumentEventMap[K]) => void,
+  options?: AddEventListenerOptions | boolean
+): void
+export function useEventListener<K extends keyof HTMLElementEventMap>(
+  target: HTMLElement,
+  event: K,
+  listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => void,
+  options?: AddEventListenerOptions | boolean
+): void
+export function useEventListener<E extends Event = Event>(
+  target: HTMLElement | Window | Document,
+  event: string,
+  listener: (ev: E) => void,
+  options?: AddEventListenerOptions | boolean
+): void
+export function useEventListener(
+  target: HTMLElement | Window | Document,
+  event: string,
+  listener: Function,
+  options?: AddEventListenerOptions | boolean
+): void {
   if (!target || !ensureActiveScope('useEventListener')) {
     return
   }
-  const listener = callback as EventListenerOrEventListenerObject
-  target.addEventListener(event, listener)
-  onScopeDispose(() => target.removeEventListener(event, listener))
+  const eventListener = listener as EventListenerOrEventListenerObject
+  target.addEventListener(event, eventListener, options)
+  onScopeDispose(() => target.removeEventListener(event, eventListener, options))
 }
 /**
  * 组合式函数：实时统计浏览器 FPS
@@ -213,8 +244,10 @@ export function useOptionsSupported(option: 'capture' | 'once' | 'passive' | 'si
         return false
       }
     }
-    window.addEventListener('test', () => null, options)
-    window.removeEventListener('test', () => null, options)
+    // 注册与移除必须引用同一个监听函数，否则 removeEventListener 无法匹配，会残留空监听
+    const testListener = () => null
+    window.addEventListener('test', testListener, options)
+    window.removeEventListener('test', testListener, options)
   } catch {
     // 老浏览器不读 getter（保持 false）；环境对 options 更严格时也不应影响调用方
     isSupported.value = false

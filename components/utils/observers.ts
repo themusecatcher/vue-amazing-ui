@@ -41,7 +41,7 @@ function resolveTargetElements(target: Ref | Ref[] | HTMLElement | HTMLElement[]
 export function useMutationObserver(
   target: Ref | Ref[] | HTMLElement | HTMLElement[],
   callback: MutationCallback,
-  options: object = {}
+  options: MutationObserverInit = {}
 ): { start: () => void; stop: () => void } {
   if (!ensureActiveScope('useMutationObserver')) {
     return { start: () => {}, stop: () => {} }
@@ -106,7 +106,7 @@ export function useMutationObserver(
 export function useResizeObserver(
   target: Ref | Ref[] | HTMLElement | HTMLElement[],
   callback: ResizeObserverCallback,
-  options: object = {}
+  options: ResizeObserverOptions = {}
 ): { start: () => void; stop: () => void } {
   if (!ensureActiveScope('useResizeObserver')) {
     return { start: () => {}, stop: () => {} }

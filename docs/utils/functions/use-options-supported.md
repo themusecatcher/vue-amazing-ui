@@ -34,8 +34,10 @@ export function useOptionsSupported(option: 'capture' | 'once' | 'passive' | 'si
         return false
       }
     }
-    window.addEventListener('test', () => null, options)
-    window.removeEventListener('test', () => null, options)
+    // 注册与移除必须引用同一个监听函数，否则 removeEventListener 无法匹配，会残留空监听
+    const testListener = () => null
+    window.addEventListener('test', testListener, options)
+    window.removeEventListener('test', testListener, options)
   } catch {
     // 老浏览器不读 getter（保持 false）；环境对 options 更严格时也不应影响调用方
     isSupported.value = false
@@ -81,6 +83,8 @@ onUnmounted(() => {
   </va-descriptions-item>
 </va-descriptions>
 
+::: details Show Code
+
 ```vue
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
@@ -100,6 +104,8 @@ onUnmounted(() => {
 })
 </script>
 ```
+
+:::
 
 ## Params
 
