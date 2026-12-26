@@ -250,7 +250,7 @@ function removeItem() {
 ## 注意事项
 
 - 组件卸载或 `effectScope().stop()` 时自动断开观察，避免内存泄漏；目标变化时自动重建观察
-- 无 active scope（既非组件 `setup` 也无 `effectScope`）时开发期告警，并返回空操作的 `start` / `stop`
+- 无 `active scope`（既非组件 `setup` 也无 `effectScope`）时开发期告警，并返回空操作的 `start` / `stop`
 - `SSR`（`Node`）下自动跳过，不实例化观察器
 
 ## 参考文档

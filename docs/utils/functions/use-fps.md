@@ -104,6 +104,10 @@ const { fps } = useFps()
 
 ## 注意事项
 
-- 客户端调用时即启动帧循环（`requestAnimationFrame`），须在组件 `setup` 或 `effectScope` 内调用，随作用域销毁（组件卸载 / `effectScope().stop()`）取消；客户端无 active scope 时开发期告警且不启动
+- 客户端调用时即启动帧循环（`requestAnimationFrame`），须在组件 `setup` 或 `effectScope` 内调用，随作用域销毁（组件卸载 / `effectScope().stop()`）取消；客户端无 `active scope` 时开发期告警且不启动
 - `SSR` / 无 `requestAnimationFrame` 的环境不启动，`fps` 恒为 `0`
-- 每累计 10 帧计算一次平均帧率，数值随页面负载与设备刷新率波动
+- 每累计 `10` 帧计算一次平均帧率，数值随页面负载与设备刷新率波动
+
+## 参考文档
+
+- [Window.requestAnimationFrame()](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/requestAnimationFrame)

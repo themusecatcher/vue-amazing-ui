@@ -354,7 +354,19 @@ _格式化日期为指定格式的工具函数_
 | ---- | ---- |
 
 ...
+
+## 注意事项
+
+- 非显而易见的约束（如仅调用期求值一次、无 active scope 时告警、SSR 跳过等）
+
+## 参考文档
+
+- [MDN / 规范文档链接](https://developer.mozilla.org/zh-CN/)
 ````
+
+- **标题固定为 `## 注意事项` / `## 参考文档`（中文，不写 `Notes` / `References`）**：与中文单语站点及组件文档已有的 `## 参考文档` 保持一致；两节位于 `## Return` 之后、顺序为「注意事项 → 参考文档」。
+- **两节均按需存在，不强制所有工具函数文档都写**：`## 注意事项` 仅在有非显而易见的约束（作用域清理、SSR、调用期求值一次、返回值不传递等）时写，无则省略；`## 参考文档` 仅在封装 / 依赖 Web 标准 API（`MutationObserver` / `matchMedia` / `addEventListener` 等）时写，纯函数（`add` / `dateFormat` / `formatNumber` / `debounce` / `throttle` / `transition`）无外部文档可引则省略。
+- **参考文档统一集中到末尾章节**：`## Params` 行内的 `[参考文档](…)` 仅作参数级锚点（如 `observe#options`），整条外部规范链接（如 `ResizeObserver`）放 `## 参考文档`。
 
 ### 侧边栏维护
 

@@ -396,3 +396,7 @@ useEventListener(window, 'custom-event', (ev: CustomEvent<{ time: string }>) => 
 - **事件对象类型推导**：`Window` / `Document` / `HTMLElement` 目标会按事件映射表推导 `listener` 的事件参数类型（如 `click` → `PointerEvent`、`keydown` → `KeyboardEvent`）；自定义事件可显式标注事件对象类型，如 `(ev: CustomEvent<Detail>) => void`。
 - **组件 `setup` 与 `effectScope` 均可用**：副作用在调用时立即注册，随作用域销毁（组件卸载 / `effectScope().stop()`）自动移除；无 active scope 时开发期告警并跳过注册。
 - **SSR（`Node`）环境无 `window` / `document`**：需自行判断存在性后再调用（演示代码中的 `typeof window !== 'undefined'` 即为此目的）。
+
+## 参考文档
+
+- [EventTarget.addEventListener()](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener)

@@ -332,7 +332,7 @@ useResizeObserver(el, (entries: ResizeObserverEntry[], observer: ResizeObserver)
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
 | target | 要观察的目标，可以是 `Ref` 对象、`Ref` 数组、`HTMLElement` 或 `HTMLElement` 数组 | Ref &#124; Ref[] &#124; HTMLElement &#124; HTMLElement[] | undefined |
-| callback | 当元素尺寸变化时调用的回调函数 | ResizeObserverCallback | undefined |
+| callback | 当元素尺寸变化时调用的回调函数，[参考文档](https://developer.mozilla.org/zh-CN/docs/Web/API/ResizeObserver/ResizeObserver#callback) | ResizeObserverCallback | undefined |
 | options | `ResizeObserver` 选项，用于定制观察行为，[参考文档](https://developer.mozilla.org/zh-CN/docs/Web/API/ResizeObserver/observe#options) | ResizeObserverOptions | {} |
 
 ## Return
@@ -345,5 +345,9 @@ useResizeObserver(el, (entries: ResizeObserverEntry[], observer: ResizeObserver)
 ## 注意事项
 
 - 组件卸载或 `effectScope().stop()` 时自动断开观察，避免内存泄漏；目标变化时自动重建观察
-- 无 active scope（既非组件 `setup` 也无 `effectScope`）时开发期告警，并返回空操作的 `start` / `stop`
+- 无 `active scope`（既非组件 `setup` 也无 `effectScope`）时开发期告警，并返回空操作的 `start` / `stop`
 - `SSR`（`Node`）下自动跳过，不实例化观察器
+
+## 参考文档
+
+- [ResizeObserver](https://developer.mozilla.org/zh-CN/docs/Web/API/ResizeObserver)
