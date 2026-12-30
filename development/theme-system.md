@@ -1,6 +1,6 @@
 # 主题系统 Theme System
 
-> 本文档描述主题系统的**实现架构**，面向组件库贡献者与深度定制者。使用说明（种子、模式、组件级主色、作用域换肤、迁移对照）见文档站 [定制主题](../docs/guide/customize-theme.md) 与 [组件级令牌](../docs/guide/customize-theme.md#组件级令牌)；本页只保留「读者需要改库代码时才会用到」的内容。
+> 本文档描述主题系统的**实现架构**，面向组件库贡献者与深度定制者。使用说明（种子、模式、组件级主色、作用域换肤、迁移对照）见文档站 [定制主题](../docs/guide/customize-theme.md) 与 [组件级令牌](../docs/guide/customize-theme.md#组件级令牌与整组覆盖)；本页只保留「读者需要改库代码时才会用到」的内容。
 
 ## 一句话
 
@@ -29,7 +29,7 @@ components   ──┘         │                              ├─→ 写到
 | 某个组件的某个视觉面 | `--va-<组件>-*` 组件令牌 | 单点 |
 | 单个实例的特殊色 | 组件 prop（如 `Button.color`）或 `style` | 实例 |
 
-选择顺序建议：**先试 `seed`，再试 `components`，最后才用令牌**。越往后越局部，也越需要自己维护 hover / active 等状态。
+配置入口选择顺序：**优先 `seed`，其次 `components`，最后组件令牌**。越靠后作用范围越局部，也越需要自行维护 hover / active 等状态。
 
 ## 一条流水线（以 `#1677ff` 为例）
 
@@ -61,6 +61,10 @@ components   ──┘         │                              ├─→ 写到
 
 浅色表挂两处：`:root` 服务无属性的默认页面，`[data-va-mode='light']` 让暗色页面里的嵌套浅色作用域能把颜色翻回来。
 
+最外层只切 `mode`、且没有可继承的种子时，`Provider` 不写任何变量，只写 `data-va-mode`，由静态表按模式声明全量变量 —— 这也是宿主对 `:root` 单变量覆盖不会被遮蔽的原因。
+
+按设计不随明暗切换的固定色：`Tag` 预设色板声明为组件继承变量 `--tag-*`；`Badge` / `Result` 自定义色板浅色固定、暗色另有一套；`Sider` 与 `theme="dark"` 的 `Menu` 为独立预设皮肤；`Image` 预览 / `Video` 播放器的 `chrome` 与中性投影固定；遮罩两模式同为 `rgba(0, 0, 0, 0.45)`；品牌暗底按主色的色相 / 饱和度将亮度压至 `8%` / `4.5%`（两模式同值）；`--va-fill-color-1` ~ `4` 编号只表档位（`3` 最强、`4` 最淡）；落在自身遮罩上的面板阴影（如 `Drawer` 四向面板）固定用 `rgba(0,0,0,.08)` 基色，避免与遮罩交界处叠出黑边。
+
 ## 写在哪，管到哪
 
 | 位置 | 影响范围 | 什么时候用 |
@@ -79,6 +83,8 @@ components   ──┘         │                              ├─→ 写到
 | 多实例 | 天然隔离 | 注册表仲裁，最后一个已配置实例写入 |
 | 浮层 | 需要边界转发 | 直接继承，无需转发 |
 
+作用域判定在 `ConfigProvider` 的 `setup` 时确定：运行期给父级增删主题不会改变已挂载子级的写入判定（例如父级随后移除主题，子级不会接管 `<html>`）；需要动态切换请重新挂载子树，或改用 `abstract: false` 的分层作用域。未传 `theme`（或传空对象）的实例不占用 `<html>` 写入名额。
+
 ## 浮层为什么要"转发"
 
 `Modal` / `Dropdown` / `Message` 等被 `Teleport` 到 `body`：**DOM 搬家了，CSS 继承链没跟过去**。
@@ -88,7 +94,8 @@ components   ──┘         │                              ├─→ 写到
 转发只包含「当前作用域真实生效」的内容：
 
 - 没有生效 `seed` 时不带全局令牌 —— 否则默认色表会被内联到浮层，覆盖宿主用纯 CSS 写在 `:root` 上的主题；
-- 未显式配置 `mode` 时不下发 `data-va-mode` —— 让浮层继续继承 `<html>` 上的模式，而不是被强制成 `light`。
+- 未显式配置 `mode` 时不下发 `data-va-mode` —— 让浮层继续继承 `<html>` 上的模式，而不是被强制成 `light`；
+- 内层 `Provider` 自身配置了主题时，其浮层只带内层自身配置：外层 `theme.components` 不进入内层浮层；外层仅通过 `abstract: false` 切换 `mode`（无 `seed`）时内层浮层也拿不到该模式。
 
 ## 组件级主色怎么落地
 
@@ -129,7 +136,7 @@ theme.components.Button.primaryColor = '#ff6900'
 ## 取色出口
 
 - 组件样式：只消费 `--va-*`，禁止 JS 注入颜色；
-- JS / canvas / SVG：用主入口公开的 `derive(seed, mode)`，与 `--va-*` 逐值一致；
+- JS / canvas / SVG：用主入口公开的 `derive(seed, mode)`，与 `--va-*` 逐值一致；结果按入参缓存，同一组输入返回同一对象，且只接受已解析的 `ResolvedMode`；
 - 焦点环的「等效半透明色」是私有实现（`theme/derive.ts` 的 `alphaOver`），不对外导出；旧的 `getColorPalettes` / `getAlphaColor` 已随 3.0.0 移除，守护脚本仍禁止在 `components/**` 中重新出现。
 
 ## 文件地图
@@ -147,7 +154,7 @@ theme.components.Button.primaryColor = '#ff6900'
 | 注入键与转发协议 | `components/config-provider/context.ts`：键一律 `Symbol` + `InjectionKey<T>`，读取一律 `injectFromChain`（裸 `inject` 在 `app.runWithContext` 上下文会改道到宿主 app）；新增键须补守卫场景测试。条文见 `component-design.md` 的 provide / inject 注入契约 |
 | 系统配色偏好 | `components/config-provider/theme-mode.ts` |
 | 静态表生成 | `build/gen-theme.ts`、`vite.config.ts` 的 `theme-css` 插件 |
-| 架构守护 | 跨文件统计 / 引用登记 / 闭合性在 `scripts/verify-theme.ts`；注册表自洽、fallback 一致性、默认表结构在 `tests/component-vars.spec.ts` 与 `tests/theme-build.spec.ts`（同一契约只保留一层权威，见 `scripts/README.md` 的「契约 → 权威层」表） |
+| 架构守护 | 跨文件统计 / 引用登记 / 闭合性在 `scripts/verify-theme.ts`；注册表自洽、fallback 一致性、默认表结构在 `tests/component-vars.spec.ts` 与 `tests/theme-build.spec.ts`（同一契约只保留一层权威，见 `scripts/README.md` 的「契约 → 权威层」表）；`pnpm verify:theme` 另检查 SVG presentation attribute 不直接写 `var()` 等用户侧写法约定 |
 
 ## 工具函数收口
 

@@ -334,7 +334,7 @@ export const COMPONENT_VARS: Record<string, ComponentVarMeta> = {
     fallback: 'var(--va-primary-color)',
     themeRole: 'primary',
     themeState: 'base',
-    description: '菜单主色桥：选中项文字 / 深色皮肤选中底 / 水平状态下划线'
+    description: '选中项文字 / 深色皮肤选中项底色 / 水平菜单下划线'
   },
   '--va-menu-primary-palette': {
     component: 'Menu',
@@ -343,7 +343,7 @@ export const COMPONENT_VARS: Record<string, ComponentVarMeta> = {
     fallback: 'var(--va-primary-bg-color)',
     themeRole: 'primary',
     themeState: 'bg',
-    description: '菜单主色浅底桥：浅色皮肤选中项底色（深色皮肤改用 --va-menu-primary-color）'
+    description: '浅色皮肤选中项底色（深色皮肤改用 `--va-menu-primary-color`）'
   },
   '--va-menu-primary-text-color': {
     component: 'Menu',
@@ -352,7 +352,7 @@ export const COMPONENT_VARS: Record<string, ComponentVarMeta> = {
     fallback: 'var(--va-primary-text-color)',
     themeRole: 'primary',
     themeState: 'base',
-    description: '菜单主色文字桥：浅色皮肤选中项文字 / 水平菜单下划线'
+    description: '浅色皮肤选中项文字 / 水平菜单下划线'
   },
   '--va-menu-background': {
     component: 'Menu',
@@ -363,7 +363,7 @@ export const COMPONENT_VARS: Record<string, ComponentVarMeta> = {
       light: 'var(--va-bg-container-color)',
       dark: 'var(--va-bg-brand-dark-color, #001529)'
     },
-    description: '菜单根列表背景；弹出子菜单面板取 --va-menu-popup-background，不受它影响'
+    description: '菜单根列表背景；弹出子菜单面板取 `--va-menu-popup-background`，不受它影响'
   },
   '--va-menu-popup-background': {
     component: 'Menu',
@@ -374,7 +374,7 @@ export const COMPONENT_VARS: Record<string, ComponentVarMeta> = {
       light: 'var(--va-bg-elevated-color)',
       dark: 'var(--va-bg-brand-dark-color, #001529)'
     },
-    description: '弹出子菜单（浮层面板）背景；深色皮肤取品牌色暗底，与根列表同色'
+    description: '弹出子菜单（浮层面板）背景；深色皮肤与根列表同色'
   },
   '--va-menu-inline-submenu-background': {
     component: 'Menu',
@@ -385,7 +385,7 @@ export const COMPONENT_VARS: Record<string, ComponentVarMeta> = {
       light: 'var(--va-fill-color-1)',
       dark: 'var(--va-bg-brand-dark-deep-color, #000c17)'
     },
-    description: '内联子菜单（inline 展开的下一级列表）背景；深色皮肤取更深一阶的品牌色暗底'
+    description: '内联子菜单（inline 展开的下一级列表）背景；深色皮肤比根列表再深一阶'
   },
   '--va-menu-item-selected-background': {
     component: 'Menu',

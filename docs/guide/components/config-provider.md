@@ -4,13 +4,15 @@
 
 _为组件提供统一的全局化配置_
 
-> 本页提供可交互示例与 `API` 参考；主题概念、派生模型、四层配置面、变量 / 令牌清单、排查与迁移，详见[定制主题](/guide/customize-theme.html)。
+> 本页提供可交互示例与 `API` 参考；配置入口选型、各场景最小代码、变量 / 令牌清单、排查与迁移见[定制主题](/guide/customize-theme.html)。
 
 ## 何时使用
 
 - 想统一换掉整套配色（品牌色、成功 / 警告 / 错误色、明暗模式）
 - 只想让页面的某一块区域换肤，而不是整页
 - 需要给弹窗 / 消息这类「不在组件树里」的浮层单独配主题
+
+配置入口（种子 / 组件主色 / 组件令牌 / 实例）选型见[定制主题：配置入口选型](/guide/customize-theme.html#配置入口选型)。
 
 <script setup lang="ts">
 import { ref, computed, h, onMounted, onBeforeUnmount } from 'vue'
@@ -448,17 +450,7 @@ const darkPage = ref<number>(1)
 
 ## 配置面：从全局到实例
 
-_自上而下，作用范围依次收窄，冲突时按普通 `CSS` 级联处理。_
-
-| 改动目标 | 配置入口 | 生效范围 |
-| :-- | :-- | :-- |
-| 品牌色 / 成功·警告·错误色 / 中性基调 | `theme.seed` | 整页或整个子树 |
-| 浅色 / 暗色 / 跟随系统 | `theme.mode` | 整页或整个子树 |
-| 某个组件的整套主色（如「按钮要绿色」） | `theme.components.<组件>.primaryColor` | 该组件的全部状态 |
-| 某个组件的某个细节（如「滑块手柄的光环」） | `--va-<组件>-*` 组件令牌 | 单个视觉面 |
-| 单个实例 | 组件 `prop`（如 `Button.color`）或 `style` | 该实例 |
-
-这几层的优先级、`CSS` 继承关系与「颜色没生效」的排查顺序，见[定制主题：优先级链](/guide/customize-theme.html#优先级链)。下面按「从大到小」逐层演示。
+_从全局到实例共四层入口，选型对照、优先级与 `CSS` 继承关系见[定制主题：配置入口选型](/guide/customize-theme.html#配置入口选型)。以下按作用范围从全局到实例逐层演示。_
 
 ## 种子换色：全组件联动
 
@@ -2034,19 +2026,7 @@ const selectOptions: SelectOption[] = [
 
 ## 常见问题排查
 
-_按「改的是哪一层」定位，再检查作用域与覆盖范围；完整清单见[定制主题：排查清单](/guide/customize-theme.html#排查清单-颜色没生效)。_
-
-- 悬停 / 按下跳回默认色：只覆盖了常态，组件令牌要整组覆盖（常态 / 悬停 / 按下）；
-- 弹窗 / 下拉没跟随：确认在 `ConfigProvider` 子树内；页面级主题要在最外层用 `abstract: true`；
-- 暗色只变了一半：纯 `CSS` 切暗色时 `data-va-mode` 要写在实际作用域节点上；
-- 自定义 `SVG` 不变色：`fill` 是 `presentation attribute`，不解析 `var()`，请写进 `style`。
-
-几条实践建议：
-
-- **应用根部只放一个 `Provider`**：`abstract: true` + `seed` / `mode`，页面内需要局部换肤时再嵌套 `abstract: false`；
-- **不要用令牌重复配置同一个颜色**：优先用 `theme.components` 让系统派生状态，令牌只用于细部件；
-- **在 `JS` / `canvas` / `SVG` 中取色**：用主入口公开的 `derive(seed, mode)`，与 `--va-*` 逐值一致，不要自己拼色阶；
-- **品牌色偏浅时主动换深色**：系统不替品牌色做对比度兜底，主色文字与白字对比度不足时应更换主色，或单独覆盖 `--va-primary-text-color` / `--va-text-color-solid`。
+_主题未生效的现象对照与实践建议，见[定制主题：排查清单](/guide/customize-theme.html#排查清单-颜色没生效)。_
 
 ## APIs
 
@@ -2054,7 +2034,7 @@ _按「改的是哪一层」定位，再检查作用域与覆盖范围；完整�
 
 | 名称 | 说明 | 类型 | 默认值 |
 | :-- | :-- | :-- | :-- |
-| theme | 主题对象 | [ConfigProviderTheme](#configprovidertheme-type) | undefined |
+| theme | 主题对象（种子 / 模式 / 组件级主色），用法见[定制主题](/guide/customize-theme.html) | [ConfigProviderTheme](#configprovidertheme-type) | undefined |
 | abstract | 是否不存在 `DOM` 包裹元素（默认渲染包裹元素、变量写在上面；传 `true` 时写 `<html>`，用于应用级主题。只有 `components`、没有 `seed` / `mode` 时不参与 `<html>` 写入，需改用 `false` 或补充全局主题） | boolean | false |
 | tag | `ConfigProvider` 被渲染成的元素，`abstract` 为 `false` 时有效 | string | 'div' |
 | baseZIndex | 浮层起始层级（`z-index`），传入后各浮层按「后出现者在上」自增分配；不传则各组件沿用自身默认层级 | number | undefined |
@@ -2067,7 +2047,7 @@ _按「改的是哪一层」定位，再检查作用域与覆盖范围；完整�
 | mode? | 模式：浅色 / 暗色 / 跟随系统 | 'light' \| 'dark' \| 'auto' |
 | components? | 组件级主色；优先于 `seed`；键为已接线的组件名（[ThemeComponentKey](#themecomponentkey-type)，写错在编译期报错） | Partial\<Record\<[ThemeComponentKey](#themecomponentkey-type), [ComponentThemeConfig](#componentthemeconfig-type)\>\> |
 
-> 未传 `theme`（或传空对象）时不写任何变量，完全使用静态默认表；`mode="auto"` 跟随系统 `prefers-color-scheme` 并在变化时重新派生；`seed` / `mode` / `components` 的派生规则详见[定制主题](/guide/customize-theme.html)。
+> 未传 `theme`（或传空对象）时不写任何变量，完全使用静态默认表；`mode="auto"` 跟随系统 `prefers-color-scheme` 并在变化时重新派生；各字段的派生规则与选型见[定制主题](/guide/customize-theme.html)。
 
 ### ThemeComponentKey Type
 

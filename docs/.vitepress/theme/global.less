@@ -314,6 +314,23 @@ blockquote {
 .vp-doc table td:first-child {
   white-space: nowrap;
 }
+/* 文档内色值展示：圆角色块 + 行内代码文本，色值经 --swatch 传入；
+   内描边保证白色 / 黑色种子在明暗页面下都可见 */
+.doc-color-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+}
+.doc-color-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
 a:hover {
   text-decoration: none !important;
 }
